@@ -1,0 +1,28 @@
+workflows:
+  ios-compile:
+    name: iOS compile check
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: 27.2
+    scripts:
+      - name: Show the toolchain
+        script: |
+          sw_vers
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphone || true
+      - name: Install xcodegen
+        script: brew install xcodegen
+      - name: Generate the Xcode project
+        script: xcodegen generate
+      - name: Build (generic iOS Simulator, unsigned)
+        script: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Conduit.xcodeproj \
+            -scheme Conduit \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ci-derived-data \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
