@@ -13,6 +13,8 @@ workflows:
           xcodebuild -showsdks | grep -i iphone || true
       - name: Install xcodegen
         script: brew install xcodegen
+      - name: Install the Metal toolchain
+        script: xcodebuild -downloadComponent MetalToolchain
       - name: Generate the Xcode project
         script: xcodegen generate
       - name: Build (generic iOS Simulator, unsigned)
@@ -29,3 +31,57 @@ workflows:
             CODE_SIGNING_REQUIRED=NO 2>&1 | tee ci-logs/xcodebuild.log
     artifacts:
       - ci-logs/xcodebuild.log
+
+  ios-testflight:
+    name: iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      groups:
+        - appstore_credentials
+      xcode: 27.2
+      vars:
+        TEAM_ID: LHZA667C6K
+        BUNDLE_ID: com.wsfcrazylfe.pandora
+        EXT_NOTIFICATION: com.wsfcrazylfe.pandora.NotificationService
+        EXT_LOCATION: com.wsfcrazylfe.pandora.LocationPush
+        EXT_WIDGETS: com.wsfcrazylfe.pandora.widgets
+        EXT_SHARE: com.wsfcrazylfe.pandora.ShareExtension
+        EXT_WATCH: com.wsfcrazylfe.pandora.watchkitapp
+        EXT_WATCH_WIDGETS: com.wsfcrazylfe.pandora.watchkitapp.widgets
+    scripts:
+      - name: Show the toolchain
+        script: |
+          sw_vers
+          xcodebuild -version
+      - name: Install xcodegen
+        script: brew install xcodegen
+      - name: Install the Metal toolchain
+        script: xcodebuild -downloadComponent MetalToolchain
+      - name: Generate the Xcode project
+        script: xcodegen generate
+      - name: Set up keychain
+        script: keychain initialize
+      - name: Fetch signing files
+        script: |
+          set -euo pipefail
+          for id in "$BUNDLE_ID" "$EXT_NOTIFICATION" "$EXT_LOCATION" "$EXT_WIDGETS" "$EXT_SHARE" "$EXT_WATCH" "$EXT_WATCH_WIDGETS"; do
+            app-store-connect fetch-signing-files "$id" --type IOS_APP_STORE --create
+          done
+      - name: Set up signing certificates
+        script: keychain add-certificates
+      - name: Apply code signing settings
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          set -euo pipefail
+          xcode-project build-ipa --project Conduit.xcodeproj --scheme Conduit
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
