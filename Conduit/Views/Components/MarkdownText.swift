@@ -1084,6 +1084,9 @@ struct MarkdownBlockView: View {
             // The plugin's own line for what the turn added to Pulse (issue 4193).
             if let added = PulseAddedDirective(card) {
                 PulseAddedLine(added: added)
+            } else if card.name == "pandora-genui" {
+                // Pandora's genui_emit block: drawn natively from its spec.
+                GenUIBlock(card: card)
             } else {
                 DesktopCardBlock(card: card)
             }
