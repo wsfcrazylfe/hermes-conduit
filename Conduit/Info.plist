@@ -183,8 +183,8 @@
 	</array>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.milim.relay.health-sync</string>
-		<string>com.milim.relay.phone-sync</string>
+		<string>com.wsfcrazylfe.pandora.health-sync</string>
+		<string>com.wsfcrazylfe.pandora.phone-sync</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
