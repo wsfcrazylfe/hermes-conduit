@@ -2374,7 +2374,7 @@ final class AppState: ObservableObject {
         set { shownRuntime.hermesInbox = newValue }
     }
     /// Inbox feeds show there too, on a Hermes without scheduled-job Inbox.
-    var showsInboxScreen: Bool { shownRuntime.hermesInbox.available || offersFeeds }
+    var showsInboxScreen: Bool { false /* Pandora build: Inbox is cut */ }
     /// `unknown`, `available`, or `unsupported`: the shell tells a cold
     /// launch that hasn't asked yet from a server that answered `-32601`.
     var inboxAvailability: HermesInboxState.Availability { shownRuntime.hermesInbox.availability }
