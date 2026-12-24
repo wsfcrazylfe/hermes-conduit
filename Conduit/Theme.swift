@@ -26,8 +26,8 @@ extension ShapeStyle where Self == Color {
     static var conduitText: Color { Color.primary }
     static var conduitTextSecondary: Color { Color.secondary }
     // Backgrounds
-    static var conduitBackground: Color { Color(.systemBackground) }
-    static var conduitSurface: Color { Color(.secondarySystemBackground) }
+    static var conduitBackground: Color { Color(uiColor: .conduitBackground) }
+    static var conduitSurface: Color { Color(uiColor: .conduitSurface) }
 }
 
 /// Quiet information (timestamps, hints, counts) at the tertiary level,
@@ -46,8 +46,8 @@ extension ShapeStyle where Self == ConduitTertiaryStyle {
 extension Color {
     // Aliases for non-ShapeStyle usage (e.g., UIColor extraction)
     static var conduitAccentColor: Color { .conduitAdaptiveAccent }
-    static let conduitBackgroundColor = Color(.systemBackground)
-    static let conduitSurfaceColor = Color(.secondarySystemBackground)
+    static let conduitBackgroundColor = Color(uiColor: .conduitBackground)
+    static let conduitSurfaceColor = Color(uiColor: .conduitSurface)
 
     /// The accent picked in Settings (#697), read from the trait the root
     /// view sets, so a new pick redraws every view without rebuilding any.
@@ -91,16 +91,17 @@ extension Color {
 /// The accent colour the user picks in Settings > Appearance (#697): their
 /// own message bubbles and Conduit's highlights. Amber is the original look.
 enum ConduitAccentChoice: String, CaseIterable, Identifiable, Sendable {
-    case amber, blue, green, teal, purple, pink
+    case pandora, amber, blue, green, teal, purple, pink
 
     static let storageKey = "conduit.accentChoice"
     /// The pick before the user makes one: the original look.
-    static let defaultChoice = ConduitAccentChoice.amber
+    static let defaultChoice = ConduitAccentChoice.pandora
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
+        case .pandora: return AppLocalization.string("Pandora", table: .settings)
         case .amber: return AppLocalization.string("Amber", table: .settings)
         case .blue: return AppLocalization.string("Blue")
         case .green: return AppLocalization.string("Green")
@@ -115,6 +116,7 @@ enum ConduitAccentChoice: String, CaseIterable, Identifiable, Sendable {
     /// contrast pick reads their components.
     func color(dark: Bool) -> UIColor {
         switch self {
+        case .pandora: return dark ? UIColor(red: 0.85, green: 0.71, blue: 0.44, alpha: 1) : UIColor(red: 0.58, green: 0.43, blue: 0.15, alpha: 1)
         case .amber: return dark ? UIColor(red: 0.88, green: 0.67, blue: 0.28, alpha: 1) : UIColor(red: 0.55, green: 0.37, blue: 0.13, alpha: 1)
         case .blue: return dark ? UIColor(red: 0.33, green: 0.58, blue: 0.98, alpha: 1) : UIColor(red: 0.12, green: 0.36, blue: 0.80, alpha: 1)
         case .green: return dark ? UIColor(red: 0.30, green: 0.72, blue: 0.47, alpha: 1) : UIColor(red: 0.09, green: 0.47, blue: 0.27, alpha: 1)
@@ -127,6 +129,7 @@ enum ConduitAccentChoice: String, CaseIterable, Identifiable, Sendable {
     /// The lighter companion shade (`conduitAccentSoft`).
     func softColor(dark: Bool) -> UIColor {
         switch self {
+        case .pandora: return dark ? UIColor(red: 0.56, green: 0.71, blue: 0.99, alpha: 1) : UIColor(red: 0.22, green: 0.37, blue: 0.78, alpha: 1)
         case .amber: return dark ? UIColor(red: 0.98, green: 0.83, blue: 0.48, alpha: 1) : UIColor(red: 0.67, green: 0.49, blue: 0.28, alpha: 1)
         case .blue: return dark ? UIColor(red: 0.58, green: 0.76, blue: 1.00, alpha: 1) : UIColor(red: 0.27, green: 0.48, blue: 0.85, alpha: 1)
         case .green: return dark ? UIColor(red: 0.54, green: 0.86, blue: 0.64, alpha: 1) : UIColor(red: 0.21, green: 0.56, blue: 0.37, alpha: 1)
@@ -284,6 +287,18 @@ extension EnvironmentValues {
 }
 
 extension UIColor {
+    /// Page background: light blue-white in light mode, deep navy in dark
+    /// mode, both sampled from the Pandora icon.
+    static let conduitBackground = UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.043, green: 0.071, blue: 0.125, alpha: 1)
+            : UIColor(red: 0.953, green: 0.965, blue: 0.992, alpha: 1)
+    }
+    static let conduitSurface = UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.078, green: 0.114, blue: 0.188, alpha: 1)
+            : UIColor(red: 0.906, green: 0.929, blue: 0.984, alpha: 1)
+    }
     static let conduitAccent = UIColor { traits in
         traits.conduitAccent.color(dark: traits.userInterfaceStyle == .dark)
     }
