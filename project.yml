@@ -14,7 +14,7 @@ settings:
     SWIFT_VERSION: "5.9"
     IPHONEOS_DEPLOYMENT_TARGET: "18.0"
     ENABLE_BITCODE: NO
-    DEVELOPMENT_TEAM: U2TH557QA8
+    DEVELOPMENT_TEAM: LHZA667C6K
     CODE_SIGN_STYLE: Manual
     MARKETING_VERSION: "0.1.15"
     CURRENT_PROJECT_VERSION: "162"
@@ -22,7 +22,7 @@ settings:
     # ConduitDefaultRelayURL). Empty means https://push.milim.dev; a build
     # signed for its own relay sets an https URL, e.g.
     # xcodebuild CONDUIT_DEFAULT_RELAY_URL=https://push.example.com
-    CONDUIT_DEFAULT_RELAY_URL: ""
+    CONDUIT_DEFAULT_RELAY_URL: "https://www.pandora.pub/conduit-push"
     # The app's link scheme (Info.plist CFBundleURLSchemes, ConduitAppLink).
     # Conduit Dev (scripts/mac-dev) registers its own, so conduit:// links
     # keep opening the installed Conduit.
