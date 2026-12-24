@@ -214,20 +214,8 @@ struct LoginAddressStep: View {
     }
 
     private var addressHermesCloudButton: some View {
-        // The agents Nous runs for this account, with no address to type.
-        Button {
-            Haptics.selection()
-            focusedField = nil
-            flow.showsHermesCloud = true
-        } label: {
-            Label(AppLocalization.string("Hermes Cloud", table: .connection), systemImage: "cloud")
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .buttonStyle(.bordered)
-        .buttonBorderShape(.capsule)
-        .tint(.conduitAccent)
-        .disabled(flow.isWorking)
-        .accessibilityIdentifier("\(prefix).hermes-cloud")
+        // Pandora build: Hermes Cloud (Nous subscription) is cut.
+        EmptyView()
     }
 
     private var addressLabel: String {
