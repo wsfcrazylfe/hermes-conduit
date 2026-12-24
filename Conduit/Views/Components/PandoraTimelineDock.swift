@@ -251,30 +251,57 @@ struct PandoraTimelineDock: View {
     }
 
     private func toggle(_ task: PandoraTimelineTask) async {
-        guard let sid = openChatID, let client = appState.client, busyTask == nil else { return }
+        guard let sid = openChatID, let bridge = appState.dashboardTicketBridge, busyTask == nil else { return }
         busyTask = task.id
         defer { busyTask = nil }
         let next = task.status == "done" ? "todo" : "done"
         do {
-            try await client.pandoraTimelineSetStatus(sessionId: sid, taskId: task.id, status: next)
+            _ = try await bridge.requestJSON(
+                path: "/api/plugins/pandora-ui/session-timeline/mutate",
+                method: "POST",
+                body: ["session_id": sid, "action": "set_task_status", "id": task.id, "status": next]
+            )
             await reload()
         } catch {
-            // Leave the row as it was; the next reload will show Hermes' answer.
+            // Leave the row as it was; the next reload will show the host's answer.
         }
     }
 
     private func reload() async {
-        guard let sid = openChatID, let client = appState.client else { return }
+        guard let sid = openChatID, let bridge = appState.dashboardTicketBridge else { return }
+        let encoded = sid.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? sid
         do {
-            let timeline = try await client.pandoraTimeline(sessionId: sid)
+            let json = try await bridge.requestJSON(path: "/api/plugins/pandora-ui/session-timeline?session_id=\(encoded)")
             guard openChatID == sid else { return }
-            tasks = timeline.tasks
-            reports = timeline.reports
-            totalPct = timeline.totalProgressPct
+            let rawTasks = json["tasks"] as? [[String: Any]] ?? []
+            tasks = rawTasks.compactMap { t in
+                guard let id = t["id"] as? String, !id.isEmpty else { return nil }
+                return PandoraTimelineTask(
+                    id: id,
+                    title: t["title"] as? String ?? "",
+                    note: t["note"] as? String ?? "",
+                    status: t["status"] as? String ?? "todo",
+                    weight: (t["weight"] as? NSNumber)?.doubleValue ?? 1,
+                    progress: (t["progress"] as? NSNumber)?.doubleValue ?? 0,
+                    parentId: t["parent_id"] as? String
+                )
+            }
+            let rawReports = json["reports"] as? [[String: Any]] ?? []
+            reports = rawReports.compactMap { r in
+                guard let id = r["id"] as? String, !id.isEmpty else { return nil }
+                return PandoraTimelineReport(
+                    id: id,
+                    layer: r["layer"] as? String ?? "",
+                    time: r["time"] as? String ?? r["created_at"] as? String ?? "",
+                    title: r["title"] as? String ?? "",
+                    summary: r["summary"] as? String ?? ""
+                )
+            }
+            totalPct = (json["total_progress_pct"] as? NSNumber)?.doubleValue ?? 0
             loadedSession = sid
         } catch {
-            // Unknown method (plugin not active) or a network miss: keep the
-            // dock hidden rather than showing an empty timeline.
+            // The pandora-ui plugin route isn't there (or the host is away):
+            // keep the dock hidden rather than showing an empty timeline.
             if loadedSession == sid && tasks.isEmpty && reports.isEmpty {
                 loadedSession = nil
             }
