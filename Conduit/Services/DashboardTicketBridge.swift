@@ -1442,7 +1442,12 @@ final class DashboardTicketBridge: NSObject {
 
         requestID += 1
         let id = requestID
-        let pathLiteral = try javaScriptLiteral(path)
+        // A dashboard served from a sub-path (https://host/hermes) keeps that
+        // path here: the page's fetch would otherwise resolve the route against
+        // the origin root and miss the dashboard (the bridge's URL-less twin,
+        // pageRequestURL, resolves it the same way).
+        let requestPath = (try? ConnectionURLPolicy.resolvedPath(path, baseURL: baseURL)) ?? path
+        let pathLiteral = try javaScriptLiteral(requestPath)
         let methodLiteral = try javaScriptLiteral(method)
         let bodyLiteral = try body.map(javaScriptLiteral) ?? "null"
         let timeout = max(1_000, timeoutMilliseconds)

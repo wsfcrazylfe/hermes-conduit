@@ -377,10 +377,15 @@ struct AuthWebView: UIViewRepresentable {
                   AuthWebViewNavigationPolicy.isSignedInDashboardPage(webView.url, expectedDashboardURL: expectedURL) else { return }
             hasPinnedDashboardOrigin = true
             authenticatedWebView = webView
+            // A dashboard served from a sub-path (https://host/hermes) keeps
+            // its path on the ticket route too; the page's fetch would
+            // otherwise resolve it against the origin root.
+            let ticketPath = (try? ConnectionURLPolicy.resolvedPath("/api/auth/ws-ticket", baseURL: parent.url))
+                ?? "/api/auth/ws-ticket"
             let js = """
             (async function() {
                 try {
-                    const response = await fetch('/api/auth/ws-ticket', {
+                    const response = await fetch('\(ticketPath)', {
                         method: 'POST',
                         credentials: 'include'
                     });

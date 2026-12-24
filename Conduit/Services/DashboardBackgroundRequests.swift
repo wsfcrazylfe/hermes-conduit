@@ -306,11 +306,13 @@ extension DashboardTicketBridge {
     }
 
     /// Where the page's `fetch(path)` goes: `path` resolved against the
-    /// page the bridge loads.
+    /// page the bridge loads, under the base URL's own path so a dashboard
+    /// served from a sub-path keeps it.
     nonisolated static func pageRequestURL(path: String, baseURL: String) -> URL? {
         guard let normalized = try? ConnectionURLPolicy.normalizedBaseURL(baseURL),
+              let resolved = try? ConnectionURLPolicy.resolvedPath(path, baseURL: normalized),
               let page = URL(string: "\(normalized)/api/status"),
-              let url = URL(string: path, relativeTo: page)?.absoluteURL,
+              let url = URL(string: resolved, relativeTo: page)?.absoluteURL,
               ConnectionURLPolicy.originMatches(url, expected: page) else { return nil }
         return url
     }

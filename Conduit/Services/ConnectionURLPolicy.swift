@@ -105,6 +105,27 @@ enum ConnectionURLPolicy {
         return url
     }
 
+    /// A root-relative dashboard route (`/api/...`) placed under the base URL's
+    /// own path, so a dashboard served from a sub-path (`https://host/hermes`)
+    /// keeps that path on every REST request. A route that already carries the
+    /// base path is left as it is; the query string, if any, is kept.
+    static func resolvedPath(_ path: String, baseURL: String) throws -> String {
+        let normalized = try normalizedBaseURL(baseURL)
+        guard let components = URLComponents(string: normalized) else {
+            throw ConnectionURLPolicyError.invalidURL
+        }
+        let basePath = components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        guard !basePath.isEmpty else { return path }
+        let route = path.hasPrefix("/") ? path : "/" + path
+        let prefixed = "/" + basePath + "/"
+        if route.hasPrefix(prefixed) || route == "/" + basePath { return route }
+        let parts = route.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false)
+        let routePath = String(parts[0]).trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let query = parts.count > 1 ? "?" + String(parts[1]) : ""
+        let joined = [basePath, routePath].filter { !$0.isEmpty }.joined(separator: "/")
+        return "/" + joined + query
+    }
+
     static func originMatches(_ url: URL?, expected: URL?) -> Bool {
         guard let url,
               let expected,
