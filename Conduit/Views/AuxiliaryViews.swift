@@ -691,36 +691,7 @@ struct SettingsView: View {
                     setEndConversationPhrases: { phrases in
                         appState.setSpokenEndConversationPhrases(phrases)
                     },
-                    geminiLive: GeminiLiveSettingsModel(
-                        enabled: appState.isGeminiLiveEnabled,
-                        setEnabled: { appState.setGeminiLiveEnabled($0) },
-                        checkAvailability: {
-                            do {
-                                let status = try await appState.geminiLiveTokenClient.availability()
-                                await MainActor.run { appState.noteWatchCallVoice(.geminiLive, ready: status.isAvailable) }
-                                return .success(status)
-                            } catch {
-                                return .failure(error)
-                            }
-                        },
-                        search: appState.geminiLiveSearchMode,
-                        setSearch: { appState.setGeminiLiveSearchMode($0) },
-                        voice: appState.geminiLiveVoice,
-                        setVoice: { appState.setGeminiLiveVoice($0) },
-                        thinking: appState.geminiLiveThinking,
-                        setThinking: { appState.setGeminiLiveThinking($0) },
-                        memory: appState.geminiLiveMemoryEnabled,
-                        setMemory: { appState.setGeminiLiveMemoryEnabled($0) },
-                        watchMemoryPending: appState.watchMemorySyncPending(.geminiLive),
-                        personality: appState.geminiLivePersonalityEnabled,
-                        setPersonality: { appState.setGeminiLivePersonalityEnabled($0) },
-                        saveCalls: appState.voiceCallSavingEnabled,
-                        setSaveCalls: { appState.setVoiceCallSavingEnabled($0) },
-                        speakerBargeIn: appState.liveVoiceSpeakerBargeInEnabled,
-                        setSpeakerBargeIn: { appState.setLiveVoiceSpeakerBargeInEnabled($0) },
-                        keptStatus: appState.keptLiveVoiceStatus(.geminiLive),
-                        keepStatus: appState.liveVoiceStatusKeeper(.geminiLive)
-                    ),
+                    geminiLive: nil, // Pandora build: Gemini Live cut
                     qwenLive: GeminiLiveSettingsModel(
                         enabled: appState.isQwenLiveEnabled,
                         setEnabled: { appState.setQwenLiveEnabled($0) },
@@ -750,53 +721,7 @@ struct SettingsView: View {
                         keptStatus: appState.keptLiveVoiceStatus(.qwenLive),
                         keepStatus: appState.liveVoiceStatusKeeper(.qwenLive)
                     ),
-                    gptLive: GPTLiveSettingsModel(
-                        enabled: appState.isGPTLiveEnabled,
-                        setEnabled: { appState.setGPTLiveEnabled($0) },
-                        checkAvailability: { billing in
-                            do {
-                                let status = try await appState.gptLiveClient.availability(billing: billing)
-                                // The Watch's GPT-Live is always the subscription's: an API-key
-                                // check says nothing about it.
-                                await MainActor.run {
-                                    if billing == .subscription {
-                                        appState.noteWatchCallVoice(.gptLive, ready: status.isAvailable)
-                                    }
-                                }
-                                return .success(status)
-                            } catch {
-                                return .failure(error)
-                            }
-                        },
-                        voice: appState.gptLiveVoice,
-                        // A custom voice's ID is saved as its field goes, a
-                        // switch of profile or dashboard included: never on
-                        // the next one.
-                        setVoice: { voice in
-                            guard appState.activeProfile == snapshot.profile, appState.activeDashboardID == snapshot.dashboardID else { return }
-                            appState.setGPTLiveVoice(voice)
-                        },
-                        memory: appState.gptLiveMemoryEnabled,
-                        setMemory: { appState.setGPTLiveMemoryEnabled($0) },
-                        watchMemoryPending: appState.watchMemorySyncPending(.gptLive),
-                        personality: appState.gptLivePersonalityEnabled,
-                        setPersonality: { appState.setGPTLivePersonalityEnabled($0) },
-                        saveCalls: appState.voiceCallSavingEnabled,
-                        setSaveCalls: { appState.setVoiceCallSavingEnabled($0) },
-                        billing: appState.gptLiveBilling,
-                        setBilling: { appState.setGPTLiveBilling($0) },
-                        apiVoice: appState.gptLiveAPIVoice,
-                        setAPIVoice: { voice in
-                            guard appState.activeProfile == snapshot.profile, appState.activeDashboardID == snapshot.dashboardID else { return }
-                            appState.setGPTLiveAPIVoice(voice)
-                        },
-                        apiMaxMinutes: appState.gptLiveAPIMaxMinutes,
-                        setAPIMaxMinutes: { appState.setGPTLiveAPIMaxMinutes($0) },
-                        apiHermesCalls: appState.gptLiveAPIHermesCalls,
-                        setAPIHermesCalls: { appState.setGPTLiveAPIHermesCalls($0) },
-                        keptStatus: appState.keptLiveVoiceStatus(.gptLive),
-                        keepStatus: appState.gptLiveStatusKeeper()
-                    ),
+                    gptLive: nil, // Pandora build: GPT-Live cut
                     grokLive: GrokLiveSettingsModel(
                         enabled: appState.isGrokLiveEnabled,
                         setEnabled: { appState.setGrokLiveEnabled($0) },
