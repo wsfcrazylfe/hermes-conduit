@@ -31,7 +31,7 @@ enum HealthSyncReason: String {
 
 extension AppState {
     static let healthSyncCapability = "health-sync"
-    static let healthSyncTaskIdentifier = "com.milim.relay.health-sync"
+    static let healthSyncTaskIdentifier = "com.wsfcrazylfe.pandora.health-sync"
     static let healthSyncLog = Logger(subsystem: "com.milim.relay", category: "health-sync")
 
     /// Settings shows Health once the host's plugin serves it, or while
