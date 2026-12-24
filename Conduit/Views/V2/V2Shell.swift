@@ -1350,7 +1350,7 @@ struct V2Shell: View {
                 visitedTabs.insert(next)
                 selectTab(next)
             }
-            .onChange(of: appState.notifierPlugin.mayServe("terminals"), initial: true) { _, serves in
+            .onChange(of: false /* Pandora build: Code tab is cut */, initial: true) { _, serves in
                 // Code's tab leaves the bar and the ⌘ keys where the plugin
                 // offers no terminals; until it has answered, it stays.
                 tabLayout.setAvailable(.code, serves)
@@ -1359,7 +1359,7 @@ struct V2Shell: View {
                 visitedTabs.insert(next)
                 selectTab(next)
             }
-            .onChange(of: appState.notifierPlugin.mayServe(StudioFilmsClient.capability), initial: true) { _, serves in
+            .onChange(of: false /* Pandora build: Studio is cut */, initial: true) { _, serves in
                 // Studio's tab, where the person put it in the bar, goes
                 // where the host keeps no films; until it has answered, it stays.
                 tabLayout.setAvailable(.studio, serves)
@@ -1369,7 +1369,7 @@ struct V2Shell: View {
                 selectTab(next)
             }
             .onChange(of: appState.inboxScreenAvailability, initial: true) { _, availability in
-                let shows = availability != .unsupported
+                let shows = false /* Pandora build: Inbox is cut */
                 tabLayout.setAvailable(.inbox, shows)
                 guard !shows else { return }
                 // The server says there is no Inbox, whether the launch
