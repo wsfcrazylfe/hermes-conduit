@@ -1052,7 +1052,13 @@ struct ComposerBar: View {
 
     private func chromeStage(_ content: AnyView) -> some View {
         content
-        .background(composerFoundation, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+        .background {
+            if #available(iOS 26.0, *) {
+                Color.clear.glassEffect(.regular, in: .rect(cornerRadius: 30))
+            } else {
+                RoundedRectangle(cornerRadius: 30, style: .continuous).fill(composerFoundation)
+            }
+        }
         .overlay {
             RoundedRectangle(cornerRadius: 30, style: .continuous)
                 .strokeBorder(composerStroke, lineWidth: 1)
