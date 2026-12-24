@@ -5748,14 +5748,26 @@ struct SettingsSectionHeader: View {
 }
 
 extension View {
-    /// A settings group's card: a faint fill and hairline over the backdrop,
-    /// like the V2 Scheduled list, so a page of them stays calm.
+    /// A settings group's card: Liquid Glass on iOS 26 (the official app's
+    /// look), a faint fill and hairline over the backdrop before it.
+    @ViewBuilder
     func settingsCard(cornerRadius: CGFloat = 20) -> some View {
-        background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+        if #available(iOS 26.0, *) {
+            background {
+                Color.clear
+                    .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
+            }
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(0.07), lineWidth: 0.5)
+                    .strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5)
             }
+        } else {
+            background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+                .overlay {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.07), lineWidth: 0.5)
+                }
+        }
     }
 }
 
