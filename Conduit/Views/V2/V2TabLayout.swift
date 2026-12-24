@@ -25,11 +25,11 @@ struct V2TabLayout: Equatable {
     static let standardOrder: [V2Tab] = [.bots, .chats, .tasks, .places, .settings]
 
     /// Pages that can be tabs and aren't until the user turns them on.
-    static let optional: [V2Tab] = [.pulse, .artifacts, .inbox, .pages, .studio, .code]
+    static let optional: [V2Tab] = [.pulse, .artifacts, .pages]
 
     /// Every tab there is, in the order an unset list has them: the
     /// optional ones wait before Settings, so one turned on lands there.
-    static let allTabs: [V2Tab] = [.bots, .chats, .tasks, .places, .pulse, .artifacts, .inbox, .pages, .studio, .code, .settings]
+    static let allTabs: [V2Tab] = [.bots, .chats, .tasks, .places, .pulse, .artifacts, .pages, .settings]
 
     /// The most tabs the bar shows: five labelled items are what fits
     /// beside the main button on a phone.
