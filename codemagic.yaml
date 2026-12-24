@@ -17,7 +17,8 @@ workflows:
         script: xcodegen generate
       - name: Build (generic iOS Simulator, unsigned)
         script: |
-          set -euo pipefail
+          set -o pipefail
+          mkdir -p ci-logs
           xcodebuild build \
             -project Conduit.xcodeproj \
             -scheme Conduit \
@@ -25,4 +26,6 @@ workflows:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath ci-derived-data \
             CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO
+            CODE_SIGNING_REQUIRED=NO 2>&1 | tee ci-logs/xcodebuild.log
+    artifacts:
+      - ci-logs/xcodebuild.log
