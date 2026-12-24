@@ -1,0 +1,56 @@
+name: Fork iOS build
+
+# Compile check for the fork's own changes: generates the Xcode project with
+# xcodegen and builds the app for the generic iOS Simulator, unsigned.
+# Runs on GitHub's hosted Xcode 27 runner image.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Conduit/**'
+      - 'Shared/**'
+      - 'ConduitWatch/**'
+      - 'project.yml'
+      - '.github/workflows/fork-ios-build.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Show the toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphone || true
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (generic iOS Simulator, unsigned)
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project Conduit.xcodeproj \
+            -scheme Conduit \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ci-derived-data \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
