@@ -429,7 +429,8 @@ extension AppState {
     /// older plugin just doesn't offer Settings > Multiplayer, with no update
     /// notice.
     var canLinkRooms: Bool {
-        notifierPlugin.reports(RoomLinksClient.capability)
+        // Pandora build: rooms are cut.
+        false
     }
 
     /// Whether the host's plugin can mark a Link as one between your own
