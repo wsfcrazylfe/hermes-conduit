@@ -49,7 +49,7 @@ extension AppState {
     /// Plugin 0.194.0: the host's other profiles paired with this iPhone
     /// read the calendar, phone data and health when the user lets them.
     static let phoneHealthProfilesCapability = "phone-health-profiles"
-    static let phoneSyncTaskIdentifier = "com.milim.relay.phone-sync"
+    static let phoneSyncTaskIdentifier = "com.wsfcrazylfe.pandora.phone-sync"
     static let phoneChangesPushType = "phone.changes"
     static let phoneSyncLog = Logger(subsystem: "com.milim.relay", category: "phone-sync")
 
