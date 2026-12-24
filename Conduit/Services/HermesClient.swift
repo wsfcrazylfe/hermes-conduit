@@ -3269,6 +3269,47 @@ final class HermesClient: ObservableObject {
         return MessageNormalizer.normalizeSessions(result, profile: profile)
     }
 
+    // MARK: - Pandora timeline (plugin.pandora-timeline.*)
+
+    /// The session's Pandora timeline: the weighted task tree and interval
+    /// reports the pandora-timeline plugin keeps for this chat
+    /// (`plugin.pandora-timeline.tree` and `.reports`, keyed by session_id).
+    func pandoraTimeline(sessionId: String) async throws -> (tasks: [PandoraTimelineTask], reports: [PandoraTimelineReport], totalProgressPct: Double) {
+        let tree = try await rpc("plugin.pandora-timeline.tree", params: ["session_id": sessionId])
+        let reportsResult = try? await rpc("plugin.pandora-timeline.reports", params: ["session_id": sessionId, "limit": 50])
+        let treeObject = tree.objectValue ?? [:]
+        let tasks = (treeObject["tasks"]?.arrayValue ?? []).compactMap { raw -> PandoraTimelineTask? in
+            guard let obj = raw.objectValue, let id = obj["id"]?.stringValue, !id.isEmpty else { return nil }
+            return PandoraTimelineTask(
+                id: id,
+                title: obj["title"]?.stringValue ?? "",
+                note: obj["note"]?.stringValue ?? "",
+                status: obj["status"]?.stringValue ?? "todo",
+                weight: obj["weight"]?.doubleValue ?? 1,
+                progress: obj["progress"]?.doubleValue ?? 0,
+                parentId: obj["parent_id"]?.stringValue
+            )
+        }
+        let reports = (reportsResult?.objectValue?["reports"]?.arrayValue ?? []).compactMap { raw -> PandoraTimelineReport? in
+            guard let obj = raw.objectValue, let id = obj["id"]?.stringValue, !id.isEmpty else { return nil }
+            return PandoraTimelineReport(
+                id: id,
+                layer: obj["layer"]?.stringValue ?? "",
+                time: obj["time"]?.stringValue ?? obj["created_at"]?.stringValue ?? "",
+                title: obj["title"]?.stringValue ?? "",
+                summary: obj["summary"]?.stringValue ?? ""
+            )
+        }
+        return (tasks, reports, treeObject["total_progress_pct"]?.doubleValue ?? 0)
+    }
+
+    /// Sets one timeline task's status (`set_task_status`) on the session.
+    func pandoraTimelineSetStatus(sessionId: String, taskId: String, status: String) async throws {
+        _ = try await rpc("plugin.pandora-timeline.mutate", params: [
+            "session_id": sessionId, "action": "set_task_status", "id": taskId, "status": status,
+        ])
+    }
+
     // MARK: - Bot Mode
 
     /// THE Bot Mode capability call. A gateway old enough to lack the method
