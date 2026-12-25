@@ -356,7 +356,7 @@ struct RootView: View {
                 Text("Not Now")
             }
         } message: { _ in
-            Text("Conduit didn't have your chats yet when you shared this. It opens in a new chat, and nothing is sent until you send it.")
+            Text("Pandora didn't have your chats yet when you shared this. It opens in a new chat, and nothing is sent until you send it.")
         }
         // A `conduit://new` link with send=1 (issue 3389): its text is
         // shown and sent only on Send, since any app or web page can open a
@@ -779,25 +779,29 @@ struct MainView: View {
             appState.isSettingsSheetPresented = false
             Task { await appState.refreshVoiceCapabilities() }
         }) { snapshot in
-            SettingsView(
-                snapshot: snapshot,
-                saveTheme: { appState.themePreference = $0 },
-                persistBusyInputMode: { mode in await appState.setBusyInputMode(mode) },
-                persistChatResumeBehavior: { appState.setChatResumeBehavior($0) },
-                persistChatReturnSurface: { appState.setChatReturnSurface($0) },
-                loadProfileSettings: { keys in await appState.loadProfileSettings(keys: keys) },
-                persistProfileSetting: { key, value in await appState.setProfileSetting(key, value: value) },
-                loadProfileConfigOptions: { await appState.loadProfileConfigOptions() },
-                loadProfileModelDefaults: { await appState.loadProfileModelDefaults() },
-                persistProfileMainModel: { provider, model, reasoning in
-                    await appState.setProfileMainModel(provider: provider, model: model, reasoning: reasoning)
-                },
-                reconnect: {
-                    await appState.reconnect()
-                    return appState.isConnected
-                },
-                disconnect: { appState.disconnect() }
-            )
+            // Shown as a sheet, the page follows the live updates it gets
+            // from here (`V2ShownUpdates`), as it does in the Settings tab.
+            V2LiveUpdates(appState: appState) {
+                SettingsView(
+                    snapshot: snapshot,
+                    saveTheme: { appState.themePreference = $0 },
+                    persistBusyInputMode: { mode in await appState.setBusyInputMode(mode) },
+                    persistChatResumeBehavior: { appState.setChatResumeBehavior($0) },
+                    persistChatReturnSurface: { appState.setChatReturnSurface($0) },
+                    loadProfileSettings: { keys in await appState.loadProfileSettings(keys: keys) },
+                    persistProfileSetting: { key, value in await appState.setProfileSetting(key, value: value) },
+                    loadProfileConfigOptions: { await appState.loadProfileConfigOptions() },
+                    loadProfileModelDefaults: { await appState.loadProfileModelDefaults() },
+                    persistProfileMainModel: { provider, model, reasoning in
+                        await appState.setProfileMainModel(provider: provider, model: model, reasoning: reasoning)
+                    },
+                    reconnect: {
+                        await appState.reconnect()
+                        return appState.isConnected
+                    },
+                    disconnect: { appState.disconnect() }
+                )
+            }
                 .presentationDetents([.large])
                 .environmentObject(appState)
         }
@@ -946,7 +950,9 @@ struct MainView: View {
             // tabs, issue 2084), or on the chat iOS closed it on in the
             // background (#1559); a chat a
             // notification or widget opens is pushed over it.
-            V2Shell(conversationOnLeave: $conversationOnLeave, reopening: conversationToReopen, showsPulse: appState.showsPulseScreen, inboxAvailability: appState.inboxScreenAvailability)
+            V2ShellUpdatesHost(appState: appState) {
+                V2Shell(conversationOnLeave: $conversationOnLeave, reopening: conversationToReopen, showsPulse: appState.showsPulseScreen, inboxAvailability: appState.inboxScreenAvailability)
+            }
         } else if isPersistentSidebarActive {
             HStack(spacing: 0) {
                 SidebarView(
@@ -1282,15 +1288,24 @@ struct ChatTitleControl: View {
                 .lineLimit(1)
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         } else {
-            Text(appState.displayedChatTitle)
-                .scaledFont(.subheadline.weight(.semibold))
-                .foregroundStyle(.primary)
-                .lineLimit(1)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 7)
-                .conduitGlassSurface(cornerRadius: 16, tint: .conduitAccent.opacity(0.06))
-                // The navigation bar doesn't grow; touch and hold shows it large.
-                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            // A title that fits keeps its plain capsule; one longer than the
+            // bar leaves it slides so its end can be read instead of ending
+            // at "…". The first candidate is fixed at its full width so
+            // ViewThatFits sees that it doesn't fit (a plain one-line Text
+            // would just truncate and call itself fitting).
+            ViewThatFits(in: .horizontal) {
+                Text(appState.displayedChatTitle)
+                    .scaledFont(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .conduitGlassSurface(cornerRadius: 16, tint: .conduitAccent.opacity(0.06))
+                    // The navigation bar doesn't grow; touch and hold shows it large.
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                ChatTitleMarquee(title: appState.displayedChatTitle)
+            }
         }
     }
 }
