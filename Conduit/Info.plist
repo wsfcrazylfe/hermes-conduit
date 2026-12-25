@@ -71,9 +71,9 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleDisplayName</key>
-	<string>潘多拉</string>
+	<string>Pandora</string>
 	<key>CFBundleName</key>
-	<string>潘多拉</string>
+	<string>Pandora</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
