@@ -23,3 +23,10 @@ fi
 
 cd "${CI_PRIMARY_REPOSITORY_PATH:-$(git rev-parse --show-toplevel)}"
 xcodegen generate
+
+# Xcode Cloud disables automatic package resolution and expects a resolved
+# file at the project's workspace path; resolve the SPM packages here.
+RESOLVED="Conduit.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+if [ ! -f "$RESOLVED" ]; then
+  xcodebuild -resolvePackageDependencies -project Conduit.xcodeproj -scheme Conduit
+fi
