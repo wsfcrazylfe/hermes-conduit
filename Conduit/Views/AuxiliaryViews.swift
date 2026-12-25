@@ -5678,10 +5678,7 @@ extension View {
     @ViewBuilder
     func settingsCard(cornerRadius: CGFloat = 20) -> some View {
         if #available(iOS 26.0, *) {
-            background {
-                Color.clear
-                    .glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
-            }
+            glassEffect(.regular, in: .rect(cornerRadius: cornerRadius))
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5)
