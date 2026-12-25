@@ -939,7 +939,7 @@ struct V2ChatsView: View {
             }
             Button("Cancel", role: .cancel) { projectPendingDeletion = nil }
         } message: {
-            Text(AppLocalization.string("This removes \(projectPendingDeletion?.title ?? "") from Hermes. Its folders, files and conversations are kept.", table: .chat))
+            Text(AppLocalization.string("This removes \(projectPendingDeletion?.title ?? "") from Pandora. Its folders, files and conversations are kept.", table: .chat))
         }
         .alert("Delete conversation?", isPresented: Binding(
             get: { sessionPendingDeletion != nil },

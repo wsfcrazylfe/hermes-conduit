@@ -31329,7 +31329,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora'e ulaşamadı. Pandora'i açıp bağlantıyı kontrol edin."
+            "value": "Pandora'e ulaşamadı. Pandora'i açıp bağlantıyı kontrol edin."
           }
         },
         "zh-Hans": {
@@ -65183,84 +65183,84 @@
         }
       }
     },
-    "Pandora Pandora is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Pandora Pandora.": {
+    "Pandora is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora ist ein unabhängiger Client, der weder mit Nous Research verbunden ist noch von Nous Research unterstützt wird. © 2026 Pandora Pandora."
+            "value": "Pandora ist ein unabhängiger Client, der weder mit Nous Research verbunden ist noch von Nous Research unterstützt wird. © 2026 Pandora."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora es un cliente independiente y no está afiliado a Nous Research ni cuenta con su respaldo. © 2026 Pandora Pandora."
+            "value": "Pandora es un cliente independiente y no está afiliado a Nous Research ni cuenta con su respaldo. © 2026 Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora est un client indépendant, qui n'est ni affilié à Nous Research ni approuvé par celle-ci. © 2026 Pandora Pandora."
+            "value": "Pandora est un client indépendant, qui n'est ni affilié à Nous Research ni approuvé par celle-ci. © 2026 Pandora."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora adalah klien independen dan tidak berafiliasi dengan atau didukung oleh Nous Research. © 2026 Pandora Pandora."
+            "value": "Pandora adalah klien independen dan tidak berafiliasi dengan atau didukung oleh Nous Research. © 2026 Pandora."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora è un client indipendente e non è affiliato né approvato da Nous Research. © 2026 Pandora Pandora."
+            "value": "Pandora è un client indipendente e non è affiliato né approvato da Nous Research. © 2026 Pandora."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandoraは独立したクライアントであり、Nous Researchとは提携しておらず、承認も受けていません。© 2026 Pandora Pandora."
+            "value": "Pandoraは独立したクライアントであり、Nous Researchとは提携しておらず、承認も受けていません。© 2026 Pandora."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora은 독립 클라이언트이며 Nous Research와 제휴하거나 Nous Research의 보증을 받지 않았어요. © 2026 Pandora Pandora."
+            "value": "Pandora은 독립 클라이언트이며 Nous Research와 제휴하거나 Nous Research의 보증을 받지 않았어요. © 2026 Pandora."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora to niezależny klient, niepowiązany z firmą Nous Research ani przez nią niepopierany. © 2026 Pandora Pandora."
+            "value": "Pandora to niezależny klient, niepowiązany z firmą Nous Research ani przez nią niepopierany. © 2026 Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Pandora Pandora é um cliente independente e não é afiliado nem endossado pela Nous Research. © 2026 Pandora Pandora."
+            "value": "O Pandora é um cliente independente e não é afiliado nem endossado pela Nous Research. © 2026 Pandora."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora — независимый клиент, не связанный с Nous Research и не одобренный ею. © 2026 Pandora Pandora."
+            "value": "Pandora — независимый клиент, не связанный с Nous Research и не одобренный ею. © 2026 Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora bağımsız bir istemcidir; Nous Research ile bağlantılı değildir ve Nous Research tarafından onaylanmamıştır. © 2026 Pandora Pandora."
+            "value": "Pandora bağımsız bir istemcidir; Nous Research ile bağlantılı değildir ve Nous Research tarafından onaylanmamıştır. © 2026 Pandora."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora 为独立客户端，与 Nous Research 无关联，亦未获其认可。© 2026 Pandora Pandora。"
+            "value": "Pandora 为独立客户端，与 Nous Research 无关联，亦未获其认可。© 2026 Pandora。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora 是獨立的用戶端，與 Nous Research 沒有關聯，也未獲其背書。© 2026 Pandora Pandora。"
+            "value": "Pandora 是獨立的用戶端，與 Nous Research 沒有關聯，也未獲其背書。© 2026 Pandora。"
           }
         }
       }

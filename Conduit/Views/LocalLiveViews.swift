@@ -323,7 +323,7 @@ struct LocalLiveFrontModelSettingsView: View {
             EmptyView()
         } else if let status {
             if status.available {
-                Label(AppLocalization.string("Calls answer with \(status.model ?? "") and hand the work to Hermes.", table: .voice), systemImage: "checkmark.circle.fill")
+                Label(AppLocalization.string("Calls answer with \(status.model ?? "") and hand the work to Pandora.", table: .voice), systemImage: "checkmark.circle.fill")
                     .scaledFont(.footnote)
                     .foregroundStyle(.green)
                     .accessibilityIdentifier("voice.localLive.frontModel.status")

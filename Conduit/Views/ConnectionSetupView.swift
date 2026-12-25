@@ -526,7 +526,7 @@ struct ConnectionSetupView: View {
         readinessQuestion(
             symbol: "server.rack",
             question: AppLocalization.string("Is your Pandora dashboard running?", table: .connection),
-            explanation: AppLocalization.string("Pandora Pandora connects to a Pandora dashboard you (or your assistant) run yourself. The dashboard has to be up before Pandora can reach it.", table: .connection),
+            explanation: AppLocalization.string("Pandora connects to a Pandora dashboard you (or your assistant) run yourself. The dashboard has to be up before Pandora can reach it.", table: .connection),
             selectedAnswer: flow.dashboardAnswer,
             onAnswer: { flow.answerDashboard($0) },
             guidance: { dashboardGuidance }

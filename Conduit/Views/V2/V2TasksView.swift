@@ -425,7 +425,7 @@ struct V2ScheduledList: View {
             }
             Button("Cancel", role: .cancel) { jobPendingDeletion = nil }
         } message: {
-            Text(AppLocalization.string("This removes \(jobPendingDeletion?.displayName ?? "") from Hermes, so it won't run again. Chats from its past runs are kept."))
+            Text(AppLocalization.string("This removes \(jobPendingDeletion?.displayName ?? "") from Pandora, so it won't run again. Chats from its past runs are kept."))
         }
     }
 

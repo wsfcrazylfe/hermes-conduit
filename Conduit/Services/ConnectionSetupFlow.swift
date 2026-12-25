@@ -101,22 +101,22 @@ enum ConnectionSetupPrompt: CaseIterable {
         case .dashboardUnknown:
             return AppLocalization.string("Please check whether Pandora' web app is currently running: the gateway's web app (webapp.enabled in config.yaml) or a standalone `hermes dashboard`. If one is, keep using it and tell me which port it uses. If neither is, turn the web app on in the gateway rather than starting a separate `hermes dashboard`. Make sure dashboard authentication remains enabled.", table: .connection)
         case .credentialsMissing:
-            return AppLocalization.string("Please check the authentication configuration for my Pandora dashboard. If dashboard login credentials have not been configured yet, set them up securely and tell me what username and password I should use with Pandora Pandora. Do not disable authentication.", table: .connection)
+            return AppLocalization.string("Please check the authentication configuration for my Pandora dashboard. If dashboard login credentials have not been configured yet, set them up securely and tell me what username and password I should use with Pandora. Do not disable authentication.", table: .connection)
         case .credentialsUnknown:
-            return AppLocalization.string("Does my Pandora dashboard require authentication? If so, tell me what username and password I should use with Pandora Pandora. If authentication is not configured, set it up securely. Do not disable authentication.", table: .connection)
+            return AppLocalization.string("Does my Pandora dashboard require authentication? If so, tell me what username and password I should use with Pandora. If authentication is not configured, set it up securely. Do not disable authentication.", table: .connection)
         case .lanDetails:
             // LAN entry is IP-address-only today: canonical transport policy
             // admits localhost, literal private LAN addresses, and Tailscale —
             // not local hostnames. The prompt must not promise them.
-            return AppLocalization.string("Please make sure the Pandora dashboard is reachable from other devices on my local network, then tell me the machine's local IP address and the dashboard port I should use with Pandora Pandora. Keep dashboard authentication enabled.", table: .connection)
+            return AppLocalization.string("Please make sure the Pandora dashboard is reachable from other devices on my local network, then tell me the machine's local IP address and the dashboard port I should use with Pandora. Keep dashboard authentication enabled.", table: .connection)
         case .tailscaleServe:
-            return AppLocalization.string("Please check whether the Pandora dashboard is running. Make sure Tailscale is available on this machine, then configure Tailscale Serve so I can securely access the dashboard from my iPhone or iPad. Keep dashboard authentication enabled. When it is ready, tell me the hostname/address and port I should use with Pandora Pandora.", table: .connection)
+            return AppLocalization.string("Please check whether the Pandora dashboard is running. Make sure Tailscale is available on this machine, then configure Tailscale Serve so I can securely access the dashboard from my iPhone or iPad. Keep dashboard authentication enabled. When it is ready, tell me the hostname/address and port I should use with Pandora.", table: .connection)
         case .reverseProxyDetails:
             return AppLocalization.string("Please confirm the HTTPS URL I should use to access the Pandora dashboard through my existing reverse proxy, including any custom port or path prefix. Also confirm that dashboard authentication remains enabled.", table: .connection)
         case .signInCode:
             // The code carries the password: a terminal QR code keeps it out
             // of a chat's history, which a link sent in a chat can't.
-            return AppLocalization.string("Please make me a sign-in code for Pandora Pandora. It is this link, with each value percent-encoded: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. For ADDRESS, use the full dashboard address my iPhone reaches, with http:// or https://, such as its Tailscale or local network address, never localhost. Leave out the password if you don't know it. If we are talking in a terminal, show the link there as a QR code so the password stays out of chat history; otherwise send me the link. Keep dashboard authentication enabled.", table: .connection)
+            return AppLocalization.string("Please make me a sign-in code for Pandora. It is this link, with each value percent-encoded: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. For ADDRESS, use the full dashboard address my iPhone reaches, with http:// or https://, such as its Tailscale or local network address, never localhost. Leave out the password if you don't know it. If we are talking in a terminal, show the link there as a QR code so the password stays out of chat history; otherwise send me the link. Keep dashboard authentication enabled.", table: .connection)
         case .certificateFingerprint:
             return AppLocalization.string("Please tell me the SHA-256 fingerprint of the TLS certificate my Pandora dashboard serves, and of the root certificate that issued it if there is one, so I can check it before I trust it on my iPhone. Only read the certificates; don't change them. Keep dashboard authentication enabled.", table: .connection)
         }

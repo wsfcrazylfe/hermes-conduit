@@ -2188,7 +2188,7 @@ private struct NotifierPluginUpdateNotice: View {
         }
         switch (dashboardLabel, status.restartPending && !status.updateRecommended) {
         case (let label?, true):
-            return AppLocalization.string("The Pandora plugin on \(label) was updated, and Hermes needs a restart to use it.", table: .settings)
+            return AppLocalization.string("The Pandora plugin on \(label) was updated, and Pandora needs a restart to use it.", table: .settings)
         case (.none, true):
             return AppLocalization.string("The Pandora plugin on your Pandora host was updated, and Pandora needs a restart to use it.", table: .settings)
         case (let label?, false):
@@ -5279,7 +5279,7 @@ private struct AboutSettingsDetail: View {
 
     var body: some View {
         SettingsDetailContainer {
-            ConduitSettingsSection(title: "Hermes Pandora", symbol: "info.circle", tint: .conduitAccent) {
+            ConduitSettingsSection(title: "Pandora", symbol: "info.circle", tint: .conduitAccent) {
                 HStack(spacing: 12) {
                     ConduitAppIconArtwork(
                         assetName: "AppIconPreview",
@@ -5326,7 +5326,7 @@ private struct AboutSettingsDetail: View {
                 }
             }
             ConduitSettingsSection(title: AppLocalization.string("Disclaimer", table: .settings), symbol: "info.circle", tint: .conduitAura) {
-                Text("Pandora Pandora is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Pandora Pandora.")
+                Text("Pandora is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Pandora.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
             }
         }.navigationTitle("Help & privacy")

@@ -2888,7 +2888,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora'e ulaşamadı, bu yüzden bu telefonda tutuldu. Bir sonraki olayla gönderilecek ya da Pandora'i açın."
+            "value": "Pandora'e ulaşamadı, bu yüzden bu telefonda tutuldu. Bir sonraki olayla gönderilecek ya da Pandora'i açın."
           }
         },
         "zh-Hans": {
@@ -2976,7 +2976,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora'e ulaşamadı, bu yüzden bu tutulmadı. Pandora'i bir kez açın, sonra tekrar deneyin."
+            "value": "Pandora'e ulaşamadı, bu yüzden bu tutulmadı. Pandora'i bir kez açın, sonra tekrar deneyin."
           }
         },
         "zh-Hans": {
@@ -3064,7 +3064,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora'e ulaşamadı, bu yüzden Pandora'in tuttukları silinmedi. Bağlandığınızda tekrar deneyin."
+            "value": "Pandora'e ulaşamadı, bu yüzden Pandora'in tuttukları silinmedi. Bağlandığınızda tekrar deneyin."
           }
         },
         "zh-Hans": {

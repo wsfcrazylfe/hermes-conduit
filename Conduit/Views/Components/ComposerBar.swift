@@ -123,6 +123,7 @@ struct ComposerBar: View {
     @State private var cameraImportContext: AsyncAttachmentContext?
     @State private var scannerImportContext: AsyncAttachmentContext?
     @State private var showScanner = false
+    @State private var showKnowledgeBase = false
     @State private var drawingImportContext: AsyncAttachmentContext?
     @State private var showDrawing = false
     @State private var attachmentGeneration: UInt64 = 0
@@ -956,6 +957,11 @@ struct ComposerBar: View {
         .sheet(isPresented: $showDrawing, onDismiss: { drawingImportContext = nil }) {
             DrawingCanvas { image in
                 handleCapturedPhoto(image, startedIn: drawingImportContext)
+            }
+        }
+        .sheet(isPresented: $showKnowledgeBase) {
+            KnowledgeBasePicker(appState: appState) { doc, text in
+                stageKnowledgeBaseDoc(doc, text: text)
             }
         }
     }
@@ -1882,6 +1888,11 @@ struct ComposerBar: View {
                 showDocumentPicker = true
             } label: {
                 Label("Document", systemImage: "doc")
+            }
+            Button {
+                showKnowledgeBase = true
+            } label: {
+                Label(AppLocalization.string("Knowledge Base", table: .chat), systemImage: "books.vertical")
             }
             Button {
                 openDrawing()
@@ -4118,6 +4129,43 @@ struct ComposerBar: View {
             type: UTType(filenameExtension: url.pathExtension),
             limitMegabytes: limitMegabytes
         )
+    }
+
+    /// A note picked from the knowledge base: written out as a Markdown file
+    /// in the staging folder and staged like any other document, so the agent
+    /// reads it as an attachment of the next message.
+    private func stageKnowledgeBaseDoc(_ doc: KnowledgeBaseDoc, text: String) {
+        let limitMegabytes = attachmentLimitMegabytes
+        let name = Self.knowledgeBaseFileName(for: doc)
+        Task {
+            let outcome = await Task.detached(priority: .userInitiated) { () -> StagedImport in
+                let data = Data(text.utf8)
+                guard !data.isEmpty, let url = try? AttachmentStaging.destination(for: name) else {
+                    return .failed(name)
+                }
+                do {
+                    try data.write(to: url, options: .atomic)
+                } catch {
+                    return .failed(name)
+                }
+                let type = UTType(filenameExtension: "md") ?? .plainText
+                return AttachmentStaging.finishStaging(fileAt: url, name: name, type: type, limitMegabytes: limitMegabytes)
+            }.value
+            var tally = ImportTally()
+            record(outcome, in: &tally)
+            finishImport(tally, limitMegabytes: limitMegabytes)
+        }
+    }
+
+    /// The staged file name of a knowledge base note: its title when it has
+    /// one, with a `.md` extension the upload and preview read.
+    nonisolated static func knowledgeBaseFileName(for doc: KnowledgeBaseDoc) -> String {
+        let trimmed = doc.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let base = trimmed.isEmpty ? (doc.path as NSString).lastPathComponent : trimmed
+        let cleaned = base
+            .replacingOccurrences(of: "/", with: "-")
+            .replacingOccurrences(of: ":", with: "-")
+        return cleaned.lowercased().hasSuffix(".md") ? cleaned : cleaned + ".md"
     }
 
     /// A photo from the Camera item, staged like a picked one: encoded as

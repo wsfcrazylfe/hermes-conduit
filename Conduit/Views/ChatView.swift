@@ -4913,7 +4913,7 @@ enum ClarifyCardLayout {
         case .singleQuestion:
             return activity.questions.first?.question ?? ""
         case .batch:
-            return AppLocalization.string("Hermes asked \(activity.questions.count) questions before it can continue", table: .chat)
+            return AppLocalization.string("Pandora asked \(activity.questions.count) questions before it can continue", table: .chat)
         }
     }
 

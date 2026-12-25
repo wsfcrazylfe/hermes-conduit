@@ -9157,36 +9157,36 @@
         }
       }
     },
-    "Does my Pandora dashboard require authentication? If so, tell me what username and password I should use with Pandora Pandora. If authentication is not configured, set it up securely. Do not disable authentication.": {
+    "Does my Pandora dashboard require authentication? If so, tell me what username and password I should use with Pandora. If authentication is not configured, set it up securely. Do not disable authentication.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erfordert mein Pandora-Dashboard eine Authentifizierung? Falls ja, sag mir, welchen Benutzernamen und welches Passwort ich mit Pandora Pandora verwenden soll. Falls keine Authentifizierung konfiguriert ist, richte sie sicher ein. Deaktiviere die Authentifizierung nicht."
+            "value": "Erfordert mein Pandora-Dashboard eine Authentifizierung? Falls ja, sag mir, welchen Benutzernamen und welches Passwort ich mit Pandora verwenden soll. Falls keine Authentifizierung konfiguriert ist, richte sie sicher ein. Deaktiviere die Authentifizierung nicht."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Mi panel de Pandora requiere autenticación? Si es así, dime qué usuario y contraseña debo usar con Pandora Pandora. Si la autenticación no está configurada, configúrala de forma segura. No desactives la autenticación."
+            "value": "¿Mi panel de Pandora requiere autenticación? Si es así, dime qué usuario y contraseña debo usar con Pandora. Si la autenticación no está configurada, configúrala de forma segura. No desactives la autenticación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mon tableau de bord Pandora nécessite-t-il une authentification ? Si oui, indiquez-moi le nom d'utilisateur et le mot de passe à utiliser avec Pandora Pandora. Si l'authentification n'est pas configurée, configurez-la de manière sécurisée. Ne désactivez pas l'authentification."
+            "value": "Mon tableau de bord Pandora nécessite-t-il une authentification ? Si oui, indiquez-moi le nom d'utilisateur et le mot de passe à utiliser avec Pandora. Si l'authentification n'est pas configurée, configurez-la de manière sécurisée. Ne désactivez pas l'authentification."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apakah dasbor Pandora saya memerlukan autentikasi? Jika ya, beri tahu saya nama pengguna dan kata sandi yang harus saya gunakan dengan Pandora Pandora. Jika autentikasi belum dikonfigurasi, siapkan dengan aman. Jangan nonaktifkan autentikasi."
+            "value": "Apakah dasbor Pandora saya memerlukan autentikasi? Jika ya, beri tahu saya nama pengguna dan kata sandi yang harus saya gunakan dengan Pandora. Jika autentikasi belum dikonfigurasi, siapkan dengan aman. Jangan nonaktifkan autentikasi."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La mia dashboard Pandora richiede l'autenticazione? Se sì, dimmi quale nome utente e password devo usare con Pandora Pandora. Se l'autenticazione non è configurata, configurala in modo sicuro. Non disattivare l'autenticazione."
+            "value": "La mia dashboard Pandora richiede l'autenticazione? Se sì, dimmi quale nome utente e password devo usare con Pandora. Se l'autenticazione non è configurata, configurala in modo sicuro. Non disattivare l'autenticazione."
           }
         },
         "ja": {
@@ -9204,37 +9204,37 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Czy mój panel Pandora wymaga uwierzytelniania? Jeśli tak, podaj mi nazwę użytkownika i hasło, których mam używać w Pandora Pandora. Jeśli uwierzytelnianie nie jest skonfigurowane, skonfiguruj je w bezpieczny sposób. Nie wyłączaj uwierzytelniania."
+            "value": "Czy mój panel Pandora wymaga uwierzytelniania? Jeśli tak, podaj mi nazwę użytkownika i hasło, których mam używać w Pandora. Jeśli uwierzytelnianie nie jest skonfigurowane, skonfiguruj je w bezpieczny sposób. Nie wyłączaj uwierzytelniania."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meu painel do Pandora exige autenticação? Se sim, diga qual nome de usuário e senha devo usar com o Pandora Pandora. Se a autenticação não estiver configurada, configure-a de forma segura. Não desative a autenticação."
+            "value": "Meu painel do Pandora exige autenticação? Se sim, diga qual nome de usuário e senha devo usar com o Pandora. Se a autenticação não estiver configurada, configure-a de forma segura. Não desative a autenticação."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Требует ли мой дашборд Pandora аутентификации? Если да, скажи, какие имя пользователя и пароль мне использовать в Pandora Pandora. Если аутентификация не настроена, настрой её безопасно. Не отключай аутентификацию."
+            "value": "Требует ли мой дашборд Pandora аутентификации? Если да, скажи, какие имя пользователя и пароль мне использовать в Pandora. Если аутентификация не настроена, настрой её безопасно. Не отключай аутентификацию."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora panelim kimlik doğrulama gerektiriyor mu? Gerektiriyorsa Pandora Pandora ile hangi kullanıcı adını ve parolayı kullanmam gerektiğini söyle. Kimlik doğrulama yapılandırılmamışsa güvenli bir şekilde kur. Kimlik doğrulamayı devre dışı bırakma."
+            "value": "Pandora panelim kimlik doğrulama gerektiriyor mu? Gerektiriyorsa Pandora ile hangi kullanıcı adını ve parolayı kullanmam gerektiğini söyle. Kimlik doğrulama yapılandırılmamışsa güvenli bir şekilde kur. Kimlik doğrulamayı devre dışı bırakma."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "我的 Pandora 仪表盘是否需要身份验证？如果需要，告诉我应与 Pandora Pandora 搭配使用的用户名和密码。如果尚未配置身份验证，请安全地完成设置。不要禁用身份验证。"
+            "value": "我的 Pandora 仪表盘是否需要身份验证？如果需要，告诉我应与 Pandora 搭配使用的用户名和密码。如果尚未配置身份验证，请安全地完成设置。不要禁用身份验证。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "我的 Pandora 儀表板需要身分驗證嗎？如果需要，請告訴我在 Pandora Pandora 中應該使用哪個使用者名稱和密碼。如果尚未設定身分驗證，請以安全的方式設定。不要停用身分驗證。"
+            "value": "我的 Pandora 儀表板需要身分驗證嗎？如果需要，請告訴我在 Pandora 中應該使用哪個使用者名稱和密碼。如果尚未設定身分驗證，請以安全的方式設定。不要停用身分驗證。"
           }
         }
       }
@@ -11863,36 +11863,36 @@
         }
       }
     },
-    "Pandora Pandora connects to a Pandora dashboard you (or your assistant) run yourself. The dashboard has to be up before Pandora can reach it.": {
+    "Pandora connects to a Pandora dashboard you (or your assistant) run yourself. The dashboard has to be up before Pandora can reach it.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora verbindet sich mit einem Pandora-Dashboard, das du (oder dein Assistent) selbst betreibst. Das Dashboard muss laufen, bevor Pandora es erreichen kann."
+            "value": "Pandora verbindet sich mit einem Pandora-Dashboard, das du (oder dein Assistent) selbst betreibst. Das Dashboard muss laufen, bevor Pandora es erreichen kann."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora se conecta a un panel de Pandora que ejecutas tú mismo (o tu asistente). El panel tiene que estar en marcha para que Pandora pueda acceder a él."
+            "value": "Pandora se conecta a un panel de Pandora que ejecutas tú mismo (o tu asistente). El panel tiene que estar en marcha para que Pandora pueda acceder a él."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora se connecte à un tableau de bord Pandora que vous (ou votre assistant) exécutez vous-même. Le tableau de bord doit être actif pour que Pandora puisse le joindre."
+            "value": "Pandora se connecte à un tableau de bord Pandora que vous (ou votre assistant) exécutez vous-même. Le tableau de bord doit être actif pour que Pandora puisse le joindre."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora terhubung ke dasbor Pandora yang Anda (atau asisten Anda) jalankan sendiri. Dasbor harus aktif sebelum Pandora dapat menjangkaunya."
+            "value": "Pandora terhubung ke dasbor Pandora yang Anda (atau asisten Anda) jalankan sendiri. Dasbor harus aktif sebelum Pandora dapat menjangkaunya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora si connette a una dashboard Pandora che esegui tu (o il tuo assistente). La dashboard deve essere attiva prima che Pandora possa raggiungerla."
+            "value": "Pandora si connette a una dashboard Pandora che esegui tu (o il tuo assistente). La dashboard deve essere attiva prima che Pandora possa raggiungerla."
           }
         },
         "ja": {
@@ -11910,37 +11910,37 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora łączy się z panelem Pandora, który uruchamiasz samodzielnie (lub robi to Twój asystent). Panel musi działać, zanim Pandora będzie mógł się z nim połączyć."
+            "value": "Pandora łączy się z panelem Pandora, który uruchamiasz samodzielnie (lub robi to Twój asystent). Panel musi działać, zanim Pandora będzie mógł się z nim połączyć."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Pandora Pandora se conecta a um painel do Pandora que você (ou seu assistente) executa. O painel precisa estar no ar para que o Pandora consiga acessá-lo."
+            "value": "O Pandora se conecta a um painel do Pandora que você (ou seu assistente) executa. O painel precisa estar no ar para que o Pandora consiga acessá-lo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora подключается к дашборду Pandora, который вы (или ваш ассистент) запускаете сами. Дашборд должен работать, чтобы Pandora мог к нему подключиться."
+            "value": "Pandora подключается к дашборду Pandora, который вы (или ваш ассистент) запускаете сами. Дашборд должен работать, чтобы Pandora мог к нему подключиться."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora, sizin (veya asistanınızın) kendi çalıştırdığı bir Pandora paneline bağlanır. Pandora'in ona ulaşabilmesi için panelin çalışıyor olması gerekir."
+            "value": "Pandora, sizin (veya asistanınızın) kendi çalıştırdığı bir Pandora paneline bağlanır. Pandora'in ona ulaşabilmesi için panelin çalışıyor olması gerekir."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora 连接的是你自己（或你的智能体）运行的 Pandora 仪表盘。仪表盘必须先启动，Pandora 才能访问它。"
+            "value": "Pandora 连接的是你自己（或你的智能体）运行的 Pandora 仪表盘。仪表盘必须先启动，Pandora 才能访问它。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora Pandora 會連線到由你（或你的助理）自行執行的 Pandora 儀表板。儀表板必須先啟動，Pandora 才能連上。"
+            "value": "Pandora 會連線到由你（或你的助理）自行執行的 Pandora 儀表板。儀表板必須先啟動，Pandora 才能連上。"
           }
         }
       }
@@ -17053,36 +17053,36 @@
         }
       }
     },
-    "Please check the authentication configuration for my Pandora dashboard. If dashboard login credentials have not been configured yet, set them up securely and tell me what username and password I should use with Pandora Pandora. Do not disable authentication.": {
+    "Please check the authentication configuration for my Pandora dashboard. If dashboard login credentials have not been configured yet, set them up securely and tell me what username and password I should use with Pandora. Do not disable authentication.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bitte prüfe die Authentifizierungskonfiguration meines Pandora-Dashboards. Falls noch keine Anmeldedaten für das Dashboard eingerichtet sind, richte sie sicher ein und sag mir, welchen Benutzernamen und welches Passwort ich mit Pandora Pandora verwenden soll. Deaktiviere die Authentifizierung nicht."
+            "value": "Bitte prüfe die Authentifizierungskonfiguration meines Pandora-Dashboards. Falls noch keine Anmeldedaten für das Dashboard eingerichtet sind, richte sie sicher ein und sag mir, welchen Benutzernamen und welches Passwort ich mit Pandora verwenden soll. Deaktiviere die Authentifizierung nicht."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comprueba la configuración de autenticación de mi panel de Pandora. Si aún no se han configurado las credenciales de inicio de sesión del panel, configúralas de forma segura y dime qué usuario y contraseña debo usar con Pandora Pandora. No desactives la autenticación."
+            "value": "Comprueba la configuración de autenticación de mi panel de Pandora. Si aún no se han configurado las credenciales de inicio de sesión del panel, configúralas de forma segura y dime qué usuario y contraseña debo usar con Pandora. No desactives la autenticación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veuillez vérifier la configuration de l'authentification de mon tableau de bord Pandora. Si les identifiants de connexion du tableau de bord n'ont pas encore été configurés, configurez-les de manière sécurisée et indiquez-moi le nom d'utilisateur et le mot de passe à utiliser avec Pandora Pandora. Ne désactivez pas l'authentification."
+            "value": "Veuillez vérifier la configuration de l'authentification de mon tableau de bord Pandora. Si les identifiants de connexion du tableau de bord n'ont pas encore été configurés, configurez-les de manière sécurisée et indiquez-moi le nom d'utilisateur et le mot de passe à utiliser avec Pandora. Ne désactivez pas l'authentification."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tolong periksa konfigurasi autentikasi untuk dasbor Pandora saya. Jika kredensial login dasbor belum dikonfigurasi, siapkan dengan aman dan beri tahu saya nama pengguna dan kata sandi yang harus saya gunakan dengan Pandora Pandora. Jangan nonaktifkan autentikasi."
+            "value": "Tolong periksa konfigurasi autentikasi untuk dasbor Pandora saya. Jika kredensial login dasbor belum dikonfigurasi, siapkan dengan aman dan beri tahu saya nama pengguna dan kata sandi yang harus saya gunakan dengan Pandora. Jangan nonaktifkan autentikasi."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controlla la configurazione dell'autenticazione della mia dashboard Pandora. Se le credenziali di accesso della dashboard non sono ancora state configurate, configurale in modo sicuro e dimmi quale nome utente e password devo usare con Pandora Pandora. Non disattivare l'autenticazione."
+            "value": "Controlla la configurazione dell'autenticazione della mia dashboard Pandora. Se le credenziali di accesso della dashboard non sono ancora state configurate, configurale in modo sicuro e dimmi quale nome utente e password devo usare con Pandora. Non disattivare l'autenticazione."
           }
         },
         "ja": {
@@ -17100,37 +17100,37 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź konfigurację uwierzytelniania mojego panelu Pandora. Jeśli dane logowania do panelu nie zostały jeszcze skonfigurowane, skonfiguruj je w bezpieczny sposób i podaj mi nazwę użytkownika i hasło, których mam używać w Pandora Pandora. Nie wyłączaj uwierzytelniania."
+            "value": "Sprawdź konfigurację uwierzytelniania mojego panelu Pandora. Jeśli dane logowania do panelu nie zostały jeszcze skonfigurowane, skonfiguruj je w bezpieczny sposób i podaj mi nazwę użytkownika i hasło, których mam używać w Pandora. Nie wyłączaj uwierzytelniania."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique a configuração de autenticação do meu painel do Pandora. Se as credenciais de login do painel ainda não tiverem sido configuradas, configure-as de forma segura e me diga qual nome de usuário e senha devo usar com o Pandora Pandora. Não desative a autenticação."
+            "value": "Verifique a configuração de autenticação do meu painel do Pandora. Se as credenciais de login do painel ainda não tiverem sido configuradas, configure-as de forma segura e me diga qual nome de usuário e senha devo usar com o Pandora. Não desative a autenticação."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверь, пожалуйста, настройки аутентификации моего дашборда Pandora. Если учётные данные для входа в дашборд ещё не настроены, настрой их безопасно и скажи, какие имя пользователя и пароль мне использовать в Pandora Pandora. Не отключай аутентификацию."
+            "value": "Проверь, пожалуйста, настройки аутентификации моего дашборда Pandora. Если учётные данные для входа в дашборд ещё не настроены, настрой их безопасно и скажи, какие имя пользователя и пароль мне использовать в Pandora. Не отключай аутентификацию."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lütfen Pandora panelimin kimlik doğrulama yapılandırmasını kontrol et. Panel giriş bilgileri henüz yapılandırılmadıysa bunları güvenli bir şekilde ayarla ve Pandora Pandora ile hangi kullanıcı adını ve parolayı kullanmam gerektiğini söyle. Kimlik doğrulamayı devre dışı bırakma."
+            "value": "Lütfen Pandora panelimin kimlik doğrulama yapılandırmasını kontrol et. Panel giriş bilgileri henüz yapılandırılmadıysa bunları güvenli bir şekilde ayarla ve Pandora ile hangi kullanıcı adını ve parolayı kullanmam gerektiğini söyle. Kimlik doğrulamayı devre dışı bırakma."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请检查我的 Pandora 仪表盘的身份验证配置。如果尚未配置登录凭据，请安全地完成设置，并告诉我应与 Pandora Pandora 搭配使用的用户名和密码。不要禁用身份验证。"
+            "value": "请检查我的 Pandora 仪表盘的身份验证配置。如果尚未配置登录凭据，请安全地完成设置，并告诉我应与 Pandora 搭配使用的用户名和密码。不要禁用身份验证。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請檢查我的 Pandora 儀表板的身分驗證設定。如果尚未設定儀表板的登入認證資訊，請以安全的方式設定，並告訴我在 Pandora Pandora 中應該使用哪個使用者名稱和密碼。不要停用身分驗證。"
+            "value": "請檢查我的 Pandora 儀表板的身分驗證設定。如果尚未設定儀表板的登入認證資訊，請以安全的方式設定，並告訴我在 Pandora 中應該使用哪個使用者名稱和密碼。不要停用身分驗證。"
           }
         }
       }
@@ -17217,36 +17217,36 @@
         }
       }
     },
-    "Please check whether the Pandora dashboard is running. Make sure Tailscale is available on this machine, then configure Tailscale Serve so I can securely access the dashboard from my iPhone or iPad. Keep dashboard authentication enabled. When it is ready, tell me the hostname/address and port I should use with Pandora Pandora.": {
+    "Please check whether the Pandora dashboard is running. Make sure Tailscale is available on this machine, then configure Tailscale Serve so I can securely access the dashboard from my iPhone or iPad. Keep dashboard authentication enabled. When it is ready, tell me the hostname/address and port I should use with Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bitte prüfe, ob das Pandora-Dashboard läuft. Stelle sicher, dass Tailscale auf diesem Rechner verfügbar ist, und konfiguriere dann Tailscale Serve, damit ich von meinem iPhone oder iPad sicher auf das Dashboard zugreifen kann. Lass die Dashboard-Authentifizierung aktiviert. Wenn alles bereit ist, sag mir den Hostnamen bzw. die Adresse und den Port, die ich mit Pandora Pandora verwenden soll."
+            "value": "Bitte prüfe, ob das Pandora-Dashboard läuft. Stelle sicher, dass Tailscale auf diesem Rechner verfügbar ist, und konfiguriere dann Tailscale Serve, damit ich von meinem iPhone oder iPad sicher auf das Dashboard zugreifen kann. Lass die Dashboard-Authentifizierung aktiviert. Wenn alles bereit ist, sag mir den Hostnamen bzw. die Adresse und den Port, die ich mit Pandora verwenden soll."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comprueba si el panel de Pandora está en marcha. Asegúrate de que Tailscale esté disponible en este equipo y luego configura Tailscale Serve para que pueda acceder de forma segura al panel desde mi iPhone o iPad. Mantén activada la autenticación del panel. Cuando esté listo, dime el nombre de host o la dirección y el puerto que debo usar con Pandora Pandora."
+            "value": "Comprueba si el panel de Pandora está en marcha. Asegúrate de que Tailscale esté disponible en este equipo y luego configura Tailscale Serve para que pueda acceder de forma segura al panel desde mi iPhone o iPad. Mantén activada la autenticación del panel. Cuando esté listo, dime el nombre de host o la dirección y el puerto que debo usar con Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veuillez vérifier si le tableau de bord Pandora est en cours d'exécution. Assurez-vous que Tailscale est disponible sur cette machine, puis configurez Tailscale Serve pour que je puisse accéder au tableau de bord en toute sécurité depuis mon iPhone ou mon iPad. Laissez l'authentification du tableau de bord activée. Une fois prêt, indiquez-moi le nom d'hôte ou l'adresse et le port à utiliser avec Pandora Pandora."
+            "value": "Veuillez vérifier si le tableau de bord Pandora est en cours d'exécution. Assurez-vous que Tailscale est disponible sur cette machine, puis configurez Tailscale Serve pour que je puisse accéder au tableau de bord en toute sécurité depuis mon iPhone ou mon iPad. Laissez l'authentification du tableau de bord activée. Une fois prêt, indiquez-moi le nom d'hôte ou l'adresse et le port à utiliser avec Pandora."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tolong periksa apakah dasbor Pandora sedang berjalan. Pastikan Tailscale tersedia di mesin ini, lalu konfigurasikan Tailscale Serve agar saya dapat mengakses dasbor dengan aman dari iPhone atau iPad saya. Biarkan autentikasi dasbor tetap aktif. Setelah siap, beri tahu saya nama host/alamat dan port yang harus saya gunakan dengan Pandora Pandora."
+            "value": "Tolong periksa apakah dasbor Pandora sedang berjalan. Pastikan Tailscale tersedia di mesin ini, lalu konfigurasikan Tailscale Serve agar saya dapat mengakses dasbor dengan aman dari iPhone atau iPad saya. Biarkan autentikasi dasbor tetap aktif. Setelah siap, beri tahu saya nama host/alamat dan port yang harus saya gunakan dengan Pandora."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controlla se la dashboard Pandora è in esecuzione. Assicurati che Tailscale sia disponibile su questo computer, poi configura Tailscale Serve in modo che io possa accedere in sicurezza alla dashboard dal mio iPhone o iPad. Mantieni attiva l'autenticazione della dashboard. Quando è pronta, dimmi il nome host/indirizzo e la porta che devo usare con Pandora Pandora."
+            "value": "Controlla se la dashboard Pandora è in esecuzione. Assicurati che Tailscale sia disponibile su questo computer, poi configura Tailscale Serve in modo che io possa accedere in sicurezza alla dashboard dal mio iPhone o iPad. Mantieni attiva l'autenticazione della dashboard. Quando è pronta, dimmi il nome host/indirizzo e la porta che devo usare con Pandora."
           }
         },
         "ja": {
@@ -17264,37 +17264,37 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sprawdź, czy panel Pandora działa. Upewnij się, że Tailscale jest dostępny na tym komputerze, a następnie skonfiguruj Tailscale Serve, aby panel był bezpiecznie dostępny z mojego iPhone’a lub iPada. Pozostaw uwierzytelnianie panelu włączone. Gdy wszystko będzie gotowe, podaj mi nazwę hosta/adres i port, których mam używać w Pandora Pandora."
+            "value": "Sprawdź, czy panel Pandora działa. Upewnij się, że Tailscale jest dostępny na tym komputerze, a następnie skonfiguruj Tailscale Serve, aby panel był bezpiecznie dostępny z mojego iPhone’a lub iPada. Pozostaw uwierzytelnianie panelu włączone. Gdy wszystko będzie gotowe, podaj mi nazwę hosta/adres i port, których mam używać w Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verifique se o painel do Pandora está em execução. Garanta que o Tailscale esteja disponível nesta máquina e depois configure o Tailscale Serve para que eu possa acessar o painel com segurança pelo meu iPhone ou iPad. Mantenha a autenticação do painel ativada. Quando estiver pronto, me diga o nome do host/endereço e a porta que devo usar com o Pandora Pandora."
+            "value": "Verifique se o painel do Pandora está em execução. Garanta que o Tailscale esteja disponível nesta máquina e depois configure o Tailscale Serve para que eu possa acessar o painel com segurança pelo meu iPhone ou iPad. Mantenha a autenticação do painel ativada. Quando estiver pronto, me diga o nome do host/endereço e a porta que devo usar com o Pandora."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверь, пожалуйста, запущен ли дашборд Pandora. Убедись, что на этом компьютере доступен Tailscale, затем настрой Tailscale Serve, чтобы у меня был безопасный доступ к дашборду с iPhone или iPad. Оставь аутентификацию дашборда включённой. Когда всё будет готово, скажи, какие имя хоста/адрес и порт мне использовать в Pandora Pandora."
+            "value": "Проверь, пожалуйста, запущен ли дашборд Pandora. Убедись, что на этом компьютере доступен Tailscale, затем настрой Tailscale Serve, чтобы у меня был безопасный доступ к дашборду с iPhone или iPad. Оставь аутентификацию дашборда включённой. Когда всё будет готово, скажи, какие имя хоста/адрес и порт мне использовать в Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lütfen Pandora panelinin çalışıp çalışmadığını kontrol et. Bu makinede Tailscale'in kullanılabilir olduğundan emin ol, ardından panele iPhone'umdan veya iPad'imden güvenli şekilde erişebilmem için Tailscale Serve'ü yapılandır. Panel kimlik doğrulamasını etkin tut. Hazır olduğunda Pandora Pandora ile kullanmam gereken ana makine adını/adresini ve bağlantı noktasını söyle."
+            "value": "Lütfen Pandora panelinin çalışıp çalışmadığını kontrol et. Bu makinede Tailscale'in kullanılabilir olduğundan emin ol, ardından panele iPhone'umdan veya iPad'imden güvenli şekilde erişebilmem için Tailscale Serve'ü yapılandır. Panel kimlik doğrulamasını etkin tut. Hazır olduğunda Pandora ile kullanmam gereken ana makine adını/adresini ve bağlantı noktasını söyle."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请检查 Pandora 仪表盘是否在运行。确保这台机器上可用 Tailscale，然后配置 Tailscale Serve，使我能从 iPhone 或 iPad 安全访问仪表盘。保持仪表盘身份验证启用。就绪后告诉我应与 Pandora Pandora 搭配使用的主机名/地址和端口。"
+            "value": "请检查 Pandora 仪表盘是否在运行。确保这台机器上可用 Tailscale，然后配置 Tailscale Serve，使我能从 iPhone 或 iPad 安全访问仪表盘。保持仪表盘身份验证启用。就绪后告诉我应与 Pandora 搭配使用的主机名/地址和端口。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請檢查 Pandora 儀表板是否正在執行。確認這台電腦上可以使用 Tailscale，然後設定 Tailscale Serve，讓我能從 iPhone 或 iPad 安全地存取儀表板。請保持儀表板的身分驗證為啟用狀態。準備好後，請告訴我在 Pandora Pandora 中應該使用的主機名稱／位址和連接埠。"
+            "value": "請檢查 Pandora 儀表板是否正在執行。確認這台電腦上可以使用 Tailscale，然後設定 Tailscale Serve，讓我能從 iPhone 或 iPad 安全地存取儀表板。請保持儀表板的身分驗證為啟用狀態。準備好後，請告訴我在 Pandora 中應該使用的主機名稱／位址和連接埠。"
           }
         }
       }
@@ -17381,36 +17381,36 @@
         }
       }
     },
-    "Please make me a sign-in code for Pandora Pandora. It is this link, with each value percent-encoded: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. For ADDRESS, use the full dashboard address my iPhone reaches, with http:// or https://, such as its Tailscale or local network address, never localhost. Leave out the password if you don't know it. If we are talking in a terminal, show the link there as a QR code so the password stays out of chat history; otherwise send me the link. Keep dashboard authentication enabled.": {
+    "Please make me a sign-in code for Pandora. It is this link, with each value percent-encoded: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. For ADDRESS, use the full dashboard address my iPhone reaches, with http:// or https://, such as its Tailscale or local network address, never localhost. Leave out the password if you don't know it. If we are talking in a terminal, show the link there as a QR code so the password stays out of chat history; otherwise send me the link. Keep dashboard authentication enabled.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bitte erstelle mir einen Anmeldecode für Pandora Pandora. Es ist dieser Link, jeder Wert prozentkodiert: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Für ADDRESS nimm die vollständige Dashboard-Adresse, die mein iPhone erreicht, mit http:// oder https://, etwa die Tailscale- oder lokale Netzwerkadresse, niemals localhost. Lass das Passwort weg, wenn du es nicht kennst. Wenn wir in einem Terminal sprechen, zeig den Link dort als QR-Code, damit das Passwort nicht im Chatverlauf landet; sonst schick mir den Link. Lass die Dashboard-Authentifizierung aktiviert."
+            "value": "Bitte erstelle mir einen Anmeldecode für Pandora. Es ist dieser Link, jeder Wert prozentkodiert: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Für ADDRESS nimm die vollständige Dashboard-Adresse, die mein iPhone erreicht, mit http:// oder https://, etwa die Tailscale- oder lokale Netzwerkadresse, niemals localhost. Lass das Passwort weg, wenn du es nicht kennst. Wenn wir in einem Terminal sprechen, zeig den Link dort als QR-Code, damit das Passwort nicht im Chatverlauf landet; sonst schick mir den Link. Lass die Dashboard-Authentifizierung aktiviert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hazme un código de inicio de sesión para Pandora Pandora. Es este enlace, con cada valor codificado en porcentaje: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Para ADDRESS, usa la dirección completa del panel a la que llega mi iPhone, con http:// o https://, como su dirección de Tailscale o de la red local, nunca localhost. Omite la contraseña si no la sabes. Si estamos hablando en una terminal, muestra allí el enlace como código QR para que la contraseña no quede en el historial del chat; si no, envíame el enlace. Mantén activada la autenticación del panel."
+            "value": "Hazme un código de inicio de sesión para Pandora. Es este enlace, con cada valor codificado en porcentaje: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Para ADDRESS, usa la dirección completa del panel a la que llega mi iPhone, con http:// o https://, como su dirección de Tailscale o de la red local, nunca localhost. Omite la contraseña si no la sabes. Si estamos hablando en una terminal, muestra allí el enlace como código QR para que la contraseña no quede en el historial del chat; si no, envíame el enlace. Mantén activada la autenticación del panel."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veuillez me créer un code de connexion pour Pandora Pandora. C'est ce lien, avec chaque valeur encodée en pourcentage : conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Pour ADDRESS, utilisez l'adresse complète du tableau de bord que mon iPhone peut joindre, avec http:// ou https://, comme son adresse Tailscale ou sur le réseau local, jamais localhost. Omettez le mot de passe si vous ne le connaissez pas. Si nous échangeons dans un terminal, affichez-y le lien sous forme de code QR pour que le mot de passe ne reste pas dans l'historique de la discussion ; sinon, envoyez-moi le lien. Gardez l'authentification du tableau de bord activée."
+            "value": "Veuillez me créer un code de connexion pour Pandora. C'est ce lien, avec chaque valeur encodée en pourcentage : conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Pour ADDRESS, utilisez l'adresse complète du tableau de bord que mon iPhone peut joindre, avec http:// ou https://, comme son adresse Tailscale ou sur le réseau local, jamais localhost. Omettez le mot de passe si vous ne le connaissez pas. Si nous échangeons dans un terminal, affichez-y le lien sous forme de code QR pour que le mot de passe ne reste pas dans l'historique de la discussion ; sinon, envoyez-moi le lien. Gardez l'authentification du tableau de bord activée."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tolong buatkan kode masuk untuk Pandora Pandora. Kodenya adalah tautan ini, dengan setiap nilai dienkode persen: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Untuk ADDRESS, gunakan alamat dasbor lengkap yang bisa dijangkau iPhone saya, dengan http:// atau https://, misalnya alamat Tailscale atau alamat jaringan lokalnya, jangan pernah localhost. Hilangkan kata sandi jika Anda tidak mengetahuinya. Jika kita berbicara di terminal, tampilkan tautannya di sana sebagai kode QR agar kata sandi tidak tersimpan di riwayat obrolan; jika tidak, kirimkan tautannya kepada saya. Biarkan autentikasi dasbor tetap aktif."
+            "value": "Tolong buatkan kode masuk untuk Pandora. Kodenya adalah tautan ini, dengan setiap nilai dienkode persen: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Untuk ADDRESS, gunakan alamat dasbor lengkap yang bisa dijangkau iPhone saya, dengan http:// atau https://, misalnya alamat Tailscale atau alamat jaringan lokalnya, jangan pernah localhost. Hilangkan kata sandi jika Anda tidak mengetahuinya. Jika kita berbicara di terminal, tampilkan tautannya di sana sebagai kode QR agar kata sandi tidak tersimpan di riwayat obrolan; jika tidak, kirimkan tautannya kepada saya. Biarkan autentikasi dasbor tetap aktif."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Creami un codice di accesso per Pandora Pandora. È questo link, con ogni valore codificato con percent-encoding: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Per ADDRESS, usa l'indirizzo completo della dashboard raggiungibile dal mio iPhone, con http:// o https://, come il suo indirizzo Tailscale o della rete locale, mai localhost. Ometti la password se non la conosci. Se stiamo parlando in un terminale, mostra lì il link come codice QR, così la password resta fuori dalla cronologia della chat; altrimenti mandami il link. Mantieni attiva l'autenticazione della dashboard."
+            "value": "Creami un codice di accesso per Pandora. È questo link, con ogni valore codificato con percent-encoding: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Per ADDRESS, usa l'indirizzo completo della dashboard raggiungibile dal mio iPhone, con http:// o https://, come il suo indirizzo Tailscale o della rete locale, mai localhost. Ometti la password se non la conosci. Se stiamo parlando in un terminale, mostra lì il link come codice QR, così la password resta fuori dalla cronologia della chat; altrimenti mandami il link. Mantieni attiva l'autenticazione della dashboard."
           }
         },
         "ja": {
@@ -17428,71 +17428,71 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utwórz dla mnie kod logowania do Pandora Pandora. To ten link, z każdą wartością zakodowaną procentowo: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Jako ADDRESS użyj pełnego adresu panelu, do którego dociera mój iPhone, z http:// lub https://, na przykład jego adresu Tailscale lub adresu w sieci lokalnej, nigdy localhost. Pomiń hasło, jeśli go nie znasz. Jeśli rozmawiamy w terminalu, pokaż tam link jako kod QR, żeby hasło nie trafiło do historii czatu; w przeciwnym razie wyślij mi link. Pozostaw uwierzytelnianie panelu włączone."
+            "value": "Utwórz dla mnie kod logowania do Pandora. To ten link, z każdą wartością zakodowaną procentowo: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Jako ADDRESS użyj pełnego adresu panelu, do którego dociera mój iPhone, z http:// lub https://, na przykład jego adresu Tailscale lub adresu w sieci lokalnej, nigdy localhost. Pomiń hasło, jeśli go nie znasz. Jeśli rozmawiamy w terminalu, pokaż tam link jako kod QR, żeby hasło nie trafiło do historii czatu; w przeciwnym razie wyślij mi link. Pozostaw uwierzytelnianie panelu włączone."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crie para mim um código de login do Pandora Pandora. É este link, com cada valor codificado em porcentagem: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Em ADDRESS, use o endereço completo do painel que meu iPhone alcança, com http:// ou https://, como o endereço do Tailscale ou da rede local, nunca localhost. Deixe a senha de fora se você não souber. Se estivermos conversando em um terminal, mostre o link ali como um QR code para a senha não ficar no histórico do chat; caso contrário, me envie o link. Mantenha a autenticação do painel ativada."
+            "value": "Crie para mim um código de login do Pandora. É este link, com cada valor codificado em porcentagem: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. Em ADDRESS, use o endereço completo do painel que meu iPhone alcança, com http:// ou https://, como o endereço do Tailscale ou da rede local, nunca localhost. Deixe a senha de fora se você não souber. Se estivermos conversando em um terminal, mostre o link ali como um QR code para a senha não ficar no histórico do chat; caso contrário, me envie o link. Mantenha a autenticação do painel ativada."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сделай, пожалуйста, код для входа в Pandora Pandora. Это такая ссылка, где каждое значение закодировано в процентной кодировке: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. В ADDRESS укажи полный адрес дашборда, доступный с моего iPhone, с http:// или https://, например его адрес в Tailscale или в локальной сети, но никогда не localhost. Если не знаешь пароль, не указывай его. Если мы общаемся в терминале, покажи там ссылку в виде QR-кода, чтобы пароль не остался в истории чата; иначе пришли мне ссылку. Оставь аутентификацию дашборда включённой."
+            "value": "Сделай, пожалуйста, код для входа в Pandora. Это такая ссылка, где каждое значение закодировано в процентной кодировке: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. В ADDRESS укажи полный адрес дашборда, доступный с моего iPhone, с http:// или https://, например его адрес в Tailscale или в локальной сети, но никогда не localhost. Если не знаешь пароль, не указывай его. Если мы общаемся в терминале, покажи там ссылку в виде QR-кода, чтобы пароль не остался в истории чата; иначе пришли мне ссылку. Оставь аутентификацию дашборда включённой."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lütfen bana Pandora Pandora için bir giriş kodu oluştur. Kod, her değeri yüzde kodlamalı olan şu bağlantıdır: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. ADDRESS için iPhone'umun eriştiği tam panel adresini http:// veya https:// ile kullan; örneğin Tailscale veya yerel ağ adresi, asla localhost değil. Parolayı bilmiyorsan çıkar. Bir terminalde konuşuyorsak parola sohbet geçmişinde kalmasın diye bağlantıyı orada QR kod olarak göster; aksi takdirde bağlantıyı bana gönder. Panelin kimlik doğrulamasını etkin tut."
+            "value": "Lütfen bana Pandora için bir giriş kodu oluştur. Kod, her değeri yüzde kodlamalı olan şu bağlantıdır: conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD. ADDRESS için iPhone'umun eriştiği tam panel adresini http:// veya https:// ile kullan; örneğin Tailscale veya yerel ağ adresi, asla localhost değil. Parolayı bilmiyorsan çıkar. Bir terminalde konuşuyorsak parola sohbet geçmişinde kalmasın diye bağlantıyı orada QR kod olarak göster; aksi takdirde bağlantıyı bana gönder. Panelin kimlik doğrulamasını etkin tut."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请为我生成一个 Pandora Pandora 登录码。登录码是这个链接，每个值都要进行百分号编码：conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD。ADDRESS 请使用我的 iPhone 能访问到的完整仪表盘地址，带上 http:// 或 https://，例如它的 Tailscale 地址或局域网地址，绝不要用 localhost。如果你不知道密码，就省略密码。如果我们是在终端里对话，请在终端中把链接显示为二维码，这样密码不会留在聊天记录里；否则就把链接发给我。保持仪表盘身份验证处于启用状态。"
+            "value": "请为我生成一个 Pandora 登录码。登录码是这个链接，每个值都要进行百分号编码：conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD。ADDRESS 请使用我的 iPhone 能访问到的完整仪表盘地址，带上 http:// 或 https://，例如它的 Tailscale 地址或局域网地址，绝不要用 localhost。如果你不知道密码，就省略密码。如果我们是在终端里对话，请在终端中把链接显示为二维码，这样密码不会留在聊天记录里；否则就把链接发给我。保持仪表盘身份验证处于启用状态。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請為我產生一個 Pandora Pandora 登入碼。登入碼是這個連結，每個值都要進行百分比編碼：conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD。ADDRESS 請使用我的 iPhone 能連到的完整儀表板位址，加上 http:// 或 https://，例如它的 Tailscale 位址或區域網路位址，絕不要用 localhost。如果你不知道密碼，就省略密碼。如果我們是在終端機中對話，請在那裡把連結顯示成 QR 碼，這樣密碼就不會留在聊天紀錄中；否則就把連結傳給我。請保持儀表板的身分驗證為啟用狀態。"
+            "value": "請為我產生一個 Pandora 登入碼。登入碼是這個連結，每個值都要進行百分比編碼：conduit://connect?url=ADDRESS&username=USERNAME&password=PASSWORD。ADDRESS 請使用我的 iPhone 能連到的完整儀表板位址，加上 http:// 或 https://，例如它的 Tailscale 位址或區域網路位址，絕不要用 localhost。如果你不知道密碼，就省略密碼。如果我們是在終端機中對話，請在那裡把連結顯示成 QR 碼，這樣密碼就不會留在聊天紀錄中；否則就把連結傳給我。請保持儀表板的身分驗證為啟用狀態。"
           }
         }
       }
     },
-    "Please make sure the Pandora dashboard is reachable from other devices on my local network, then tell me the machine's local IP address and the dashboard port I should use with Pandora Pandora. Keep dashboard authentication enabled.": {
+    "Please make sure the Pandora dashboard is reachable from other devices on my local network, then tell me the machine's local IP address and the dashboard port I should use with Pandora. Keep dashboard authentication enabled.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bitte stelle sicher, dass das Pandora-Dashboard von anderen Geräten in meinem lokalen Netzwerk erreichbar ist, und sag mir dann die lokale IP-Adresse des Rechners und den Dashboard-Port, die ich mit Pandora Pandora verwenden soll. Lass die Dashboard-Authentifizierung aktiviert."
+            "value": "Bitte stelle sicher, dass das Pandora-Dashboard von anderen Geräten in meinem lokalen Netzwerk erreichbar ist, und sag mir dann die lokale IP-Adresse des Rechners und den Dashboard-Port, die ich mit Pandora verwenden soll. Lass die Dashboard-Authentifizierung aktiviert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asegúrate de que el panel de Pandora sea accesible desde otros dispositivos de mi red local y luego dime la dirección IP local del equipo y el puerto del panel que debo usar con Pandora Pandora. Mantén activada la autenticación del panel."
+            "value": "Asegúrate de que el panel de Pandora sea accesible desde otros dispositivos de mi red local y luego dime la dirección IP local del equipo y el puerto del panel que debo usar con Pandora. Mantén activada la autenticación del panel."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veuillez vous assurer que le tableau de bord Pandora est accessible depuis les autres appareils de mon réseau local, puis indiquez-moi l'adresse IP locale de la machine et le port du tableau de bord à utiliser avec Pandora Pandora. Laissez l'authentification du tableau de bord activée."
+            "value": "Veuillez vous assurer que le tableau de bord Pandora est accessible depuis les autres appareils de mon réseau local, puis indiquez-moi l'adresse IP locale de la machine et le port du tableau de bord à utiliser avec Pandora. Laissez l'authentification du tableau de bord activée."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tolong pastikan dasbor Pandora dapat dijangkau dari perangkat lain di jaringan lokal saya, lalu beri tahu saya alamat IP lokal mesin ini dan port dasbor yang harus saya gunakan dengan Pandora Pandora. Biarkan autentikasi dasbor tetap aktif."
+            "value": "Tolong pastikan dasbor Pandora dapat dijangkau dari perangkat lain di jaringan lokal saya, lalu beri tahu saya alamat IP lokal mesin ini dan port dasbor yang harus saya gunakan dengan Pandora. Biarkan autentikasi dasbor tetap aktif."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assicurati che la dashboard Pandora sia raggiungibile dagli altri dispositivi della mia rete locale, poi dimmi l'indirizzo IP locale del computer e la porta della dashboard che devo usare con Pandora Pandora. Mantieni attiva l'autenticazione della dashboard."
+            "value": "Assicurati che la dashboard Pandora sia raggiungibile dagli altri dispositivi della mia rete locale, poi dimmi l'indirizzo IP locale del computer e la porta della dashboard che devo usare con Pandora. Mantieni attiva l'autenticazione della dashboard."
           }
         },
         "ja": {
@@ -17510,37 +17510,37 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upewnij się, że panel Pandora jest dostępny z innych urządzeń w mojej sieci lokalnej, a następnie podaj mi lokalny adres IP komputera i port panelu, których mam używać w Pandora Pandora. Pozostaw uwierzytelnianie panelu włączone."
+            "value": "Upewnij się, że panel Pandora jest dostępny z innych urządzeń w mojej sieci lokalnej, a następnie podaj mi lokalny adres IP komputera i port panelu, których mam używać w Pandora. Pozostaw uwierzytelnianie panelu włączone."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garanta que o painel do Pandora esteja acessível a partir de outros dispositivos da minha rede local e depois me diga o endereço IP local da máquina e a porta do painel que devo usar com o Pandora Pandora. Mantenha a autenticação do painel ativada."
+            "value": "Garanta que o painel do Pandora esteja acessível a partir de outros dispositivos da minha rede local e depois me diga o endereço IP local da máquina e a porta do painel que devo usar com o Pandora. Mantenha a autenticação do painel ativada."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Убедись, пожалуйста, что дашборд Pandora доступен с других устройств в моей локальной сети, затем скажи локальный IP-адрес компьютера и порт дашборда, которые мне использовать в Pandora Pandora. Оставь аутентификацию дашборда включённой."
+            "value": "Убедись, пожалуйста, что дашборд Pandora доступен с других устройств в моей локальной сети, затем скажи локальный IP-адрес компьютера и порт дашборда, которые мне использовать в Pandora. Оставь аутентификацию дашборда включённой."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lütfen Pandora panelinin yerel ağımdaki diğer cihazlardan erişilebilir olduğundan emin ol, ardından Pandora Pandora ile kullanmam gereken makinenin yerel IP adresini ve panel bağlantı noktasını söyle. Panel kimlik doğrulamasını etkin tut."
+            "value": "Lütfen Pandora panelinin yerel ağımdaki diğer cihazlardan erişilebilir olduğundan emin ol, ardından Pandora ile kullanmam gereken makinenin yerel IP adresini ve panel bağlantı noktasını söyle. Panel kimlik doğrulamasını etkin tut."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请确保 Pandora 仪表盘可从本地网络中的其他设备访问，然后告诉我这台机器的局域网 IP 地址以及应与 Pandora Pandora 搭配使用的仪表盘端口。保持仪表盘身份验证启用。"
+            "value": "请确保 Pandora 仪表盘可从本地网络中的其他设备访问，然后告诉我这台机器的局域网 IP 地址以及应与 Pandora 搭配使用的仪表盘端口。保持仪表盘身份验证启用。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請確保我區域網路中的其他裝置可以連上 Pandora 儀表板，然後告訴我這台電腦的區域網路 IP 位址，以及在 Pandora Pandora 中應該使用的儀表板連接埠。請保持儀表板的身分驗證為啟用狀態。"
+            "value": "請確保我區域網路中的其他裝置可以連上 Pandora 儀表板，然後告訴我這台電腦的區域網路 IP 位址，以及在 Pandora 中應該使用的儀表板連接埠。請保持儀表板的身分驗證為啟用狀態。"
           }
         }
       }
@@ -40976,7 +40976,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu Pandora Pandora'ten güncellenemez"
+            "value": "Bu Pandora'ten güncellenemez"
           }
         },
         "zh-Hans": {
