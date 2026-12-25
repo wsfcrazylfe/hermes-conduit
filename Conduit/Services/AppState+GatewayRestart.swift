@@ -148,7 +148,7 @@ extension AppState {
         // mid-install and pass for the update's own.
         guard !hermesUpdateIsRunning else {
             gatewayRestartNowFailure = .init(
-                message: AppLocalization.string("Wait for the Hermes update to finish."), dashboardID: dashboardID, at: Date())
+                message: AppLocalization.string("Wait for the Pandora update to finish."), dashboardID: dashboardID, at: Date())
             return
         }
         gatewayRestartingNowDashboards.insert(dashboardID)

@@ -1159,7 +1159,7 @@ final class SaveToHermesAlbumActivity: UIActivity {
 
     override class var activityCategory: UIActivity.Category { .action }
     override var activityType: UIActivity.ActivityType? { UIActivity.ActivityType("com.milim.relay.save-to-hermes-album") }
-    override var activityTitle: String? { AppLocalization.string("Save to Hermes Album", table: .chat) }
+    override var activityTitle: String? { AppLocalization.string("Save to Pandora Album", table: .chat) }
     override var activityImage: UIImage? { UIImage(systemName: "rectangle.stack.badge.plus") }
 
     override func canPerform(withActivityItems activityItems: [Any]) -> Bool {

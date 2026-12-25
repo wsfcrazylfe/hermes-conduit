@@ -21,7 +21,7 @@ struct HermesUpdateSection: View {
     private var state: HermesUpdateState { appState.activeHermesUpdate }
 
     var body: some View {
-        ConduitSettingsSection(title: "Hermes", symbol: "arrow.down.circle", tint: .conduitAccent) {
+        ConduitSettingsSection(title: "Pandora", symbol: "arrow.down.circle", tint: .conduitAccent) {
             if let version = lastCheck?.currentVersion, !version.isEmpty {
                 SettingsMetricRow(label: AppLocalization.string("Version"), value: version, lineLimit: 1)
             }
@@ -42,7 +42,7 @@ struct HermesUpdateSection: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 Button { confirming = true } label: {
-                    Label(AppLocalization.string("Update Hermes", table: .connection), systemImage: "arrow.down.circle")
+                    Label(AppLocalization.string("Update Pandora", table: .connection), systemImage: "arrow.down.circle")
                         .frame(maxWidth: .infinity).padding(.vertical, 6).frame(minHeight: 44)
                 }
                 .disabled(!appState.canUpdateHermes)
@@ -60,12 +60,12 @@ struct HermesUpdateSection: View {
                 .disabled(!appState.canUpdateHermes)
                 .conduitGlassControl(cornerRadius: 16, tint: .conduitAura.opacity(0.12))
                 .accessibilityIdentifier("settings.hermes.check")
-                Text(AppLocalization.string("Update Hermes runs hermes update on your host. Hermes restarts on the new version, and Pandora reconnects when it's back.", table: .connection))
+                Text(AppLocalization.string("Update Pandora runs hermes update on your host. Pandora restarts on the new version, and Pandora reconnects when it's back.", table: .connection))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
             }
         }
-        .confirmationDialog(AppLocalization.string("Update Hermes on your host?", table: .connection), isPresented: $confirming, titleVisibility: .visible) {
-            Button(AppLocalization.string("Update Hermes", table: .connection)) { appState.updateHermes() }
+        .confirmationDialog(AppLocalization.string("Update Pandora on your host?", table: .connection), isPresented: $confirming, titleVisibility: .visible) {
+            Button(AppLocalization.string("Update Pandora", table: .connection)) { appState.updateHermes() }
             Button(AppLocalization.string("Cancel"), role: .cancel) {}
         } message: {
             Text(confirmMessage)
@@ -96,7 +96,7 @@ struct HermesUpdateSection: View {
     private var updatedElsewhere: Bool { state.updatedElsewhere(lastCheck: lastCheck) }
 
     private var confirmMessage: String {
-        var lines = [AppLocalization.string("Hermes pulls the new version and restarts. Chats and messaging channels pause until it's back.", table: .connection)]
+        var lines = [AppLocalization.string("Pandora pulls the new version and restarts. Chats and messaging channels pause until it's back.", table: .connection)]
         if case .checked(let check) = state, let release = check.rollbackTo {
             lines.append(AppLocalization.string("This host is newer than the \(release) release; updating moves it back to that release.", table: .connection))
         }
@@ -129,29 +129,29 @@ struct HermesUpdateSection: View {
             } else if check.behind == nil, !check.canApply, let command = check.updateCommand, !command.isEmpty {
                 // Docker or pip: Hermes can't tell from here, so how to update
                 // on the host.
-                outcomeRow(AppLocalization.string("Update Hermes on the host", table: .connection), detail: check.message, command: command, symbol: "info.circle.fill", tint: .orange)
+                outcomeRow(AppLocalization.string("Update Pandora on the host", table: .connection), detail: check.message, command: command, symbol: "info.circle.fill", tint: .orange)
             } else if check.behind == nil {
                 outcomeRow(AppLocalization.string("Couldn't check for updates", table: .connection), detail: check.message, symbol: "exclamationmark.circle.fill", tint: .orange)
             } else {
-                outcomeRow(AppLocalization.string("Hermes is up to date", table: .connection), detail: check.message, symbol: "checkmark.circle.fill", tint: .green)
+                outcomeRow(AppLocalization.string("Pandora is up to date", table: .connection), detail: check.message, symbol: "checkmark.circle.fill", tint: .green)
             }
         case .updating(let step, let detail):
             progressRow(Self.stepTitle(step), detail: detail)
         case .updated(let version):
-            outcomeRow(version.map { AppLocalization.string("Hermes updated to \($0)", table: .connection) } ?? AppLocalization.string("Hermes updated", table: .connection),
+            outcomeRow(version.map { AppLocalization.string("Pandora updated to \($0)", table: .connection) } ?? AppLocalization.string("Pandora updated", table: .connection),
                        detail: nil, symbol: "checkmark.circle.fill", tint: .green)
         case .failed(let detail):
-            outcomeRow(AppLocalization.string("Couldn't update Hermes", table: .connection), detail: detail, symbol: "exclamationmark.triangle.fill", tint: .red)
+            outcomeRow(AppLocalization.string("Couldn't update Pandora", table: .connection), detail: detail, symbol: "exclamationmark.triangle.fill", tint: .red)
         case .checkFailed(let detail):
             outcomeRow(AppLocalization.string("Couldn't check for updates", table: .connection), detail: detail, symbol: "exclamationmark.circle.fill", tint: .orange)
         case .manual(let message, let command):
-            outcomeRow(AppLocalization.string("Update Hermes on the host", table: .connection), detail: message, command: command, symbol: "info.circle.fill", tint: .orange)
+            outcomeRow(AppLocalization.string("Update Pandora on the host", table: .connection), detail: message, command: command, symbol: "info.circle.fill", tint: .orange)
         case .notBackYet:
-            outcomeRow(AppLocalization.string("Hermes isn't back yet", table: .connection),
+            outcomeRow(AppLocalization.string("Pandora isn't back yet", table: .connection),
                        detail: AppLocalization.string("The update may still be running. Check for updates again in a few minutes.", table: .connection),
                        symbol: "clock.badge.exclamationmark", tint: .orange)
         case .unsupported:
-            outcomeRow(AppLocalization.string("This Hermes can't update from Pandora", table: .connection),
+            outcomeRow(AppLocalization.string("This Pandora can't update from Pandora", table: .connection),
                        detail: AppLocalization.string("Run hermes update on the host.", table: .connection),
                        symbol: "exclamationmark.circle.fill", tint: .orange)
         }
@@ -199,16 +199,16 @@ struct HermesUpdateSection: View {
 
     static func availableTitle(_ check: HermesUpdateCheck) -> String {
         if let version = check.sourceVersion {
-            return AppLocalization.string("Hermes \(version) is available", table: .connection)
+            return AppLocalization.string("Pandora \(version) is available", table: .connection)
         }
         return AppLocalization.string("An update is available", table: .connection)
     }
 
     static func stepTitle(_ step: HermesUpdateStep) -> String {
         switch step {
-        case .starting: return AppLocalization.string("Asking Hermes to update…", table: .connection)
-        case .updating: return AppLocalization.string("Updating Hermes…", table: .connection)
-        case .restarting: return AppLocalization.string("Hermes is restarting on the new version…", table: .connection)
+        case .starting: return AppLocalization.string("Asking Pandora to update…", table: .connection)
+        case .updating: return AppLocalization.string("Updating Pandora…", table: .connection)
+        case .restarting: return AppLocalization.string("Pandora is restarting on the new version…", table: .connection)
         }
     }
 
@@ -216,8 +216,8 @@ struct HermesUpdateSection: View {
     static func announcement(for state: HermesUpdateState) -> String? {
         switch state {
         case .updating(let step, _): return stepTitle(step)
-        case .updated(let version): return version.map { AppLocalization.string("Hermes updated to \($0)", table: .connection) } ?? AppLocalization.string("Hermes updated", table: .connection)
-        case .failed: return AppLocalization.string("Couldn't update Hermes", table: .connection)
+        case .updated(let version): return version.map { AppLocalization.string("Pandora updated to \($0)", table: .connection) } ?? AppLocalization.string("Pandora updated", table: .connection)
+        case .failed: return AppLocalization.string("Couldn't update Pandora", table: .connection)
         case .checkFailed: return AppLocalization.string("Couldn't check for updates", table: .connection)
         default: return nil
         }

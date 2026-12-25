@@ -286,9 +286,9 @@ enum KanbanDraftValidationError: LocalizedError, Equatable {
             // Only scratch tasks refuse a path (allowsPathOverride), so the
             // sentence names the kinds that take one instead of inserting a
             // translated kind name. The payload stays for Equatable.
-            return AppLocalization.string("A workspace path can only be set for Worktree and Directory tasks. Hermes scratch tasks resolve their own directory.", table: .tasks)
+            return AppLocalization.string("A workspace path can only be set for Worktree and Directory tasks. Pandora scratch tasks resolve their own directory.", table: .tasks)
         case .invalidReasoningEffort(let value):
-            return AppLocalization.string("\"\(value)\" is not a valid reasoning effort for a Hermes worker.", table: .tasks)
+            return AppLocalization.string("\"\(value)\" is not a valid reasoning effort for a Pandora worker.", table: .tasks)
         case .invalidSkill(let skill):
             return AppLocalization.string("\"\(skill)\" is not a usable skill name.", table: .tasks)
         case .duplicateParent(let id):

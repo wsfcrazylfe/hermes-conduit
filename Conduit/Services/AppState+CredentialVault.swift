@@ -25,9 +25,9 @@ enum CredentialVaultError: Error, Equatable, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notConnected: AppLocalization.string("Connect to Hermes to see its saved logins.", table: .connection)
-        case .unsupported: AppLocalization.string("This Hermes has no credential vault yet. Update Hermes to 0.23 or later to keep logins here.", table: .connection)
-        case .editUnsupported: AppLocalization.string("This Hermes can't edit saved items yet. Update Hermes, or remove this one and add it again.", table: .connection)
+        case .notConnected: AppLocalization.string("Connect to Pandora to see its saved logins.", table: .connection)
+        case .unsupported: AppLocalization.string("This Pandora has no credential vault yet. Update Pandora to 0.23 or later to keep logins here.", table: .connection)
+        case .editUnsupported: AppLocalization.string("This Pandora can't edit saved items yet. Update Pandora, or remove this one and add it again.", table: .connection)
         case .superseded: AppLocalization.string("That was interrupted before it finished. Try again.")
         }
     }

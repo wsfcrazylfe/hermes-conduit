@@ -32,7 +32,7 @@ struct HermesCloudSheet: View {
                             Task { await load() }
                         }
                         .disabled(loading)
-                        Button(AppLocalization.string("Sign out of Hermes Cloud", table: .connection), role: .destructive) {
+                        Button(AppLocalization.string("Sign out of Pandora Cloud", table: .connection), role: .destructive) {
                             portal.signOut()
                             listing = nil
                             problem = nil
@@ -48,7 +48,7 @@ struct HermesCloudSheet: View {
                     }
                 }
             }
-            .navigationTitle(AppLocalization.string("Hermes Cloud", table: .connection))
+            .navigationTitle(AppLocalization.string("Pandora Cloud", table: .connection))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -83,7 +83,7 @@ struct HermesCloudSheet: View {
     private var signedOutSection: some View {
         Section {
             Text(AppLocalization.string(
-                "Sign in with your Nous account once, and Pandora lists the agents Hermes Cloud runs for you. Pick one to connect, with no address to type.",
+                "Sign in with your Nous account once, and Pandora lists the agents Pandora Cloud runs for you. Pick one to connect, with no address to type.",
                 table: .connection
             ))
             .scaledFont(.subheadline)
@@ -106,7 +106,7 @@ struct HermesCloudSheet: View {
             if let listing {
                 if listing.agents.isEmpty {
                     Text(AppLocalization.string(
-                        "This account has no agents on Hermes Cloud yet. Make one in Nous Portal, then check again.",
+                        "This account has no agents on Pandora Cloud yet. Make one in Nous Portal, then check again.",
                         table: .connection
                     ))
                     .foregroundStyle(.secondary)
@@ -123,9 +123,9 @@ struct HermesCloudSheet: View {
             }
         } header: {
             if let team = listing?.team {
-                Text(verbatim: AppLocalization.string("Your agents on Hermes Cloud, in \(team).", table: .connection))
+                Text(verbatim: AppLocalization.string("Your agents on Pandora Cloud, in \(team).", table: .connection))
             } else {
-                Text(verbatim: AppLocalization.string("Your agents on Hermes Cloud.", table: .connection))
+                Text(verbatim: AppLocalization.string("Your agents on Pandora Cloud.", table: .connection))
             }
         }
     }

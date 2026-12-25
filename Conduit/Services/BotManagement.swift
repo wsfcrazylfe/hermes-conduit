@@ -741,7 +741,7 @@ enum BotModelConfirmation {
             .lazy
             .compactMap { $0?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines) }
             .first { !$0.isEmpty } ?? ""
-        return message.isEmpty ? AppLocalization.string("Hermes requires confirmation before using this model.") : message
+        return message.isEmpty ? AppLocalization.string("Pandora requires confirmation before using this model.") : message
     }
 }
 

@@ -67,7 +67,7 @@ struct UsageSettingsDetail: View {
                 // A failed refresh says so over the numbers it couldn't renew,
                 // the kept ones too.
                 let text = failure == .notConnected
-                    ? AppLocalization.string("Connect to Hermes to update these numbers.", table: .settings) : failureText(failure)
+                    ? AppLocalization.string("Connect to Pandora to update these numbers.", table: .settings) : failureText(failure)
                 Label(text, systemImage: "exclamationmark.triangle")
                     .scaledFont(.footnote)
                     .foregroundStyle(.orange)
@@ -197,7 +197,7 @@ struct UsageSettingsDetail: View {
                 SettingsMetricRow(label: AppLocalization.string("Chats"), value: count(report.totals.sessions))
                 SettingsMetricRow(label: AppLocalization.string("API calls", table: .settings), value: count(report.totals.apiCalls))
                 if report.costIsEstimate {
-                    Text("Costs are Hermes' estimates from each model's prices, unless the provider reports what it billed.")
+                    Text("Costs are Pandora' estimates from each model's prices, unless the provider reports what it billed.")
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -282,7 +282,7 @@ struct UsageSettingsDetail: View {
             ForEach(quotas) { quota in
                 ProviderQuotaDetail(quota: quota)
             }
-            Text("Shown for providers that report a quota, such as subscription sign-ins. Hermes checks it in the background, so refresh if one is missing.")
+            Text("Shown for providers that report a quota, such as subscription sign-ins. Pandora checks it in the background, so refresh if one is missing.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -300,8 +300,8 @@ struct UsageSettingsDetail: View {
 
     private func failureText(_ failure: UsageLoadError) -> String {
         switch failure {
-        case .notConnected: return AppLocalization.string("Connect to Hermes to see usage.", table: .settings)
-        case .unsupported: return AppLocalization.string("This Hermes doesn't report usage. Update Hermes to see it here.", table: .settings)
+        case .notConnected: return AppLocalization.string("Connect to Pandora to see usage.", table: .settings)
+        case .unsupported: return AppLocalization.string("This Pandora doesn't report usage. Update Pandora to see it here.", table: .settings)
         case .signInRequired: return AppLocalization.string("Sign in to this dashboard again to see usage.", table: .settings)
         case .failed: return AppLocalization.string("Couldn't load usage. Pull down to try again.", table: .settings)
         }

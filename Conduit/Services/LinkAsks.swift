@@ -122,17 +122,17 @@ enum LinkAskText {
         let freeOn: String
         switch rules.freeOn {
         case "yes_no":
-            freeOn = AppLocalization.string("Asked whether you're free on a date, your Hermes says free or busy from the calendar your phone shares with \(profileName), without asking you.", table: .rooms)
+            freeOn = AppLocalization.string("Asked whether you're free on a date, your Pandora says free or busy from the calendar your phone shares with \(profileName), without asking you.", table: .rooms)
         case "times":
-            freeOn = AppLocalization.string("Asked whether you're free on a date, your Hermes says so from the calendar your phone shares with \(profileName), and when you're busy then (the times only), without asking you.", table: .rooms)
+            freeOn = AppLocalization.string("Asked whether you're free on a date, your Pandora says so from the calendar your phone shares with \(profileName), and when you're busy then (the times only), without asking you.", table: .rooms)
         case "off":
-            freeOn = AppLocalization.string("Your Hermes doesn't say whether you're free.", table: .rooms)
+            freeOn = AppLocalization.string("Your Pandora doesn't say whether you're free.", table: .rooms)
         default:
-            freeOn = AppLocalization.string("Asked whether you're free on a date, you see what your Hermes would answer from the calendar your phone shares with \(profileName), and Share it, say something else, or don't.", table: .rooms)
+            freeOn = AppLocalization.string("Asked whether you're free on a date, you see what your Pandora would answer from the calendar your phone shares with \(profileName), and Share it, say something else, or don't.", table: .rooms)
         }
         let questions = rules.questions == "off"
-            ? AppLocalization.string("Your Hermes turns \(name)'s questions away.", table: .rooms)
-            : AppLocalization.string("Questions from \(name)'s Hermes wait for you: only you answer them, never an agent.", table: .rooms)
+            ? AppLocalization.string("Your Pandora turns \(name)'s questions away.", table: .rooms)
+            : AppLocalization.string("Questions from \(name)'s Pandora wait for you: only you answer them, never an agent.", table: .rooms)
         return "\(freeOn) \(questions)"
     }
 }

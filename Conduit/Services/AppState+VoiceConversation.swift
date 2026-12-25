@@ -362,7 +362,7 @@ extension AppState {
         // (mid sign-out, before the connection lands) disable the button
         // instead of failing at tap time. Mirrors makeVoiceGateway().
         guard dashboardTicketBridge != nil, connection != nil else {
-            return AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Pandora to reconnect, then try again.")
+            return AppLocalization.string("Read aloud needs a connection to Pandora. Wait for Pandora to reconnect, then try again.")
         }
         return MessageReadAloudController.unavailableReason(
             isConnected: isConnected,
@@ -921,7 +921,7 @@ extension AppState {
             applyVoiceMode(choice)
         }
         guard isConnected else {
-            errorMessage = AppLocalization.string("Reconnect to Hermes to start voice.")
+            errorMessage = AppLocalization.string("Reconnect to Pandora to start voice.")
             return .stop
         }
         // Cancelled (a boundary tore the app's state down): nothing starts.
@@ -1067,7 +1067,7 @@ extension AppState {
             // Connected, it was the user opening another chat meanwhile,
             // which needs no word (`staysInOpenChat`).
             if !started, !isVoiceInUse, errorMessage == nil, !isConnected {
-                errorMessage = AppLocalization.string("Reconnect to Hermes to start voice.")
+                errorMessage = AppLocalization.string("Reconnect to Pandora to start voice.")
             }
         }
     }
@@ -1327,7 +1327,7 @@ extension AppState {
             // shared Voice session is the attachment, not a conflict.
             guard attachToLiveVoiceConversation() else {
                 return .failed(voiceUnavailableReason
-                    ?? AppLocalization.string("Hermes could not reattach the live voice conversation."))
+                    ?? AppLocalization.string("Pandora could not reattach the live voice conversation."))
             }
             return .handled
         }
@@ -1380,8 +1380,8 @@ extension AppState {
             // is neither filed under Voice nor archived with the call.
             let ownChat = created.flatMap { activeSessionId == $0 ? $0 : nil }
             if startsFreshConversation, ownChat == nil {
-                errorMessage = AppLocalization.string("Hermes could not create the requested voice conversation.")
-                return .failed(AppLocalization.string("Hermes could not create the requested voice conversation."))
+                errorMessage = AppLocalization.string("Pandora could not create the requested voice conversation.")
+                return .failed(AppLocalization.string("Pandora could not create the requested voice conversation."))
             }
             // A chat voice started is filed under Voice; one the user spoke
             // into partway stays a chat.
@@ -1392,8 +1392,8 @@ extension AppState {
             }
         }
         guard let sessionID = activeSessionId, let gateway = makeClassicVoiceGateway() else {
-            errorMessage = AppLocalization.string("Hermes could not prepare a voice conversation.")
-            return .failed(AppLocalization.string("Hermes could not prepare a voice conversation."))
+            errorMessage = AppLocalization.string("Pandora could not prepare a voice conversation.")
+            return .failed(AppLocalization.string("Pandora could not prepare a voice conversation."))
         }
         // A fresh user-initiated open supersedes any stale suspension (e.g.
         // a descriptor retained across sign-out, or one whose reconciliation

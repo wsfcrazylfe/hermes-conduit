@@ -352,7 +352,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
         // Toolset config was added after some public gateways. Its absence is
         // a capability limitation, not a failed text-chat connection.
         if sttReadiness == nil && ttsReadiness == nil {
-            errorMessage = AppLocalization.string("Update Hermes to use Voice. This version can't tell Pandora whether voice is ready.", table: .voice)
+            errorMessage = AppLocalization.string("Update Pandora to use Voice. This version can't tell Pandora whether voice is ready.", table: .voice)
         }
     }
 
@@ -371,7 +371,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
             // except the canonical managed Nous ID, whose meaning is
             // server-owned and never written raw.
             guard provider.lowercased() != "nous" else {
-                errorMessage = AppLocalization.string("Hermes must translate this managed selection; its provider endpoint is unavailable.", table: .voice)
+                errorMessage = AppLocalization.string("Pandora must translate this managed selection; its provider endpoint is unavailable.", table: .voice)
                 return false
             }
             return await saveVendorSelection(provider, kind: kind)
@@ -459,7 +459,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
             // The write landed; Hermes is flagging that the managed route
             // still needs sign-in. Diagnostic, never a silent failure.
             let feature = kind == .stt ? "speech-to-text" : "speech"
-            errorMessage = AppLocalization.string("Hermes saved this selection, but the Nous subscription needs sign-in before \(feature) can use it.", table: .voice)
+            errorMessage = AppLocalization.string("Pandora saved this selection, but the Nous subscription needs sign-in before \(feature) can use it.", table: .voice)
         }
         return true
     }
@@ -494,7 +494,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
                 return true
             } catch let error as DashboardTicketBridgeError where GeminiLiveTokenClient.isMissingRoute(error) {
                 errorMessage = DashboardTicketBridgeError.pluginOffDetail(of: error)
-                    ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to clear this setting.", table: .voice))
+                    ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to clear this setting.", table: .voice))
                 return false
             } catch {
                 errorMessage = AppLocalization.string("Could not save \(keys.joined(separator: ", ")): \(UserFacingError.message(for: error))")
@@ -551,7 +551,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
             // own save would keep it: say so rather than show it cleared.
             // A profile that turned the plugin off says how to turn it on.
             errorMessage = DashboardTicketBridgeError.pluginOffDetail(of: error)
-                ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to clear this setting.", table: .voice))
+                ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to clear this setting.", table: .voice))
             return false
         } catch {
             errorMessage = AppLocalization.string("Could not save \(key): \(UserFacingError.message(for: error))")
@@ -705,7 +705,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
                 return true
             }
             let reason = (response["error"] as? String ?? response["detail"] as? String)
-                .flatMap { $0.isEmpty ? nil : $0 } ?? AppLocalization.string("Your Hermes host didn't send a key.", table: .voice)
+                .flatMap { $0.isEmpty ? nil : $0 } ?? AppLocalization.string("Your Pandora host didn't send a key.", table: .voice)
             errorMessage = AppLocalization.string("Could not make a new key: \(reason)", table: .voice)
             return false
         } catch {
@@ -862,13 +862,13 @@ final class HermesVoiceConfigurationService: ObservableObject {
     /// (issue 2711).
     static func unansweredReason(_ result: Result<[String: Any], Error>, hermesConnected: Bool) -> String {
         if isRouteMissing(result) {
-            return AppLocalization.string("This Hermes server doesn't offer voice settings. Update Hermes to use Voice. Text chat still works.", table: .voice)
+            return AppLocalization.string("This Pandora server doesn't offer voice settings. Update Pandora to use Voice. Text chat still works.", table: .voice)
         }
         guard hermesConnected, case .failure(let error) = result else {
-            return AppLocalization.string("Connect to Hermes before starting voice.", table: .voice)
+            return AppLocalization.string("Connect to Pandora before starting voice.", table: .voice)
         }
         let failure = UserFacingError.message(for: error)
-        return AppLocalization.string("Connected, but Hermes didn't send its voice settings: \(failure)", table: .voice)
+        return AppLocalization.string("Connected, but Pandora didn't send its voice settings: \(failure)", table: .voice)
     }
 
     /// Hermes answered that it has no such route: an older Hermes.
@@ -969,7 +969,7 @@ enum VoiceConfigurationParser {
         let supportsSpeech = ttsToolsetConfigAvailable && selectedTTSReady
         let unavailableReason: String?
         if !sttEnabled {
-            unavailableReason = AppLocalization.string("Speech-to-text is disabled for this Hermes profile.", table: .voice)
+            unavailableReason = AppLocalization.string("Speech-to-text is disabled for this Pandora profile.", table: .voice)
         } else if !supportsSpeech {
             unavailableReason = AppLocalization.string("The selected text-to-speech provider is not ready for this profile.", table: .voice)
         } else {
@@ -1116,7 +1116,7 @@ enum VoiceConfigurationParser {
             if id == "openai" || id == "nous" {
                 shared += [
                     .init(key: "\(root).base_url", label: AppLocalization.string("Base URL", table: .voice), help: Self.customEndpointHelp("OpenAI"), kind: .text, defaultValue: ""),
-                    .init(key: "\(root).speed", label: AppLocalization.string("Speed"), help: AppLocalization.string("Speech rate multiplier (0.25–4.0); Hermes clamps this range. Leave blank to remove the override. Note: applies to Hermes' whole-file synthesis — upstream's current PCM streaming path does not use this setting.", table: .voice), kind: .decimal, defaultValue: "1", numericRange: 0.25...4.0)
+                    .init(key: "\(root).speed", label: AppLocalization.string("Speed"), help: AppLocalization.string("Speech rate multiplier (0.25–4.0); Pandora clamps this range. Leave blank to remove the override. Note: applies to Pandora' whole-file synthesis — upstream's current PCM streaming path does not use this setting.", table: .voice), kind: .decimal, defaultValue: "1", numericRange: 0.25...4.0)
                 ]
             }
         }
@@ -1129,7 +1129,7 @@ enum VoiceConfigurationParser {
                 shared += [
                     .init(key: "\(root).speed", label: AppLocalization.string("Speed"), help: AppLocalization.string("Provider speech-rate multiplier.", table: .voice), kind: .decimal, defaultValue: "1"),
                     .init(key: "\(root).volume", label: AppLocalization.string("Volume", table: .voice), help: AppLocalization.string("Provider output volume multiplier.", table: .voice), kind: .decimal, defaultValue: "1"),
-                    .init(key: "\(root).sample_rate", label: AppLocalization.string("Sample rate", table: .voice), help: AppLocalization.string("PCM sample rate requested from Hermes.", table: .voice), kind: .decimal, defaultValue: "24000")
+                    .init(key: "\(root).sample_rate", label: AppLocalization.string("Sample rate", table: .voice), help: AppLocalization.string("PCM sample rate requested from Pandora.", table: .voice), kind: .decimal, defaultValue: "24000")
                 ]
             }
         }
@@ -1139,7 +1139,7 @@ enum VoiceConfigurationParser {
     /// Shared help copy for provider endpoint overrides: this redirects the
     /// provider Hermes calls, never Conduit's own dashboard connection.
     private static func customEndpointHelp(_ provider: String) -> String {
-        AppLocalization.string("Optional \(provider)-compatible speech endpoint Hermes should call (for example https://your-host/v1). Leave blank for the provider default. This does not change the server Pandora connects to.", table: .voice)
+        AppLocalization.string("Optional \(provider)-compatible speech endpoint Pandora should call (for example https://your-host/v1). Leave blank for the provider default. This does not change the server Pandora connects to.", table: .voice)
     }
 
     private static func decimalField(for key: String) -> VoiceTypedField? {
@@ -1168,7 +1168,7 @@ enum VoiceConfigurationParser {
             return AppLocalization.string("\(field.label) must be a number between \(String(range.lowerBound)) and \(String(range.upperBound)), or leave blank to remove the override.", table: .voice)
         }
         guard range.contains(parsed) else {
-            return AppLocalization.string("\(field.label) must be between \(String(range.lowerBound)) and \(String(range.upperBound)). Hermes clamps values into this range; Pandora refuses them instead of saving something upstream would silently rewrite.", table: .voice)
+            return AppLocalization.string("\(field.label) must be between \(String(range.lowerBound)) and \(String(range.upperBound)). Pandora clamps values into this range; Pandora refuses them instead of saving something upstream would silently rewrite.", table: .voice)
         }
         return nil
     }

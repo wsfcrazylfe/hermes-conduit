@@ -147,7 +147,7 @@ struct PulseSettingsPage: View {
 
     private func overviewSection(_ state: PulseState) -> some View {
         ConduitSettingsSection(title: AppLocalization.string("Pulse"), symbol: "waveform.path.ecg", tint: .conduitAura) {
-            Text("Pulse reads your chats, keeps track of what you and Hermes said you'd do, and brings things up as cards on the Pulse screen.")
+            Text("Pulse reads your chats, keeps track of what you and Pandora said you'd do, and brings things up as cards on the Pulse screen.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Toggle("Pulse", isOn: Binding(
@@ -440,7 +440,7 @@ struct PulseSettingsPage: View {
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
-        Text("During an event on your calendar, while you drive, or while a Focus holds Hermes' calls, Pulse's notifications wait until you're free.")
+        Text("During an event on your calendar, while you drive, or while a Focus holds Pandora' calls, Pulse's notifications wait until you're free.")
             .scaledFont(.caption)
             .foregroundStyle(.secondary)
     }
@@ -658,7 +658,7 @@ struct PulseSettingsPage: View {
                 ))
                 .disabled(working)
                 .accessibilityIdentifier("settings.pulse.where")
-                Text("Pulse can remind you of what you said you'd do at one of your saved places as you get there or leave, bring up something it saved for that moment, and use where you are when it looks things up. It reads your location only while this is on and Pandora shares it in the background. Each read is listed under When Hermes read your location.")
+                Text("Pulse can remind you of what you said you'd do at one of your saved places as you get there or leave, bring up something it saved for that moment, and use where you are when it looks things up. It reads your location only while this is on and Pandora shares it in the background. Each read is listed under When Pandora read your location.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if whereOn, !state.whereReady {
@@ -868,7 +868,7 @@ struct PulseSettingsPage: View {
         let wanted = state.defaultModel?.provider ?? ""
         let dropped = !wanted.isEmpty && !providers.isEmpty && !providers.contains { $0.matches(wanted) }
         guard let model = state.defaultModel, !dropped else {
-            return AppLocalization.string("Default (Hermes' main model)", table: .pulse)
+            return AppLocalization.string("Default (Pandora' main model)", table: .pulse)
         }
         return AppLocalization.string("Default (\(model.model))")
     }

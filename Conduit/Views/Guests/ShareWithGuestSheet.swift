@@ -220,18 +220,18 @@ final class ShareWithGuestModel: ObservableObject {
     static func permissionsNote(guest: String, bot: String, multiple: Bool = false) -> String {
         if multiple {
             return String(format: AppLocalization.string(
-                "%1$@ can do what these bots' permissions allow, on your Hermes and your keys.",
+                "%1$@ can do what these bots' permissions allow, on your Pandora and your keys.",
                 table: .rooms), guest)
         }
         return String(format: AppLocalization.string(
-            "%1$@ can do what %2$@'s permissions allow, on your Hermes and your keys.",
+            "%1$@ can do what %2$@'s permissions allow, on your Pandora and your keys.",
             table: .rooms), guest, bot)
     }
 
     /// Before the invite code: the family trust, who can read the chats, and conditional model-provider processing.
     static func riskNote(guest: String) -> String {
         String(format: AppLocalization.string(
-            "Guest Access is for family members who trust each other. You can still read messages and files your Hermes processes, even in Private chats. If your Hermes uses a hosted AI model, its provider may also process what %@ sends.",
+            "Guest Access is for family members who trust each other. You can still read messages and files your Pandora processes, even in Private chats. If your Pandora uses a hosted AI model, its provider may also process what %@ sends.",
             table: .rooms), guest)
     }
 }

@@ -57,7 +57,7 @@ struct SkillHubEntryRow: View {
             CapabilityRowLabel(
                 symbol: "bag",
                 title: AppLocalization.string("Browse Skill Hub", table: .bots),
-                detail: AppLocalization.string("Search skills.sh, GitHub, ClawHub and the other sources Hermes has.", table: .bots),
+                detail: AppLocalization.string("Search skills.sh, GitHub, ClawHub and the other sources Pandora has.", table: .bots),
                 chevron: true
             )
         }
@@ -144,7 +144,7 @@ struct SkillHubBrowsePage: View {
                     title: AppLocalization.string("Featured", table: .bots),
                     symbol: "star",
                     tint: .conduitAura,
-                    footer: AppLocalization.string("Popular skills from the Hermes Index. Hermes scans each skill before it installs.", table: .bots)
+                    footer: AppLocalization.string("Popular skills from the Pandora Index. Pandora scans each skill before it installs.", table: .bots)
                 ) {
                     rows(hub.featured, hub: hub)
                 }
@@ -152,7 +152,7 @@ struct SkillHubBrowsePage: View {
                 CapabilityEmptyState(
                     title: AppLocalization.string("Search the skill hub", table: .bots),
                     symbol: "magnifyingglass",
-                    message: AppLocalization.string("Type what a skill should do. Hermes searches \(hub.searchableSources.map(\.label).formatted(.list(type: .and))).", table: .bots)
+                    message: AppLocalization.string("Type what a skill should do. Pandora searches \(hub.searchableSources.map(\.label).formatted(.list(type: .and))).", table: .bots)
                 )
             }
             if let error = store.skillHubError {
@@ -160,9 +160,9 @@ struct SkillHubBrowsePage: View {
             }
         } else if store.skillHubMissing {
             CapabilityEmptyState(
-                title: AppLocalization.string("No skill hub on this Hermes", table: .bots),
+                title: AppLocalization.string("No skill hub on this Pandora", table: .bots),
                 symbol: "bag",
-                message: AppLocalization.string("Update Hermes to browse and install skills from the hub.", table: .bots)
+                message: AppLocalization.string("Update Pandora to browse and install skills from the hub.", table: .bots)
             )
         } else if let error = store.skillHubError {
             CapabilityEmptyState(
@@ -379,11 +379,11 @@ struct HubSkillDetailPage: View {
                     .scaledFont(.caption)
                     .foregroundStyle(.red)
             } else if scan == nil, scanError == nil {
-                Text("Install waits for Hermes' security scan.")
+                Text("Install waits for Pandora' security scan.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             } else if scanError != nil {
-                Text("Hermes couldn't scan this skill, so it can't be installed from here.")
+                Text("Pandora couldn't scan this skill, so it can't be installed from here.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -440,7 +440,7 @@ struct HubSkillDetailPage: View {
             } else {
                 HStack(spacing: 8) {
                     ProgressView().controlSize(.small)
-                    Text("Hermes is scanning this skill…")
+                    Text("Pandora is scanning this skill…")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -462,7 +462,7 @@ struct HubSkillDetailPage: View {
         switch policy {
         case .allow: return AppLocalization.string("No problems found", table: .bots)
         case .ask: return AppLocalization.string("Worth a look before you install it", table: .bots)
-        case .block: return AppLocalization.string("Hermes won't install this skill", table: .bots)
+        case .block: return AppLocalization.string("Pandora won't install this skill", table: .bots)
         }
     }
 

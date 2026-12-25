@@ -177,7 +177,7 @@ final class StreamedMediaController: UINavigationController {
                 self?.said(AppLocalization.string("Too large to open on this phone"))
                 return
             } catch {
-                if !Task.isCancelled { self?.said(AppLocalization.string("Couldn’t reach your Hermes. Try again.")) }
+                if !Task.isCancelled { self?.said(AppLocalization.string("Couldn’t reach your Pandora. Try again.")) }
                 return
             }
             guard !Task.isCancelled, self?.presentingViewController != nil else {
@@ -216,7 +216,7 @@ final class StreamedMediaController: UINavigationController {
             } catch DashboardTicketBridgeError.oversizedResponse {
                 self?.said(AppLocalization.string("Too large to open on this phone"))
             } catch {
-                if !Task.isCancelled { self?.said(AppLocalization.string("Couldn’t reach your Hermes. Try again.")) }
+                if !Task.isCancelled { self?.said(AppLocalization.string("Couldn’t reach your Pandora. Try again.")) }
             }
         }
     }

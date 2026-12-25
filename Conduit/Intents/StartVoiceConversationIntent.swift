@@ -171,15 +171,15 @@ struct ConduitVoiceShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: SendToHermesIntent(),
             phrases: [
-                "Ask Hermes in \(.applicationName)",
-                "Send to Hermes in \(.applicationName)",
+                "Ask Pandora in \(.applicationName)",
+                "Send to Pandora in \(.applicationName)",
                 // A chat by name ("Ask Trip planning in Pandora"), a Bot
                 // Chat by its bot's ("Ask Furina in Pandora"). Siri knows
                 // the widget's chats: ConduitChatSpotlight refreshes them.
                 "Ask \(\.$chat) in \(.applicationName)",
                 "Message \(\.$chat) in \(.applicationName)"
             ],
-            shortTitle: "Ask Hermes",
+            shortTitle: "Ask Pandora",
             systemImageName: "paperplane.fill"
         )
         // Opens on a new chat with the keyboard up: the Action Button's

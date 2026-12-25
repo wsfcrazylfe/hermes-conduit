@@ -452,7 +452,7 @@ struct KanbanTaskDetailView: View {
                 Button("Delete", role: .destructive) { Task { await deleteTask() } }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("This permanently removes the task from the selected Hermes board.")
+                Text("This permanently removes the task from the selected Pandora board.")
             }
             .confirmationDialog(
                 KanbanTriageActionsPolicy.decomposeConfirmationTitle,
@@ -762,7 +762,7 @@ struct KanbanTaskDetailView: View {
             Label("Ready but unassigned", systemImage: "bolt.slash")
                 .scaledFont(.subheadline.weight(.semibold))
                 .foregroundStyle(.orange)
-            Text("No profile is attached and Hermes has no default assignee configured, so this task will not run until someone assigns it.")
+            Text("No profile is attached and Pandora has no default assignee configured, so this task will not run until someone assigns it.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Button {
@@ -785,7 +785,7 @@ struct KanbanTaskDetailView: View {
     /// never a code Hermes wrote, such as `initial_status` (issue #1601).
     private func blockedCallout(_ wait: KanbanBlockedQuestion.Wait?, blockersFinished: Bool) -> some View {
         let tint = KanbanStatusPresentation.forStatus("blocked").tint
-        let finishedNote = AppLocalization.string("Everything it was blocked by is done, but Hermes doesn't lift a block an agent or a person set: it stays Blocked until someone moves it on.", table: .tasks)
+        let finishedNote = AppLocalization.string("Everything it was blocked by is done, but Pandora doesn't lift a block an agent or a person set: it stays Blocked until someone moves it on.", table: .tasks)
         return VStack(alignment: .leading, spacing: 6) {
             switch wait {
             case nil:

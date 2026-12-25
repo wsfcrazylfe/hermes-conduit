@@ -420,7 +420,7 @@ struct LiveVoiceJobResultSheet: View {
             .environment(\.gatewayMediaFiles, resolver)
             .environment(\.imageGallery, imageGallery)
         } else if job.status.isActive {
-            Text("Hermes is still working on this. The result will show here.")
+            Text("Pandora is still working on this. The result will show here.")
                 .foregroundStyle(.secondary)
         } else if case .failed(let reason) = job.status {
             Text(verbatim: reason)

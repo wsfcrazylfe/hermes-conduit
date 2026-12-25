@@ -127,7 +127,7 @@ final class GroupRoomFilesClient {
                 let limit = String(GroupRoomAttachment.maxPerMessage)
                 return AppLocalization.string("A group room message takes up to \(limit) files. Send the rest in another message.", table: .rooms)
             case .notConnected:
-                return AppLocalization.string("Connect to Hermes to send files to this room.", table: .rooms)
+                return AppLocalization.string("Connect to Pandora to send files to this room.", table: .rooms)
             }
         }
     }

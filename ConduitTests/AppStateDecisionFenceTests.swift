@@ -499,7 +499,7 @@ final class AppStateDecisionFenceTests: XCTestCase {
         XCTAssertNil(card.choice)
         XCTAssertEqual(
             card.error,
-            AppLocalization.string("The connection changed before Hermes confirmed this answer. It isn't sent again, since it could answer a different request.")
+            AppLocalization.string("The connection changed before Pandora confirmed this answer. It isn't sent again, since it could answer a different request.")
         )
     }
 
@@ -561,7 +561,7 @@ final class AppStateDecisionFenceTests: XCTestCase {
         XCTAssertEqual(card.status, .expired)
         XCTAssertEqual(
             card.error,
-            AppLocalization.string("This approval is no longer active — Hermes timed it out and continued.")
+            AppLocalization.string("This approval is no longer active — Pandora timed it out and continued.")
         )
     }
 
@@ -677,7 +677,7 @@ final class AppStateDecisionFenceTests: XCTestCase {
         XCTAssertEqual(card.choice, "deny")
     }
 
-    /// "Tell Hermes what to do instead": the words steer the waiting turn
+    /// "Tell Pandora what to do instead": the words steer the waiting turn
     /// before the command is rejected, so they ride on its result.
     func testTellHermesInsteadSteersThenRejects() async throws {
         var steered: [String] = []
@@ -772,7 +772,7 @@ final class AppStateDecisionFenceTests: XCTestCase {
 
         let card = try XCTUnwrap(appState.messages.first?.approval)
         XCTAssertEqual(card.status, .error)
-        XCTAssertEqual(card.error, "Hermes did not accept that decision.")
+        XCTAssertEqual(card.error, "Pandora did not accept that decision.")
         XCTAssertEqual(appState.errorMessage, "denied by policy")
     }
 
@@ -2819,7 +2819,7 @@ final class AppStateDecisionFenceTests: XCTestCase {
         let answers = RecordedApprovalAnswers()
         var queueReads = 0
         let appState = makePushRestoredApprovalAppState(
-            description: "Hermes needs your approval. Open Conduit for details.",
+            description: "Pandora needs your approval. Open Conduit for details.",
             queue: {
                 queueReads += 1
                 // The push's own request may have gone; this one asks
@@ -2841,7 +2841,7 @@ final class AppStateDecisionFenceTests: XCTestCase {
         let answers = RecordedApprovalAnswers()
         var queueReads = 0
         let appState = makePushRestoredApprovalAppState(
-            description: "Hermes needs your approval. Open Conduit for details.",
+            description: "Pandora needs your approval. Open Conduit for details.",
             queue: {
                 queueReads += 1
                 return [
@@ -3046,7 +3046,7 @@ final class AppStateDecisionFenceTests: XCTestCase {
         let appState = makeShownApprovalAppState(shown, recording: responses)
         // Progress and the hidden session identity are not the question.
         appState.messages[0].approval?.status = .error
-        appState.messages[0].approval?.error = "Hermes did not accept that decision."
+        appState.messages[0].approval?.error = "Pandora did not accept that decision."
         appState.messages[0].approval?.sessionId = "durable-1"
 
         await appState.respondToApproval(messageId: "approval-shown", choice: "deny", shown: shown)

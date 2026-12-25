@@ -2,7 +2,7 @@
 //  LogToHermesIntent.swift
 //  Conduit
 //
-//  The "Log to Hermes" Shortcuts action: the end of an automation that
+//  The "Log to Pandora" Shortcuts action: the end of an automation that
 //  keeps what happened (a notification from an app the user picks, a
 //  message, an email, a Wallet payment, an NFC tag, a sound the phone
 //  hears) for Hermes to look up later, without a chat, a reply or a push.
@@ -35,9 +35,9 @@ enum ShortcutEventKindEntity: String, AppEnum {
 
 /// Background-only: the event goes to the host without Conduit opening.
 struct LogToHermesIntent: AppIntent {
-    static let title: LocalizedStringResource = "Log to Hermes"
+    static let title: LocalizedStringResource = "Log to Pandora"
     static let description = IntentDescription(
-        "Keep what an automation hands over, such as a notification, a message, an email or a payment, for Hermes to look up later. Hermes doesn't reply, and sign-in codes are never kept."
+        "Keep what an automation hands over, such as a notification, a message, an email or a payment, for Pandora to look up later. Pandora doesn't reply, and sign-in codes are never kept."
     )
 
     /// iOS 18–25 declaration; see `StartVoiceConversationIntent`. Must stay
@@ -55,7 +55,7 @@ struct LogToHermesIntent: AppIntent {
 
     @Parameter(
         title: "Details",
-        requestValueDialog: "What should Hermes keep?",
+        requestValueDialog: "What should Pandora keep?",
         inputConnectionBehavior: .connectToPreviousIntentResult
     )
     var details: String?
@@ -73,7 +73,7 @@ struct LogToHermesIntent: AppIntent {
     var happenedAt: Date?
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Log \(\.$details) to Hermes as \(\.$kind)") {
+        Summary("Log \(\.$details) to Pandora as \(\.$kind)") {
             \.$source
             \.$subject
             \.$amount

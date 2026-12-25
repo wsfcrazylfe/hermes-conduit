@@ -481,7 +481,7 @@ private struct RichPlaceWhere: View {
                 if match == nil {
                     Text("Not found in Apple Maps")
                 } else {
-                    Text("Location from Hermes")
+                    Text("Location from Pandora")
                 }
             }
             .scaledFont(.caption)

@@ -113,19 +113,19 @@ struct HelperModelSlot: Identifiable, Equatable {
             defaultValue: true,
             title: { AppLocalization.string("Automatic review", table: .bots) },
             label: { AppLocalization.string("On") },
-            caption: { AppLocalization.string("Runs when the memory or skill interval below is reached. Off, Hermes reviews a chat only when you ask with /refine.", table: .bots) },
+            caption: { AppLocalization.string("Runs when the memory or skill interval below is reached. Off, Pandora reviews a chat only when you ask with /refine.", table: .bots) },
             intervals: [
                 Interval(
                     key: "memory.nudge_interval",
                     defaultValue: 10,
                     label: { AppLocalization.string("Messages between memory reviews", table: .bots) },
-                    caption: { AppLocalization.string("How many of your messages before Hermes looks for what to remember about you. 0 turns memory review off.", table: .bots) }
+                    caption: { AppLocalization.string("How many of your messages before Pandora looks for what to remember about you. 0 turns memory review off.", table: .bots) }
                 ),
                 Interval(
                     key: "skills.creation_nudge_interval",
                     defaultValue: 10,
                     label: { AppLocalization.string("Tool steps between skill reviews", table: .bots) },
-                    caption: { AppLocalization.string("How many tool-using steps before Hermes looks for a skill to create or improve. 0 turns skill review off.", table: .bots) }
+                    caption: { AppLocalization.string("How many tool-using steps before Pandora looks for a skill to create or improve. 0 turns skill review off.", table: .bots) }
                 ),
             ]
         )
@@ -232,7 +232,7 @@ struct HelperModelSlot: Identifiable, Equatable {
         // Hermes runs it only when an MCP server asks for a completion
         // (sampling/createMessage); the chat model picks tools (issue 2877).
         "mcp": Words(title: { AppLocalization.string("MCP sampling", table: .bots) },
-                     caption: { AppLocalization.string("Answers when an MCP server asks Hermes’ model to write something. It doesn’t choose tools.", table: .bots) },
+                     caption: { AppLocalization.string("Answers when an MCP server asks Pandora’ model to write something. It doesn’t choose tools.", table: .bots) },
                      symbol: "point.3.connected.trianglepath.dotted"),
         "title_generation": Words(title: { AppLocalization.string("Chat titles", table: .bots) },
                                   caption: { AppLocalization.string("Names new chats.", table: .bots) },
@@ -242,7 +242,7 @@ struct HelperModelSlot: Identifiable, Equatable {
                         symbol: "doc.text.magnifyingglass"),
         VoiceReplyModelSetting.task: Words(
             title: { AppLocalization.string("Voice replies") },
-            caption: { AppLocalization.string("The model Hermes answers you with in a voice conversation. Reasoning is off by default so replies start sooner; typed messages keep the chat's model. Hermes Desktop uses this setting too.") },
+            caption: { AppLocalization.string("The model Pandora answers you with in a voice conversation. Reasoning is off by default so replies start sooner; typed messages keep the chat's model. Pandora Desktop uses this setting too.") },
             symbol: "waveform.circle"
         ),
         "triage_specifier": Words(title: { AppLocalization.string("Kanban task details", table: .bots) },
@@ -267,7 +267,7 @@ struct HelperModelSlot: Identifiable, Equatable {
         // (issue 2909); Group Settings links here under Pick who answers
         // automatically.
         groupRouter: Words(title: { AppLocalization.string("Group router", table: .bots) },
-                           caption: { AppLocalization.string("Picks who answers a message that names nobody, in group chats set to pick automatically. Hermes uses this profile’s choice for every group chat on this Hermes.", table: .bots) },
+                           caption: { AppLocalization.string("Picks who answers a message that names nobody, in group chats set to pick automatically. Pandora uses this profile’s choice for every group chat on this Pandora.", table: .bots) },
                            symbol: "arrow.triangle.branch"),
         predictions: Words(title: { AppLocalization.string("Pandora predictions", table: .bots) },
                                  caption: { AppLocalization.string("Suggested replies and draft guesses in Pandora, when Predictive uses the fast model.", table: .bots) },
@@ -471,7 +471,7 @@ struct HelperModelsSettingsSection: View {
 
     private var section: some View {
         ConduitSettingsSection(title: AppLocalization.string("Helper models", table: .bots), symbol: "square.stack.3d.up", tint: .conduitAura) {
-            Text(AppLocalization.string("Smaller jobs Hermes runs beside your chats, like titles, compaction and reading images. Each uses the chat model unless you pick one.", table: .bots))
+            Text(AppLocalization.string("Smaller jobs Pandora runs beside your chats, like titles, compaction and reading images. Each uses the chat model unless you pick one.", table: .bots))
                 .scaledFont(.footnote).foregroundStyle(.secondary)
             NavigationLink {
                 HelperModelsPage(settings: settings)
@@ -538,11 +538,11 @@ struct HelperModelsPage: View {
     var body: some View {
         SettingsDetailContainer {
             ConduitSettingsSection(title: AppLocalization.string("Helper models", table: .bots), symbol: "square.stack.3d.up", tint: .conduitAura) {
-                Text(AppLocalization.string("Hermes runs these jobs on the chat model unless you pick one. A small, fast model saves time and money on most of them.", table: .bots))
+                Text(AppLocalization.string("Pandora runs these jobs on the chat model unless you pick one. A small, fast model saves time and money on most of them.", table: .bots))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 if let slots {
                     if slots.isEmpty {
-                        Text(AppLocalization.string("This Hermes has no helper models to set.", table: .bots))
+                        Text(AppLocalization.string("This Pandora has no helper models to set.", table: .bots))
                             .scaledFont(.subheadline).foregroundStyle(.secondary)
                     }
                     ForEach(slots) { slot in

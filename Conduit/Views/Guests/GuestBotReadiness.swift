@@ -216,7 +216,7 @@ struct GuestBotRows: View {
 
     @ViewBuilder
     private func missingStatus(_ bot: GuestBot) -> some View {
-        Label(AppLocalization.string("Missing from this Hermes", table: .rooms), systemImage: "questionmark.circle")
+        Label(AppLocalization.string("Missing from this Pandora", table: .rooms), systemImage: "questionmark.circle")
             .scaledFont(.footnote)
             .foregroundStyle(.orange)
             .fixedSize(horizontal: false, vertical: true)

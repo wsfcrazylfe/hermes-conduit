@@ -196,7 +196,7 @@ extension AppState {
             // Even after a compact resume a newest-only row has no address.
             // Reopen to load its saved id before another tap, not a moving target.
             let reason = missing(error)
-                ? (retried ? AppLocalization.string("Hermes can’t find this reply. Try a newer reply.")
+                ? (retried ? AppLocalization.string("Pandora can’t find this reply. Try a newer reply.")
                     : AppLocalization.string("Reopen this chat and try again."))
                 : UserFacingError.message(for: error)
             errorMessage = AppLocalization.string("Your reaction wasn't saved. \(reason)")
@@ -321,7 +321,7 @@ extension AppState {
             if let returnedProfile = branched.profile,
                !profilesMatch(returnedProfile, branchProfile) {
                 turnState = previousTurnState
-                errorMessage = AppLocalization.string("Hermes created this branch in \(profileDisplayName(returnedProfile)), not \(profileDisplayName(branchProfile)). It was not opened.")
+                errorMessage = AppLocalization.string("Pandora created this branch in \(profileDisplayName(returnedProfile)), not \(profileDisplayName(branchProfile)). It was not opened.")
                 guard await loadSessions(
                     forceRefresh: true,
                     requiredViewportTransitionGeneration: transitionGeneration
@@ -349,7 +349,7 @@ extension AppState {
                 id: storedID,
                 alternateIds: [branched.sessionId].filter { $0 != storedID },
                 title: title,
-                model: runtime.model.isEmpty ? "Hermes" : runtime.model,
+                model: runtime.model.isEmpty ? "Pandora" : runtime.model,
                 updatedLabel: AppLocalization.string("now"),
                 // Fresh activity, like the create path: a branch is the
                 // newest conversation the moment it exists.

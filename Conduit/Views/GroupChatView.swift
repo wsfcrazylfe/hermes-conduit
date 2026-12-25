@@ -1594,14 +1594,14 @@ struct GroupRespondingRow: View {
                         Image(systemName: "exclamationmark.triangle")
                             .scaledFont(.footnote)
                             .foregroundStyle(.orange)
-                        Text(AppLocalization.string("Cut off: its Hermes no longer accepts this room", table: .rooms))
+                        Text(AppLocalization.string("Cut off: its Pandora no longer accepts this room", table: .rooms))
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     case .unreachable:
                         Image(systemName: "wifi.exclamationmark")
                             .scaledFont(.footnote)
                             .foregroundStyle(.orange)
-                        Text(AppLocalization.string("Can't be reached. Hermes keeps trying.", table: .rooms))
+                        Text(AppLocalization.string("Can't be reached. Pandora keeps trying.", table: .rooms))
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -2418,7 +2418,7 @@ struct GroupCreateSheet: View {
                             personToggleRow(person)
                         }
                         Text(AppLocalization.string(
-                            "Each person gets an invite on their Hermes. The room starts once they've all answered, or when you start it.", table: .rooms
+                            "Each person gets an invite on their Pandora. The room starts once they've all answered, or when you start it.", table: .rooms
                         ))
                         .settingsCaption()
                         Text(AppLocalization.string("A room holds up to 6 agents: your bots, and at least one for each person.", table: .rooms))
@@ -2430,7 +2430,7 @@ struct GroupCreateSheet: View {
                 } else if appState.linkedRoomStartsUnavailable {
                     ConduitSettingsSection(title: AppLocalization.string("Multiplayer"), symbol: "person.2", tint: .green) {
                         Text(AppLocalization.string(
-                            "Your Hermes can't host rooms with people you've linked yet. Update Hermes to invite them.", table: .rooms
+                            "Your Pandora can't host rooms with people you've linked yet. Update Pandora to invite them.", table: .rooms
                         ))
                         .settingsCaption()
                     }
@@ -2438,7 +2438,7 @@ struct GroupCreateSheet: View {
                     // Links, but a plugin too old to start rooms with them.
                     ConduitSettingsSection(title: AppLocalization.string("Multiplayer"), symbol: "person.2", tint: .green) {
                         Text(AppLocalization.string(
-                            "Your Hermes can't host rooms with people you've linked yet. Update Hermes to invite them.", table: .rooms
+                            "Your Pandora can't host rooms with people you've linked yet. Update Pandora to invite them.", table: .rooms
                         ))
                         .settingsCaption()
                     }
@@ -2673,7 +2673,7 @@ struct GroupRouterModelRow: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("room.settings.routerModel")
                     Text(AppLocalization.string(
-                        "This is \(appState.readingRoomRuntime { appState.profileDisplayName(Self.profile) })’s Group router helper. It picks who answers in every group chat on this Hermes set to pick automatically.", table: .rooms
+                        "This is \(appState.readingRoomRuntime { appState.profileDisplayName(Self.profile) })’s Group router helper. It picks who answers in every group chat on this Pandora set to pick automatically.", table: .rooms
                     ))
                     .settingsCaption()
                 }
@@ -3190,7 +3190,7 @@ struct DesktopGroupRosterRow: View {
         }
         .accessibilityLabel(Text(group.name))
         .accessibilityValue(Text(subtitleText))
-        .accessibilityHint(Text(AppLocalization.string("Shows this Hermes Desktop group chat.")))
+        .accessibilityHint(Text(AppLocalization.string("Shows this Pandora Desktop group chat.")))
     }
 
     private var subtitleText: String {
@@ -3216,7 +3216,7 @@ struct DesktopGroupChatView: View {
     /// What Remove asks under its title, here and in the Bots list.
     static var removalWarning: String {
         AppLocalization.string(
-            "It goes from Pandora and from Hermes Desktop, for everyone using this Hermes. This cannot be undone."
+            "It goes from Pandora and from Pandora Desktop, for everyone using this Pandora. This cannot be undone."
         )
     }
     @ObservedObject private var appLanguage = AppLanguageStore.shared
@@ -3232,7 +3232,7 @@ struct DesktopGroupChatView: View {
                 ScrollView {
                     LazyVStack(spacing: 10) {
                         Text(AppLocalization.string(
-                            "Created in Hermes Desktop. Desktop runs this group's conversation, so reply from there; this shows the latest synced messages.", table: .rooms
+                            "Created in Pandora Desktop. Desktop runs this group's conversation, so reply from there; this shows the latest synced messages.", table: .rooms
                         ))
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
@@ -3240,7 +3240,7 @@ struct DesktopGroupChatView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.bottom, 4)
                         if group.omitted > 0 {
-                            Text(AppLocalization.string("Earlier messages are only in Hermes Desktop.", table: .rooms))
+                            Text(AppLocalization.string("Earlier messages are only in Pandora Desktop.", table: .rooms))
                                 .scaledFont(.caption2)
                                 .foregroundStyle(.conduitTertiary)
                                 .frame(maxWidth: .infinity)
@@ -3345,7 +3345,7 @@ struct DesktopGroupChatView: View {
                 }
             }
             if message.truncated {
-                Text(AppLocalization.string("Shortened — the full message is in Hermes Desktop.", table: .rooms))
+                Text(AppLocalization.string("Shortened — the full message is in Pandora Desktop.", table: .rooms))
                     .scaledFont(.caption2)
                     .foregroundStyle(.secondary)
                     .padding(.leading, message.isMember ? 4 : 0)

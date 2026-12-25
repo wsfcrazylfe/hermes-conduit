@@ -74,7 +74,7 @@ extension ClarifyBatchStateTests {
         XCTAssertNil(record.questions[0].answer)
         XCTAssertEqual(
             record.error,
-            AppLocalization.string("This question is no longer active — Hermes timed it out and continued.")
+            AppLocalization.string("This question is no longer active — Pandora timed it out and continued.")
         )
     }
 

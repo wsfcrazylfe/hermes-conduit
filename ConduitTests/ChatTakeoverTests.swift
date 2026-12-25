@@ -47,10 +47,10 @@ extension HermesClientTests {
         func state(_ surface: String?) -> ChatTakeoverState {
             ChatTakeoverState(sessionID: "s1", sessionIDs: ["s1"], surface: surface, phase: .offered)
         }
-        XCTAssertEqual(state("desktop").stillReplyingMessage, "Hermes Desktop is still replying in this chat. Try again when it finishes.")
-        XCTAssertEqual(state("cli").stillReplyingMessage, "A Hermes terminal is still replying in this chat. Try again when it finishes.")
-        XCTAssertEqual(state(nil).stillReplyingMessage, "Another Hermes window is still replying in this chat. Try again when it finishes.")
-        XCTAssertEqual(state("desktop").openElsewhereMessage, "This chat is open in Hermes Desktop. Take it over to send from here.")
+        XCTAssertEqual(state("desktop").stillReplyingMessage, "Pandora Desktop is still replying in this chat. Try again when it finishes.")
+        XCTAssertEqual(state("cli").stillReplyingMessage, "A Pandora terminal is still replying in this chat. Try again when it finishes.")
+        XCTAssertEqual(state(nil).stillReplyingMessage, "Another Pandora window is still replying in this chat. Try again when it finishes.")
+        XCTAssertEqual(state("desktop").openElsewhereMessage, "This chat is open in Pandora Desktop. Take it over to send from here.")
         XCTAssertEqual(state("bot").takingOverMessage, "This bot is answering a message from another bot. Conduit sends yours when it finishes.")
         XCTAssertEqual(state("bot").stillReplyingMessage, "This bot is still answering a message from another bot. Try again when it finishes.")
         XCTAssertEqual(state("tui").takingOverMessage, "Taking this chat over from a Hermes terminal. If it's replying, Conduit waits for the reply to finish.")

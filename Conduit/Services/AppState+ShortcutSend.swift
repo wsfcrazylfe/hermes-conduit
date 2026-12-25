@@ -2,7 +2,7 @@
 //  AppState+ShortcutSend.swift
 //  Conduit
 //
-//  Binds the "Send to Hermes" Shortcuts action (SendToHermesIntent) to the
+//  Binds the "Send to Pandora" Shortcuts action (SendToHermesIntent) to the
 //  client in use. A run makes or resumes its own chat and talks to it over
 //  the connection directly; when that chat is the one on screen, the text
 //  goes through the composer so it shows and streams like a typed message.

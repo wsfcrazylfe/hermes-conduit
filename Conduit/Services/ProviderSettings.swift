@@ -1080,6 +1080,6 @@ enum ProviderSettingsError: LocalizedError {
     case unexpectedAnswer
 
     var errorDescription: String? {
-        AppLocalization.string("Hermes gave an answer Pandora didn’t expect. Update Hermes and try again.", table: .settings)
+        AppLocalization.string("Pandora gave an answer Pandora didn’t expect. Update Pandora and try again.", table: .settings)
     }
 }

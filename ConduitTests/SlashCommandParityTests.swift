@@ -61,7 +61,7 @@ extension ComposerDraftStoreTests {
                 .object([
                     "name": .string("Session"),
                     "pairs": .array([
-                        .array([.string("/update"), .string("Update Hermes")]),
+                        .array([.string("/update"), .string("Update Pandora")]),
                         .array([.string("/steer"), .string("Inject a message after the next tool call")])
                     ])
                 ]),
@@ -75,7 +75,7 @@ extension ComposerDraftStoreTests {
                 ])
             ]),
             "pairs": .array([
-                .array([.string("/update"), .string("Update Hermes")]),
+                .array([.string("/update"), .string("Update Pandora")]),
                 .array([.string("/deploy-check"), .string("Run the deploy check")]),
                 .array([.string("/save"), .string("exec: ./save.sh")]),
                 .array([.string("/backup"), .string("State snapshots")])

@@ -29,7 +29,7 @@ struct CodeScanPurpose {
     static var signIn: CodeScanPurpose {
         CodeScanPurpose(
             title: AppLocalization.string("Scan Code", table: .connection),
-            hint: AppLocalization.string("Point the camera at the code Hermes shows. For an address shown as text, tap it.", table: .connection),
+            hint: AppLocalization.string("Point the camera at the code Pandora shows. For an address shown as text, tap it.", table: .connection),
             unreadable: AppLocalization.string("That code isn't a dashboard address.", table: .connection),
             unsupported: AppLocalization.string("This device can't scan codes. Type or paste the address instead.", table: .connection),
             asksHermesForCode: true

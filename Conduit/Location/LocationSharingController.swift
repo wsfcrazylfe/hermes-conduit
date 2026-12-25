@@ -28,7 +28,7 @@ enum LocationSharingError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noDashboard:
-            return AppLocalization.string("Connect to your Hermes dashboard first.", table: .phone)
+            return AppLocalization.string("Connect to your Pandora dashboard first.", table: .phone)
         case .permissionDenied:
             return AppLocalization.string("Pandora doesn't have permission to use your location. Allow it in the Settings app under Privacy & Security > Location Services > Pandora.", table: .phone)
         case .unreadable:

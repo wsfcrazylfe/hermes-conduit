@@ -2,7 +2,7 @@
 //  AskHermesPromptView.swift
 //  Conduit
 //
-//  A copyable "Ask Hermes" prompt card used across the Connection Setup
+//  A copyable "Ask Pandora" prompt card used across the Connection Setup
 //  wizard. Purely clipboard-based: nothing is ever sent to Hermes from here,
 //  and the prompts contain no secrets.
 //

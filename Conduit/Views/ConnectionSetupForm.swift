@@ -88,7 +88,7 @@ struct ConnectionSetupForm: View {
                     title: flow.draft.methodTitle,
                     detail: flow.draft.usesExistingAddress
                         ? AppLocalization.string("Review or edit your current dashboard address, including its port and path.", table: .connection)
-                        : AppLocalization.string("Paste the full HTTPS dashboard address Hermes supplied, including any port or path.", table: .connection)
+                        : AppLocalization.string("Paste the full HTTPS dashboard address Pandora supplied, including any port or path.", table: .connection)
                 )
                 ConnectionSetupField(title: AppLocalization.string("Dashboard address")) {
                     TextField("Dashboard address", text: fullURLBinding)
@@ -108,8 +108,8 @@ struct ConnectionSetupForm: View {
                     symbol: methodSymbol,
                     title: flow.draft.methodTitle,
                     detail: flow.accessMethod == .lan
-                        ? AppLocalization.string("Enter the local IP address and port Hermes gave you. You don’t need to type http://.", table: .connection)
-                        : AppLocalization.string("Enter the Tailscale hostname or address Hermes gave you. Tailscale Serve hostnames use HTTPS; leave the port blank unless Hermes supplied one.", table: .connection)
+                        ? AppLocalization.string("Enter the local IP address and port Pandora gave you. You don’t need to type http://.", table: .connection)
+                        : AppLocalization.string("Enter the Tailscale hostname or address Pandora gave you. Tailscale Serve hostnames use HTTPS; leave the port blank unless Pandora supplied one.", table: .connection)
                 )
                 ConnectionSetupField(title: flow.accessMethod == .lan ? AppLocalization.string("Private LAN IP address", table: .connection) : AppLocalization.string("Tailscale hostname / address", table: .connection)) {
                     TextField(flow.accessMethod == .lan ? AppLocalization.string("Local IP address", table: .connection) : AppLocalization.string("Tailscale host or address", table: .connection), text: hostBinding)
@@ -124,7 +124,7 @@ struct ConnectionSetupForm: View {
                         .loginFieldChrome(isFocused: focusedField == .host)
                 }.id(Field.host)
                 ConnectionSetupField(title: flow.accessMethod == .lan ? AppLocalization.string("Port", table: .connection) : AppLocalization.string("Port (optional)", table: .connection)) {
-                    TextField("Port supplied by Hermes", text: portBinding)
+                    TextField("Port supplied by Pandora", text: portBinding)
                         .keyboardType(.numberPad)
                         .focused($focusedField, equals: .port)
                         .accessibilityIdentifier("setup.port")
@@ -149,7 +149,7 @@ struct ConnectionSetupForm: View {
                             .padding(.horizontal, 4)
                             .accessibilityIdentifier("setup.scheme")
                         }
-                        ConnectionSetupNote(text: AppLocalization.string("For a direct address, choose the scheme Hermes supplied.", table: .connection))
+                        ConnectionSetupNote(text: AppLocalization.string("For a direct address, choose the scheme Pandora supplied.", table: .connection))
                     }
                 }
             }
@@ -165,7 +165,7 @@ struct ConnectionSetupForm: View {
             ConnectionSetupHeader(
                 symbol: "person.badge.key",
                 title: AppLocalization.string("Dashboard credentials", table: .connection),
-                detail: AppLocalization.string("Use your Hermes dashboard username and password. These are not your Tailscale, Cloudflare, or Apple credentials.", table: .connection)
+                detail: AppLocalization.string("Use your Pandora dashboard username and password. These are not your Tailscale, Cloudflare, or Apple credentials.", table: .connection)
             )
             ConnectionSetupField(title: AppLocalization.string("Dashboard username")) {
                 TextField("Dashboard username", text: $flow.draft.username)

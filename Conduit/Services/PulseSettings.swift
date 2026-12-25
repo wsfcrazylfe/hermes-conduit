@@ -131,7 +131,7 @@ struct PulseState: Equatable {
     /// and an older plugin that names none gets the restart hint.
     var stoppedMessage: String {
         if hermesTooOld {
-            return AppLocalization.string("This Hermes is too old to run Pulse. Update Hermes, then restart the dashboard.")
+            return AppLocalization.string("This Pandora is too old to run Pulse. Update Pandora, then restart the dashboard.")
         }
         if !hostProblem.isEmpty { return hostProblem }
         return AppLocalization.string("The dashboard isn't running Pulse. Restart it after updating the plugin.")
@@ -769,7 +769,7 @@ struct PulseRefusal: Equatable {
         case "memory_off": return AppLocalization.string("Turn on Pulse's memory first.", table: .pulse)
         case "pulse_off": return AppLocalization.string("Turn on Pulse first.", table: .pulse)
         case "no_home_chat": return AppLocalization.string("Pulse needs its chat first.", table: .pulse)
-        case "unreadable": return AppLocalization.string("Pulse couldn't read Hermes' chats on the host.", table: .pulse)
+        case "unreadable": return AppLocalization.string("Pulse couldn't read Pandora' chats on the host.", table: .pulse)
         case "not_running": return AppLocalization.string("Nothing is being read right now.", table: .pulse)
         case "nothing_to_cancel": return AppLocalization.string("There's nothing to cancel.", table: .pulse)
         case "changed": return AppLocalization.string("Pulse changed in the meantime. Try again.", table: .pulse)
@@ -786,7 +786,7 @@ struct PulseRefusal: Equatable {
         case "not_added": return AppLocalization.string("There's nothing on your phone to remove.", table: .pulse)
         case "already_undone": return AppLocalization.string("Undo was already tapped for this suggestion.", table: .pulse)
         case "unknown_event", "unknown_reminder":
-            return AppLocalization.string("Your phone hasn't told Hermes about it yet. Try again in a moment.", table: .pulse)
+            return AppLocalization.string("Your phone hasn't told Pandora about it yet. Try again in a moment.", table: .pulse)
         default: return note.isEmpty ? AppLocalization.string("Pulse didn't take that step.", table: .pulse) : note
         }
     }

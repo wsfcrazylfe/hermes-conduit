@@ -117,7 +117,7 @@ struct GuestJoinView: View {
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             Text(AppLocalization.string(
-                "Someone shared a bot with you? Scan the code on their screen, or open or paste the link they sent. You don't need a Hermes of your own."))
+                "Someone shared a bot with you? Scan the code on their screen, or open or paste the link they sent. You don't need a Pandora of your own."))
                 .scaledFont(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

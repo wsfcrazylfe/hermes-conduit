@@ -497,7 +497,7 @@ struct KanbanComment: Codable, Identifiable, Equatable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = container.decodeLossyString(forKey: .id) ?? UUID().uuidString
         taskID = try? container.decodeIfPresent(String.self, forKey: .taskID)
-        author = (try? container.decode(String.self, forKey: .author)) ?? "Hermes"
+        author = (try? container.decode(String.self, forKey: .author)) ?? "Pandora"
         body = (try? container.decode(String.self, forKey: .body)) ?? ""
         createdAt = container.decodeLossyInt(forKey: .createdAt)
     }

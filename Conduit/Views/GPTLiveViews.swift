@@ -111,7 +111,7 @@ struct GPTLiveVoicePicker: View {
             }
             // Leaving Settings with the keyboard still up keeps what was typed.
             .onDisappear(perform: save)
-            Text(AppLocalization.string("The ID of a voice you made in your OpenAI account, which starts with voice_. Your ChatGPT plan may not offer it: use the API key then. Needs the latest Pandora plugin on your Hermes server.", table: .voice))
+            Text(AppLocalization.string("The ID of a voice you made in your OpenAI account, which starts with voice_. Your ChatGPT plan may not offer it: use the API key then. Needs the latest Pandora plugin on your Pandora server.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(!typing && !typed.isEmpty && !GPTLiveVoice.isCustom(typed) ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
         }
@@ -228,7 +228,7 @@ struct GPTLiveSettingsSection: View {
                     }
                 ))
             }
-            Text("Talk with GPT-Live on the ChatGPT subscription your Hermes server is signed in to, instead of the Hermes speech pipeline. Hermes still does the work: GPT-Live hands requests to background jobs on this profile. The sign-in stays on your Hermes server, and it never falls back to API billing. Turning this on turns Gemini Live and Grok Live off.")
+            Text("Talk with GPT-Live on the ChatGPT subscription your Pandora server is signed in to, instead of the Pandora speech pipeline. Pandora still does the work: GPT-Live hands requests to background jobs on this profile. The sign-in stays on your Pandora server, and it never falls back to API billing. Turning this on turns Gemini Live and Grok Live off.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             LiveVoiceSetupLink(mode: .gpt)
@@ -261,7 +261,7 @@ struct GPTLiveSettingsSection: View {
                         // The status line names the voice in use.
                         if status != nil { Task { await check() } }
                     }
-                    Text("The voice GPT-Live speaks with. Server default uses the voice set on your Hermes server (voice.gpt_live in the profile's config). The model is set there too. Applies to the next conversation.")
+                    Text("The voice GPT-Live speaks with. Server default uses the voice set on your Pandora server (voice.gpt_live in the profile's config). The model is set there too. Applies to the next conversation.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                     Text(AppLocalization.string("Haetsal and Hanul are ChatGPT's Korean voices. Like the others, they speak the call's language. If your ChatGPT plan doesn't offer a voice, the call won't start.", table: .voice))
@@ -270,14 +270,14 @@ struct GPTLiveSettingsSection: View {
                 } else {
                     apiSettings
                 }
-                Toggle("Use Hermes memory", isOn: Binding(
+                Toggle("Use Pandora memory", isOn: Binding(
                     get: { memory },
                     set: { requested in
                         memory = requested
                         model.setMemory(requested)
                     }
                 ))
-                Text("GPT-Live sends Hermes memory to OpenAI. Turning this on takes effect on your next new call, not when reconnecting. Turning it off stops searches immediately.")
+                Text("GPT-Live sends Pandora memory to OpenAI. Turning this on takes effect on your next new call, not when reconnecting. Turning it off stops searches immediately.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if model.watchMemoryPending {
@@ -285,7 +285,7 @@ struct GPTLiveSettingsSection: View {
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Toggle("Use Hermes personality", isOn: Binding(
+                Toggle("Use Pandora personality", isOn: Binding(
                     get: { personality },
                     set: { requested in
                         personality = requested
@@ -302,7 +302,7 @@ struct GPTLiveSettingsSection: View {
                         model.setSaveCalls(requested)
                     }
                 ))
-                Text("Each call's transcript is saved to your Hermes server's history and shows under Voice in Sessions, where you can read it or resume the call. When a chat called you, or a call from a long chat ran in a side chat, the save also hands that chat what you said after its last request. Off: no transcript is saved and the chat gets no recap after you hang up, though requests and answers sent during the call still go through. Needs an up-to-date Hermes notifier plugin. Shared by every live voice mode. Applies to the next conversation.")
+                Text("Each call's transcript is saved to your Pandora server's history and shows under Voice in Sessions, where you can read it or resume the call. When a chat called you, or a call from a long chat ran in a side chat, the save also hands that chat what you said after its last request. Off: no transcript is saved and the chat gets no recap after you hang up, though requests and answers sent during the call still go through. Needs an up-to-date Pandora notifier plugin. Shared by every live voice mode. Applies to the next conversation.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -311,7 +311,7 @@ struct GPTLiveSettingsSection: View {
             Button("Use the API key") { applyBilling(.api) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("GPT-Live calls will use your Hermes server's OpenAI API key, which OpenAI bills per minute of call time, separately from any ChatGPT plan. Your Hermes server has to allow it too (voice.gpt_live.conduit_api_billing in the profile's config).")
+            Text("GPT-Live calls will use your Pandora server's OpenAI API key, which OpenAI bills per minute of call time, separately from any ChatGPT plan. Your Pandora server has to allow it too (voice.gpt_live.conduit_api_billing in the profile's config).")
         }
         .task { if enabled { await check() } }
         .onChange(of: model.enabled) { _, newValue in enabled = newValue }
@@ -340,11 +340,11 @@ struct GPTLiveSettingsSection: View {
             Text("Billing").foregroundStyle(.secondary)
         }
         if billing == .api {
-            Text("Bills your Hermes server's OpenAI API key per minute of call time, separately from any ChatGPT plan. The call screen shows which one a call is on.")
+            Text("Bills your Pandora server's OpenAI API key per minute of call time, separately from any ChatGPT plan. The call screen shows which one a call is on.")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
         } else {
-            Text("Bills the ChatGPT subscription your Hermes server is signed in to. A call never moves to the API key on its own.")
+            Text("Bills the ChatGPT subscription your Pandora server is signed in to. A call never moves to the API key on its own.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -373,14 +373,14 @@ struct GPTLiveSettingsSection: View {
         Text("An API-key call says goodbye and ends when it reaches this limit.")
             .scaledFont(.caption)
             .foregroundStyle(.secondary)
-        Toggle("Calls from Hermes on the API key", isOn: Binding(
+        Toggle("Calls from Pandora on the API key", isOn: Binding(
             get: { apiHermesCalls },
             set: { requested in
                 apiHermesCalls = requested
                 model.setAPIHermesCalls(requested)
             }
         ))
-        Text("When Hermes calls you, the call uses the ChatGPT subscription unless this is on.")
+        Text("When Pandora calls you, the call uses the ChatGPT subscription unless this is on.")
             .scaledFont(.caption)
             .foregroundStyle(.secondary)
     }

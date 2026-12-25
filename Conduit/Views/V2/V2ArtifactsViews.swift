@@ -140,7 +140,7 @@ struct ChatArtifactsContent: View {
                     ContentUnavailableView {
                         Label("No Artifacts Yet", systemImage: "square.grid.2x2")
                     } description: {
-                        Text("Files, pages and links from this chat show up here once Hermes has saved it.")
+                        Text("Files, pages and links from this chat show up here once Pandora has saved it.")
                     }
                     .frame(maxHeight: .infinity)
                 } else {
@@ -430,7 +430,7 @@ private struct ArtifactsList: View {
         }
         .onDisappear { openTask?.cancel() }
         .alert(
-            missingIsTooLarge ? Text("Too large to open on this phone") : Text("This file is no longer on your Hermes host."),
+            missingIsTooLarge ? Text("Too large to open on this phone") : Text("This file is no longer on your Pandora host."),
             isPresented: Binding(get: { missing != nil }, set: { if !$0 { missing = nil } })
         ) {
             Button("OK", role: .cancel) { missing = nil }
@@ -631,7 +631,7 @@ private struct ArtifactsList: View {
         } else if !hostPlugin.mayServe(ArtifactsClient.capability) {
             unavailable(
                 title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Pandora plugin"))),
-                detail: Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to see artifacts here. Settings › Pandora plugin can update it.", table: .chat))),
+                detail: Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to see artifacts here. Settings › Pandora plugin can update it.", table: .chat))),
                 symbol: "arrow.down.circle"
             )
         } else if items.isEmpty, loadedKey != currentKey, !hostServes, !hostIsConnected,
@@ -639,7 +639,7 @@ private struct ArtifactsList: View {
             // Nothing kept or loaded: a list kept empty says so below.
             unavailable(
                 title: Text("Artifacts couldn't load"),
-                detail: Text("Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."),
+                detail: Text("Pandora isn't connected to Pandora right now. It reconnects on its own, so try again in a moment."),
                 symbol: "wifi.slash"
             )
         } else if items.isEmpty, loadedKey != currentKey || (isLoading && failure != nil) {
@@ -654,11 +654,11 @@ private struct ArtifactsList: View {
             // Hidden missing files may be all there is, so the way back
             // is offered under either message.
             let hiddenNote = showMissing ? Text(verbatim: "")
-                : Text(verbatim: " ") + Text("Files no longer on your Hermes host are hidden.")
+                : Text(verbatim: " ") + Text("Files no longer on your Pandora host are hidden.")
             if currentKey.query.isEmpty && effectiveFilter == .all {
                 unavailable(
                     title: Text("No Artifacts Yet"),
-                    detail: Text("Files Hermes sends or writes, pages it draws, files you attach and links show up here.")
+                    detail: Text("Files Pandora sends or writes, pages it draws, files you attach and links show up here.")
                         + hiddenNote,
                     symbol: "square.grid.2x2",
                     showMissingAction: !showMissing
@@ -686,7 +686,7 @@ private struct ArtifactsList: View {
                         // A history of deleted files can take a few pages
                         // to get past.
                         VStack(spacing: 8) {
-                            Text("Files no longer on your Hermes host are hidden.")
+                            Text("Files no longer on your Pandora host are hidden.")
                                 .scaledFont(.footnote)
                                 .foregroundStyle(.secondary)
                                 .multilineTextAlignment(.center)
@@ -717,7 +717,7 @@ private struct ArtifactsList: View {
             // read, so the update notice, as the list gives its own.
             unavailable(
                 title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Pandora plugin"))),
-                detail: Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to see artifacts here. Settings › Pandora plugin can update it.", table: .chat))),
+                detail: Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to see artifacts here. Settings › Pandora plugin can update it.", table: .chat))),
                 symbol: "arrow.down.circle"
             )
         } else if items.isEmpty, let savedFailure {
@@ -734,7 +734,7 @@ private struct ArtifactsList: View {
             // Nothing kept, and nothing can be read until Conduit connects.
             unavailable(
                 title: Text("Saved artifacts couldn't load"),
-                detail: Text("Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."),
+                detail: Text("Pandora isn't connected to Pandora right now. It reconnects on its own, so try again in a moment."),
                 symbol: "wifi.slash"
             )
         } else if items.isEmpty, savedKey?.sameStores(as: currentSavedKey) != true {
@@ -746,7 +746,7 @@ private struct ArtifactsList: View {
         } else if items.isEmpty {
             unavailable(
                 title: Text("Nothing Saved Yet"),
-                detail: Text("Long-press an artifact and choose Save to keep it here. Hermes keeps a copy of each file, so it still opens after its chat is gone."),
+                detail: Text("Long-press an artifact and choose Save to keep it here. Pandora keeps a copy of each file, so it still opens after its chat is gone."),
                 symbol: "bookmark"
             )
         } else {

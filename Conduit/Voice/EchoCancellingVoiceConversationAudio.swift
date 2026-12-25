@@ -257,7 +257,7 @@ final class EchoCancellingVoicePlayback: SpeechPlaybackService {
                 // iOS 18.4 the decode's own error is the answer.
                 break
             case .notOgg, .unattempted:
-                throw VoiceAudioError.unavailable(AppLocalization.string("Could not play Hermes fallback speech.", table: .voice))
+                throw VoiceAudioError.unavailable(AppLocalization.string("Could not play Pandora fallback speech.", table: .voice))
             }
         }
         let buffer = try decodeClip(clip)
@@ -306,13 +306,13 @@ final class EchoCancellingVoicePlayback: SpeechPlaybackService {
             let file = try AVAudioFile(forReading: url)
             guard file.length > 0,
                   let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)) else {
-                throw VoiceAudioError.unavailable(AppLocalization.string("Could not play Hermes fallback speech.", table: .voice))
+                throw VoiceAudioError.unavailable(AppLocalization.string("Could not play Pandora fallback speech.", table: .voice))
             }
             try file.read(into: buffer)
             return buffer
         } catch {
             conversationAudioLogger.error("Fallback speech could not be decoded: \(LogRedaction.describing(error), privacy: .public)")
-            throw VoiceAudioError.unavailable(AppLocalization.string("Could not play Hermes fallback speech.", table: .voice))
+            throw VoiceAudioError.unavailable(AppLocalization.string("Could not play Pandora fallback speech.", table: .voice))
         }
     }
 

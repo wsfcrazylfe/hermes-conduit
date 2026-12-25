@@ -1289,7 +1289,7 @@ final class AppStateScreenQuestionTests: XCTestCase {
 
         XCTAssertFalse(moved)
         XCTAssertEqual(harness.appState.pendingScreenshot(forSession: "recent"), shot)
-        let message = AppLocalization.string("Hermes could not start a new chat, so the screenshot is still in this one.", table: .phone)
+        let message = AppLocalization.string("Pandora could not start a new chat, so the screenshot is still in this one.", table: .phone)
         let error = try XCTUnwrap(harness.appState.errorMessage)
         XCTAssertTrue(error.hasPrefix(message), "Says where the screenshot is first: \(error)")
         XCTAssertNotEqual(error, message, "Hermes's own reason follows")

@@ -26,7 +26,7 @@ struct WatchHomeView: View {
                     agentList(agents)
                 } else {
                     startButton
-                    Text("Talk to Hermes")
+                    Text("Talk to Pandora")
                         .font(.headline)
                 }
                 NavigationLink {
@@ -52,7 +52,7 @@ struct WatchHomeView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text("Voice: \(call.engine.title)"))
-                .accessibilityValue(notSetUp ? Text("Not set up on your Hermes host") : Text(call.engine.detail))
+                .accessibilityValue(notSetUp ? Text("Not set up on your Pandora host") : Text(call.engine.detail))
                 // Calls from Hermes ring the Watch only while its voice can
                 // start (WatchCallVoices). Its keys and sign-in are on the
                 // iPhone's Voice page, whatever the voice.
@@ -63,7 +63,7 @@ struct WatchHomeView: View {
                         .foregroundStyle(Color.watchAttention)
                         .multilineTextAlignment(.center)
                 } else if notSetUp, HermesWatchCalls.ringingBuilt, link.phoneContext?.callsRing == true {
-                    Text("Calls from Hermes ring only your iPhone until \(call.engine.title) is set up. Voice settings in Conduit on your iPhone show what it needs.")
+                    Text("Calls from Pandora ring only your iPhone until \(call.engine.title) is set up. Voice settings in Conduit on your iPhone show what it needs.")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -88,9 +88,9 @@ struct WatchHomeView: View {
     /// The iPhone rings for calls from Hermes only where they ring at all.
     private var oldWatchOSNote: Text {
         if HermesWatchCalls.ringingBuilt, link.phoneContext?.callsRing == true {
-            return Text("Calls from the Watch don't work on watchOS 10. Talk to Hermes in Conduit on your iPhone, which rings for calls from Hermes too.")
+            return Text("Calls from the Watch don't work on watchOS 10. Talk to Pandora in Conduit on your iPhone, which rings for calls from Pandora too.")
         }
-        return Text("Calls from the Watch don't work on watchOS 10. Talk to Hermes in Conduit on your iPhone.")
+        return Text("Calls from the Watch don't work on watchOS 10. Talk to Pandora in Conduit on your iPhone.")
     }
 
     /// The bots to call, the hands-free profile's first: a tap calls
@@ -166,7 +166,7 @@ struct WatchEngineDetail: View {
 
     var body: some View {
         if notSetUp {
-            Text("Not set up on your Hermes host")
+            Text("Not set up on your Pandora host")
                 .font(.caption2)
                 .foregroundStyle(Color.watchAttention)
         } else {
@@ -209,7 +209,7 @@ struct WatchEnginePicker: View {
                 .accessibilityAddTraits(engine == call.engine ? .isSelected : [])
             }
             Section {
-                Text("Your iPhone sets up each call with your Hermes profile's memory, persona and voice settings. Calls are saved to your iPhone's voice history.")
+                Text("Your iPhone sets up each call with your Pandora profile's memory, persona and voice settings. Calls are saved to your iPhone's voice history.")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .listRowBackground(Color.clear)

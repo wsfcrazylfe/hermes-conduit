@@ -2,7 +2,7 @@
 //  ShortcutSendTests.swift
 //  ConduitTests
 //
-//  The "Send to Hermes" Shortcuts action: which chat a run goes to, what it
+//  The "Send to Pandora" Shortcuts action: which chat a run goes to, what it
 //  hands back, and how long it waits for Hermes's reply. An extension of
 //  ScreenQuestionTests (the other Shortcuts action) so the test plan gains
 //  no class.

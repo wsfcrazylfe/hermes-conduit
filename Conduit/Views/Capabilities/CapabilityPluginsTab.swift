@@ -140,7 +140,7 @@ struct CapabilityPluginsTab: View {
                         title: AppLocalization.string("Plugin catalog"),
                         symbol: "shippingbox",
                         tint: .conduitAura,
-                        footer: AppLocalization.string("Reviewed plugins from Hermes' catalog.", table: .bots)
+                        footer: AppLocalization.string("Reviewed plugins from Pandora' catalog.", table: .bots)
                     ) {
                         ForEach(Array(catalog.enumerated()), id: \.element.id) { index, entry in
                             CapabilityCardRow(divided: index > 0) {

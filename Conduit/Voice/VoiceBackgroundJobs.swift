@@ -465,7 +465,7 @@ struct VoiceBackgroundJobBackend {
     /// started in the chat since it was checked, so the request waits
     /// instead of steering it.
     var submitThreadTurn: @MainActor (_ thread: VoiceThreadTarget, _ runtimeID: String, _ text: String) async throws -> String = { _, _, _ in
-        throw VoiceAudioError.unavailable(AppLocalization.string("Hermes could not send this to the chat."))
+        throw VoiceAudioError.unavailable(AppLocalization.string("Pandora could not send this to the chat."))
     }
     /// Puts a follow-up into the turn running on `sessionID` as an
     /// interrupt: Hermes keeps the turn's work so far and takes the new
@@ -1989,7 +1989,7 @@ final class VoiceBackgroundJobSupervisor: ObservableObject, VoiceBackgroundJobHa
                 return await abandonStart(job, sessionID: createdSessionID, generation: generation)
             }
             guard let runtimeID = createdSessionID else {
-                throw VoiceAudioError.unavailable(AppLocalization.string("Hermes did not return a session.", table: .voice))
+                throw VoiceAudioError.unavailable(AppLocalization.string("Pandora did not return a session.", table: .voice))
             }
             update(job.id) {
                 $0.runtimeSessionID = runtimeID
@@ -2604,7 +2604,7 @@ final class VoiceBackgroundJobSupervisor: ObservableObject, VoiceBackgroundJobHa
             return (nil, AppLocalization.string("This call isn't attached to a chat."))
         }
         guard !request.isEmpty else {
-            return (nil, AppLocalization.string("Hermes didn't get a request to send.", table: .voice))
+            return (nil, AppLocalization.string("Pandora didn't get a request to send.", table: .voice))
         }
         // Hermes is paused in the chat on a question or approval: a new
         // turn would only queue behind it, and nothing comes back until the
@@ -2617,7 +2617,7 @@ final class VoiceBackgroundJobSupervisor: ObservableObject, VoiceBackgroundJobHa
                 && [job.runtimeSessionID, job.storedSessionID].compactMap { $0 }.contains { thread.owns(sessionID: $0) }
         }
         if jobWaits || callWaitsOn != nil {
-            return (nil, AppLocalization.string("Hermes is paused in this chat until you answer what it asked, so it can't take another request yet. Answer it first, or ask Hermes to explain more as your answer.", table: .voice))
+            return (nil, AppLocalization.string("Pandora is paused in this chat until you answer what it asked, so it can't take another request yet. Answer it first, or ask Pandora to explain more as your answer.", table: .voice))
         }
         // Only this chat's turns count: ones an earlier call left running in
         // another chat don't hold this one.
@@ -2626,7 +2626,7 @@ final class VoiceBackgroundJobSupervisor: ObservableObject, VoiceBackgroundJobHa
                 && threadTargets[job.id].map { Self.sameChat($0, thread) } == true
         }.count + (callChatJobRuns(in: thread) ? 1 : 0) // the request whose chat the call took
         guard inFlight < Self.maximumThreadTurns else {
-            return (nil, AppLocalization.string("Hermes is still working on your earlier requests in this chat. Ask again once they finish.", table: .voice))
+            return (nil, AppLocalization.string("Pandora is still working on your earlier requests in this chat. Ask again once they finish.", table: .voice))
         }
         var job = VoiceBackgroundJob(
             id: UUID(),
@@ -3256,7 +3256,7 @@ final class VoiceBackgroundJobSupervisor: ObservableObject, VoiceBackgroundJobHa
                     continue
                 }
                 guard let thread = threadTargets[current.id] else {
-                    update(current.id) { $0.status = .failed(AppLocalization.string("Hermes could not send this to the chat.")) }
+                    update(current.id) { $0.status = .failed(AppLocalization.string("Pandora could not send this to the chat.")) }
                     continue
                 }
                 if held.contains(where: { Self.sameChat($0, thread) }) { continue }
@@ -5678,7 +5678,7 @@ enum VoiceThreadRouting {
         if dropLead(answerNotYetLeads) { return notYet() }
         let unanswered = words
         guard dropLead(yesLeads) else {
-            // "Send to Hermes", or just "Send": a yes with nothing more.
+            // "Send to Pandora", or just "Send": a yes with nothing more.
             if words == ["send"] || saysSendToHermes(spoken) { return .yes(addition: more(words)) }
             return .other(spoken)
         }

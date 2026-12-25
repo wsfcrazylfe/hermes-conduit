@@ -437,7 +437,7 @@ final class GuestJoinModel: ObservableObject {
 
     /// Before accepting an invite: only join if the person running Hermes is trusted.
     static var trustNote: String {
-        AppLocalization.string("Only join if you trust who runs Hermes.", table: .rooms)
+        AppLocalization.string("Only join if you trust who runs Pandora.", table: .rooms)
     }
 
     /// Who can read what a guest sends, before accepting an invite.
@@ -463,7 +463,7 @@ final class GuestJoinModel: ObservableObject {
         case .storeUnreadable:
             return AppLocalization.string("This device's saved guest sign-in can't be read. Reset guest access to join again.", table: .rooms)
         case .unavailable, .unreachable, .timedOut:
-            return String(format: AppLocalization.string("Couldn't reach %@'s Hermes. Check your connection and try again.", table: .rooms), owner)
+            return String(format: AppLocalization.string("Couldn't reach %@'s Pandora. Check your connection and try again.", table: .rooms), owner)
         }
     }
 

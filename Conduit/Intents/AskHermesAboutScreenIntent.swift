@@ -2,7 +2,7 @@
 //  AskHermesAboutScreenIntent.swift
 //  Conduit
 //
-//  The Shortcuts action behind "Ask Hermes About Screen": the user's
+//  The Shortcuts action behind "Ask Pandora About Screen": the user's
 //  shortcut runs Take Screenshot and hands the image here. Conduit opens on
 //  a chat with the screenshot waiting, so the next question carries it.
 //
@@ -112,7 +112,7 @@ struct ScreenQuestionStagingError: LocalizedError {
 /// stages the image and records a pending request. The root scene opens
 /// the chat once Hermes is connected.
 struct AskHermesAboutScreenIntent: AppIntent {
-    static let title: LocalizedStringResource = "Ask Hermes About Screen"
+    static let title: LocalizedStringResource = "Ask Pandora About Screen"
     static let description = IntentDescription(
         "Open Pandora with this screenshot attached to a chat, ready for your question."
     )
@@ -147,7 +147,7 @@ struct AskHermesAboutScreenIntent: AppIntent {
     var chat: ScreenQuestionChatAppEnum?
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Ask Hermes about \(\.$screenshot)") {
+        Summary("Ask Pandora about \(\.$screenshot)") {
             \.$question
             \.$startWith
             \.$profile
@@ -174,7 +174,7 @@ struct AskHermesAboutScreenIntent: AppIntent {
             )
         case .failed:
             throw ScreenQuestionStagingError(
-                message: AppLocalization.string("Pandora couldn't read that image. Ask Hermes About Screen needs a screenshot or another image.", table: .phone)
+                message: AppLocalization.string("Pandora couldn't read that image. Ask Pandora About Screen needs a screenshot or another image.", table: .phone)
             )
         }
         ScreenQuestionUsage.recordUse()

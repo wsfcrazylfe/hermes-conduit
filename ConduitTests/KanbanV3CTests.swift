@@ -283,7 +283,7 @@ final class KanbanV3CTests: XCTestCase {
             results: [KanbanBulkTaskResult(id: "A", ok: true)]
         )
         XCTAssertEqual(outcome.succeededIDs, ["A"])
-        XCTAssertEqual(outcome.failures, [KanbanBulkFailure(id: "B", reason: "Hermes returned no result for this task.")],
+        XCTAssertEqual(outcome.failures, [KanbanBulkFailure(id: "B", reason: "Pandora returned no result for this task.")],
                        "a requested ID with no outcome is a failure, never declared success")
     }
 
@@ -297,7 +297,7 @@ final class KanbanV3CTests: XCTestCase {
             ]
         )
         XCTAssertEqual(outcome.succeededIDs, ["A"], "first outcome wins")
-        XCTAssertEqual(outcome.failures, [KanbanBulkFailure(id: "B", reason: "Hermes returned no result for this task.")])
+        XCTAssertEqual(outcome.failures, [KanbanBulkFailure(id: "B", reason: "Pandora returned no result for this task.")])
         XCTAssertFalse(outcome.succeededIDs.contains("X"), "unexpected extra response ID never enters the outcome")
     }
 

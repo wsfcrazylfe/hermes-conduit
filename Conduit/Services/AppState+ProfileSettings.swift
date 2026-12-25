@@ -446,7 +446,7 @@ extension AppState {
             publishWidgetSnapshot()
             return nil
         case .offline:
-            return AppLocalization.string("Connect to Hermes to rename this profile.")
+            return AppLocalization.string("Connect to Pandora to rename this profile.")
         case .hermes(let bot, let client):
             // In the photo writes' queue: they write the same ui_meta, and
             // one landing mid-rename would spend the rename's retry.
@@ -547,7 +547,7 @@ extension AppState {
                 return UserFacingError.message(for: error)
             }
         case .offline:
-            return AppLocalization.string("Connect to Hermes to change this photo.")
+            return AppLocalization.string("Connect to Pandora to change this photo.")
         case .hermes(let bot, let client):
             if let animation {
                 return await queueProfilePhotoWrite(bot.name) {

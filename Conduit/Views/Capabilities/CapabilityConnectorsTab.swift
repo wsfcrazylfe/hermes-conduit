@@ -90,7 +90,7 @@ struct CapabilityConnectorsTab: View {
                         title: AppLocalization.string("Available", table: .bots),
                         symbol: "square.grid.2x2",
                         tint: .conduitAura,
-                        footer: AppLocalization.string("From Hermes' MCP catalog.", table: .bots)
+                        footer: AppLocalization.string("From Pandora' MCP catalog.", table: .bots)
                     ) {
                         ForEach(Array(groups.available.enumerated()), id: \.element.id) { index, entry in
                             CapabilityCardRow(divided: index > 0) {
@@ -390,7 +390,7 @@ struct ConnectorKeysSection: View {
 
     var body: some View {
         ConduitSettingsSection(title: AppLocalization.string("API key"), symbol: "key", tint: .conduitAura) {
-            Text(AppLocalization.string("A key saved here replaces the one Hermes keeps for this connector. Pandora never shows it.", table: .bots))
+            Text(AppLocalization.string("A key saved here replaces the one Pandora keeps for this connector. Pandora never shows it.", table: .bots))
                 .scaledFont(.caption).foregroundStyle(.secondary)
             ForEach(fields) { field in
                 SecureField(
@@ -1173,10 +1173,10 @@ struct ConnectorEntryForm: View {
                 }
                 .buttonStyle(.settings)
                 if edit.isNew {
-                    Text("Headers here are saved in the config as written. For a token Hermes keeps in .env, use Settings.")
+                    Text("Headers here are saved in the config as written. For a token Pandora keeps in .env, use Settings.")
                         .settingsCaption()
                 } else {
-                    Text("Keys Hermes saved for this server stay in .env on your host. The JSON shows only their names.")
+                    Text("Keys Pandora saved for this server stay in .env on your host. The JSON shows only their names.")
                         .settingsCaption()
                 }
             }
@@ -1199,7 +1199,7 @@ struct ConnectorEntryForm: View {
                         Text("A server online, reached by its address (HTTP or SSE).")
                             .settingsCaption()
                     } else {
-                        Text("A program Hermes starts on your host (stdio).")
+                        Text("A program Pandora starts on your host (stdio).")
                             .settingsCaption()
                     }
                 }
@@ -1275,7 +1275,7 @@ struct ConnectorEntryForm: View {
                     .textFieldStyle(.roundedBorder)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                Text("Sent as a bearer token. Hermes keeps it in .env on your host; it isn't shown again.")
+                Text("Sent as a bearer token. Pandora keeps it in .env on your host; it isn't shown again.")
                     .settingsCaption()
             case .oauth:
                 Text("Sign in from the server's page once it's added.")

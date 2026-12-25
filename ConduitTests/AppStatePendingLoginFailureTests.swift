@@ -77,7 +77,7 @@ final class AppStatePendingLoginFailureTests: XCTestCase {
         XCTAssertEqual(presentation.title, "Too many login attempts")
         XCTAssertEqual(
             presentation.message,
-            "Hermes temporarily blocked additional login attempts. Wait about a minute before trying again."
+            "Pandora temporarily blocked additional login attempts. Wait about a minute before trying again."
         )
         XCTAssertNotEqual(
             presentation.message, reauthError.errorDescription,
@@ -99,7 +99,7 @@ final class AppStatePendingLoginFailureTests: XCTestCase {
         XCTAssertEqual(rejectedPresentation.title, "Login failed")
         XCTAssertEqual(
             rejectedPresentation.message,
-            "Hermes rejected that username or password. Check your dashboard credentials and try again."
+            "Pandora rejected that username or password. Check your dashboard credentials and try again."
         )
         XCTAssertNotEqual(rejectedPresentation.message, rejection.errorDescription)
 

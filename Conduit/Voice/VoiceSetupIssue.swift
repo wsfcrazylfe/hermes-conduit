@@ -49,7 +49,7 @@ enum LiveVoiceModeName: Equatable {
         case .gptLive: return "OpenAI"
         case .grokLive: return "xAI"
         // Whichever model the user set their Hermes host to run for it.
-        case .localLive: return AppLocalization.string("your Hermes host's model", table: .voice)
+        case .localLive: return AppLocalization.string("your Pandora host's model", table: .voice)
         }
     }
 
@@ -161,9 +161,9 @@ enum VoiceSetupIssue: Equatable {
     var message: String {
         switch self {
         case .notSignedIn:
-            return AppLocalization.string("Sign in to Hermes on your iPhone before starting voice.", table: .voice)
+            return AppLocalization.string("Sign in to Pandora on your iPhone before starting voice.", table: .voice)
         case .notConnected:
-            return AppLocalization.string("Connect to Hermes before starting voice.", table: .voice)
+            return AppLocalization.string("Connect to Pandora before starting voice.", table: .voice)
         case .voiceOff:
             return AppLocalization.string("Voice is off for this profile. Turn on \"Enable voice on this device\" in Settings > Voice.", table: .voice)
         case .microphoneDenied:
@@ -178,16 +178,16 @@ enum VoiceSetupIssue: Equatable {
             return AppLocalization.string("On-device Apple speech recognition doesn't support \(locale). Choose another speech-to-text option in Settings > Voice.", table: .voice)
         case .noSpeechToText(let detail):
             if let detail, !detail.isEmpty { return detail }
-            return AppLocalization.string("This Hermes profile has no ready speech-to-text provider. Set one up in Settings > Voice.", table: .voice)
+            return AppLocalization.string("This Pandora profile has no ready speech-to-text provider. Set one up in Settings > Voice.", table: .voice)
         case .noTextToSpeech:
-            return AppLocalization.string("This Hermes profile has no ready text-to-speech provider. Set one up in Settings > Voice.", table: .voice)
+            return AppLocalization.string("This Pandora profile has no ready text-to-speech provider. Set one up in Settings > Voice.", table: .voice)
         case .liveModeNotSetUp(let mode):
-            return AppLocalization.string("\(mode.displayName) isn't set up on your Hermes server. Settings > Voice shows what it needs.", table: .voice)
+            return AppLocalization.string("\(mode.displayName) isn't set up on your Pandora server. Settings > Voice shows what it needs.", table: .voice)
         case .notifierPluginMissing:
-            return PluginUpdateAsk.text(AppLocalization.string("Install or update the Hermes notifier plugin on your Hermes server."))
+            return PluginUpdateAsk.text(AppLocalization.string("Install or update the Pandora notifier plugin on your Pandora server."))
         case .notifierPluginOff(let detail):
             if let detail, !detail.isEmpty { return detail }
-            return AppLocalization.string("Turn on the Pandora plugin on your Hermes host.", table: .voice)
+            return AppLocalization.string("Turn on the Pandora plugin on your Pandora host.", table: .voice)
         case .providerConsentNeeded(let mode):
             return AppLocalization.string("\(mode.displayName) sends your voice to \(mode.company). Allow it in Pandora on your iPhone to start the call.", table: .voice)
         }
@@ -205,8 +205,8 @@ enum VoiceSetupIssue: Equatable {
             ]
         case .notConnected:
             return [
-                AppLocalization.string("Can't reach Hermes. Check your iPhone.", table: .voice),
-                AppLocalization.string("Can't reach Hermes"),
+                AppLocalization.string("Can't reach Pandora. Check your iPhone.", table: .voice),
+                AppLocalization.string("Can't reach Pandora"),
             ]
         case .voiceOff:
             return [
@@ -241,17 +241,17 @@ enum VoiceSetupIssue: Equatable {
             ]
         case .liveModeNotSetUp(let mode):
             return [
-                AppLocalization.string("\(mode.displayName) isn't set up on Hermes", table: .voice),
+                AppLocalization.string("\(mode.displayName) isn't set up on Pandora", table: .voice),
                 AppLocalization.string("\(mode.displayName) not set up", table: .voice),
             ]
         case .notifierPluginMissing:
             return [
-                PluginUpdateAsk.title(AppLocalization.string("Update the Hermes notifier plugin", table: .voice)),
+                PluginUpdateAsk.title(AppLocalization.string("Update the Pandora notifier plugin", table: .voice)),
                 PluginUpdateAsk.title(AppLocalization.string("Plugin update needed", table: .voice)),
             ]
         case .notifierPluginOff:
             return [
-                AppLocalization.string("Enable Pandora plugin on Hermes", table: .voice),
+                AppLocalization.string("Enable Pandora plugin on Pandora", table: .voice),
                 AppLocalization.string("Pandora plugin is off", table: .voice),
             ]
         case .providerConsentNeeded(let mode):

@@ -32,8 +32,8 @@ struct ConduitDesktopSettingsDetail: View {
                 if let clients {
                     Label(
                         clients.desktopSeen
-                            ? AppLocalization.string("Pandora for desktop has used this Hermes.", table: .settings)
-                            : AppLocalization.string("Pandora for desktop hasn't used this Hermes yet.", table: .settings),
+                            ? AppLocalization.string("Pandora for desktop has used this Pandora.", table: .settings)
+                            : AppLocalization.string("Pandora for desktop hasn't used this Pandora yet.", table: .settings),
                         systemImage: clients.desktopSeen ? "checkmark.circle" : "circle.dashed"
                     )
                     .scaledFont(.footnote)

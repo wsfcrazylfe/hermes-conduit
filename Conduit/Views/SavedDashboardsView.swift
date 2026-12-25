@@ -38,7 +38,7 @@ struct SavedDashboardsSettingsDetail: View {
                 symbol: "server.rack",
                 tint: .conduitAura
             ) {
-                Text(AppLocalization.string("Switch between your saved Hermes dashboards. Each dashboard keeps its own sign-in and cookies on this device. Touch and hold one to rename it.", table: .connection))
+                Text(AppLocalization.string("Switch between your saved Pandora dashboards. Each dashboard keeps its own sign-in and cookies on this device. Touch and hold one to rename it.", table: .connection))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 if appState.savedDashboardsUnsaved {
@@ -68,7 +68,7 @@ struct SavedDashboardsSettingsDetail: View {
                         Label("Ask Which Dashboard at Launch", systemImage: "list.bullet.rectangle")
                     }
                     .accessibilityIdentifier("settings.ask-dashboard-at-launch")
-                    Text("When Pandora opens, your dashboards stay listed until you tap one, instead of signing in to the last one you used. A notification, a link, Siri, CarPlay, the Apple Watch or a call from Hermes still signs in on its own.")
+                    Text("When Pandora opens, your dashboards stay listed until you tap one, instead of signing in to the last one you used. A notification, a link, Siri, CarPlay, the Apple Watch or a call from Pandora still signs in on its own.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                     combineDashboards

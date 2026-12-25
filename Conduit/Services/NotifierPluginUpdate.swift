@@ -517,7 +517,7 @@ struct NotifierPluginUpdater {
                   after.bootID != runtime.bootID else { continue }
             return .back(json, after)
         }
-        return .ended(.failed(detail: AppLocalization.string("The dashboard hasn't come back yet. Check that Hermes is running on the host.", table: .notifications)))
+        return .ended(.failed(detail: AppLocalization.string("The dashboard hasn't come back yet. Check that Pandora is running on the host.", table: .notifications)))
     }
 
     /// Nil when the run may go on from here, after a start on the host that
@@ -703,7 +703,7 @@ struct NotifierPluginUpdater {
     /// the notice shows the first lines only.
     static func explainingMixedHermes(_ detail: String?) -> String? {
         guard ranMixedHermes(detail), let detail else { return detail }
-        return AppLocalization.string("Hermes was updated on the host while its dashboard kept running. Restart the Hermes dashboard on the host, then update again.", table: .notifications) + "\n\n" + detail
+        return AppLocalization.string("Pandora was updated on the host while its dashboard kept running. Restart the Pandora dashboard on the host, then update again.", table: .notifications) + "\n\n" + detail
     }
 
     /// The host's last word, with the new plugin's report. A pull that
@@ -722,7 +722,7 @@ struct NotifierPluginUpdater {
         if let json { report?(json) }
         if let outcome { return outcome }
         guard let runtime = json.flatMap(NotifierPluginStatus.runtime(from:)) else {
-            return .failed(detail: AppLocalization.string("The dashboard hasn't come back yet. Check that Hermes is running on the host.", table: .notifications))
+            return .failed(detail: AppLocalization.string("The dashboard hasn't come back yet. Check that Pandora is running on the host.", table: .notifications))
         }
         return runtime.restartNeeded ? .needsDashboardRestart(detail: nil) : .updated(version: runtime.loadedVersion)
     }
@@ -775,7 +775,7 @@ struct NotifierPluginUpdater {
 
     /// The plugin's own words for a pull that stashed its local edits (its STASHED_EDITS_NOTE).
     nonisolated static var stashedEditsNote: String {
-        AppLocalization.string("Your own edits to the plugin conflicted with the update, so Hermes kept them in a git stash on the host.", table: .notifications)
+        AppLocalization.string("Your own edits to the plugin conflicted with the update, so Pandora kept them in a git stash on the host.", table: .notifications)
     }
 
     /// Hermes answers some refusals with 200 and `ok: false` (a catalog
@@ -783,7 +783,7 @@ struct NotifierPluginUpdater {
     private static func check(_ response: [String: Any]) throws {
         guard response["ok"] as? Bool == false else { return }
         let detail = response["error"] as? String
-            ?? AppLocalization.string("Hermes didn't apply the update. Update the plugin from the Hermes dashboard.", table: .notifications)
+            ?? AppLocalization.string("Pandora didn't apply the update. Update the plugin from the Pandora dashboard.", table: .notifications)
         throw DashboardTicketBridgeError.http(status: 400, detail: detail)
     }
 

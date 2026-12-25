@@ -771,7 +771,7 @@ final class GPTLiveConversationController: ObservableObject {
             guard widgetAuthorization?.mayStartCapture != false else { phase = .idle; return }
             guard status.isAvailable else {
                 hostIssue = LiveVoiceHostIssue(status)
-                phase = .failed(status.userFacingReason ?? AppLocalization.string("GPT-Live is not available on this Hermes server."))
+                phase = .failed(status.userFacingReason ?? AppLocalization.string("GPT-Live is not available on this Pandora server."))
                 return
             }
         } catch {

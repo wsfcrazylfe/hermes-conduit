@@ -34,7 +34,7 @@ struct CredentialVaultSettingsPage: View {
 
     var body: some View {
         SettingsDetailContainer(compact: true) {
-            Text(AppLocalization.string("For the \(appState.profileDisplayName(appState.activeProfile)) profile. Ask Hermes to sign in to a site and it asks you for the login once, on the spot, then signs in by itself. Passwords stay encrypted on the Hermes computer and go straight into the page: the model never sees them, and Pandora never shows them.", table: .connection))
+            Text(AppLocalization.string("For the \(appState.profileDisplayName(appState.activeProfile)) profile. Ask Pandora to sign in to a site and it asks you for the login once, on the spot, then signs in by itself. Passwords stay encrypted on the Pandora computer and go straight into the page: the model never sees them, and Pandora never shows them.", table: .connection))
                 .scaledFont(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let problem, snapshot == nil {
@@ -84,7 +84,7 @@ struct CredentialVaultSettingsPage: View {
         ) { item in
             Button(AppLocalization.string("Remove"), role: .destructive) { remove(item) }
         } message: { item in
-            Text(AppLocalization.string("Hermes forgets “\(item.label)”. This can't be undone.", table: .connection))
+            Text(AppLocalization.string("Pandora forgets “\(item.label)”. This can't be undone.", table: .connection))
         }
     }
 
@@ -94,7 +94,7 @@ struct CredentialVaultSettingsPage: View {
         ConduitSettingsSection(title: AppLocalization.string("Saved"), symbol: "key.fill", tint: .conduitAccent) {
             if let snapshot {
                 if snapshot.items.isEmpty {
-                    Text(AppLocalization.string("Nothing saved yet. You don't have to add anything: Hermes asks for a login the first time it needs one. Use Add to enter one ahead of time.", table: .connection))
+                    Text(AppLocalization.string("Nothing saved yet. You don't have to add anything: Pandora asks for a login the first time it needs one. Use Add to enter one ahead of time.", table: .connection))
                         .scaledFont(.footnote).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -120,7 +120,7 @@ struct CredentialVaultSettingsPage: View {
     private var managersSection: some View {
         if let managers = snapshot?.managers, !managers.isEmpty {
             ConduitSettingsSection(title: AppLocalization.string("Password managers", table: .connection), symbol: "lock.shield", tint: .conduitAura) {
-                Text(AppLocalization.string("Hermes picks up a password manager installed on its computer. It asks you to unlock one the first time it needs a login from it; only the manager's session stays in Hermes' memory, never your master password.", table: .connection))
+                Text(AppLocalization.string("Pandora picks up a password manager installed on its computer. It asks you to unlock one the first time it needs a login from it; only the manager's session stays in Pandora' memory, never your master password.", table: .connection))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 ForEach(managers) { source in
@@ -349,7 +349,7 @@ private struct VaultSourceUnlockSheet: View {
         NavigationStack {
             SettingsDetailContainer(compact: true) {
                 ConduitSettingsSection(title: source.displayName, symbol: "lock.shield", tint: .conduitAura) {
-                    Text(AppLocalization.string("Hermes hands your master password to \(source.displayName) on its computer and forgets it. It's never saved, logged or shown to the model.", table: .connection))
+                    Text(AppLocalization.string("Pandora hands your master password to \(source.displayName) on its computer and forgets it. It's never saved, logged or shown to the model.", table: .connection))
                         .scaledFont(.footnote).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     // No .password content type: iOS would offer to save the
@@ -433,11 +433,11 @@ private struct VaultItemSheet: View {
                 ConduitSettingsSection(title: AppLocalization.string("Name and site", table: .connection), symbol: "globe", tint: .conduitAccent) {
                     plainField(AppLocalization.string("Label, like GitHub work account", table: .connection), text: $draft.label)
                     plainField(draft.kind == .login ? AppLocalization.string("Site, like github.com", table: .connection) : AppLocalization.string("Site (optional)", table: .connection), text: $draft.origin, keyboard: .URL)
-                    Text(AppLocalization.string("Saved encrypted on the Hermes computer. Pandora keeps none of it and never shows it again.", table: .connection))
+                    Text(AppLocalization.string("Saved encrypted on the Pandora computer. Pandora keeps none of it and never shows it again.", table: .connection))
                         .scaledFont(.caption).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if item != nil {
-                        Text(AppLocalization.string("Hermes never sends back what it keeps secret, so those fields are empty. Leave one blank to keep what is saved.", table: .connection))
+                        Text(AppLocalization.string("Pandora never sends back what it keeps secret, so those fields are empty. Leave one blank to keep what is saved.", table: .connection))
                             .scaledFont(.caption).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -481,7 +481,7 @@ private struct VaultItemSheet: View {
                 .privacySensitive()
             secretField(AppLocalization.string("Password"), text: $draft.password)
             secretField(AppLocalization.string("Authenticator key (optional)", table: .connection), text: $draft.otpSecret)
-            Text(AppLocalization.string("The setup key a site shows when you turn on two-factor sign-in, or its otpauth:// link. With it saved, Hermes makes the codes itself.", table: .connection))
+            Text(AppLocalization.string("The setup key a site shows when you turn on two-factor sign-in, or its otpauth:// link. With it saved, Pandora makes the codes itself.", table: .connection))
                 .scaledFont(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

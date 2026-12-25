@@ -74,7 +74,7 @@ struct ReplySourcesSettingsSection: View {
     private func title(_ source: ReplySource) -> String {
         switch source {
         case .conduit: AppLocalization.string("Pandora")
-        case .desktop: AppLocalization.string("Hermes Desktop and web", table: .notifications)
+        case .desktop: AppLocalization.string("Pandora Desktop and web", table: .notifications)
         case .messaging: AppLocalization.string("Messaging apps", table: .notifications)
         case .terminal: AppLocalization.string("Terminal")
         }
@@ -83,8 +83,8 @@ struct ReplySourcesSettingsSection: View {
     private func detail(_ source: ReplySource) -> String {
         switch source {
         case .conduit: AppLocalization.string("Messages you send in this app, its widgets and your Watch", table: .notifications)
-        case .desktop: AppLocalization.string("The Hermes Desktop app and the web dashboard", table: .notifications)
-        case .messaging: AppLocalization.string("Telegram, Discord, Slack and other platforms Hermes is on", table: .notifications)
+        case .desktop: AppLocalization.string("The Pandora Desktop app and the web dashboard", table: .notifications)
+        case .messaging: AppLocalization.string("Telegram, Discord, Slack and other platforms Pandora is on", table: .notifications)
         case .terminal: AppLocalization.string("hermes chat on the host", table: .notifications)
         }
     }

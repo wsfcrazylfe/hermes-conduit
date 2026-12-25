@@ -1183,7 +1183,7 @@ extension AppState {
         guard let client, isConnected else {
             // Its events kept on the phone show until the reconnect.
             if let dashboardID = activeDashboardID, openRoomFromPhone(room, dashboardID: dashboardID) { return }
-            errorMessage = AppLocalization.string("Connect to Hermes to open group chats.")
+            errorMessage = AppLocalization.string("Connect to Pandora to open group chats.")
             return
         }
         guard let dashboardID = activeDashboardID else { return }
@@ -1641,7 +1641,7 @@ extension AppState {
             guard result.event.roomID == surface.room.roomID else {
                 // An answer naming another room settles nothing: keep the
                 // pending row (same event id) for an explicit retry.
-                showRoomSendError(AppLocalization.string("Could not send to this group chat: \(HermesError.invalidResponse.localizedDescription)"))
+                showRoomSendError(AppLocalization.string("Could not send to this group chat: \(PandoraError.invalidResponse.localizedDescription)"))
                 return true
             }
             let cursorBefore = activeRoomReplay.cursor
@@ -1822,7 +1822,7 @@ extension AppState {
         }
         guard let surface = activeRoomSurface, let client, isConnected,
               groupCapabilities?.supports("groups.context") == true else {
-            return AppLocalization.string("Connect to Hermes to change this group chat's settings.")
+            return AppLocalization.string("Connect to Pandora to change this group chat's settings.")
         }
         // Settings drafted for one room never land in another opened since.
         guard surface.room.roomID == roomID else { return AppLocalization.string("That chat is no longer available.") }
@@ -1879,7 +1879,7 @@ extension AppState {
             return await actAcrossAwaits(onRuntime: runtime) { await saveRoomLeadPushes(leadOnly, roomID: roomID, dashboardID: dashboardID) }
         }
         guard isConnected else {
-            return AppLocalization.string("Connect to Hermes to change this group chat's settings.")
+            return AppLocalization.string("Connect to Pandora to change this group chat's settings.")
         }
         // Drafted for one room, as its other settings (saveActiveRoomSettings).
         guard let surface = activeRoomSurface, surface.room.roomID == roomID, surface.dashboardID == dashboardID else {
@@ -1963,7 +1963,7 @@ extension AppState {
         guard groupCapabilities?.supports("groups.disband") == true else { return nil }
         guard let client, isConnected else {
             // Asked for and confirmed: say why nothing happened.
-            let message = AppLocalization.string("Connect to Hermes to open group chats.")
+            let message = AppLocalization.string("Connect to Pandora to open group chats.")
             errorMessage = message
             return message
         }
@@ -2002,7 +2002,7 @@ extension AppState {
 
     /// Who's who in the open room over Links: the other people's agents'
     /// owners, and who left or was taken out. A read that fails keeps the
-    /// last (unnamed at first: "On another Hermes"); one another room
+    /// last (unnamed at first: "On another Pandora"); one another room
     /// overtook is dropped.
     private func readActiveRoomPeople(epoch: Int) async {
         guard canInviteLinkedPeople, let surface = activeRoomSurface,
@@ -2265,7 +2265,7 @@ extension AppState {
         let phone = activeDashboardID.flatMap { keptRoomLog(copy.id, roomID: copy.roomID, dashboardID: $0) }
         let kept = asksHermes ? nil : phone
         guard asksHermes || kept != nil, let dashboardID = activeDashboardID else {
-            errorMessage = AppLocalization.string("Connect to Hermes to open group chats.")
+            errorMessage = AppLocalization.string("Connect to Pandora to open group chats.")
             return
         }
         widgetLaunchCoordinator.supersede()
@@ -2579,7 +2579,7 @@ extension AppState {
         // dropped connection or a roster that changed under the selection.
         guard let client, isConnected,
               groupCapabilities?.foundationSupported == true else {
-            errorMessage = AppLocalization.string("Connect to Hermes to create a group chat.")
+            errorMessage = AppLocalization.string("Connect to Pandora to create a group chat.")
             return false
         }
         guard bots.count >= 2, bots.count <= GroupRoomLimits.maxMembers else {

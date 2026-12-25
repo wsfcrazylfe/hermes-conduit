@@ -510,7 +510,7 @@ extension GroupChatModelsTests {
         XCTAssertEqual(RoomDraftText.line(for: try draft(status: "ended", reason: "too_few")),
                        AppLocalization.string("Nobody else joined, so it didn't start", table: .rooms))
         XCTAssertEqual(RoomDraftText.line(for: try draft(status: "ended", reason: "start_failed")),
-                       AppLocalization.string("Your Hermes couldn't start it", table: .rooms))
+                       AppLocalization.string("Your Pandora couldn't start it", table: .rooms))
         XCTAssertEqual(RoomDraftText.line(for: try draft(status: "ended", reason: "withdrawn")),
                        AppLocalization.string("You took it back", table: .rooms))
         XCTAssertEqual(RoomDraftText.line(for: try draft(status: "ended", reason: "later")),
@@ -550,7 +550,7 @@ extension GroupChatModelsTests {
         let timedOut = DashboardTicketBridgeError.http(
             status: 504, detail: "The rooms mailbox didn't answer in time; look at the room again in a minute")
         XCTAssertEqual(RoomDraftsClient.createRefusal(for: timedOut),
-                       AppLocalization.string("Your Hermes is still sending the invites. The room shows under Group Chats once it has.", table: .rooms))
+                       AppLocalization.string("Your Pandora is still sending the invites. The room shows under Group Chats once it has.", table: .rooms))
     }
 
     // MARK: - When the drafts are read

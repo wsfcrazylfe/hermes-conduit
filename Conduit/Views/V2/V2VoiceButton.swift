@@ -516,7 +516,7 @@ struct V2VoiceButtonContent: View, Equatable {
     private func startVoice(_ intent: PendingVoiceIntent) async {
         let started = await appState.openVoiceConversation(intent)
         if !started, !appState.isConnected {
-            appState.errorMessage = AppLocalization.string("Reconnect to Hermes to start voice.")
+            appState.errorMessage = AppLocalization.string("Reconnect to Pandora to start voice.")
         }
     }
 
@@ -525,7 +525,7 @@ struct V2VoiceButtonContent: View, Equatable {
         guard appState.errorMessage == nil else { return }
         appState.showChatOpenFailure(appState.isConnected
             ? AppLocalization.string("Couldn't open that chat for voice.")
-            : AppLocalization.string("Reconnect to Hermes to start voice."))
+            : AppLocalization.string("Reconnect to Pandora to start voice."))
     }
 
     /// Opens a bot's Bot Chat and calls the bot in it.

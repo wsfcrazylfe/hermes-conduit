@@ -63,7 +63,7 @@ struct BotEventsView: View {
     private func content(_ rules: ConnectorEventRules) -> some View {
         ConduitSettingsSection(title: AppLocalization.string("Events", table: .bots), symbol: "tray.and.arrow.down", tint: .conduitAccent) {
             if !rules.supported {
-                Text(AppLocalization.string("This Hermes can’t bring events to a Bot Chat yet. Update Hermes to use these rules.", table: .bots))
+                Text(AppLocalization.string("This Pandora can’t bring events to a Bot Chat yet. Update Pandora to use these rules.", table: .bots))
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -404,7 +404,7 @@ struct ConnectorEventRuleEditor: View {
     @ViewBuilder
     private var webhookFilters: some View {
         if webhookRoutes.isEmpty {
-            caption(AppLocalization.string("No webhook routes or MCP event subscriptions reach \(botName) yet. Add one in Hermes, and it shows here.", table: .bots))
+            caption(AppLocalization.string("No webhook routes or MCP event subscriptions reach \(botName) yet. Add one in Pandora, and it shows here.", table: .bots))
         } else {
             ForEach(webhookRoutes) { route in
                 Toggle(isOn: picks(route)) {

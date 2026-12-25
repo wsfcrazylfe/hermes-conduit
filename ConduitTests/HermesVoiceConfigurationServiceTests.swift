@@ -343,7 +343,7 @@ final class HermesVoiceConfigurationServiceTests: XCTestCase {
         )
 
         XCTAssertFalse(snapshot.capability.supportsTranscription)
-        XCTAssertEqual(snapshot.capability.unavailableReason, "Speech-to-text is disabled for this Hermes profile.")
+        XCTAssertEqual(snapshot.capability.unavailableReason, "Speech-to-text is disabled for this Pandora profile.")
     }
 
     /// Normalization against Hermes' current STT picker catalog: every row

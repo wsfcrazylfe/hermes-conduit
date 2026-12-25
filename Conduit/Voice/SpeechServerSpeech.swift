@@ -479,7 +479,7 @@ struct SpeechServerVoiceStatus: Equatable {
     /// a plugin before the setting (0.175.0), which has no switch to show.
     var ownModel: Bool?
     /// The server answered a call with a model of its own, so Hermes got
-    /// no turn; "Hermes answers" is what it needs (issue 2438).
+    /// no turn; "Pandora answers" is what it needs (issue 2438).
     var answersAlone = false
     /// The speech server's address the Hermes host dials (Speech to text's).
     var speechServerURL: String?
@@ -494,7 +494,7 @@ struct SpeechServerVoiceStatus: Equatable {
     var readFailed = false
 
     static var pluginMissingReason: String {
-        PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to have your speech server speak the replies.", table: .voice))
+        PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to have your speech server speak the replies.", table: .voice))
     }
 
     static var pluginMissing: SpeechServerVoiceStatus {

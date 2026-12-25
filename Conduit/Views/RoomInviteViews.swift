@@ -134,7 +134,7 @@ struct RoomInviteSheet: View {
                 }
                 if appState.linkedRoomInviteIsGone(inviteID) {
                     // The plugin forgot it: nothing here can answer it.
-                    Text(AppLocalization.string("This invite isn't on your Hermes any more.", table: .rooms))
+                    Text(AppLocalization.string("This invite isn't on your Pandora any more.", table: .rooms))
                         .settingsCaption()
                 } else if invite.status == "waiting" {
                     bringSection(invite)

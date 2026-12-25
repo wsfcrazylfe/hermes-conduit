@@ -26,7 +26,7 @@ private struct GatewayRestartConfirmation: ViewModifier {
             Button("Restart Gateway", role: .destructive) { appState.restartGateway() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Hermes restarts its gateway process. Messaging channels, running sessions and any profiles that share this gateway reconnect once it's back.")
+            Text("Pandora restarts its gateway process. Messaging channels, running sessions and any profiles that share this gateway reconnect once it's back.")
         }
     }
 }
@@ -79,7 +79,7 @@ struct GatewayRestartStatusView: View {
         case .idle:
             return nil
         case .requesting:
-            return GatewayRestartRow(title: AppLocalization.string("Asking Hermes to restart the gateway…", table: .connection))
+            return GatewayRestartRow(title: AppLocalization.string("Asking Pandora to restart the gateway…", table: .connection))
         case .restarting(let stage, let detail):
             return GatewayRestartRow(title: title(for: stage), detail: detail, logDetail: true)
         case .restarted(let sharedProfiles):
@@ -113,8 +113,8 @@ struct GatewayRestartStatusView: View {
             )
         case .unsupported:
             return GatewayRestartRow(
-                title: AppLocalization.string("This Hermes can't restart its gateway from Pandora", table: .connection),
-                detail: AppLocalization.string("Update Hermes, or run hermes gateway restart on the host.", table: .connection),
+                title: AppLocalization.string("This Pandora can't restart its gateway from Pandora", table: .connection),
+                detail: AppLocalization.string("Update Pandora, or run hermes gateway restart on the host.", table: .connection),
                 symbol: "exclamationmark.circle.fill",
                 tint: .orange
             )

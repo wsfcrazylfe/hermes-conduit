@@ -487,7 +487,7 @@ extension AppState {
     }
 
     /// The hidden turn: Hermes sees it, the chat doesn't show it, and its
-    /// reply wears "Hermes followed up".
+    /// reply wears "Pandora followed up".
     private func sendPredictiveFollowUp(_ nudge: String, why: String, sessionID: String, generation: Int) async {
         // One follow-up waiting in this chat at a time: a second would
         // restart the count of messages queued ahead of the first.

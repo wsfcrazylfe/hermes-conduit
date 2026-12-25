@@ -28,7 +28,7 @@ struct LiveVoiceConsentPanel: View {
                     .scaledFont(.title3.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
-                Text(AppLocalization.string("During a \(mode.displayName) call, Pandora sends your microphone audio, the transcript, and the context and tool results Hermes adds to \(mode.company). Their terms and privacy policy apply.", table: .voice))
+                Text(AppLocalization.string("During a \(mode.displayName) call, Pandora sends your microphone audio, the transcript, and the context and tool results Pandora adds to \(mode.company). Their terms and privacy policy apply.", table: .voice))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

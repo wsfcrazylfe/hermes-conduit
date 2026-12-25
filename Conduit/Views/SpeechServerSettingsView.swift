@@ -57,7 +57,7 @@ struct SpeechServerSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Your voice is recognized by a server you run, such as Hugging Face speech-to-speech or the one Hermes Live Voice starts. Hermes connects to it for Pandora, so it can run on another machine on your network.", systemImage: "server.rack")
+            Label("Your voice is recognized by a server you run, such as Hugging Face speech-to-speech or the one Pandora Live Voice starts. Pandora connects to it for Pandora, so it can run on another machine on your network.", systemImage: "server.rack")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
 
@@ -136,7 +136,7 @@ struct SpeechServerSettingsView: View {
 
                 if let driveTurns = status?.driveTurns, status?.configured == true {
                     VStack(alignment: .leading, spacing: 4) {
-                        Toggle(AppLocalization.string("Hermes answers", table: .voice), isOn: Binding(
+                        Toggle(AppLocalization.string("Pandora answers", table: .voice), isOn: Binding(
                             get: { driveTurnsDraft ?? presetDrivesTurns ?? driveTurns },
                             set: { on in
                                 driveTurnsDraft = on
@@ -148,7 +148,7 @@ struct SpeechServerSettingsView: View {
                         ))
                         .disabled(!answered || isSaving)
                         .accessibilityIdentifier("voice.speechServer.driveTurns")
-                        Text(AppLocalization.string("For a server with a model of its own, such as a hosted realtime model: it then only listens and reads Hermes' replies aloud. Leave it off for a server you point at Pandora, such as speech-to-speech.", table: .voice))
+                        Text(AppLocalization.string("For a server with a model of its own, such as a hosted realtime model: it then only listens and reads Pandora' replies aloud. Leave it off for a server you point at Pandora, such as speech-to-speech.", table: .voice))
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -192,7 +192,7 @@ struct SpeechServerSettingsView: View {
                         .accessibilityIdentifier("voice.speechServer.testResult")
                     if testResult.connected, testResult.answersAlone == true, status?.driveTurns == false, status?.ownModel != true,
                        presetDrivesTurns != true {
-                        Label(AppLocalization.string("This server has a model of its own. Turn on Hermes answers to have Hermes answer your calls on it.", table: .voice), systemImage: "person.wave.2")
+                        Label(AppLocalization.string("This server has a model of its own. Turn on Pandora answers to have Pandora answer your calls on it.", table: .voice), systemImage: "person.wave.2")
                             .scaledFont(.footnote)
                             .foregroundStyle(.orange)
                             .fixedSize(horizontal: false, vertical: true)

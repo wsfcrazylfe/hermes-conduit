@@ -400,7 +400,7 @@ extension HermesVoiceGatewayTimeoutTests {
             "ok": true, "available": false, "reason": "no_api_key",
         ])
         XCTAssertEqual(missingKey, .unavailable(reason: "no_api_key"))
-        XCTAssertEqual(missingKey.userFacingReason, "Add a Gemini API key on your Hermes server.")
+        XCTAssertEqual(missingKey.userFacingReason, "Add a Gemini API key on your Pandora server.")
 
         let hostExplanation = GeminiLiveTokenClient.availability(from: [
             "ok": true, "available": false, "reason": "Gemini is disabled for this profile",
@@ -430,7 +430,7 @@ extension HermesVoiceGatewayTimeoutTests {
         let status = try await missing.availability()
 
         XCTAssertEqual(status, .pluginMissing)
-        XCTAssertEqual(status.userFacingReason, "Install or update the Hermes notifier plugin on your Hermes server.")
+        XCTAssertEqual(status.userFacingReason, "Install or update the Pandora notifier plugin on your Pandora server.")
     }
 
     func testFreshTokenPreservesMeaningfulProvider502And503Details() async {

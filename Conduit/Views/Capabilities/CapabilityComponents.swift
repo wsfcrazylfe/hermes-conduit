@@ -394,7 +394,7 @@ struct CapabilityLoadingRow: View {
         HStack(spacing: 10) {
             ConduitOrb(state: .searching, displaySize: 24)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Loading from Hermes…")
+                Text("Loading from Pandora…")
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                 if slow {

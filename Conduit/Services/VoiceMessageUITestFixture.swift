@@ -135,7 +135,7 @@ enum VoiceMessageUITestFixture {
             storedSessionId: id,
             alternateIds: [],
             title: title,
-            model: "Hermes",
+            model: "Pandora",
             updatedLabel: "",
             profile: profile,
             source: .chat,

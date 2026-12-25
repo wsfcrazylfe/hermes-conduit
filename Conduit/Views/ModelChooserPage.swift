@@ -93,7 +93,7 @@ struct ModelChooserPage: View {
     /// The setting is saving, or hasn't answered: nothing is picked meanwhile.
     var disabled = false
     /// What an empty catalog says; nil where the footer says it.
-    var emptyNote: String? = AppLocalization.string("Hermes has no models set up yet.", table: .settings)
+    var emptyNote: String? = AppLocalization.string("Pandora has no models set up yet.", table: .settings)
     let onDefault: () -> Void
     let onPick: (ProviderInfo, ModelInfo) -> Void
     /// The setting's own words and warnings, under the models.
@@ -258,7 +258,7 @@ struct ModelChooserPage: View {
             return (VoiceJobModelSettingsSection.providerDefaultTitle(pickedProvider?.title ?? pick.provider), nil)
         }
         let provider = pick.provider.isEmpty ? nil : (pickedProvider?.title ?? pick.provider)
-        return (pick.model, catalog.answered ? [provider, AppLocalization.string("Not listed by Hermes", table: .settings)].compactMap { $0 }.joined(separator: " · ") : provider)
+        return (pick.model, catalog.answered ? [provider, AppLocalization.string("Not listed by Pandora", table: .settings)].compactMap { $0 }.joined(separator: " · ") : provider)
     }
 
     private var currentCard: some View {

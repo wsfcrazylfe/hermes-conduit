@@ -18,21 +18,21 @@ import AppIntents
 import Foundation
 
 struct HermesFocusFilter: SetFocusFilterIntent {
-    static let title: LocalizedStringResource = "Tell Hermes"
+    static let title: LocalizedStringResource = "Tell Pandora"
     static let description: IntentDescription? = IntentDescription(
-        "Let your Hermes agent know which Focus you're in, and hold its calls while it's on.")
+        "Let your Pandora agent know which Focus you're in, and hold its calls while it's on.")
 
-    @Parameter(title: "Name for Hermes", default: "")
+    @Parameter(title: "Name for Pandora", default: "")
     var label: String
 
-    @Parameter(title: "Hold calls from Hermes", default: false)
+    @Parameter(title: "Hold calls from Pandora", default: false)
     var holdCalls: Bool
 
     var displayRepresentation: DisplayRepresentation {
         let name = label.trimmingCharacters(in: .whitespacesAndNewlines)
-        let held: LocalizedStringResource = "Hold Hermes calls"
+        let held: LocalizedStringResource = "Hold Pandora calls"
         if name.isEmpty {
-            let title: LocalizedStringResource = holdCalls ? held : "Tell Hermes"
+            let title: LocalizedStringResource = holdCalls ? held : "Tell Pandora"
             return DisplayRepresentation(title: title)
         }
         let subtitle: LocalizedStringResource? = holdCalls ? held : nil

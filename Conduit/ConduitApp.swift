@@ -26,7 +26,7 @@ final class ConduitAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificat
         // A freeze saves what the chat did just before (#1533).
         MainThreadHangWatchdog.shared.start()
         UNUserNotificationCenter.current().delegate = self
-        // A "Hermes wants to talk" notification's Talk button (#449), a
+        // A "Pandora wants to talk" notification's Talk button (#449), a
         // Pulse push's Quiet for today, and an approval's Approve, Reject
         // and Review (issue 3548).
         NotificationCategories.register()
@@ -319,7 +319,7 @@ final class ConduitAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificat
                     ? ChatReplyNotifications.replyText((response as? UNTextInputNotificationResponse)?.userText) : nil
                 PushNotificationService.shared.receiveNotificationPayload(request.content.userInfo, reply: reply)
             } else {
-                // Conduit posts only "Hermes wants to talk" and missed calls
+                // Conduit posts only "Pandora wants to talk" and missed calls
                 // itself (#449). A missed call's Open Chat opens its chat
                 // with no call; its Call Back and a tap call back.
                 PushNotificationService.shared.receiveLocalCallNotification(

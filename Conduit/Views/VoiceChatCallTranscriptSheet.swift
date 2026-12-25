@@ -69,7 +69,7 @@ struct VoiceChatCallTranscriptSheet: View {
         switch call.engine {
         case .gptLive: return AppLocalization.string("GPT-Live: \(entry.text)", table: .voice)
         case .grokLive: return AppLocalization.string("Grok: \(entry.text)", table: .voice)
-        case .localLive: return AppLocalization.string("Hermes: \(entry.text)")
+        case .localLive: return AppLocalization.string("Pandora: \(entry.text)")
         case .geminiLive: return AppLocalization.string("Gemini: \(entry.text)", table: .voice)
         case .qwenLive: return AppLocalization.string("Qwen: \(entry.text)", table: .voice)
         case nil: return entry.text

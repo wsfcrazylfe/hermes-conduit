@@ -3178,7 +3178,7 @@ final class AppState: ObservableObject {
                         // Admitted behind a turn a restart cut off: the
                         // chat's card holds it until it's discarded.
                         if client.chatIsHeldByLostTurn(chat.runtimeID) {
-                            return .notStarted(message: AppLocalization.string("Hermes queued this in the chat. Its reply will appear there."))
+                            return .notStarted(message: AppLocalization.string("Pandora queued this in the chat. Its reply will appear there."))
                         }
                         return .started(runtimeID: chat.runtimeID)
                     }
@@ -3186,7 +3186,7 @@ final class AppState: ObservableObject {
                 if foundBusy { throw VoiceThreadBusyError() }
                 if let thread = self.voiceBackgroundJobSupervisor.liveThread ?? self.localLiveOwnChat { self.noteCallChatIfGone(thread) }
                 throw VoiceAudioError.unavailable(self.callRefusalMessageForOpenChat()
-                    ?? AppLocalization.string("Hermes could not send this to the chat."))
+                    ?? AppLocalization.string("Pandora could not send this to the chat."))
             }
             // A side chat's first turn carries its chat's latest turns.
             let homeContext = self.voiceBackgroundJobSupervisor.sideChatContext
@@ -3220,11 +3220,11 @@ final class AppState: ObservableObject {
             }
             switch outcome {
             case .accepted where client.chatIsHeldByLostTurn(chat.runtimeID), .queued:
-                return .notStarted(message: AppLocalization.string("Hermes queued this in the chat. Its reply will appear there."))
+                return .notStarted(message: AppLocalization.string("Pandora queued this in the chat. Its reply will appear there."))
             case .accepted:
                 return .started(runtimeID: chat.runtimeID)
             case .steered, .redirected:
-                return .notStarted(message: AppLocalization.string("Hermes added this to the reply already running in the chat."))
+                return .notStarted(message: AppLocalization.string("Pandora added this to the reply already running in the chat."))
             }
         },
         redirect: { [weak self] runtimeID, text in
@@ -3286,7 +3286,7 @@ final class AppState: ObservableObject {
                 turns.onDone = { [weak session] turnID in session?.sendTurnDone(turnID) }
                 turns.onVisual = { [weak self] markdown in
                     self?.voiceBackgroundJobSupervisor.showOnScreen(
-                        title: AppLocalization.string("From Hermes"), markdown: markdown, evenIfHidden: true) != nil
+                        title: AppLocalization.string("From Pandora"), markdown: markdown, evenIfHidden: true) != nil
                 }
                 return session
             },

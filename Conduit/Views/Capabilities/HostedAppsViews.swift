@@ -49,7 +49,7 @@ struct HostedAppsSection: View {
                         title: AppLocalization.string("Apps", table: .bots),
                         symbol: "square.grid.3x3.fill",
                         tint: .conduitAura,
-                        footer: AppLocalization.string("Signed in through Nous Portal. Hermes keeps the sign-ins; changes apply to new chats.", table: .bots)
+                        footer: AppLocalization.string("Signed in through Nous Portal. Pandora keeps the sign-ins; changes apply to new chats.", table: .bots)
                     ) {
                         ForEach(Array(yours.enumerated()), id: \.element.id) { index, app in
                             CapabilityCardRow(divided: index > 0) {
@@ -71,7 +71,7 @@ struct HostedAppsSection: View {
                                         symbol: "plus",
                                         title: yours.isEmpty ? AppLocalization.string("Connect an App", table: .bots) : AppLocalization.string("Browse Apps"),
                                         detail: yours.isEmpty
-                                            ? AppLocalization.string("Gmail, Slack, Notion and more: sign in once and Hermes can use them.", table: .bots)
+                                            ? AppLocalization.string("Gmail, Slack, Notion and more: sign in once and Pandora can use them.", table: .bots)
                                             : AppLocalization.string("\(snapshot.catalog.count) apps", table: .bots),
                                         chevron: true
                                     )
@@ -203,7 +203,7 @@ struct HostedAppsDirectoryPage: View {
 
     var body: some View {
         CapabilityTabScroll(refresh: { await model.reload(appState) }) {
-            Text(AppLocalization.string("Connect an app once and Hermes can read and act in it for you, in any chat. You sign in on the app's own page; Hermes and Nous Portal keep the sign-in, never Pandora.", table: .bots))
+            Text(AppLocalization.string("Connect an app once and Pandora can read and act in it for you, in any chat. You sign in on the app's own page; Pandora and Nous Portal keep the sign-in, never Pandora.", table: .bots))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 16)
@@ -279,7 +279,7 @@ struct HostedAppPage: View {
     private var rulesFailed: Bool { model.snapshot?.rulesFailed == true }
 
     private var rulesUnreadLine: some View {
-        rulesUnread(AppLocalization.string("Hermes couldn't read the rules just now, so these switches can't change.", table: .bots))
+        rulesUnread(AppLocalization.string("Pandora couldn't read the rules just now, so these switches can't change.", table: .bots))
     }
 
     private func rulesUnread(_ text: String) -> some View {
@@ -357,7 +357,7 @@ struct HostedAppPage: View {
         ) { account in
             Button(AppLocalization.string("Disconnect", table: .bots), role: .destructive) { disconnect(account) }
         } message: { account in
-            Text(AppLocalization.string("Hermes signs out of “\(account.name)” and can't use it until you connect it again.", table: .bots))
+            Text(AppLocalization.string("Pandora signs out of “\(account.name)” and can't use it until you connect it again.", table: .bots))
         }
     }
 
@@ -414,7 +414,7 @@ struct HostedAppPage: View {
     private func connectionSection(_ app: HostedApp) -> some View {
         ConduitSettingsSection(title: AppLocalization.string("Connection"), symbol: "link", tint: .conduitAura) {
             if app.state == .offByOrganization {
-                Text(AppLocalization.string("Your organization turned \(app.title) off for Hermes.", table: .bots))
+                Text(AppLocalization.string("Your organization turned \(app.title) off for Pandora.", table: .bots))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 // From the last rules read: they can be read again here.
                 if rulesFailed { rulesUnreadLine }
@@ -422,7 +422,7 @@ struct HostedAppPage: View {
                 if app.connected {
                     Toggle(isOn: Binding(get: { app.state != .off }, set: { setEnabled($0) })) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(AppLocalization.string("Let Hermes use \(app.title)", table: .bots))
+                            Text(AppLocalization.string("Let Pandora use \(app.title)", table: .bots))
                                 .scaledFont(.subheadline)
                             Text(AppLocalization.string("Off keeps the sign-in but hides the app's tools.", table: .bots))
                                 .scaledFont(.caption).foregroundStyle(.secondary)
@@ -439,7 +439,7 @@ struct HostedAppPage: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if !app.connected, rulesFailed, !signingIn {
-                    rulesUnread(AppLocalization.string("Hermes couldn't read your organization's rules just now, so it can't tell yet whether \(app.title) is allowed.", table: .bots))
+                    rulesUnread(AppLocalization.string("Pandora couldn't read your organization's rules just now, so it can't tell yet whether \(app.title) is allowed.", table: .bots))
                 }
                 if !app.connected || app.needsReconnect || app.state == .connecting {
                     Button {
@@ -476,7 +476,7 @@ struct HostedAppPage: View {
             if model.showsKept, appState.isConnected, model.loading {
                 HStack(spacing: 8) {
                     ProgressView().controlSize(.small)
-                    Text(AppLocalization.string("Checking with Hermes…", table: .bots))
+                    Text(AppLocalization.string("Checking with Pandora…", table: .bots))
                         .scaledFont(.footnote).foregroundStyle(.secondary)
                 }
             } else if model.showsKept, appState.isConnected, let message = model.errorMessage {
@@ -488,7 +488,7 @@ struct HostedAppPage: View {
                 }
                 .buttonStyle(.settings)
             } else if !appState.isConnected {
-                Text(AppLocalization.string("Connect to Hermes to change this app.", table: .bots))
+                Text(AppLocalization.string("Connect to Pandora to change this app.", table: .bots))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
             }
         }
@@ -571,7 +571,7 @@ struct HostedAppPage: View {
                     let off = Set(switchedOff ?? app.disabledTools)
                     let locked = policy?.organizationLockedTools(slug, tools: tools) ?? []
                     let onCount = tools.filter { !off.contains($0.slug) && !locked.contains($0.slug) }.count
-                    Text(verbatim: AppLocalization.string("\(onCount) tools on", table: .bots) + " · " + AppLocalization.string("Hermes can't use a tool that's off.", table: .bots))
+                    Text(verbatim: AppLocalization.string("\(onCount) tools on", table: .bots) + " · " + AppLocalization.string("Pandora can't use a tool that's off.", table: .bots))
                         .scaledFont(.footnote).foregroundStyle(.secondary)
                     if rulesFailed {
                         // An app the organization turned off says it once,
@@ -714,7 +714,7 @@ extension HostedAppStyle {
 private struct HostedAppRulesUnread: LocalizedError {
     let appTitle: String
     var errorDescription: String? {
-        AppLocalization.string("Hermes couldn't read your organization's rules just now, so it can't tell yet whether \(appTitle) is allowed.", table: .bots)
+        AppLocalization.string("Pandora couldn't read your organization's rules just now, so it can't tell yet whether \(appTitle) is allowed.", table: .bots)
     }
 }
 
@@ -739,7 +739,7 @@ private struct HostedAccountNameSheet: View {
                 ConduitSettingsSection(title: AppLocalization.string("Name"), symbol: "person.crop.circle", tint: .conduitAccent) {
                     Text(account == nil
                          ? AppLocalization.string("A short name tells this \(appTitle) account apart from your others, like work or home. You sign in next.", table: .bots)
-                         : AppLocalization.string("Hermes and you call this account by its name, like work or home.", table: .bots))
+                         : AppLocalization.string("Pandora and you call this account by its name, like work or home.", table: .bots))
                         .scaledFont(.footnote).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     TextField(AppLocalization.string("work"), text: $name)

@@ -80,7 +80,7 @@ extension AppState {
             }
         }
         guard activeRoomEditsMembers, let surface = activeRoomSurface, let client, isConnected else {
-            return AppLocalization.string("Connect to Hermes to change this group chat's members.", table: .rooms)
+            return AppLocalization.string("Connect to Pandora to change this group chat's members.", table: .rooms)
         }
         guard surface.room.roomID == roomID else { return AppLocalization.string("That chat is no longer available.") }
         let room = surface.room
@@ -169,7 +169,7 @@ extension AppState {
             )
         case "runtime_coordination_required":
             return AppLocalization.string(
-                "Hermes' group chat worker isn't running. Restart the Hermes gateway and try again.", table: .rooms
+                "Pandora' group chat worker isn't running. Restart the Pandora gateway and try again.", table: .rooms
             )
         case let reason? where reason.contains("revision") || reason.contains("conflict"):
             return AppLocalization.string(

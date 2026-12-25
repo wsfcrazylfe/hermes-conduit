@@ -10,7 +10,7 @@
 //
 //  Left out on purpose: speech providers and keys (Hermes' own settings),
 //  the wake phrase and speaker verification, Calls from Hermes, Watch
-//  access, the "Let Hermes change settings" mode itself, and anything that
+//  access, the "Let Pandora change settings" mode itself, and anything that
 //  needs a permission prompt (on-device speech recognition).
 //
 
@@ -101,10 +101,10 @@ extension AppState {
             key: "voice.gemini.search", section: "Gemini Live", title: "Gemini Live lookups",
             description: "Where Gemini Live searches for quick facts: automatic (Hermes' web search when the host has one, else Google), hermes, google, or off.",
             tier: .ask, displayTitle: { AppLocalization.string("Gemini Live lookups") },
-            choices: [(value: "automatic", title: "Automatic"), (value: "hermes", title: "Hermes web search"), (value: "google", title: "Google Search"), (value: "off", title: "Off")],
+            choices: [(value: "automatic", title: "Automatic"), (value: "hermes", title: "Pandora web search"), (value: "google", title: "Google Search"), (value: "off", title: "Off")],
             display: { value in
                 switch value {
-                case "hermes": return AppLocalization.string("Hermes")
+                case "hermes": return AppLocalization.string("Pandora")
                 case "google": return AppLocalization.string("Google")
                 case "off": return AppLocalization.string("Off")
                 default: return AppLocalization.string("Automatic")
@@ -117,10 +117,10 @@ extension AppState {
             key: "voice.qwen.search", section: "Qwen Live", title: "Qwen Live lookups",
             description: "Where Qwen Live searches for quick facts: automatic or hermes (both Hermes' web search; Qwen has no search of its own while it runs tools), or off.",
             tier: .ask, displayTitle: { AppLocalization.string("Qwen Live lookups") },
-            choices: [(value: "automatic", title: "Automatic"), (value: "hermes", title: "Hermes web search"), (value: "off", title: "Off")],
+            choices: [(value: "automatic", title: "Automatic"), (value: "hermes", title: "Pandora web search"), (value: "off", title: "Off")],
             display: { value in
                 switch value {
-                case "hermes": return AppLocalization.string("Hermes")
+                case "hermes": return AppLocalization.string("Pandora")
                 case "off": return AppLocalization.string("Off")
                 default: return AppLocalization.string("Automatic")
                 }
@@ -204,9 +204,9 @@ extension AppState {
             write: { self.setVoiceCallSavingEnabled($0) }
         ))
         catalog.append(boolDescriptor(
-            key: "voice.live.speaker_talk_over", section: "Live voice", title: "Talk over Hermes on the speaker",
+            key: "voice.live.speaker_talk_over", section: "Live voice", title: "Talk over Pandora on the speaker",
             description: "Keeps the microphone open while a live model speaks on the loudspeaker or in the car, so the user can interrupt (echo cancelling, experimental).",
-            tier: .ask, displayTitle: { AppLocalization.string("Talk over Hermes on the speaker") },
+            tier: .ask, displayTitle: { AppLocalization.string("Talk over Pandora on the speaker") },
             read: { self.liveVoiceSpeakerBargeInEnabled },
             write: { self.setLiveVoiceSpeakerBargeInEnabled($0) }
         ))
@@ -342,9 +342,9 @@ extension AppState {
                 write: { enabled in update { $0.backchannels = enabled } }
             ),
             boolDescriptor(
-                key: "voice.live.ask_before_sending", section: "Live voice", title: "Ask before sending to Hermes",
+                key: "voice.live.ask_before_sending", section: "Live voice", title: "Ask before sending to Pandora",
                 description: "Live calls start by reading each request back and waiting for the user's OK before it goes to Hermes.",
-                tier: .ask, displayTitle: { AppLocalization.string("Ask before sending to Hermes") },
+                tier: .ask, displayTitle: { AppLocalization.string("Ask before sending to Pandora") },
                 read: { self.liveVoiceStyle.asksBeforeSending },
                 write: { enabled in update { $0.asksBeforeSending = enabled } }
             ),

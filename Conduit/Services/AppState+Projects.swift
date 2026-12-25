@@ -195,7 +195,7 @@ extension AppState {
         // A switch that landed meanwhile says so, rather than a failed read.
         if let scope, projectCreateScopeMoved(scope) { return .failed(Self.projectCreateScopeMovedMessage) }
         guard listed else {
-            return .failed(AppLocalization.string("Couldn’t check Hermes’ projects. Try again."))
+            return .failed(AppLocalization.string("Couldn’t check Pandora’ projects. Try again."))
         }
         guard profile == activeProfile, dashboard == activeDashboardID, self.client === client else {
             return .failed(scope == nil ? nil : Self.projectCreateScopeMovedMessage)
@@ -274,7 +274,7 @@ extension AppState {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, projectMutationID == nil else { return false }
         guard let client, isProjectEditable(project) else {
-            errorMessage = AppLocalization.string("Could not rename \(project.title): Pandora is not connected to Hermes.")
+            errorMessage = AppLocalization.string("Could not rename \(project.title): Pandora is not connected to Pandora.")
             return false
         }
         let profile = activeProfile
@@ -293,7 +293,7 @@ extension AppState {
             if isMethodUnavailable(error) {
                 // Only this action is missing; keep the project list.
                 projectEditingUnsupportedClient = client
-                errorMessage = AppLocalization.string("This Hermes version can't rename or delete projects.")
+                errorMessage = AppLocalization.string("This Pandora version can't rename or delete projects.")
             } else {
                 errorMessage = AppLocalization.string("Could not rename \(project.title): \(UserFacingError.message(for: error))")
             }
@@ -305,7 +305,7 @@ extension AppState {
     func deleteProject(_ project: ProjectSummary) async -> Bool {
         guard projectMutationID == nil else { return false }
         guard let client, isProjectEditable(project) else {
-            errorMessage = AppLocalization.string("Could not delete \(project.title): Pandora is not connected to Hermes.")
+            errorMessage = AppLocalization.string("Could not delete \(project.title): Pandora is not connected to Pandora.")
             return false
         }
         let profile = activeProfile
@@ -322,7 +322,7 @@ extension AppState {
             if isMethodUnavailable(error) {
                 // Only this action is missing; keep the project list.
                 projectEditingUnsupportedClient = client
-                errorMessage = AppLocalization.string("This Hermes version can't rename or delete projects.")
+                errorMessage = AppLocalization.string("This Pandora version can't rename or delete projects.")
             } else {
                 errorMessage = AppLocalization.string("Could not delete \(project.title): \(UserFacingError.message(for: error))")
             }
@@ -420,7 +420,7 @@ extension AppState {
             return false
         }
         guard client != nil, isConnected else {
-            showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to move this conversation."))
+            showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to move this conversation."))
             return false
         }
         guard let client,
@@ -469,7 +469,7 @@ extension AppState {
                 // The project tree still works on this gateway; only the
                 // move is missing, so hide the action instead of projects.
                 workspaceMoveUnsupportedClient = client
-                showSessionMutationNotice(AppLocalization.string("Update Hermes to move conversations between projects."))
+                showSessionMutationNotice(AppLocalization.string("Update Pandora to move conversations between projects."))
             } else {
                 showSessionMutationNotice(AppLocalization.string("Could not move this conversation to \(project.title): \(UserFacingError.message(for: error))"))
             }
@@ -509,7 +509,7 @@ extension AppState {
             return .failed(AppLocalization.string("Wait for the current conversation change to finish, then try again."))
         }
         guard let client, isConnected, supportsSessionWorkspaceMove else {
-            return .failed(AppLocalization.string("Reconnect to Hermes to move this conversation."))
+            return .failed(AppLocalization.string("Reconnect to Pandora to move this conversation."))
         }
         let identities = knownSessionIDs(for: open).union([open])
         // The open chat's own row first; an alias match only when it has none.
@@ -564,7 +564,7 @@ extension AppState {
             guard profile == activeProfile, self.client === client else { return .superseded }
             if isMethodUnavailable(error) {
                 workspaceMoveUnsupportedClient = client
-                return .failed(AppLocalization.string("Update Hermes to move conversations between folders.", table: .chat))
+                return .failed(AppLocalization.string("Update Pandora to move conversations between folders.", table: .chat))
             }
             return .failed(UserFacingError.message(for: error))
         }

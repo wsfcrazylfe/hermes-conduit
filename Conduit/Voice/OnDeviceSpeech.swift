@@ -622,7 +622,7 @@ final class FallbackSpeechStream: VoiceSpeechStream {
     static func open(
         hermes: OpenHermes,
         onDevice: @escaping OpenOnDevice,
-        primaryName: String = "Hermes speech",
+        primaryName: String = "Pandora speech",
         onFallback: @escaping @MainActor (Error) -> Void,
         onStart: @escaping @MainActor (Double) throws -> Void,
         onPCM16: @escaping @MainActor (Data, Double) throws -> Void,

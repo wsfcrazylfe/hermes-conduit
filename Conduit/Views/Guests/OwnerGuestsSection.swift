@@ -26,7 +26,7 @@ struct OwnerGuestsSection: View {
 
     var body: some View {
         ConduitSettingsSection(title: AppLocalization.string("Guests", table: .rooms), symbol: "person.2.badge.key", tint: .conduitAccent) {
-            Text(AppLocalization.string("People you share bots with. They chat from Pandora on their own phone, with no Hermes of their own.",
+            Text(AppLocalization.string("People you share bots with. They chat from Pandora on their own phone, with no Pandora of their own.",
                                         table: .rooms))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)

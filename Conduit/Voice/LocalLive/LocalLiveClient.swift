@@ -89,6 +89,6 @@ final class LocalLiveClient: LocalLiveConnecting {
     static func unavailableReason(_ status: SpeechServerVoiceStatus) -> String? {
         guard !status.available else { return nil }
         if let reason = status.reason, !reason.isEmpty { return reason }
-        return AppLocalization.string("Local Live is not available on this Hermes server.", table: .voice)
+        return AppLocalization.string("Local Live is not available on this Pandora server.", table: .voice)
     }
 }

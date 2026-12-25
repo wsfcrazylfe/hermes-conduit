@@ -39,11 +39,11 @@ final class AppStateVoiceCapabilityTests: XCTestCase {
                 isGatewayConnected: true,
                 supportsTranscription: false,
                 supportsSpeech: true,
-                unavailableReason: "Speech-to-text is disabled for this Hermes profile."
+                unavailableReason: "Speech-to-text is disabled for this Pandora profile."
             )
         )
 
-        XCTAssertEqual(appState.voiceUnavailableReason, "Speech-to-text is disabled for this Hermes profile.")
+        XCTAssertEqual(appState.voiceUnavailableReason, "Speech-to-text is disabled for this Pandora profile.")
         XCTAssertFalse(appState.canStartVoiceConversation)
     }
 

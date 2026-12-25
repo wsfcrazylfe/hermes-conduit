@@ -149,7 +149,7 @@ struct PageUnavailableCard: View {
     var detail: String? {
         switch reason {
         case .notDrawn: return nil
-        case .notAvailable: return AppLocalization.string("Live Pages need a newer Pandora plugin on your Hermes host.", table: .chat)
+        case .notAvailable: return AppLocalization.string("Live Pages need a newer Pandora plugin on your Pandora host.", table: .chat)
         case .read(.gone): return AppLocalization.string("Page no longer on the host", table: .chat)
         case .read(.tooLarge): return AppLocalization.string("This page is too large to show here.", table: .chat)
         case .read(.unreachable): return AppLocalization.string("Live Pages couldn't load", table: .chat)

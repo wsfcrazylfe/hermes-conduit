@@ -233,7 +233,7 @@ final class VoiceConversationLifecycleSuspensionTests: XCTestCase {
         XCTAssertEqual(flags.interrupts.value, 1)
         XCTAssertEqual(gateway.transcriptionCount, 2, "the retry utterance was heard again…")
         XCTAssertEqual(spy.texts, ["Question"], "…but never submitted while the orphan stands")
-        XCTAssertEqual(controller.state, .failed("Hermes could not cancel the previous response."))
+        XCTAssertEqual(controller.state, .failed("Pandora could not cancel the previous response."))
 
         // A later successful retry clears the orphan and submits normally.
         flags.interruptSucceeds = true

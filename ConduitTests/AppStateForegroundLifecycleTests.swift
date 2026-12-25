@@ -431,7 +431,7 @@ final class AppStateForegroundLifecycleTests: XCTestCase {
         XCTAssertEqual(takeovers, 1)
         XCTAssertEqual(
             harness.appState.callRefusalMessageForOpenChat(),
-            AppLocalization.string("This chat is open in Hermes Desktop. Take it over to send from here.", table: .chat)
+            AppLocalization.string("This chat is open in Pandora Desktop. Take it over to send from here.", table: .chat)
         )
 
         let second = await harness.appState.submitComposerForCall(text: "Any new email")
@@ -484,7 +484,7 @@ final class AppStateForegroundLifecycleTests: XCTestCase {
             XCTFail("A second refusal fails the request")
         } catch {
             XCTAssertEqual(error as? VoiceAudioError, .unavailable(
-                AppLocalization.string("This chat is open in Hermes Desktop. Take it over to send from here.", table: .chat)
+                AppLocalization.string("This chat is open in Pandora Desktop. Take it over to send from here.", table: .chat)
             ))
         }
         XCTAssertEqual(sends, 2)

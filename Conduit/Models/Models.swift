@@ -830,9 +830,9 @@ struct InputPromptActivity: Equatable {
     var title: String {
         switch kind {
         case .sudo:
-            return AppLocalization.string("Hermes needs your sudo password")
+            return AppLocalization.string("Pandora needs your sudo password")
         case .secret:
-            return prompt.isEmpty ? AppLocalization.string("Hermes needs a secret value") : prompt
+            return prompt.isEmpty ? AppLocalization.string("Pandora needs a secret value") : prompt
         case .vaultUnlock:
             return displayName.isEmpty
                 ? AppLocalization.string("Unlock your password manager")

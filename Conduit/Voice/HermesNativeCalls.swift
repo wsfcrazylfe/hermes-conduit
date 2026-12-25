@@ -13,7 +13,7 @@
 //  A push that can't ring is still reported, then ended at once (on iOS
 //  26.4+ only when iOS says it must be): one that arrives late (the phone
 //  was offline) or can't be answered becomes a missed-call notification,
-//  one that arrives while voice is in use the usual "Hermes wants to talk"
+//  one that arrives while voice is in use the usual "Pandora wants to talk"
 //  notification, and a replay nothing. A call
 //  Do Not Disturb silences stays silent. A call the user declines or
 //  doesn't get to answer is reported to the host too, so Hermes hears it in
@@ -62,9 +62,9 @@ enum HermesNativeCallPlan: Equatable {
 
     enum Notice: Equatable {
         case none
-        /// "Missed call from Hermes", answered like the call.
+        /// "Missed call from Pandora", answered like the call.
         case missed
-        /// "Hermes wants to talk": voice couldn't open for an answered call.
+        /// "Pandora wants to talk": voice couldn't open for an answered call.
         case talk
         /// A missed call: the user was already in a call (another bot's
         /// included, all-live stage 2), so it didn't ring. Its buttons call
@@ -143,7 +143,7 @@ final class HermesNativeCalls: NSObject {
     private var isActivated = false
 
     /// Calls ring through CallKit in this build. Off, every call comes as
-    /// the "Hermes wants to talk" notification (#449's first step), for a
+    /// the "Pandora wants to talk" notification (#449's first step), for a
     /// build App Review wants without CallKit: set ConduitHermesCallsRing
     /// to NO in both apps' Info.plist and drop `voip` from their
     /// UIBackgroundModes.
@@ -603,7 +603,7 @@ final class HermesNativeCalls: NSObject {
         do { try await Task.sleep(for: delay) } catch { return }
         guard let call = calls[id], !call.answered, !call.keptFromWatch else { return }
         // Voice started here, or a Watch call, while it rang: the answer
-        // would end it at once as "Hermes wants to talk" and move the
+        // would end it at once as "Pandora wants to talk" and move the
         // running conversation's audio, so it rings on for a tap.
         if let appState = AppStateRuntimeRegistry.shared.existing,
            let busy = Self.voiceBlocksAutoAnswer(voiceInUse: appState.isVoiceInUse, watchCall: appState.isWatchVoiceCallActive) {
@@ -877,7 +877,7 @@ final class HermesNativeCalls: NSObject {
                 let shown = appState.errorMessage != nil && appState.errorMessage != errorBefore
                 HermesCallTrace.shared.note("Chat not opened\(shown ? ", error shown" : "")", since: chatWait)
             }
-            // The user picked up: what's left is "Hermes wants to talk".
+            // The user picked up: what's left is "Pandora wants to talk".
             finish(id, reason: .failed, notice: .talk)
             return
         }
@@ -911,7 +911,7 @@ final class HermesNativeCalls: NSObject {
 
     /// The route gave up on the call's chat, or opened it but couldn't open
     /// its voice (voice was already in use): the call ends now, not after
-    /// its start wait, and its news waits in "Hermes wants to talk", as
+    /// its start wait, and its news waits in "Pandora wants to talk", as
     /// when the call opens the chat itself.
     func routedAnswerFailed(_ target: ConduitNotificationTarget) {
         for (id, call) in calls where call.answered && call.target == target {
@@ -963,7 +963,7 @@ final class HermesNativeCalls: NSObject {
         )
         // Voice ended in the app, or never started: the CallKit call ends,
         // and voice still opening doesn't. The user picked up, so what's
-        // left is "Hermes wants to talk", not a missed call.
+        // left is "Pandora wants to talk", not a missed call.
         if !started { endVoice(of: calls[id]?.target) }
         finish(id, reason: started ? .remoteEnded : .failed, notice: started ? .none : .talk)
     }

@@ -81,7 +81,7 @@ struct GuestsError: Error, Equatable {
         case "too_many_invites":
             return AppLocalization.string("You've made too many invites. Wait for one to be used or to expire.", table: .rooms)
         case "too_many_guests":
-            return AppLocalization.string("You have as many guests as one Hermes can keep. Revoke one to add another.", table: .rooms)
+            return AppLocalization.string("You have as many guests as one Pandora can keep. Revoke one to add another.", table: .rooms)
         case "mailbox_unavailable", "timed_out":
             return AppLocalization.string("Couldn't reach the mailbox. Try again.", table: .rooms)
         case "run_still_going":
@@ -94,10 +94,10 @@ struct GuestsError: Error, Equatable {
         case "unknown_device":
             return AppLocalization.string("This device isn't this guest's anymore.", table: .rooms)
         case "unknown_bot":
-            return AppLocalization.string("One of those bots isn't on this Hermes anymore.", table: .rooms)
+            return AppLocalization.string("One of those bots isn't on this Pandora anymore.", table: .rooms)
         case "stale_bot":
             return AppLocalization.string(
-                "One of this guest's bots is no longer on this Hermes. Remove or replace it in the guest's settings, then try again.",
+                "One of this guest's bots is no longer on this Pandora. Remove or replace it in the guest's settings, then try again.",
                 table: .rooms)
         case "grant_changed":
             return AppLocalization.string("Access changed. Review the bots and try again.", table: .rooms)
@@ -108,7 +108,7 @@ struct GuestsError: Error, Equatable {
                 "A bot here isn't set up for sharing yet. Open Settings > Multiplayer, pick it and tap Set up, then share again.",
                 table: .rooms)
         default:
-            return AppLocalization.string("Hermes couldn't change this guest. Try again.", table: .rooms)
+            return AppLocalization.string("Pandora couldn't change this guest. Try again.", table: .rooms)
         }
     }
 }

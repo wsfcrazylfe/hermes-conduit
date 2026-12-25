@@ -42,7 +42,7 @@ struct BotDefaultFolderCard: View {
                     title: AppLocalization.string("Default working directory"),
                     value: folder == nil
                         ? (loadFailed ? "—" : AppLocalization.string("Loading…"))
-                        : (shownFolder.map { ($0 as NSString).lastPathComponent } ?? AppLocalization.string("Where Hermes runs", table: .bots))
+                        : (shownFolder.map { ($0 as NSString).lastPathComponent } ?? AppLocalization.string("Where Pandora runs", table: .bots))
                 )
             }
             .buttonStyle(.plain)

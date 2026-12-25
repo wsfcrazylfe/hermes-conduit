@@ -100,7 +100,7 @@ final class ConnectionFailureTests: XCTestCase {
         let presentation = ConnectionFailurePresentation.presenting(
             ConnectionFailureClassifier.classify(URLError(.cannotConnectToHost))
         )
-        XCTAssertEqual(presentation.title, "Couldn’t reach Hermes")
+        XCTAssertEqual(presentation.title, "Couldn’t reach Pandora")
         XCTAssertEqual(
             presentation.message,
             "Conduit could not connect to the dashboard at this address. Make sure the dashboard is running and that this device can reach it."
@@ -370,7 +370,7 @@ final class ConnectionFailureTests: XCTestCase {
         XCTAssertEqual(presentation.title, "Login failed")
         XCTAssertEqual(
             presentation.message,
-            "Hermes rejected that username or password. Check your dashboard credentials and try again."
+            "Pandora rejected that username or password. Check your dashboard credentials and try again."
         )
         XCTAssertFalse(presentation.message.contains("HTTP 401"), "Raw status must not be the user-facing message")
         XCTAssertEqual(presentation.helpDestination, .credentials)
@@ -439,7 +439,7 @@ final class ConnectionFailureTests: XCTestCase {
         XCTAssertEqual(presentation.title, "Too many login attempts")
         XCTAssertEqual(
             presentation.message,
-            "Hermes temporarily blocked additional login attempts. Wait about a minute before trying again."
+            "Pandora temporarily blocked additional login attempts. Wait about a minute before trying again."
         )
         XCTAssertFalse(
             presentation.message.lowercased().contains("username"),

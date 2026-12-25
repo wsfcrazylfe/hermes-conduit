@@ -3190,7 +3190,7 @@ struct V2ChatsView: View {
                 ContentUnavailableView {
                     Label(AppLocalization.string("Couldn’t Load Projects", table: .chat), systemImage: "exclamationmark.triangle")
                 } description: {
-                    Text(AppLocalization.string("Hermes didn’t answer. Pull down or try again.", table: .chat))
+                    Text(AppLocalization.string("Pandora didn’t answer. Pull down or try again.", table: .chat))
                 } actions: {
                     Button(AppLocalization.string("Try Again")) {
                         Task { await refreshShownProjects() }
@@ -3204,7 +3204,7 @@ struct V2ChatsView: View {
                           systemImage: "folder")
                 } description: {
                     Text(!isSearching
-                        ? AppLocalization.string("Projects you make here or in Hermes Desktop show here.", table: .chat)
+                        ? AppLocalization.string("Projects you make here or in Pandora Desktop show here.", table: .chat)
                         : AppLocalization.string("Try a different search.", table: .chat))
                 } actions: {
                     if !isSearching {

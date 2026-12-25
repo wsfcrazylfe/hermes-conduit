@@ -207,7 +207,7 @@ struct ProvidersSettingsSection: View {
 
     var body: some View {
         ConduitSettingsSection(title: AppLocalization.string("Providers", table: .settings), symbol: "key.horizontal", tint: .conduitAccent) {
-            Text(AppLocalization.string("Where this profile's models come from. Keys are saved on your Hermes host and are never shown again.", table: .settings))
+            Text(AppLocalization.string("Where this profile's models come from. Keys are saved on your Pandora host and are never shown again.", table: .settings))
                 .scaledFont(.footnote).foregroundStyle(.secondary)
             let connected = service.connected
             if !service.hasList {
@@ -455,7 +455,7 @@ struct AddProviderSheet: View {
                     .accessibilityIdentifier("settings.providers.add.custom")
                     if service.answered, !service.catalogReserved {
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(AppLocalization.string("Custom endpoints wait for Hermes' model list.", table: .settings))
+                            Text(AppLocalization.string("Custom endpoints wait for Pandora' model list.", table: .settings))
                                 .scaledFont(.footnote).foregroundStyle(.secondary)
                             Button(AppLocalization.string("Try Again")) { Task { await retryCatalog() } }
                                 .scaledFont(.subheadline.weight(.semibold))
@@ -791,8 +791,8 @@ struct ProviderDetailPage: View {
 
     private func removeMessage(_ entry: ProviderEntry) -> String {
         let what = entry.endpoint != nil
-            ? AppLocalization.string("The endpoint is removed from this profile on your Hermes host.", table: .settings)
-            : AppLocalization.string("Hermes signs out of it for every profile.", table: .settings)
+            ? AppLocalization.string("The endpoint is removed from this profile on your Pandora host.", table: .settings)
+            : AppLocalization.string("Pandora signs out of it for every profile.", table: .settings)
         let uses = context.usage(entry)
         guard !uses.isEmpty else { return what }
         return what + " " + AppLocalization.string("These stop working until you pick another model: \(uses.joined(separator: ", ")).", table: .settings)
@@ -1086,10 +1086,10 @@ private struct ProviderKeyEditor: View {
                 // The key another provider also reads stays, and Hermes
                 // reads it ahead of the saved one on this profile.
                 if !key.heldVars.isEmpty {
-                    notes.append(AppLocalization.string("Saved, but this profile still has a key another provider reads, and Hermes uses that one first here.", table: .settings))
+                    notes.append(AppLocalization.string("Saved, but this profile still has a key another provider reads, and Pandora uses that one first here.", table: .settings))
                 }
                 if cleaned, !check.ok {
-                    notes.append(AppLocalization.string("Saved. Hermes couldn't reach the provider to check the key.", table: .settings))
+                    notes.append(AppLocalization.string("Saved. Pandora couldn't reach the provider to check the key.", table: .settings))
                 }
                 note = notes.isEmpty ? nil : notes.joined(separator: " ")
                 // A note stays in view: the Add sheet closes on onSaved.
@@ -1136,7 +1136,7 @@ private struct ProviderSettingsRows: View {
         if !entry.settings.isEmpty {
             ConduitSettingsSection(title: AppLocalization.string("Settings"), symbol: "slider.horizontal.3", tint: .conduitAccent) {
                 if entry.key == nil, entry.account == nil {
-                    Text(AppLocalization.string("This provider needs no key here. Hermes reaches it with these settings for this profile.", table: .settings))
+                    Text(AppLocalization.string("This provider needs no key here. Pandora reaches it with these settings for this profile.", table: .settings))
                         .scaledFont(.footnote).foregroundStyle(.secondary)
                 }
                 ForEach(Array(entry.settings.enumerated()), id: \.element.variable) { index, setting in
@@ -1364,9 +1364,9 @@ private struct KeyOrderSection: View {
         ConduitSettingsSection(title: AppLocalization.string("Key order", table: .settings), symbol: "arrow.triangle.2.circlepath", tint: .conduitAura) {
             Group {
                 if signIns > 0 {
-                    Text(AppLocalization.string("This profile has \(String(keys)) keys and sign-ins for \(entry.name). Hermes moves to another when one hits its limit.", table: .settings))
+                    Text(AppLocalization.string("This profile has \(String(keys)) keys and sign-ins for \(entry.name). Pandora moves to another when one hits its limit.", table: .settings))
                 } else {
-                    Text(AppLocalization.string("This profile has \(String(keys)) keys for \(entry.name). Hermes moves to another when one hits its limit.", table: .settings))
+                    Text(AppLocalization.string("This profile has \(String(keys)) keys for \(entry.name). Pandora moves to another when one hits its limit.", table: .settings))
                 }
             }
             .scaledFont(.footnote).foregroundStyle(.secondary)
@@ -1455,7 +1455,7 @@ private struct ProviderSignInView: View {
                     .scaledFont(.caption).foregroundStyle(.secondary)
             }
         } else if account.flow == .external {
-            Text(AppLocalization.string("This provider signs in on your Hermes host. Run this there, then check again:", table: .settings))
+            Text(AppLocalization.string("This provider signs in on your Pandora host. Run this there, then check again:", table: .settings))
                 .scaledFont(.footnote).foregroundStyle(.secondary)
             if let command = account.command {
                 HStack {
@@ -1737,7 +1737,7 @@ private struct CustomEndpointForm: View {
             if result.ok {
                 checkMessage = AppLocalization.string("The server answered.", table: .settings)
             } else {
-                checkMessage = result.message.isEmpty ? AppLocalization.string("Hermes couldn't reach the server.", table: .settings) : result.message
+                checkMessage = result.message.isEmpty ? AppLocalization.string("Pandora couldn't reach the server.", table: .settings) : result.message
             }
         }
     }

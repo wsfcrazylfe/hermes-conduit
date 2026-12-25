@@ -35,7 +35,7 @@ struct ShortcutInboxSettingsPage: View {
     var body: some View {
         SettingsDetailContainer {
             ConduitSettingsSection(title: AppLocalization.string("Shortcuts inbox"), symbol: "tray.full", tint: .indigo) {
-                Text(AppLocalization.string("What your Shortcuts automations logged with Log to Hermes. Hermes can look these up, and Pulse reads them when it's on. Only this iPhone's events show here, and they're deleted after 30 days.", table: .phone))
+                Text(AppLocalization.string("What your Shortcuts automations logged with Log to Pandora. Pandora can look these up, and Pulse reads them when it's on. Only this iPhone's events show here, and they're deleted after 30 days.", table: .phone))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if pulseKeepsDeadlines {
@@ -78,7 +78,7 @@ struct ShortcutInboxSettingsPage: View {
                     ProgressView()
                         .frame(maxWidth: .infinity)
                 } else if entries.isEmpty && next == nil {
-                    Text(AppLocalization.string("Nothing logged from this iPhone. Add Log to Hermes to an automation in the Shortcuts app.", table: .phone))
+                    Text(AppLocalization.string("Nothing logged from this iPhone. Add Log to Pandora to an automation in the Shortcuts app.", table: .phone))
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 } else {
@@ -107,8 +107,8 @@ struct ShortcutInboxSettingsPage: View {
             Button(AppLocalization.string("Cancel"), role: .cancel) {}
         } message: {
             Text(pulseKeepsDeadlines
-                ? AppLocalization.string("Hermes and Pulse can no longer read it, and Pulse forgets the deadlines it kept from it. Your automations keep logging new events.", table: .phone)
-                : AppLocalization.string("Hermes and Pulse can no longer read it. Your automations keep logging new events.", table: .phone))
+                ? AppLocalization.string("Pandora and Pulse can no longer read it, and Pulse forgets the deadlines it kept from it. Your automations keep logging new events.", table: .phone)
+                : AppLocalization.string("Pandora and Pulse can no longer read it. Your automations keep logging new events.", table: .phone))
         }
     }
 
@@ -178,7 +178,7 @@ struct ShortcutInboxSettingsPage: View {
         refreshWaiting()
         guard let scope, let request = appState.shortcutInboxRequest(for: scope) else {
             loaded = true
-            errorMessage = AppLocalization.string("Connect to your Hermes dashboard to see what was logged.", table: .phone)
+            errorMessage = AppLocalization.string("Connect to your Pandora dashboard to see what was logged.", table: .phone)
             return
         }
         isWorking = true
@@ -249,9 +249,9 @@ struct ShortcutInboxSettingsPage: View {
         // A profile that turned the plugin off says how to turn it on.
         if let remedy = DashboardTicketBridgeError.pluginOffDetail(of: error) { return remedy }
         if isPluginTooOld(error) {
-            return PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to see and delete what was logged.", table: .phone))
+            return PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to see and delete what was logged.", table: .phone))
         }
-        return AppLocalization.string("Pandora couldn't reach the inbox on your Hermes host. Try again in a moment.", table: .phone)
+        return AppLocalization.string("Pandora couldn't reach the inbox on your Pandora host. Try again in a moment.", table: .phone)
     }
 
     /// A delete that didn't reach the host says so: nothing there changed.
@@ -260,6 +260,6 @@ struct ShortcutInboxSettingsPage: View {
     }
 
     private static var unreachableDeleteMessage: String {
-        AppLocalization.string("Pandora couldn't reach Hermes, so what it keeps wasn't deleted. Try again once you're connected.", table: .phone)
+        AppLocalization.string("Pandora couldn't reach Pandora, so what it keeps wasn't deleted. Try again once you're connected.", table: .phone)
     }
 }

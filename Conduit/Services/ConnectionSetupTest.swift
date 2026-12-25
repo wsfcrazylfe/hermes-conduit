@@ -49,7 +49,7 @@ enum ConnectionSetupTestStage: Equatable, CaseIterable, Identifiable {
     var objectiveLabel: String {
         switch self {
         case .server: return AppLocalization.string("Dashboard reachable", table: .connection)
-        case .dashboard: return AppLocalization.string("Hermes dashboard found", table: .connection)
+        case .dashboard: return AppLocalization.string("Pandora dashboard found", table: .connection)
         case .authentication: return AppLocalization.string("Authentication", table: .connection)
         }
     }
@@ -67,7 +67,7 @@ enum ConnectionSetupTestStage: Equatable, CaseIterable, Identifiable {
     var successLabel: String {
         switch self {
         case .server: return AppLocalization.string("Dashboard reachable", table: .connection)
-        case .dashboard: return AppLocalization.string("Hermes dashboard found", table: .connection)
+        case .dashboard: return AppLocalization.string("Pandora dashboard found", table: .connection)
         case .authentication: return AppLocalization.string("Login successful", table: .connection)
         }
     }

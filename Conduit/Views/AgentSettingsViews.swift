@@ -5,7 +5,7 @@
 //  What the user sees of Hermes changing Conduit settings
 //  (AgentSettings.swift): a banner over the chat when Hermes asked for a
 //  change or just made a small one, the sheet where the user approves or
-//  dismisses each change, and the "Let Hermes change settings" choice in
+//  dismisses each change, and the "Let Pandora change settings" choice in
 //  Voice settings.
 //
 
@@ -62,8 +62,8 @@ struct AgentSettingsBanner: View {
             }
             if let first = visible.first {
                 let text = visible.count == 1
-                    ? AppLocalization.string("Hermes wants to change \(first.title)", table: .bots)
-                    : AppLocalization.string("Hermes wants to change \(visible.count) settings", table: .bots)
+                    ? AppLocalization.string("Pandora wants to change \(first.title)", table: .bots)
+                    : AppLocalization.string("Pandora wants to change \(visible.count) settings", table: .bots)
                 bannerRow(
                     symbol: "checkmark.shield",
                     text: text,
@@ -124,7 +124,7 @@ struct AgentSettingsReviewSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("Hermes asked to change these settings. Nothing changes until you apply it.")
+                    Text("Pandora asked to change these settings. Nothing changes until you apply it.")
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                     ForEach(items) { item in
@@ -133,7 +133,7 @@ struct AgentSettingsReviewSheet: View {
                 }
                 .padding(16)
             }
-            .navigationTitle(Text(AppLocalization.string("Changes from Hermes")))
+            .navigationTitle(Text(AppLocalization.string("Changes from Pandora")))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -197,7 +197,7 @@ struct AgentSettingsReviewSheet: View {
     }
 }
 
-/// "Let Hermes change settings" in Voice settings, on this device.
+/// "Let Pandora change settings" in Voice settings, on this device.
 struct AgentSettingsModeSection: View {
     @EnvironmentObject private var appState: AppState
     @ObservedObject var appLanguage = AppLanguageStore.shared
@@ -209,7 +209,7 @@ struct AgentSettingsModeSection: View {
     private var mode: AgentSettingsMode { AgentSettingsMode(rawValue: storedMode) ?? AgentSettingsMode.defaultMode }
 
     var body: some View {
-        ConduitSettingsSection(title: AppLocalization.string("Hermes and your settings", table: .bots), symbol: "slider.horizontal.3", tint: .conduitAura) {
+        ConduitSettingsSection(title: AppLocalization.string("Pandora and your settings", table: .bots), symbol: "slider.horizontal.3", tint: .conduitAura) {
             ConduitMenuPicker(
                 value: mode,
                 choices: AgentSettingsMode.allCases.map { (id: $0, title: $0.title) },
@@ -218,19 +218,19 @@ struct AgentSettingsModeSection: View {
                     onChange()
                 }
             ) {
-                Text("Let Hermes change settings").foregroundStyle(.secondary)
+                Text("Let Pandora change settings").foregroundStyle(.secondary)
             }
             .accessibilityIdentifier("voice.agentSettingsMode")
             if !appState.agentSettingsReview.isEmpty {
                 // Requests whose banner was closed are still here.
-                Button(AppLocalization.string("Review changes from Hermes", table: .bots)) { reviewing = true }
+                Button(AppLocalization.string("Review changes from Pandora", table: .bots)) { reviewing = true }
                     .scaledFont(.subheadline.weight(.semibold))
                     .accessibilityIdentifier("voice.agentSettingsReview")
             }
             Text(verbatim: mode.summary)
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("Hermes never sees your keys, wake phrase, call permissions or Apple Watch access, and can't change this choice.")
+            Text("Pandora never sees your keys, wake phrase, call permissions or Apple Watch access, and can't change this choice.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }

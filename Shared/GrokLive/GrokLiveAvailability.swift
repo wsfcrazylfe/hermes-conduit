@@ -30,11 +30,11 @@ enum GrokLiveAvailability: Equatable {
             return nil
         case .unavailable(let reason):
             if let reason, !reason.isEmpty {
-                return AppLocalization.string("Grok Live is not available on this Hermes server: \(reason)")
+                return AppLocalization.string("Grok Live is not available on this Pandora server: \(reason)")
             }
-            return AppLocalization.string("Grok Live is not available on this Hermes server.")
+            return AppLocalization.string("Grok Live is not available on this Pandora server.")
         case .pluginMissing:
-            return AppLocalization.string("Install or update the Hermes notifier plugin on your Hermes server.")
+            return AppLocalization.string("Install or update the Pandora notifier plugin on your Pandora server.")
         }
     }
 }

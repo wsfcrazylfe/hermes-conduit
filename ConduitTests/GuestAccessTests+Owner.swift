@@ -761,9 +761,9 @@ extension GuestAccessTests {
         XCTAssertEqual(GuestsError.message(for: GuestsRouteStub.refusal("grant_changed", status: 409)),
                        "Access changed. Review the bots and try again.")
         XCTAssertEqual(GuestsError.message(for: GuestsRouteStub.refusal("stale_bot", status: 409)),
-                       "One of this guest's bots is no longer on this Hermes. Remove or replace it in the guest's settings, then try again.")
+                       "One of this guest's bots is no longer on this Pandora. Remove or replace it in the guest's settings, then try again.")
         XCTAssertEqual(GuestsError.message(for: GuestsRouteStub.refusal("unknown_bot", status: 409)),
-                       "One of those bots isn't on this Hermes anymore.")
+                       "One of those bots isn't on this Pandora anymore.")
         XCTAssertEqual(GuestsError.message(for: GuestsRouteStub.refusal("bot_not_ready", status: 409)),
                        "A bot here isn't set up for sharing yet. Open Settings > Multiplayer, pick it and tap Set up, then share again.")
     }

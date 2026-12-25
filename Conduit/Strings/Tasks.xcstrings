@@ -247,84 +247,84 @@
         }
       }
     },
-    "\"%@\" is not a valid reasoning effort for a Hermes worker.": {
+    "\"%@\" is not a valid reasoning effort for a Pandora worker.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "„%@“ ist kein gültiger Reasoning-Aufwand für einen Hermes-Worker."
+            "value": "„%@“ ist kein gültiger Reasoning-Aufwand für einen Pandora-Worker."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» no es un esfuerzo de razonamiento válido para un ejecutor de Hermes."
+            "value": "«%@» no es un esfuerzo de razonamiento válido para un ejecutor de Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« %@ » n'est pas un effort de raisonnement valide pour un worker Hermes."
+            "value": "« %@ » n'est pas un effort de raisonnement valide pour un worker Pandora."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” bukan upaya penalaran yang valid untuk worker Hermes."
+            "value": "“%@” bukan upaya penalaran yang valid untuk worker Pandora."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” non è un'intensità di ragionamento valida per un worker Hermes."
+            "value": "“%@” non è un'intensità di ragionamento valida per un worker Pandora."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%@」はHermesワーカーの推論の強度として無効です。"
+            "value": "「%@」はPandoraワーカーの推論の強度として無効です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@”은(는) Hermes 워커에 유효한 추론 수준이 아니에요."
+            "value": "“%@”은(는) Pandora 워커에 유효한 추론 수준이 아니에요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "„%@” nie jest prawidłową intensywnością rozumowania dla procesu roboczego Hermes."
+            "value": "„%@” nie jest prawidłową intensywnością rozumowania dla procesu roboczego Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” não é um esforço de raciocínio válido para um executor do Hermes."
+            "value": "“%@” não é um esforço de raciocínio válido para um executor do Pandora."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "«%@» — недопустимая глубина рассуждений для обработчика Hermes."
+            "value": "«%@» — недопустимая глубина рассуждений для обработчика Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@”, bir Hermes çalışanı için geçerli bir akıl yürütme düzeyi değil."
+            "value": "“%@”, bir Pandora çalışanı için geçerli bir akıl yürütme düzeyi değil."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@”不是 Hermes 工作代理的有效思考强度。"
+            "value": "“%@”不是 Pandora 工作代理的有效思考强度。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%@」不是 Hermes 執行者的有效推理強度。"
+            "value": "「%@」不是 Pandora 執行者的有效推理強度。"
           }
         }
       }
@@ -2327,84 +2327,84 @@
         }
       }
     },
-    "A cron expression, or a phrase Hermes reads, like every 2h or weekdays at 9am.": {
+    "A cron expression, or a phrase Pandora reads, like every 2h or weekdays at 9am.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Cron-Ausdruck oder eine Angabe, die Hermes versteht, etwa every 2h oder weekdays at 9am."
+            "value": "Ein Cron-Ausdruck oder eine Angabe, die Pandora versteht, etwa every 2h oder weekdays at 9am."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Una expresión cron o una frase que Hermes entienda, como every 2h o weekdays at 9am."
+            "value": "Una expresión cron o una frase que Pandora entienda, como every 2h o weekdays at 9am."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une expression cron, ou une formule que Hermes comprend, comme every 2h ou weekdays at 9am."
+            "value": "Une expression cron, ou une formule que Pandora comprend, comme every 2h ou weekdays at 9am."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ekspresi cron, atau frasa yang dipahami Hermes, seperti every 2h atau weekdays at 9am."
+            "value": "Ekspresi cron, atau frasa yang dipahami Pandora, seperti every 2h atau weekdays at 9am."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un'espressione cron o una frase che Hermes capisce, come every 2h o weekdays at 9am."
+            "value": "Un'espressione cron o una frase che Pandora capisce, come every 2h o weekdays at 9am."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "cron 式、または Hermes が読める表現（every 2h、weekdays at 9am など）。"
+            "value": "cron 式、または Pandora が読める表現（every 2h、weekdays at 9am など）。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "cron 표현식 또는 Hermes가 읽을 수 있는 문구(예: every 2h, weekdays at 9am)."
+            "value": "cron 표현식 또는 Pandora가 읽을 수 있는 문구(예: every 2h, weekdays at 9am)."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyrażenie cron lub fraza zrozumiała dla Hermesa, np. every 2h albo weekdays at 9am."
+            "value": "Wyrażenie cron lub fraza zrozumiała dla Pandora, np. every 2h albo weekdays at 9am."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uma expressão cron ou uma frase que o Hermes entenda, como every 2h ou weekdays at 9am."
+            "value": "Uma expressão cron ou uma frase que o Pandora entenda, como every 2h ou weekdays at 9am."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выражение cron или фраза, понятная Hermes, например every 2h или weekdays at 9am."
+            "value": "Выражение cron или фраза, понятная Pandora, например every 2h или weekdays at 9am."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir cron ifadesi ya da Hermes'in anladığı bir ifade, örneğin every 2h veya weekdays at 9am."
+            "value": "Bir cron ifadesi ya da Pandora'in anladığı bir ifade, örneğin every 2h veya weekdays at 9am."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "cron 表达式，或 Hermes 能识别的短语，如 every 2h 或 weekdays at 9am。"
+            "value": "cron 表达式，或 Pandora 能识别的短语，如 every 2h 或 weekdays at 9am。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "cron 運算式，或 Hermes 能辨識的片語，例如 every 2h 或 weekdays at 9am。"
+            "value": "cron 運算式，或 Pandora 能辨識的片語，例如 every 2h 或 weekdays at 9am。"
           }
         }
       }
@@ -2491,84 +2491,84 @@
         }
       }
     },
-    "A workspace path can only be set for Worktree and Directory tasks. Hermes scratch tasks resolve their own directory.": {
+    "A workspace path can only be set for Worktree and Directory tasks. Pandora scratch tasks resolve their own directory.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Arbeitsbereichspfad kann nur für Aufgaben vom Typ „Worktree“ und „Verzeichnis“ festgelegt werden. Temporäre Hermes-Aufgaben bestimmen ihr Verzeichnis selbst."
+            "value": "Ein Arbeitsbereichspfad kann nur für Aufgaben vom Typ „Worktree“ und „Verzeichnis“ festgelegt werden. Temporäre Pandora-Aufgaben bestimmen ihr Verzeichnis selbst."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo se puede definir una ruta de espacio de trabajo para tareas de tipo Worktree y Directorio. Las tareas temporales de Hermes determinan su propio directorio."
+            "value": "Solo se puede definir una ruta de espacio de trabajo para tareas de tipo Worktree y Directorio. Las tareas temporales de Pandora determinan su propio directorio."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un chemin d'espace de travail ne peut être défini que pour les tâches Worktree et Dossier. Les tâches temporaires d'Hermes déterminent leur propre dossier."
+            "value": "Un chemin d'espace de travail ne peut être défini que pour les tâches Worktree et Dossier. Les tâches temporaires d'Pandora déterminent leur propre dossier."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jalur ruang kerja hanya dapat diatur untuk tugas Worktree dan Direktori. Tugas sementara Hermes menentukan direktorinya sendiri."
+            "value": "Jalur ruang kerja hanya dapat diatur untuk tugas Worktree dan Direktori. Tugas sementara Pandora menentukan direktorinya sendiri."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un percorso dello spazio di lavoro può essere impostato solo per le attività Worktree e Directory. Le attività temporanee di Hermes determinano la propria directory."
+            "value": "Un percorso dello spazio di lavoro può essere impostato solo per le attività Worktree e Directory. Le attività temporanee di Pandora determinano la propria directory."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ワークスペースのパスは、「ワークツリー」と「ディレクトリ」のタスクにのみ設定できます。Hermesの一時ワークスペースのタスクは、ディレクトリを自動で決定します。"
+            "value": "ワークスペースのパスは、「ワークツリー」と「ディレクトリ」のタスクにのみ設定できます。Pandoraの一時ワークスペースのタスクは、ディレクトリを自動で決定します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "작업 공간 경로는 워크트리 및 디렉터리 태스크에만 설정할 수 있어요. Hermes 임시 태스크는 디렉터리를 자체적으로 정해요."
+            "value": "작업 공간 경로는 워크트리 및 디렉터리 태스크에만 설정할 수 있어요. Pandora 임시 태스크는 디렉터리를 자체적으로 정해요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ścieżkę obszaru roboczego można ustawić tylko dla zadań typu Worktree i Katalog. Tymczasowe zadania Hermesa same ustalają swój katalog."
+            "value": "Ścieżkę obszaru roboczego można ustawić tylko dla zadań typu Worktree i Katalog. Tymczasowe zadania Pandora same ustalają swój katalog."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um caminho de espaço de trabalho só pode ser definido para tarefas Worktree e Diretório. As tarefas temporárias do Hermes definem o próprio diretório."
+            "value": "Um caminho de espaço de trabalho só pode ser definido para tarefas Worktree e Diretório. As tarefas temporárias do Pandora definem o próprio diretório."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Путь рабочего пространства можно задать только для задач типа «Worktree» и «Каталог». Временные задачи Hermes определяют свой каталог сами."
+            "value": "Путь рабочего пространства можно задать только для задач типа «Worktree» и «Каталог». Временные задачи Pandora определяют свой каталог сами."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çalışma alanı yolu yalnızca Worktree ve Dizin görevleri için ayarlanabilir. Hermes'in geçici görevleri kendi dizinlerini belirler."
+            "value": "Çalışma alanı yolu yalnızca Worktree ve Dizin görevleri için ayarlanabilir. Pandora'in geçici görevleri kendi dizinlerini belirler."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "只有“工作树”和“目录”任务可以设置工作区路径。Hermes 暂存任务会自行确定目录。"
+            "value": "只有“工作树”和“目录”任务可以设置工作区路径。Pandora 暂存任务会自行确定目录。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "只有「工作樹」和「目錄」任務可以設定工作區路徑。Hermes 暫存任務會自行決定目錄。"
+            "value": "只有「工作樹」和「目錄」任務可以設定工作區路徑。Pandora 暫存任務會自行決定目錄。"
           }
         }
       }
@@ -5941,84 +5941,84 @@
         }
       }
     },
-    "Connect to a Hermes dashboard to use Kanban.": {
+    "Connect to a Pandora dashboard to use Kanban.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbinde dich mit einem Hermes-Dashboard, um Kanban zu nutzen."
+            "value": "Verbinde dich mit einem Pandora-Dashboard, um Kanban zu nutzen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conéctate a un panel de Hermes para usar Kanban."
+            "value": "Conéctate a un panel de Pandora para usar Kanban."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connectez-vous à un tableau de bord Hermes pour utiliser Kanban."
+            "value": "Connectez-vous à un tableau de bord Pandora pour utiliser Kanban."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hubungkan ke dasbor Hermes untuk menggunakan Kanban."
+            "value": "Hubungkan ke dasbor Pandora untuk menggunakan Kanban."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Connettiti a una dashboard Hermes per usare Kanban."
+            "value": "Connettiti a una dashboard Pandora per usare Kanban."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "カンバンを使用するには、Hermesダッシュボードに接続してください。"
+            "value": "カンバンを使用するには、Pandoraダッシュボードに接続してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanban을 사용하려면 Hermes 대시보드에 연결하세요."
+            "value": "Kanban을 사용하려면 Pandora 대시보드에 연결하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Połącz się z panelem Hermes, aby korzystać z Kanban."
+            "value": "Połącz się z panelem Pandora, aby korzystać z Kanban."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conecte-se a um painel do Hermes para usar o Kanban."
+            "value": "Conecte-se a um painel do Pandora para usar o Kanban."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Подключитесь к дашборду Hermes, чтобы использовать Kanban."
+            "value": "Подключитесь к дашборду Pandora, чтобы использовать Kanban."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanban'ı kullanmak için bir Hermes paneline bağlanın."
+            "value": "Kanban'ı kullanmak için bir Pandora paneline bağlanın."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接 Hermes 仪表盘后才能使用看板。"
+            "value": "连接 Pandora 仪表盘后才能使用看板。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "連線到 Hermes 儀表板以使用 Kanban。"
+            "value": "連線到 Pandora 儀表板以使用 Kanban。"
           }
         }
       }
@@ -6351,84 +6351,84 @@
         }
       }
     },
-    "Could not build a safe Hermes Kanban request (invalid %@). The operation was cancelled before any data changed.": {
+    "Could not build a safe Pandora Kanban request (invalid %@). The operation was cancelled before any data changed.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es konnte keine sichere Hermes-Kanban-Anfrage erstellt werden (ungültig: %@). Der Vorgang wurde abgebrochen, bevor Daten geändert wurden."
+            "value": "Es konnte keine sichere Pandora-Kanban-Anfrage erstellt werden (ungültig: %@). Der Vorgang wurde abgebrochen, bevor Daten geändert wurden."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo crear una solicitud segura de Kanban para Hermes (%@ no válido). La operación se canceló antes de que cambiara ningún dato."
+            "value": "No se pudo crear una solicitud segura de Kanban para Pandora (%@ no válido). La operación se canceló antes de que cambiara ningún dato."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible de construire une requête Kanban Hermes sûre (%@ non valide). L'opération a été annulée avant toute modification des données."
+            "value": "Impossible de construire une requête Kanban Pandora sûre (%@ non valide). L'opération a été annulée avant toute modification des données."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak dapat membuat permintaan Kanban Hermes yang aman (%@ tidak valid). Operasi dibatalkan sebelum ada data yang berubah."
+            "value": "Tidak dapat membuat permintaan Kanban Pandora yang aman (%@ tidak valid). Operasi dibatalkan sebelum ada data yang berubah."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossibile creare una richiesta Kanban sicura per Hermes (%@ non valido). L'operazione è stata annullata prima di qualsiasi modifica ai dati."
+            "value": "Impossibile creare una richiesta Kanban sicura per Pandora (%@ non valido). L'operazione è stata annullata prima di qualsiasi modifica ai dati."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "安全なHermesカンバンリクエストを作成できませんでした（%@が無効です）。データが変更される前に操作はキャンセルされました。"
+            "value": "安全なPandoraカンバンリクエストを作成できませんでした（%@が無効です）。データが変更される前に操作はキャンセルされました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "안전한 Hermes Kanban 요청을 만들 수 없어요(잘못된 %@). 데이터가 변경되기 전에 동작이 취소됐어요."
+            "value": "안전한 Pandora Kanban 요청을 만들 수 없어요(잘못된 %@). 데이터가 변경되기 전에 동작이 취소됐어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nie udało się utworzyć bezpiecznego żądania Kanban Hermes (nieprawidłowy parametr %@). Operację anulowano, zanim zmieniły się jakiekolwiek dane."
+            "value": "Nie udało się utworzyć bezpiecznego żądania Kanban Pandora (nieprawidłowy parametr %@). Operację anulowano, zanim zmieniły się jakiekolwiek dane."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Não foi possível montar uma solicitação segura ao Kanban do Hermes (%@ inválido). A operação foi cancelada antes de qualquer alteração nos dados."
+            "value": "Não foi possível montar uma solicitação segura ao Kanban do Pandora (%@ inválido). A operação foi cancelada antes de qualquer alteração nos dados."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Не удалось сформировать безопасный запрос к Hermes Kanban (недопустимое значение: %@). Операция отменена до изменения каких-либо данных."
+            "value": "Не удалось сформировать безопасный запрос к Pandora Kanban (недопустимое значение: %@). Операция отменена до изменения каких-либо данных."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güvenli bir Hermes Kanban isteği oluşturulamadı (geçersiz %@). İşlem, hiçbir veri değişmeden iptal edildi."
+            "value": "Güvenli bir Pandora Kanban isteği oluşturulamadı (geçersiz %@). İşlem, hiçbir veri değişmeden iptal edildi."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无法构建安全的 Hermes 看板请求（%@ 无效）。操作已在数据更改前取消。"
+            "value": "无法构建安全的 Pandora 看板请求（%@ 无效）。操作已在数据更改前取消。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "無法建立安全的 Hermes Kanban 請求（%@ 無效）。操作已在任何資料變更前取消。"
+            "value": "無法建立安全的 Pandora Kanban 請求（%@ 無效）。操作已在任何資料變更前取消。"
           }
         }
       }
@@ -7937,84 +7937,84 @@
         }
       }
     },
-    "Default inherits the active Hermes profile.": {
+    "Default inherits the active Pandora profile.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "„Standard“ übernimmt das aktive Hermes-Profil."
+            "value": "„Standard“ übernimmt das aktive Pandora-Profil."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "«Predeterminado» usa el perfil activo de Hermes."
+            "value": "«Predeterminado» usa el perfil activo de Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "« Par défaut » reprend le profil Hermes actif."
+            "value": "« Par défaut » reprend le profil Pandora actif."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Default” mengikuti profil Hermes yang aktif."
+            "value": "“Default” mengikuti profil Pandora yang aktif."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Predefinito” eredita il profilo Hermes attivo."
+            "value": "“Predefinito” eredita il profilo Pandora attivo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「デフォルト」ではアクティブなHermesプロファイルを引き継ぎます。"
+            "value": "「デフォルト」ではアクティブなPandoraプロファイルを引き継ぎます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘기본’은 활성 Hermes 프로필을 따라요."
+            "value": "‘기본’은 활성 Pandora 프로필을 따라요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "„Domyślnie” oznacza aktywny profil Hermes."
+            "value": "„Domyślnie” oznacza aktywny profil Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Padrão” herda o perfil ativo do Hermes."
+            "value": "“Padrão” herda o perfil ativo do Pandora."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "«По умолчанию» — используется активный профиль Hermes."
+            "value": "«По умолчанию» — используется активный профиль Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Varsayılan”, etkin Hermes profilini devralır."
+            "value": "“Varsayılan”, etkin Pandora profilini devralır."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "“默认”将沿用当前的 Hermes 档案。"
+            "value": "“默认”将沿用当前的 Pandora 档案。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "「預設」會沿用目前使用中的 Hermes 設定檔。"
+            "value": "「預設」會沿用目前使用中的 Pandora 設定檔。"
           }
         }
       }
@@ -9457,84 +9457,84 @@
         }
       }
     },
-    "Each run is saved as its own conversation. Chats lists them under the Scheduled filter. Ask Hermes to add or change a schedule.": {
+    "Each run is saved as its own conversation. Chats lists them under the Scheduled filter. Ask Pandora to add or change a schedule.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeder Lauf wird als eigene Unterhaltung gespeichert. Chats zeigt sie unter dem Filter „Geplant“. Bitte Hermes, einen Zeitplan hinzuzufügen oder zu ändern."
+            "value": "Jeder Lauf wird als eigene Unterhaltung gespeichert. Chats zeigt sie unter dem Filter „Geplant“. Bitte Pandora, einen Zeitplan hinzuzufügen oder zu ändern."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada ejecución se guarda como su propia conversación. Chats las muestra con el filtro Programado. Pídele a Hermes que añada o cambie una programación."
+            "value": "Cada ejecución se guarda como su propia conversación. Chats las muestra con el filtro Programado. Pídele a Pandora que añada o cambie una programación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chaque exécution est enregistrée comme sa propre conversation. Discussions les affiche sous le filtre Planifié. Demandez à Hermes d'ajouter ou de modifier une planification."
+            "value": "Chaque exécution est enregistrée comme sa propre conversation. Discussions les affiche sous le filtre Planifié. Demandez à Pandora d'ajouter ou de modifier une planification."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setiap eksekusi disimpan sebagai percakapan tersendiri. Obrolan menampilkannya di filter Terjadwal. Minta Hermes untuk menambah atau mengubah jadwal."
+            "value": "Setiap eksekusi disimpan sebagai percakapan tersendiri. Obrolan menampilkannya di filter Terjadwal. Minta Pandora untuk menambah atau mengubah jadwal."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ogni esecuzione viene salvata come conversazione a sé. Chat le elenca nel filtro Pianificato. Chiedi a Hermes di aggiungere o modificare una pianificazione."
+            "value": "Ogni esecuzione viene salvata come conversazione a sé. Chat le elenca nel filtro Pianificato. Chiedi a Pandora di aggiungere o modificare una pianificazione."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "各実行は独立した会話として保存され、チャットの「スケジュール済み」フィルタに表示されます。スケジュールの追加や変更は Hermes に頼んでください。"
+            "value": "各実行は独立した会話として保存され、チャットの「スケジュール済み」フィルタに表示されます。スケジュールの追加や変更は Pandora に頼んでください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "각 실행은 별도의 대화로 저장되며 채팅의 예약됨 필터에 표시됩니다. 일정을 추가하거나 바꾸려면 Hermes에게 요청하세요."
+            "value": "각 실행은 별도의 대화로 저장되며 채팅의 예약됨 필터에 표시됩니다. 일정을 추가하거나 바꾸려면 Pandora에게 요청하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Każde uruchomienie jest zapisywane jako osobna rozmowa. Czaty pokazują je w filtrze Zaplanowane. Poproś Hermesa, aby dodał lub zmienił harmonogram."
+            "value": "Każde uruchomienie jest zapisywane jako osobna rozmowa. Czaty pokazują je w filtrze Zaplanowane. Poproś Pandora, aby dodał lub zmienił harmonogram."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada execução é salva como uma conversa própria. Chats as lista no filtro Agendado. Peça ao Hermes para adicionar ou mudar um agendamento."
+            "value": "Cada execução é salva como uma conversa própria. Chats as lista no filtro Agendado. Peça ao Pandora para adicionar ou mudar um agendamento."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Каждый запуск сохраняется отдельным разговором. В Чатах они показаны под фильтром «Запланировано». Попросите Hermes добавить или изменить расписание."
+            "value": "Каждый запуск сохраняется отдельным разговором. В Чатах они показаны под фильтром «Запланировано». Попросите Pandora добавить или изменить расписание."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Her çalıştırma ayrı bir konuşma olarak kaydedilir. Sohbetler bunları Zamanlanmış filtresinde listeler. Bir zamanlama eklemek veya değiştirmek için Hermes'e sorun."
+            "value": "Her çalıştırma ayrı bir konuşma olarak kaydedilir. Sohbetler bunları Zamanlanmış filtresinde listeler. Bir zamanlama eklemek veya değiştirmek için Pandora'e sorun."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每次运行都会保存为单独的对话，显示在聊天的“已排期”筛选中。可以让 Hermes 添加或更改计划。"
+            "value": "每次运行都会保存为单独的对话，显示在聊天的“已排期”筛选中。可以让 Pandora 添加或更改计划。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "每次執行都會儲存為獨立對話，顯示在聊天的「已排程」篩選中。可以請 Hermes 新增或更改排程。"
+            "value": "每次執行都會儲存為獨立對話，顯示在聊天的「已排程」篩選中。可以請 Pandora 新增或更改排程。"
           }
         }
       }
@@ -9785,84 +9785,84 @@
         }
       }
     },
-    "Everything it was blocked by is done, but Hermes doesn't lift a block an agent or a person set: it stays Blocked until someone moves it on.": {
+    "Everything it was blocked by is done, but Pandora doesn't lift a block an agent or a person set: it stays Blocked until someone moves it on.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alles, wodurch die Aufgabe blockiert war, ist fertig. Hermes hebt eine Blockierung, die ein Agent oder eine Person gesetzt hat, aber nicht selbst auf: Sie bleibt blockiert, bis jemand sie weiterschiebt."
+            "value": "Alles, wodurch die Aufgabe blockiert war, ist fertig. Pandora hebt eine Blockierung, die ein Agent oder eine Person gesetzt hat, aber nicht selbst auf: Sie bleibt blockiert, bis jemand sie weiterschiebt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todo lo que la bloqueaba está terminado, pero Hermes no levanta un bloqueo que puso un agente o una persona: sigue Bloqueada hasta que alguien la mueva."
+            "value": "Todo lo que la bloqueaba está terminado, pero Pandora no levanta un bloqueo que puso un agente o una persona: sigue Bloqueada hasta que alguien la mueva."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tout ce qui la bloquait est terminé, mais Hermes ne lève pas un blocage posé par un agent ou une personne : elle reste Bloquée jusqu’à ce que quelqu’un la fasse avancer."
+            "value": "Tout ce qui la bloquait est terminé, mais Pandora ne lève pas un blocage posé par un agent ou une personne : elle reste Bloquée jusqu’à ce que quelqu’un la fasse avancer."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Semua yang memblokirnya sudah selesai, tetapi Hermes tidak mencabut blokir yang dipasang agen atau orang: tugas tetap Diblokir sampai ada yang memindahkannya."
+            "value": "Semua yang memblokirnya sudah selesai, tetapi Pandora tidak mencabut blokir yang dipasang agen atau orang: tugas tetap Diblokir sampai ada yang memindahkannya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tutto ciò che la bloccava è completato, ma Hermes non toglie un blocco messo da un agente o da una persona: resta Bloccata finché qualcuno non la sposta avanti."
+            "value": "Tutto ciò che la bloccava è completato, ma Pandora non toglie un blocco messo da un agente o da una persona: resta Bloccata finché qualcuno non la sposta avanti."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ブロック元はすべて完了していますが、エージェントや人が設定したブロックを Hermes は自動では解除しません。誰かが進めるまでブロック中のままです。"
+            "value": "ブロック元はすべて完了していますが、エージェントや人が設定したブロックを Pandora は自動では解除しません。誰かが進めるまでブロック中のままです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 작업을 막던 항목은 모두 완료됐지만, 에이전트나 사람이 건 차단은 Hermes가 스스로 풀지 않습니다. 누군가 진행시킬 때까지 차단됨 상태로 남습니다."
+            "value": "이 작업을 막던 항목은 모두 완료됐지만, 에이전트나 사람이 건 차단은 Pandora가 스스로 풀지 않습니다. 누군가 진행시킬 때까지 차단됨 상태로 남습니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wszystko, co ją blokowało, jest gotowe, ale Hermes nie zdejmuje blokady ustawionej przez agenta lub osobę: pozostaje Zablokowana, dopóki ktoś jej nie przesunie."
+            "value": "Wszystko, co ją blokowało, jest gotowe, ale Pandora nie zdejmuje blokady ustawionej przez agenta lub osobę: pozostaje Zablokowana, dopóki ktoś jej nie przesunie."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tudo o que a bloqueava está concluído, mas o Hermes não remove um bloqueio definido por um agente ou por uma pessoa: ela continua Bloqueada até alguém movê-la adiante."
+            "value": "Tudo o que a bloqueava está concluído, mas o Pandora não remove um bloqueio definido por um agente ou por uma pessoa: ela continua Bloqueada até alguém movê-la adiante."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Всё, что её блокировало, готово, но Hermes сам не снимает блокировку, поставленную агентом или человеком: задача остаётся заблокированной, пока её кто-нибудь не сдвинет."
+            "value": "Всё, что её блокировало, готово, но Pandora сам не снимает блокировку, поставленную агентом или человеком: задача остаётся заблокированной, пока её кто-нибудь не сдвинет."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Onu engelleyen her şey tamamlandı, ancak Hermes bir ajanın veya bir kişinin koyduğu engeli kendisi kaldırmaz: biri ilerletene kadar Engellendi olarak kalır."
+            "value": "Onu engelleyen her şey tamamlandı, ancak Pandora bir ajanın veya bir kişinin koyduğu engeli kendisi kaldırmaz: biri ilerletene kadar Engellendi olarak kalır."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "阻塞它的任务都已完成，但 Hermes 不会自动解除由智能体或用户设置的阻塞：在有人推进之前，它会一直处于已阻塞状态。"
+            "value": "阻塞它的任务都已完成，但 Pandora 不会自动解除由智能体或用户设置的阻塞：在有人推进之前，它会一直处于已阻塞状态。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "阻擋它的任務都已完成，但 Hermes 不會自動解除由代理或使用者設定的阻擋：在有人推進之前，它會一直維持已阻擋狀態。"
+            "value": "阻擋它的任務都已完成，但 Pandora 不會自動解除由代理或使用者設定的阻擋：在有人推進之前，它會一直維持已阻擋狀態。"
           }
         }
       }
@@ -11837,1402 +11837,1402 @@
         }
       }
     },
-    "Hermes answered the board delete with an unexpected result: %@": {
+    "Pandora answered the board delete with an unexpected result: %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat auf das Löschen des Boards mit einem unerwarteten Ergebnis geantwortet: %@"
+            "value": "Pandora hat auf das Löschen des Boards mit einem unerwarteten Ergebnis geantwortet: %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes respondió a la eliminación del tablero con un resultado inesperado: %@"
+            "value": "Pandora respondió a la eliminación del tablero con un resultado inesperado: %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a répondu à la suppression du tableau par un résultat inattendu : %@"
+            "value": "Pandora a répondu à la suppression du tableau par un résultat inattendu : %@"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes menanggapi penghapusan papan dengan hasil yang tidak terduga: %@"
+            "value": "Pandora menanggapi penghapusan papan dengan hasil yang tidak terduga: %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha risposto all'eliminazione della bacheca con un risultato inatteso: %@"
+            "value": "Pandora ha risposto all'eliminazione della bacheca con un risultato inatteso: %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードの削除に対して、Hermesから予期しない結果が返されました：%@"
+            "value": "ボードの削除に対して、Pandoraから予期しない結果が返されました：%@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 보드 삭제에 예기치 않은 결과로 응답했어요: %@"
+            "value": "Pandora가 보드 삭제에 예기치 않은 결과로 응답했어요: %@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes odpowiedział na usunięcie tablicy nieoczekiwanym wynikiem: %@"
+            "value": "Pandora odpowiedział na usunięcie tablicy nieoczekiwanym wynikiem: %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes respondeu à exclusão do quadro com um resultado inesperado: %@"
+            "value": "O Pandora respondeu à exclusão do quadro com um resultado inesperado: %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ответил на удаление доски неожиданным результатом: %@"
+            "value": "Pandora ответил на удаление доски неожиданным результатом: %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes pano silme isteğine beklenmeyen bir sonuçla yanıt verdi: %@"
+            "value": "Pandora pano silme isteğine beklenmeyen bir sonuçla yanıt verdi: %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 对删除看板的请求返回了意外结果：%@"
+            "value": "Pandora 对删除看板的请求返回了意外结果：%@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 對刪除看板的要求回傳了非預期的結果：%@"
+            "value": "Pandora 對刪除看板的要求回傳了非預期的結果：%@"
           }
         }
       }
     },
-    "Hermes answered the board delete without a result.": {
+    "Pandora answered the board delete without a result.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat auf das Löschen des Boards ohne Ergebnis geantwortet."
+            "value": "Pandora hat auf das Löschen des Boards ohne Ergebnis geantwortet."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes respondió a la eliminación del tablero sin ningún resultado."
+            "value": "Pandora respondió a la eliminación del tablero sin ningún resultado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a répondu à la suppression du tableau sans résultat."
+            "value": "Pandora a répondu à la suppression du tableau sans résultat."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes menanggapi penghapusan papan tanpa hasil."
+            "value": "Pandora menanggapi penghapusan papan tanpa hasil."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha risposto all'eliminazione della bacheca senza un risultato."
+            "value": "Pandora ha risposto all'eliminazione della bacheca senza un risultato."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ボードの削除に対して、Hermesから結果が返されませんでした。"
+            "value": "ボードの削除に対して、Pandoraから結果が返されませんでした。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 보드 삭제에 결과 없이 응답했어요."
+            "value": "Pandora가 보드 삭제에 결과 없이 응답했어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes odpowiedział na usunięcie tablicy bez wyniku."
+            "value": "Pandora odpowiedział na usunięcie tablicy bez wyniku."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes respondeu à exclusão do quadro sem um resultado."
+            "value": "O Pandora respondeu à exclusão do quadro sem um resultado."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ответил на удаление доски без результата."
+            "value": "Pandora ответил на удаление доски без результата."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes pano silme isteğine sonuç olmadan yanıt verdi."
+            "value": "Pandora pano silme isteğine sonuç olmadan yanıt verdi."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 对删除看板的请求没有返回结果。"
+            "value": "Pandora 对删除看板的请求没有返回结果。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 對刪除看板的要求沒有回傳結果。"
+            "value": "Pandora 對刪除看板的要求沒有回傳結果。"
           }
         }
       }
     },
-    "Hermes controls Running; use the dispatcher/claim path instead of setting it manually.": {
+    "Pandora controls Running; use the dispatcher/claim path instead of setting it manually.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes steuert „Läuft“; nutze den Dispatcher-/Claim-Weg, statt den Status manuell zu setzen."
+            "value": "Pandora steuert „Läuft“; nutze den Dispatcher-/Claim-Weg, statt den Status manuell zu setzen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes controla En ejecución; usa la ruta del despachador o de toma en lugar de establecerlo manualmente."
+            "value": "Pandora controla En ejecución; usa la ruta del despachador o de toma en lugar de establecerlo manualmente."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes contrôle En cours ; passez par le répartiteur ou la prise en charge au lieu de le définir manuellement."
+            "value": "Pandora contrôle En cours ; passez par le répartiteur ou la prise en charge au lieu de le définir manuellement."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes mengontrol Berjalan; gunakan jalur dispatcher/klaim, bukan mengaturnya secara manual."
+            "value": "Pandora mengontrol Berjalan; gunakan jalur dispatcher/klaim, bukan mengaturnya secara manual."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes controlla In esecuzione; usa il percorso dispatcher/presa in carico invece di impostarlo manualmente."
+            "value": "Pandora controlla In esecuzione; usa il percorso dispatcher/presa in carico invece di impostarlo manualmente."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「実行中」はHermesが管理します。手動で設定せず、ディスパッチャ／引き受けの経路を使用してください。"
+            "value": "「実行中」はPandoraが管理します。手動で設定せず、ディスパッチャ／引き受けの経路を使用してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘실행 중’은 Hermes가 관리해요. 직접 설정하지 말고 디스패처/가져가기 경로를 사용하세요."
+            "value": "‘실행 중’은 Pandora가 관리해요. 직접 설정하지 말고 디스패처/가져가기 경로를 사용하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kolumną „W toku” steruje Hermes; zamiast ustawiać ją ręcznie, użyj ścieżki dyspozytora/przejęcia."
+            "value": "Kolumną „W toku” steruje Pandora; zamiast ustawiać ją ręcznie, użyj ścieżki dyspozytora/przejęcia."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes controla a coluna Em execução; use o caminho do despachante/assumir em vez de definir manualmente."
+            "value": "O Pandora controla a coluna Em execução; use o caminho do despachante/assumir em vez de definir manualmente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Колонкой «В работе» управляет Hermes; используйте диспетчер или механизм захвата задач, а не устанавливайте статус вручную."
+            "value": "Колонкой «В работе» управляет Pandora; используйте диспетчер или механизм захвата задач, а не устанавливайте статус вручную."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çalışıyor durumunu Hermes yönetir; bunu elle ayarlamak yerine dağıtıcı/üstlenme yolunu kullanın."
+            "value": "Çalışıyor durumunu Pandora yönetir; bunu elle ayarlamak yerine dağıtıcı/üstlenme yolunu kullanın."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Running 状态由 Hermes 控制；请改用调度/认领路径，而不是手动设置。"
+            "value": "Running 状态由 Pandora 控制；请改用调度/认领路径，而不是手动设置。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "「執行中」由 Hermes 控制；請使用分派器／認領流程，而不要手動設定。"
+            "value": "「執行中」由 Pandora 控制；請使用分派器／認領流程，而不要手動設定。"
           }
         }
       }
     },
-    "Hermes could not generate a description.": {
+    "Pandora could not generate a description.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes konnte keine Beschreibung generieren."
+            "value": "Pandora konnte keine Beschreibung generieren."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes no pudo generar una descripción."
+            "value": "Pandora no pudo generar una descripción."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes n'a pas pu générer de description."
+            "value": "Pandora n'a pas pu générer de description."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes tidak dapat membuat deskripsi."
+            "value": "Pandora tidak dapat membuat deskripsi."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes non è riuscito a generare una descrizione."
+            "value": "Pandora non è riuscito a generare una descrizione."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesは説明を生成できませんでした。"
+            "value": "Pandoraは説明を生成できませんでした。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 설명을 생성할 수 없었어요."
+            "value": "Pandora가 설명을 생성할 수 없었어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes nie mógł wygenerować opisu."
+            "value": "Pandora nie mógł wygenerować opisu."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes não conseguiu gerar uma descrição."
+            "value": "O Pandora não conseguiu gerar uma descrição."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes не удалось сгенерировать описание."
+            "value": "Pandora не удалось сгенерировать описание."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes bir açıklama oluşturamadı."
+            "value": "Pandora bir açıklama oluşturamadı."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 无法生成描述。"
+            "value": "Pandora 无法生成描述。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 無法產生描述。"
+            "value": "Pandora 無法產生描述。"
           }
         }
       }
     },
-    "Hermes declined the action.": {
+    "Pandora declined the action.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat die Aktion abgelehnt."
+            "value": "Pandora hat die Aktion abgelehnt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes rechazó la acción."
+            "value": "Pandora rechazó la acción."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a refusé l'action."
+            "value": "Pandora a refusé l'action."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes menolak tindakan tersebut."
+            "value": "Pandora menolak tindakan tersebut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha rifiutato l'azione."
+            "value": "Pandora ha rifiutato l'azione."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesがこの操作を拒否しました。"
+            "value": "Pandoraがこの操作を拒否しました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 동작을 거부했어요."
+            "value": "Pandora가 동작을 거부했어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes odrzucił tę czynność."
+            "value": "Pandora odrzucił tę czynność."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes recusou a ação."
+            "value": "O Pandora recusou a ação."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes отклонил действие."
+            "value": "Pandora отклонил действие."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes eylemi reddetti."
+            "value": "Pandora eylemi reddetti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 拒绝了该操作。"
+            "value": "Pandora 拒绝了该操作。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 拒絕了此操作。"
+            "value": "Pandora 拒絕了此操作。"
           }
         }
       }
     },
-    "Hermes declined to decompose this task.": {
+    "Pandora declined to decompose this task.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat abgelehnt, diese Aufgabe zu zerlegen."
+            "value": "Pandora hat abgelehnt, diese Aufgabe zu zerlegen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes rechazó descomponer esta tarea."
+            "value": "Pandora rechazó descomponer esta tarea."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a refusé de décomposer cette tâche."
+            "value": "Pandora a refusé de décomposer cette tâche."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes menolak menguraikan tugas ini."
+            "value": "Pandora menolak menguraikan tugas ini."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha rifiutato di scomporre questa attività."
+            "value": "Pandora ha rifiutato di scomporre questa attività."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesがこのタスクの分解を拒否しました。"
+            "value": "Pandoraがこのタスクの分解を拒否しました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 이 태스크의 분해를 거부했어요."
+            "value": "Pandora가 이 태스크의 분해를 거부했어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes odmówił podziału tego zadania."
+            "value": "Pandora odmówił podziału tego zadania."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes se recusou a decompor esta tarefa."
+            "value": "O Pandora se recusou a decompor esta tarefa."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes отказался разбивать эту задачу."
+            "value": "Pandora отказался разбивать эту задачу."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes bu görevi ayrıştırmayı reddetti."
+            "value": "Pandora bu görevi ayrıştırmayı reddetti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 拒绝分解此任务。"
+            "value": "Pandora 拒绝分解此任务。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 拒絕拆解此任務。"
+            "value": "Pandora 拒絕拆解此任務。"
           }
         }
       }
     },
-    "Hermes declined to specify this task.": {
+    "Pandora declined to specify this task.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat abgelehnt, diese Aufgabe zu spezifizieren."
+            "value": "Pandora hat abgelehnt, diese Aufgabe zu spezifizieren."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes rechazó especificar esta tarea."
+            "value": "Pandora rechazó especificar esta tarea."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a refusé de spécifier cette tâche."
+            "value": "Pandora a refusé de spécifier cette tâche."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes menolak merinci tugas ini."
+            "value": "Pandora menolak merinci tugas ini."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha rifiutato di specificare questa attività."
+            "value": "Pandora ha rifiutato di specificare questa attività."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesがこのタスクの詳細化を拒否しました。"
+            "value": "Pandoraがこのタスクの詳細化を拒否しました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 이 태스크의 상세화를 거부했어요."
+            "value": "Pandora가 이 태스크의 상세화를 거부했어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes odmówił uszczegółowienia tego zadania."
+            "value": "Pandora odmówił uszczegółowienia tego zadania."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes se recusou a especificar esta tarefa."
+            "value": "O Pandora se recusou a especificar esta tarefa."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes отказался детализировать эту задачу."
+            "value": "Pandora отказался детализировать эту задачу."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes bu görevi ayrıntılandırmayı reddetti."
+            "value": "Pandora bu görevi ayrıntılandırmayı reddetti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 拒绝细化此任务。"
+            "value": "Pandora 拒绝细化此任务。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 拒絕細化此任務。"
+            "value": "Pandora 拒絕細化此任務。"
           }
         }
       }
     },
-    "Hermes did not return the created task ID.": {
+    "Pandora did not return the created task ID.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat die ID der erstellten Aufgabe nicht zurückgegeben."
+            "value": "Pandora hat die ID der erstellten Aufgabe nicht zurückgegeben."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes no devolvió el ID de la tarea creada."
+            "value": "Pandora no devolvió el ID de la tarea creada."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes n'a pas renvoyé l'ID de la tâche créée."
+            "value": "Pandora n'a pas renvoyé l'ID de la tâche créée."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes tidak mengembalikan ID tugas yang dibuat."
+            "value": "Pandora tidak mengembalikan ID tugas yang dibuat."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes non ha restituito l'ID dell'attività creata."
+            "value": "Pandora non ha restituito l'ID dell'attività creata."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesから作成されたタスクのIDが返されませんでした。"
+            "value": "Pandoraから作成されたタスクのIDが返されませんでした。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 생성된 태스크의 ID를 반환하지 않았어요."
+            "value": "Pandora가 생성된 태스크의 ID를 반환하지 않았어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes nie zwrócił ID utworzonego zadania."
+            "value": "Pandora nie zwrócił ID utworzonego zadania."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes não retornou o ID da tarefa criada."
+            "value": "O Pandora não retornou o ID da tarefa criada."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes не вернул ID созданной задачи."
+            "value": "Pandora не вернул ID созданной задачи."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes oluşturulan görevin kimliğini döndürmedi."
+            "value": "Pandora oluşturulan görevin kimliğini döndürmedi."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 未返回所创建任务的 ID。"
+            "value": "Pandora 未返回所创建任务的 ID。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 未傳回所建立任務的 ID。"
+            "value": "Pandora 未傳回所建立任務的 ID。"
           }
         }
       }
     },
-    "Hermes does not allow %@ as a manual Kanban destination.": {
+    "Pandora does not allow %@ as a manual Kanban destination.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes erlaubt %@ nicht als manuelles Kanban-Ziel."
+            "value": "Pandora erlaubt %@ nicht als manuelles Kanban-Ziel."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes does not allow %@ as a manual Kanban destination."
+            "value": "Pandora does not allow %@ as a manual Kanban destination."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes no permite %@ como destino manual de Kanban."
+            "value": "Pandora no permite %@ como destino manual de Kanban."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes n'autorise pas %@ comme destination Kanban manuelle."
+            "value": "Pandora n'autorise pas %@ comme destination Kanban manuelle."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes tidak mengizinkan %@ sebagai tujuan Kanban manual."
+            "value": "Pandora tidak mengizinkan %@ sebagai tujuan Kanban manual."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes non consente %@ come destinazione Kanban manuale."
+            "value": "Pandora non consente %@ come destinazione Kanban manuale."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesでは、%@をカンバンの手動移動先に指定できません。"
+            "value": "Pandoraでは、%@をカンバンの手動移動先に指定できません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes에서는 %@ 상태를 Kanban 수동 이동 대상으로 사용할 수 없어요."
+            "value": "Pandora에서는 %@ 상태를 Kanban 수동 이동 대상으로 사용할 수 없어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes nie pozwala ręcznie przenosić zadań do kolumny %@."
+            "value": "Pandora nie pozwala ręcznie przenosić zadań do kolumny %@."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes não permite %@ como destino manual no Kanban."
+            "value": "O Pandora não permite %@ como destino manual no Kanban."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes не разрешает вручную перемещать задачи в «%@»."
+            "value": "Pandora не разрешает вручную перемещать задачи в «%@»."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes, görevlerin elle %@ sütununa taşınmasına izin vermiyor."
+            "value": "Pandora, görevlerin elle %@ sütununa taşınmasına izin vermiyor."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 不允许将 %@ 用作手动看板目标。"
+            "value": "Pandora 不允许将 %@ 用作手动看板目标。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 不允許將 %@ 作為手動的 Kanban 目的地。"
+            "value": "Pandora 不允許將 %@ 作為手動的 Kanban 目的地。"
           }
         }
       }
     },
-    "Hermes does not allow archiving the default board.": {
+    "Pandora does not allow archiving the default board.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes erlaubt nicht, das Standard-Board zu archivieren."
+            "value": "Pandora erlaubt nicht, das Standard-Board zu archivieren."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes no permite archivar el tablero predeterminado."
+            "value": "Pandora no permite archivar el tablero predeterminado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ne permet pas d'archiver le tableau par défaut."
+            "value": "Pandora ne permet pas d'archiver le tableau par défaut."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes tidak mengizinkan pengarsipan papan default."
+            "value": "Pandora tidak mengizinkan pengarsipan papan default."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes non consente di archiviare la bacheca predefinita."
+            "value": "Pandora non consente di archiviare la bacheca predefinita."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesでは、デフォルトのボードをアーカイブできません。"
+            "value": "Pandoraでは、デフォルトのボードをアーカイブできません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes에서는 기본 보드를 보관할 수 없어요."
+            "value": "Pandora에서는 기본 보드를 보관할 수 없어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes nie pozwala archiwizować domyślnej tablicy."
+            "value": "Pandora nie pozwala archiwizować domyślnej tablicy."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes não permite arquivar o quadro padrão."
+            "value": "O Pandora não permite arquivar o quadro padrão."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes не разрешает архивировать доску по умолчанию."
+            "value": "Pandora не разрешает архивировать доску по умолчанию."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes varsayılan panonun arşivlenmesine izin vermiyor."
+            "value": "Pandora varsayılan panonun arşivlenmesine izin vermiyor."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 不允许归档默认看板。"
+            "value": "Pandora 不允许归档默认看板。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 不允許封存預設看板。"
+            "value": "Pandora 不允許封存預設看板。"
           }
         }
       }
     },
-    "Hermes generated a new routing description. Your newer local edits were preserved and are still unsaved.": {
+    "Pandora generated a new routing description. Your newer local edits were preserved and are still unsaved.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat eine neue Routing-Beschreibung generiert. Deine neueren lokalen Änderungen wurden beibehalten und sind noch nicht gespeichert."
+            "value": "Pandora hat eine neue Routing-Beschreibung generiert. Deine neueren lokalen Änderungen wurden beibehalten und sind noch nicht gespeichert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes generó una nueva descripción de enrutamiento. Tus cambios locales más recientes se conservaron y aún no se han guardado."
+            "value": "Pandora generó una nueva descripción de enrutamiento. Tus cambios locales más recientes se conservaron y aún no se han guardado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a généré une nouvelle description de routage. Vos modifications locales plus récentes ont été conservées et ne sont pas encore enregistrées."
+            "value": "Pandora a généré une nouvelle description de routage. Vos modifications locales plus récentes ont été conservées et ne sont pas encore enregistrées."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes membuat deskripsi perutean baru. Editan lokal Anda yang lebih baru dipertahankan dan masih belum disimpan."
+            "value": "Pandora membuat deskripsi perutean baru. Editan lokal Anda yang lebih baru dipertahankan dan masih belum disimpan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha generato una nuova descrizione di instradamento. Le tue modifiche locali più recenti sono state mantenute e non sono ancora salvate."
+            "value": "Pandora ha generato una nuova descrizione di instradamento. Le tue modifiche locali più recenti sono state mantenute e non sono ancora salvate."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesが新しいルーティング説明を生成しました。ローカルでのその後の編集内容は保持されていますが、まだ保存されていません。"
+            "value": "Pandoraが新しいルーティング説明を生成しました。ローカルでのその後の編集内容は保持されていますが、まだ保存されていません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 새 라우팅 설명을 생성했어요. 이후에 수정한 로컬 내용은 유지되었으며 아직 저장되지 않았어요."
+            "value": "Pandora가 새 라우팅 설명을 생성했어요. 이후에 수정한 로컬 내용은 유지되었으며 아직 저장되지 않았어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes wygenerował nowy opis routingu. Twoje nowsze lokalne zmiany zostały zachowane i nadal nie są zapisane."
+            "value": "Pandora wygenerował nowy opis routingu. Twoje nowsze lokalne zmiany zostały zachowane i nadal nie są zapisane."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes gerou uma nova descrição de roteamento. Suas edições locais mais recentes foram preservadas e ainda não foram salvas."
+            "value": "O Pandora gerou uma nova descrição de roteamento. Suas edições locais mais recentes foram preservadas e ainda não foram salvas."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes сгенерировал новое описание маршрутизации. Ваши более поздние локальные правки не потеряны, но ещё не сохранены."
+            "value": "Pandora сгенерировал новое описание маршрутизации. Ваши более поздние локальные правки не потеряны, но ещё не сохранены."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes yeni bir yönlendirme açıklaması oluşturdu. Daha yeni yerel düzenlemeleriniz korundu ve hâlâ kaydedilmedi."
+            "value": "Pandora yeni bir yönlendirme açıklaması oluşturdu. Daha yeni yerel düzenlemeleriniz korundu ve hâlâ kaydedilmedi."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 生成了新的路由描述。你较新的本地编辑已保留，但仍未保存。"
+            "value": "Pandora 生成了新的路由描述。你较新的本地编辑已保留，但仍未保存。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 已產生新的路由描述。你較新的本機編輯已保留，但仍未儲存。"
+            "value": "Pandora 已產生新的路由描述。你較新的本機編輯已保留，但仍未儲存。"
           }
         }
       }
     },
-    "Hermes may create and assign multiple dependent tasks.": {
+    "Pandora may create and assign multiple dependent tasks.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes kann mehrere abhängige Aufgaben erstellen und zuweisen."
+            "value": "Pandora kann mehrere abhängige Aufgaben erstellen und zuweisen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes puede crear y asignar varias tareas dependientes."
+            "value": "Pandora puede crear y asignar varias tareas dependientes."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes peut créer et assigner plusieurs tâches dépendantes."
+            "value": "Pandora peut créer et assigner plusieurs tâches dépendantes."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes dapat membuat dan menugaskan beberapa tugas yang saling bergantung."
+            "value": "Pandora dapat membuat dan menugaskan beberapa tugas yang saling bergantung."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes può creare e assegnare più attività dipendenti."
+            "value": "Pandora può creare e assegnare più attività dipendenti."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesが相互に依存する複数のタスクを作成して割り当てる場合があります。"
+            "value": "Pandoraが相互に依存する複数のタスクを作成して割り当てる場合があります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 서로 의존하는 여러 태스크를 만들고 할당할 수 있어요."
+            "value": "Pandora가 서로 의존하는 여러 태스크를 만들고 할당할 수 있어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes może utworzyć i przypisać wiele zależnych zadań."
+            "value": "Pandora może utworzyć i przypisać wiele zależnych zadań."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes pode criar e atribuir várias tarefas dependentes."
+            "value": "O Pandora pode criar e atribuir várias tarefas dependentes."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes может создать и назначить несколько зависимых задач."
+            "value": "Pandora может создать и назначить несколько зависимых задач."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes birden çok bağımlı görev oluşturup atayabilir."
+            "value": "Pandora birden çok bağımlı görev oluşturup atayabilir."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 可能会创建并指派多个相互依赖的任务。"
+            "value": "Pandora 可能会创建并指派多个相互依赖的任务。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 可能會建立並指派多個相依的任務。"
+            "value": "Pandora 可能會建立並指派多個相依的任務。"
           }
         }
       }
     },
-    "Hermes refused the change.": {
+    "Pandora refused the change.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat die Änderung abgelehnt."
+            "value": "Pandora hat die Änderung abgelehnt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes rechazó el cambio."
+            "value": "Pandora rechazó el cambio."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a refusé la modification."
+            "value": "Pandora a refusé la modification."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes menolak perubahan tersebut."
+            "value": "Pandora menolak perubahan tersebut."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha rifiutato la modifica."
+            "value": "Pandora ha rifiutato la modifica."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesが変更を拒否しました。"
+            "value": "Pandoraが変更を拒否しました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 변경을 거부했어요."
+            "value": "Pandora가 변경을 거부했어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes odrzucił zmianę."
+            "value": "Pandora odrzucił zmianę."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes recusou a alteração."
+            "value": "O Pandora recusou a alteração."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes отклонил изменение."
+            "value": "Pandora отклонил изменение."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes değişikliği reddetti."
+            "value": "Pandora değişikliği reddetti."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 拒绝了该更改。"
+            "value": "Pandora 拒绝了该更改。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 拒絕了此變更。"
+            "value": "Pandora 拒絕了此變更。"
           }
         }
       }
     },
-    "Hermes returned a Kanban task without an ID.": {
+    "Pandora returned a Kanban task without an ID.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat eine Kanban-Aufgabe ohne ID zurückgegeben."
+            "value": "Pandora hat eine Kanban-Aufgabe ohne ID zurückgegeben."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes devolvió una tarea de Kanban sin ID."
+            "value": "Pandora devolvió una tarea de Kanban sin ID."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a renvoyé une tâche Kanban sans ID."
+            "value": "Pandora a renvoyé une tâche Kanban sans ID."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes mengembalikan tugas Kanban tanpa ID."
+            "value": "Pandora mengembalikan tugas Kanban tanpa ID."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha restituito un'attività Kanban senza ID."
+            "value": "Pandora ha restituito un'attività Kanban senza ID."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "HermesからIDのないカンバンタスクが返されました。"
+            "value": "PandoraからIDのないカンバンタスクが返されました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 ID 없는 Kanban 태스크를 반환했어요."
+            "value": "Pandora가 ID 없는 Kanban 태스크를 반환했어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes zwrócił zadanie Kanban bez ID."
+            "value": "Pandora zwrócił zadanie Kanban bez ID."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes retornou uma tarefa do Kanban sem ID."
+            "value": "O Pandora retornou uma tarefa do Kanban sem ID."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes вернул задачу Kanban без ID."
+            "value": "Pandora вернул задачу Kanban без ID."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes kimliği olmayan bir Kanban görevi döndürdü."
+            "value": "Pandora kimliği olmayan bir Kanban görevi döndürdü."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 返回的看板任务缺少 ID。"
+            "value": "Pandora 返回的看板任务缺少 ID。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 傳回的 Kanban 任務沒有 ID。"
+            "value": "Pandora 傳回的 Kanban 任務沒有 ID。"
           }
         }
       }
     },
-    "Hermes returned an unreadable Kanban response.": {
+    "Pandora returned an unreadable Kanban response.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat eine unlesbare Kanban-Antwort zurückgegeben."
+            "value": "Pandora hat eine unlesbare Kanban-Antwort zurückgegeben."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes devolvió una respuesta de Kanban ilegible."
+            "value": "Pandora devolvió una respuesta de Kanban ilegible."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a renvoyé une réponse Kanban illisible."
+            "value": "Pandora a renvoyé une réponse Kanban illisible."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes mengembalikan respons Kanban yang tidak dapat dibaca."
+            "value": "Pandora mengembalikan respons Kanban yang tidak dapat dibaca."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha restituito una risposta Kanban illeggibile."
+            "value": "Pandora ha restituito una risposta Kanban illeggibile."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesから読み取れないカンバンの応答が返されました。"
+            "value": "Pandoraから読み取れないカンバンの応答が返されました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 읽을 수 없는 Kanban 응답을 반환했어요."
+            "value": "Pandora가 읽을 수 없는 Kanban 응답을 반환했어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes zwrócił nieczytelną odpowiedź Kanban."
+            "value": "Pandora zwrócił nieczytelną odpowiedź Kanban."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes retornou uma resposta do Kanban ilegível."
+            "value": "O Pandora retornou uma resposta do Kanban ilegível."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes вернул нечитаемый ответ Kanban."
+            "value": "Pandora вернул нечитаемый ответ Kanban."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes okunamayan bir Kanban yanıtı döndürdü."
+            "value": "Pandora okunamayan bir Kanban yanıtı döndürdü."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 返回了无法读取的看板响应。"
+            "value": "Pandora 返回了无法读取的看板响应。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 傳回了無法讀取的 Kanban 回應。"
+            "value": "Pandora 傳回了無法讀取的 Kanban 回應。"
           }
         }
       }
     },
-    "Hermes returned no result for this task.": {
+    "Pandora returned no result for this task.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat für diese Aufgabe kein Ergebnis zurückgegeben."
+            "value": "Pandora hat für diese Aufgabe kein Ergebnis zurückgegeben."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes no devolvió ningún resultado para esta tarea."
+            "value": "Pandora no devolvió ningún resultado para esta tarea."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes n'a renvoyé aucun résultat pour cette tâche."
+            "value": "Pandora n'a renvoyé aucun résultat pour cette tâche."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes tidak mengembalikan hasil untuk tugas ini."
+            "value": "Pandora tidak mengembalikan hasil untuk tugas ini."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes non ha restituito alcun risultato per questa attività."
+            "value": "Pandora non ha restituito alcun risultato per questa attività."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このタスクについて、Hermesから結果が返されませんでした。"
+            "value": "このタスクについて、Pandoraから結果が返されませんでした。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 이 태스크에 대한 결과를 반환하지 않았어요."
+            "value": "Pandora가 이 태스크에 대한 결과를 반환하지 않았어요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes nie zwrócił wyniku dla tego zadania."
+            "value": "Pandora nie zwrócił wyniku dla tego zadania."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes não retornou resultado para esta tarefa."
+            "value": "O Pandora não retornou resultado para esta tarefa."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes не вернул результат для этой задачи."
+            "value": "Pandora не вернул результат для этой задачи."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes bu görev için sonuç döndürmedi."
+            "value": "Pandora bu görev için sonuç döndürmedi."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 未返回此任务的结果。"
+            "value": "Pandora 未返回此任务的结果。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 沒有傳回此任務的結果。"
+            "value": "Pandora 沒有傳回此任務的結果。"
           }
         }
       }
     },
-    "Hermes sent a Kanban reply Pandora didn't understand. Updating Hermes and Pandora usually fixes this.": {
+    "Pandora sent a Kanban reply Pandora didn't understand. Updating Pandora and Pandora usually fixes this.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat eine Kanban-Antwort gesendet, die Pandora nicht verstanden hat. Meist hilft es, Hermes und Pandora zu aktualisieren."
+            "value": "Pandora hat eine Kanban-Antwort gesendet, die Pandora nicht verstanden hat. Meist hilft es, Pandora und Pandora zu aktualisieren."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes envió una respuesta de Kanban que Pandora no entendió. Normalmente se soluciona actualizando Hermes y Pandora."
+            "value": "Pandora envió una respuesta de Kanban que Pandora no entendió. Normalmente se soluciona actualizando Pandora y Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a envoyé une réponse Kanban que Pandora n'a pas comprise. Mettre à jour Hermes et Pandora règle généralement le problème."
+            "value": "Pandora a envoyé une réponse Kanban que Pandora n'a pas comprise. Mettre à jour Pandora et Pandora règle généralement le problème."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes mengirim balasan Kanban yang tidak dipahami Pandora. Memperbarui Hermes dan Pandora biasanya dapat mengatasinya."
+            "value": "Pandora mengirim balasan Kanban yang tidak dipahami Pandora. Memperbarui Pandora dan Pandora biasanya dapat mengatasinya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha inviato una risposta Kanban che Pandora non ha capito. Di solito si risolve aggiornando Hermes e Pandora."
+            "value": "Pandora ha inviato una risposta Kanban che Pandora non ha capito. Di solito si risolve aggiornando Pandora e Pandora."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "HermesからConduitが解釈できないカンバンの応答が返されました。通常はHermesとConduitをアップデートすると解決します。"
+            "value": "PandoraからConduitが解釈できないカンバンの応答が返されました。通常はPandoraとConduitをアップデートすると解決します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 Conduit이 이해할 수 없는 Kanban 응답을 보냈어요. 보통 Hermes와 Conduit을 업데이트하면 해결돼요."
+            "value": "Pandora가 Conduit이 이해할 수 없는 Kanban 응답을 보냈어요. 보통 Pandora와 Conduit을 업데이트하면 해결돼요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes wysłał odpowiedź Kanban, której Pandora nie rozumie. Zwykle pomaga aktualizacja Hermesa i Pandora."
+            "value": "Pandora wysłał odpowiedź Kanban, której Pandora nie rozumie. Zwykle pomaga aktualizacja Pandora i Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes enviou uma resposta do Kanban que o Pandora não entendeu. Atualizar o Hermes e o Pandora geralmente resolve isso."
+            "value": "O Pandora enviou uma resposta do Kanban que o Pandora não entendeu. Atualizar o Pandora e o Pandora geralmente resolve isso."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes прислал ответ Kanban, который Pandora не понял. Обычно помогает обновление Hermes и Pandora."
+            "value": "Pandora прислал ответ Kanban, который Pandora не понял. Обычно помогает обновление Pandora и Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes, Pandora'in anlamadığı bir Kanban yanıtı gönderdi. Hermes'i ve Pandora'i güncellemek genellikle sorunu çözer."
+            "value": "Pandora, Pandora'in anlamadığı bir Kanban yanıtı gönderdi. Pandora'i ve Pandora'i güncellemek genellikle sorunu çözer."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 返回了 Pandora 无法识别的看板回复。更新 Hermes 和 Pandora 通常可以解决。"
+            "value": "Pandora 返回了 Pandora 无法识别的看板回复。更新 Pandora 和 Pandora 通常可以解决。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 傳送了 Pandora 無法理解的 Kanban 回應。更新 Hermes 和 Pandora 通常可以解決此問題。"
+            "value": "Pandora 傳送了 Pandora 無法理解的 Kanban 回應。更新 Pandora 和 Pandora 通常可以解決此問題。"
           }
         }
       }
@@ -21119,248 +21119,248 @@
         }
       }
     },
-    "The task was created%@, but Hermes could not move it to %@. It was not duplicated; close this form and refresh the board. %@": {
+    "The task was created%@, but Pandora could not move it to %@. It was not duplicated; close this form and refresh the board. %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Aufgabe wurde erstellt%@, aber Hermes konnte sie nicht nach %@ verschieben. Sie wurde nicht dupliziert; schließe dieses Formular und aktualisiere das Board. %@"
+            "value": "Die Aufgabe wurde erstellt%@, aber Pandora konnte sie nicht nach %@ verschieben. Sie wurde nicht dupliziert; schließe dieses Formular und aktualisiere das Board. %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tarea se creó%@, pero Hermes no pudo moverla a %@. No se duplicó; cierra este formulario y actualiza el tablero. %@"
+            "value": "La tarea se creó%@, pero Pandora no pudo moverla a %@. No se duplicó; cierra este formulario y actualiza el tablero. %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tâche a été créée%@, mais Hermes n'a pas pu la déplacer vers %@. Elle n'a pas été dupliquée ; fermez ce formulaire et actualisez le tableau. %@"
+            "value": "La tâche a été créée%@, mais Pandora n'a pas pu la déplacer vers %@. Elle n'a pas été dupliquée ; fermez ce formulaire et actualisez le tableau. %@"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tugas telah dibuat%@, tetapi Hermes tidak dapat memindahkannya ke %@. Tugas tidak diduplikasi; tutup formulir ini dan segarkan papan. %@"
+            "value": "Tugas telah dibuat%@, tetapi Pandora tidak dapat memindahkannya ke %@. Tugas tidak diduplikasi; tutup formulir ini dan segarkan papan. %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'attività è stata creata%@, ma Hermes non è riuscito a spostarla in %@. Non è stata duplicata: chiudi questo modulo e aggiorna la bacheca. %@"
+            "value": "L'attività è stata creata%@, ma Pandora non è riuscito a spostarla in %@. Non è stata duplicata: chiudi questo modulo e aggiorna la bacheca. %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "タスクは作成されました%@。ただし、Hermesで%@に移動できませんでした。重複して作成されてはいません。このフォームを閉じてボードを更新してください。%@"
+            "value": "タスクは作成されました%@。ただし、Pandoraで%@に移動できませんでした。重複して作成されてはいません。このフォームを閉じてボードを更新してください。%@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "태스크가 생성됐어요%@. 하지만 Hermes가 %@ 상태로 옮기지 못했어요. 중복 생성되지는 않았으니 이 양식을 닫고 보드를 새로 고치세요. %@"
+            "value": "태스크가 생성됐어요%@. 하지만 Pandora가 %@ 상태로 옮기지 못했어요. 중복 생성되지는 않았으니 이 양식을 닫고 보드를 새로 고치세요. %@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zadanie zostało utworzone%@, ale Hermes nie mógł przenieść go do kolumny %@. Nie zostało zduplikowane; zamknij ten formularz i odśwież tablicę. %@"
+            "value": "Zadanie zostało utworzone%@, ale Pandora nie mógł przenieść go do kolumny %@. Nie zostało zduplikowane; zamknij ten formularz i odśwież tablicę. %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A tarefa foi criada%@, mas o Hermes não conseguiu movê-la para %@. Ela não foi duplicada; feche este formulário e atualize o quadro. %@"
+            "value": "A tarefa foi criada%@, mas o Pandora não conseguiu movê-la para %@. Ela não foi duplicada; feche este formulário e atualize o quadro. %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Задача создана%@, но Hermes не удалось переместить её в «%@». Дубликат не создан; закройте эту форму и обновите доску. %@"
+            "value": "Задача создана%@, но Pandora не удалось переместить её в «%@». Дубликат не создан; закройте эту форму и обновите доску. %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Görev oluşturuldu%@ ancak Hermes onu %@ sütununa taşıyamadı. Kopyası oluşturulmadı; bu formu kapatıp panoyu yenileyin. %@"
+            "value": "Görev oluşturuldu%@ ancak Pandora onu %@ sütununa taşıyamadı. Kopyası oluşturulmadı; bu formu kapatıp panoyu yenileyin. %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "任务已创建%@，但 Hermes 无法将其移动到 %@。未创建重复任务；请关闭此表单并刷新看板。%@"
+            "value": "任务已创建%@，但 Pandora 无法将其移动到 %@。未创建重复任务；请关闭此表单并刷新看板。%@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "任務已建立%@，但 Hermes 無法將它移到 %@。任務並未重複建立；請關閉此表單並重新整理看板。%@"
+            "value": "任務已建立%@，但 Pandora 無法將它移到 %@。任務並未重複建立；請關閉此表單並重新整理看板。%@"
           }
         }
       }
     },
-    "This Hermes doesn't offer any ready-made jobs.": {
+    "This Pandora doesn't offer any ready-made jobs.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses Hermes bietet keine fertigen Jobs an."
+            "value": "Dieses Pandora bietet keine fertigen Jobs an."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este Hermes no ofrece tareas predefinidas."
+            "value": "Este Pandora no ofrece tareas predefinidas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce Hermes ne propose aucune tâche toute prête."
+            "value": "Ce Pandora ne propose aucune tâche toute prête."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ini tidak menyediakan tugas siap pakai."
+            "value": "Pandora ini tidak menyediakan tugas siap pakai."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo Hermes non offre attività già pronte."
+            "value": "Questo Pandora non offre attività già pronte."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この Hermes には既製のジョブがありません。"
+            "value": "この Pandora には既製のジョブがありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 Hermes에는 미리 만들어진 작업이 없습니다."
+            "value": "이 Pandora에는 미리 만들어진 작업이 없습니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ten Hermes nie oferuje gotowych zadań."
+            "value": "Ten Pandora nie oferuje gotowych zadań."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este Hermes não oferece tarefas prontas."
+            "value": "Este Pandora não oferece tarefas prontas."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот Hermes не предлагает готовых задач."
+            "value": "Этот Pandora не предлагает готовых задач."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu Hermes hazır görev sunmuyor."
+            "value": "Bu Pandora hazır görev sunmuyor."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此 Hermes 没有提供现成的任务。"
+            "value": "此 Pandora 没有提供现成的任务。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此 Hermes 沒有提供現成的任務。"
+            "value": "此 Pandora 沒有提供現成的任務。"
           }
         }
       }
     },
-    "This platform has no home channel yet. Set one in Hermes, or the run is only saved.": {
+    "This platform has no home channel yet. Set one in Pandora, or the run is only saved.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Plattform hat noch keinen Heimkanal. Lege einen in Hermes fest, sonst wird der Lauf nur gespeichert."
+            "value": "Diese Plattform hat noch keinen Heimkanal. Lege einen in Pandora fest, sonst wird der Lauf nur gespeichert."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta plataforma aún no tiene canal principal. Configúralo en Hermes o la ejecución solo se guardará."
+            "value": "Esta plataforma aún no tiene canal principal. Configúralo en Pandora o la ejecución solo se guardará."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette plateforme n'a pas encore de canal principal. Définissez-en un dans Hermes, sinon l'exécution est seulement enregistrée."
+            "value": "Cette plateforme n'a pas encore de canal principal. Définissez-en un dans Pandora, sinon l'exécution est seulement enregistrée."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platform ini belum punya kanal utama. Atur di Hermes, atau hasil jalankan hanya disimpan."
+            "value": "Platform ini belum punya kanal utama. Atur di Pandora, atau hasil jalankan hanya disimpan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa piattaforma non ha ancora un canale principale. Impostalo in Hermes, altrimenti l'esecuzione viene solo salvata."
+            "value": "Questa piattaforma non ha ancora un canale principale. Impostalo in Pandora, altrimenti l'esecuzione viene solo salvata."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このプラットフォームにはまだホームチャンネルがありません。Hermes で設定しないと、実行結果は保存のみになります。"
+            "value": "このプラットフォームにはまだホームチャンネルがありません。Pandora で設定しないと、実行結果は保存のみになります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 플랫폼에는 아직 홈 채널이 없습니다. Hermes에서 설정하지 않으면 실행 결과는 저장만 됩니다."
+            "value": "이 플랫폼에는 아직 홈 채널이 없습니다. Pandora에서 설정하지 않으면 실행 결과는 저장만 됩니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta platforma nie ma jeszcze kanału głównego. Ustaw go w Hermesie, inaczej uruchomienie zostanie tylko zapisane."
+            "value": "Ta platforma nie ma jeszcze kanału głównego. Ustaw go w Pandora, inaczej uruchomienie zostanie tylko zapisane."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta plataforma ainda não tem canal principal. Defina um no Hermes, ou a execução será apenas salva."
+            "value": "Esta plataforma ainda não tem canal principal. Defina um no Pandora, ou a execução será apenas salva."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "У этой платформы ещё нет основного канала. Задайте его в Hermes, иначе запуск будет только сохранён."
+            "value": "У этой платформы ещё нет основного канала. Задайте его в Pandora, иначе запуск будет только сохранён."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu platformun henüz ana kanalı yok. Hermes'te bir tane ayarlayın, yoksa çalıştırma yalnızca kaydedilir."
+            "value": "Bu platformun henüz ana kanalı yok. Pandora'te bir tane ayarlayın, yoksa çalıştırma yalnızca kaydedilir."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此平台还没有主频道。请在 Hermes 中设置，否则运行结果只会保存。"
+            "value": "此平台还没有主频道。请在 Pandora 中设置，否则运行结果只会保存。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此平台還沒有主頻道。請在 Hermes 中設定，否則執行結果只會儲存。"
+            "value": "此平台還沒有主頻道。請在 Pandora 中設定，否則執行結果只會儲存。"
           }
         }
       }
@@ -22841,84 +22841,84 @@
         }
       }
     },
-    "What Hermes should do each time": {
+    "What Pandora should do each time": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Was Hermes jedes Mal tun soll"
+            "value": "Was Pandora jedes Mal tun soll"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lo que Hermes debe hacer cada vez"
+            "value": "Lo que Pandora debe hacer cada vez"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce que Hermes doit faire à chaque fois"
+            "value": "Ce que Pandora doit faire à chaque fois"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apa yang harus dilakukan Hermes setiap kali"
+            "value": "Apa yang harus dilakukan Pandora setiap kali"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cosa deve fare Hermes ogni volta"
+            "value": "Cosa deve fare Pandora ogni volta"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "毎回 Hermes にしてほしいこと"
+            "value": "毎回 Pandora にしてほしいこと"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 매번 할 일"
+            "value": "Pandora가 매번 할 일"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Co Hermes ma robić za każdym razem"
+            "value": "Co Pandora ma robić za każdym razem"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O que o Hermes deve fazer a cada vez"
+            "value": "O que o Pandora deve fazer a cada vez"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Что Hermes должен делать каждый раз"
+            "value": "Что Pandora должен делать каждый раз"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes'in her seferinde yapacağı şey"
+            "value": "Pandora'in her seferinde yapacağı şey"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每次希望 Hermes 做什么"
+            "value": "每次希望 Pandora 做什么"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "每次希望 Hermes 做什麼"
+            "value": "每次希望 Pandora 做什麼"
           }
         }
       }
@@ -24493,84 +24493,84 @@
         }
       }
     },
-    "A file in Hermes' scripts folder. Its output is added to the prompt, or sent as the message when there's no agent.": {
+    "A file in Pandora' scripts folder. Its output is added to the prompt, or sent as the message when there's no agent.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine Datei im Skriptordner von Hermes. Ihre Ausgabe wird dem Prompt hinzugefügt oder als Nachricht gesendet, wenn kein Agent läuft."
+            "value": "Eine Datei im Skriptordner von Pandora. Ihre Ausgabe wird dem Prompt hinzugefügt oder als Nachricht gesendet, wenn kein Agent läuft."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un archivo en la carpeta de scripts de Hermes. Su salida se añade al prompt o se envía como mensaje cuando no hay agente."
+            "value": "Un archivo en la carpeta de scripts de Pandora. Su salida se añade al prompt o se envía como mensaje cuando no hay agente."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un fichier dans le dossier scripts de Hermes. Sa sortie est ajoutée au prompt ou envoyée comme message sans agent."
+            "value": "Un fichier dans le dossier scripts de Pandora. Sa sortie est ajoutée au prompt ou envoyée comme message sans agent."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "File di folder skrip Hermes. Outputnya ditambahkan ke prompt, atau dikirim sebagai pesan saat tidak ada agen."
+            "value": "File di folder skrip Pandora. Outputnya ditambahkan ke prompt, atau dikirim sebagai pesan saat tidak ada agen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un file nella cartella script di Hermes. Il suo output viene aggiunto al prompt o inviato come messaggio quando non c'è un agente."
+            "value": "Un file nella cartella script di Pandora. Il suo output viene aggiunto al prompt o inviato come messaggio quando non c'è un agente."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesのスクリプトフォルダー内のファイルです。出力はプロンプトに追加され、エージェントなしの場合はメッセージとして送信されます。"
+            "value": "Pandoraのスクリプトフォルダー内のファイルです。出力はプロンプトに追加され、エージェントなしの場合はメッセージとして送信されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 스크립트 폴더의 파일입니다. 출력은 프롬프트에 추가되며, 에이전트가 없으면 메시지로 전송됩니다."
+            "value": "Pandora 스크립트 폴더의 파일입니다. 출력은 프롬프트에 추가되며, 에이전트가 없으면 메시지로 전송됩니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plik w folderze skryptów Hermesa. Jego wynik jest dodawany do promptu lub wysyłany jako wiadomość, gdy nie ma agenta."
+            "value": "Plik w folderze skryptów Pandora. Jego wynik jest dodawany do promptu lub wysyłany jako wiadomość, gdy nie ma agenta."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um arquivo na pasta de scripts do Hermes. A saída é adicionada ao prompt ou enviada como mensagem quando não há agente."
+            "value": "Um arquivo na pasta de scripts do Pandora. A saída é adicionada ao prompt ou enviada como mensagem quando não há agente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файл в папке скриптов Hermes. Его вывод добавляется к запросу или отправляется как сообщение, когда агент не запускается."
+            "value": "Файл в папке скриптов Pandora. Его вывод добавляется к запросу или отправляется как сообщение, когда агент не запускается."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes'in betik klasöründeki bir dosya. Çıktısı isteme eklenir veya ajan yokken ileti olarak gönderilir."
+            "value": "Pandora'in betik klasöründeki bir dosya. Çıktısı isteme eklenir veya ajan yokken ileti olarak gönderilir."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 脚本文件夹中的文件。其输出会加入提示词；没有智能体时则作为消息发送。"
+            "value": "Pandora 脚本文件夹中的文件。其输出会加入提示词；没有智能体时则作为消息发送。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 指令碼資料夾中的檔案。其輸出會加入提示詞；沒有代理時則作為訊息傳送。"
+            "value": "Pandora 指令碼資料夾中的檔案。其輸出會加入提示詞；沒有代理時則作為訊息傳送。"
           }
         }
       }
@@ -24739,84 +24739,84 @@
         }
       }
     },
-    "Change monitors and using the previous run's output need Hermes 0.21.6 or later.": {
+    "Change monitors and using the previous run's output need Pandora 0.21.6 or later.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Änderungsmonitore und die Ausgabe des letzten Laufs erfordern Hermes 0.21.6 oder neuer."
+            "value": "Änderungsmonitore und die Ausgabe des letzten Laufs erfordern Pandora 0.21.6 oder neuer."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Los monitores de cambios y el uso de la salida anterior requieren Hermes 0.21.6 o posterior."
+            "value": "Los monitores de cambios y el uso de la salida anterior requieren Pandora 0.21.6 o posterior."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les moniteurs de changement et la sortie de l'exécution précédente nécessitent Hermes 0.21.6 ou ultérieur."
+            "value": "Les moniteurs de changement et la sortie de l'exécution précédente nécessitent Pandora 0.21.6 ou ultérieur."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemantau perubahan dan output proses sebelumnya memerlukan Hermes 0.21.6 atau lebih baru."
+            "value": "Pemantau perubahan dan output proses sebelumnya memerlukan Pandora 0.21.6 atau lebih baru."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I monitor dei cambiamenti e l'output dell'esecuzione precedente richiedono Hermes 0.21.6 o successivo."
+            "value": "I monitor dei cambiamenti e l'output dell'esecuzione precedente richiedono Pandora 0.21.6 o successivo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "変更モニターと前回出力の使用には Hermes 0.21.6 以降が必要です。"
+            "value": "変更モニターと前回出力の使用には Pandora 0.21.6 以降が必要です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "변경 모니터와 이전 실행 출력 사용은 Hermes 0.21.6 이상이 필요합니다."
+            "value": "변경 모니터와 이전 실행 출력 사용은 Pandora 0.21.6 이상이 필요합니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitory zmian i wynik poprzedniego uruchomienia wymagają Hermesa 0.21.6 lub nowszego."
+            "value": "Monitory zmian i wynik poprzedniego uruchomienia wymagają Pandora 0.21.6 lub nowszego."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Monitores de alteração e o uso da saída anterior exigem o Hermes 0.21.6 ou mais recente."
+            "value": "Monitores de alteração e o uso da saída anterior exigem o Pandora 0.21.6 ou mais recente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Мониторы изменений и вывод предыдущего запуска требуют Hermes 0.21.6 или новее."
+            "value": "Мониторы изменений и вывод предыдущего запуска требуют Pandora 0.21.6 или новее."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Değişiklik izleyicileri ve önceki çıktının kullanımı Hermes 0.21.6 veya üstünü gerektirir."
+            "value": "Değişiklik izleyicileri ve önceki çıktının kullanımı Pandora 0.21.6 veya üstünü gerektirir."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "更改监控和使用上次运行的输出需要 Hermes 0.21.6 或更高版本。"
+            "value": "更改监控和使用上次运行的输出需要 Pandora 0.21.6 或更高版本。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "變更監控和使用上次執行的輸出需要 Hermes 0.21.6 或更新版本。"
+            "value": "變更監控和使用上次執行的輸出需要 Pandora 0.21.6 或更新版本。"
           }
         }
       }

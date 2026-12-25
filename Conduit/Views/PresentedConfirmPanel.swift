@@ -101,7 +101,7 @@ struct PresentedConfirmPanel: View {
         let bot = otherBot?.isEmpty == false ? otherBot : nil
         guard let source = sourceAsker else {
             if let bot { return AppLocalization.string("\(bot) asks") }
-            return AppLocalization.string("Hermes asks", table: .chat)
+            return AppLocalization.string("Pandora asks", table: .chat)
         }
         if let bot { return "\(bot) · \(source)" }
         return source
@@ -109,13 +109,13 @@ struct PresentedConfirmPanel: View {
 
     /// A room's, a Link's or the computer's ask, said as such.
     private var sourceAsker: String? {
-        if prompt.computer != nil { return AppLocalization.string("Control from Hermes", table: .chat) }
+        if prompt.computer != nil { return AppLocalization.string("Control from Pandora", table: .chat) }
         if let name = prompt.room?.name, !name.isEmpty {
             return AppLocalization.string("Asked in \(name)", table: .chat)
         }
         if let link = prompt.link {
-            return link.name.isEmpty ? AppLocalization.string("A linked person's Hermes asks", table: .chat)
-                : AppLocalization.string("\(link.name)'s Hermes asks", table: .chat)
+            return link.name.isEmpty ? AppLocalization.string("A linked person's Pandora asks", table: .chat)
+                : AppLocalization.string("\(link.name)'s Pandora asks", table: .chat)
         }
         return nil
     }
@@ -213,7 +213,7 @@ struct PresentedConfirmPanel: View {
             if prompt.isAsk || prompt.computer != nil || otherBot?.isEmpty == false {
                 AccessibilityNotification.Announcement("\(asker). \(prompt.title)").post()
             } else {
-                AccessibilityNotification.Announcement(AppLocalization.string("Hermes asks: \(prompt.title)")).post()
+                AccessibilityNotification.Announcement(AppLocalization.string("Pandora asks: \(prompt.title)")).post()
             }
         }
     }

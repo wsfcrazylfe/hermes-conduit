@@ -45,13 +45,13 @@ struct SpeechServerVoiceSettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("voice.speechServerVoice.ownModel")
                 } else if status.drivesTurns, status.available {
-                    Label(AppLocalization.string("Hermes answers on this server, so there's nothing to set up on it. The Pandora plugin runs each turn and has the server read the reply aloud.", table: .voice), systemImage: "checkmark.circle.fill")
+                    Label(AppLocalization.string("Pandora answers on this server, so there's nothing to set up on it. The Pandora plugin runs each turn and has the server read the reply aloud.", table: .voice), systemImage: "checkmark.circle.fill")
                         .scaledFont(.caption)
                         .foregroundStyle(.green)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("voice.speechServerVoice.drivesTurns")
                 } else if let address = status.modelAddress, let key = status.apiKey {
-                    Text(AppLocalization.string("On the speech server, set its language model to this address and key, with the model name \(status.modelName). It then reads Hermes' replies aloud instead of writing its own.", table: .voice))
+                    Text(AppLocalization.string("On the speech server, set its language model to this address and key, with the model name \(status.modelName). It then reads Pandora' replies aloud instead of writing its own.", table: .voice))
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -67,7 +67,7 @@ struct SpeechServerVoiceSettingsView: View {
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                     if status.answersAlone {
-                        Label(AppLocalization.string("Your speech server answered a call by itself, so Hermes never got a turn. Turn on Hermes answers under Your speech server.", table: .voice), systemImage: "exclamationmark.triangle.fill")
+                        Label(AppLocalization.string("Your speech server answered a call by itself, so Pandora never got a turn. Turn on Pandora answers under Your speech server.", table: .voice), systemImage: "exclamationmark.triangle.fill")
                             .scaledFont(.caption)
                             .foregroundStyle(.orange)
                             .fixedSize(horizontal: false, vertical: true)
@@ -90,7 +90,7 @@ struct SpeechServerVoiceSettingsView: View {
                     .scaledFont(.footnote)
                 }
                 if !status.available || (status.modelAddress == nil && !status.drivesTurns) {
-                    Label(status.reason ?? AppLocalization.string("Your Hermes host didn't send a key.", table: .voice), systemImage: "exclamationmark.triangle.fill")
+                    Label(status.reason ?? AppLocalization.string("Your Pandora host didn't send a key.", table: .voice), systemImage: "exclamationmark.triangle.fill")
                         .scaledFont(.footnote)
                         .foregroundStyle(.orange)
                         .fixedSize(horizontal: false, vertical: true)
@@ -144,7 +144,7 @@ struct SpeechServerVoiceSettingsView: View {
             }
             .buttonStyle(.settingsPrimary)
             .accessibilityIdentifier("voice.speechServerVoice.copySetup")
-            Text(AppLocalization.string("One block with the address, key and flags, written for whoever sets up the server, such as your Hermes agent.", table: .voice))
+            Text(AppLocalization.string("One block with the address, key and flags, written for whoever sets up the server, such as your Pandora agent.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

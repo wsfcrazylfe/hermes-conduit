@@ -171,7 +171,7 @@ struct GuestOwnerSection: View {
         } catch let error as GuestRequestError {
             guard self.chosen?.id == chosen.id else { return }
             failed = GuestChatModel.refusal(error.code, bot: chosen.name) ?? String(
-                format: AppLocalization.string("Couldn't reach %@'s Hermes. Check your connection and try again.", table: .rooms),
+                format: AppLocalization.string("Couldn't reach %@'s Pandora. Check your connection and try again.", table: .rooms),
                 session.access.ownerName)
         } catch {}
     }

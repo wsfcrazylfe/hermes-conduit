@@ -221,7 +221,7 @@ extension AppState {
             } else {
                 // Nothing to ask (offline, or the client was replaced mid-read).
                 guard profile == activeProfile, shownBot.cronRunsLoad == load, !cronRunsLoaded else { return }
-                cronRunsFailure = AppLocalization.string("Connect to Hermes to check.")
+                cronRunsFailure = AppLocalization.string("Connect to Pandora to check.")
             }
         } catch {
             // A sheet closed mid-read: no failure, the next open reads again.

@@ -68,10 +68,10 @@ extension ApprovalNotifications {
             ? AppLocalization.string("Not approved", table: .notifications)
             : AppLocalization.string("Not rejected", table: .notifications)
         content.body = switch outcome {
-        case .notWaiting: AppLocalization.string("Hermes wasn't waiting on it any more. Tap to open the chat.", table: .notifications)
-        case .changed: AppLocalization.string("Hermes is waiting on another command now. Tap to review it.", table: .notifications)
+        case .notWaiting: AppLocalization.string("Pandora wasn't waiting on it any more. Tap to open the chat.", table: .notifications)
+        case .changed: AppLocalization.string("Pandora is waiting on another command now. Tap to review it.", table: .notifications)
         case .unavailable: AppLocalization.string("Pandora couldn't answer it from the notification. Tap to answer it in the chat.", table: .notifications)
-        case .failed, .answered: AppLocalization.string("Pandora couldn't reach Hermes in time. Tap to answer it in the chat.", table: .notifications)
+        case .failed, .answered: AppLocalization.string("Pandora couldn't reach Pandora in time. Tap to answer it in the chat.", table: .notifications)
         }
         if let plist = push as? [String: Any], PropertyListSerialization.propertyList(plist, isValidFor: .binary) {
             content.userInfo = [notSentPushKey: plist]

@@ -180,7 +180,7 @@ struct V2InboxPage: View {
                 Image(systemName: "tray")
                     .scaledFont(.title2)
                     .foregroundStyle(.secondary)
-                Text(AppLocalization.string("This Hermes doesn't have an Inbox."))
+                Text(AppLocalization.string("This Pandora doesn't have an Inbox."))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

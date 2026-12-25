@@ -14,8 +14,8 @@ import AppIntents
 import Foundation
 
 struct TalkToHermesIntent: AppIntent {
-    static let title: LocalizedStringResource = "Talk to Hermes"
-    static let description = IntentDescription("Starts a voice call to Hermes on your Watch.")
+    static let title: LocalizedStringResource = "Talk to Pandora"
+    static let description = IntentDescription("Starts a voice call to Pandora on your Watch.")
 
     /// watchOS before 26 (the Watch app's floor). A boolean literal: the
     /// App Intents metadata processor reads it.
@@ -40,11 +40,11 @@ struct TalkToHermesIntent: AppIntent {
 /// a control opens its app, so `perform()` runs in the app with its
 /// handler set rather than in the widget extension.
 struct OpenTalkToHermesIntent: OpenIntent {
-    static let title: LocalizedStringResource = "Talk to Hermes"
-    static let description = IntentDescription("Starts a voice call to Hermes on your Watch.")
+    static let title: LocalizedStringResource = "Talk to Pandora"
+    static let description = IntentDescription("Starts a voice call to Pandora on your Watch.")
     static let isDiscoverable: Bool = false
 
-    @Parameter(title: "Talk to Hermes")
+    @Parameter(title: "Talk to Pandora")
     var target: WatchCallTarget
 
     init() { target = .call }
@@ -60,9 +60,9 @@ struct OpenTalkToHermesIntent: OpenIntent {
 enum WatchCallTarget: String, AppEnum {
     case call
 
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Talk to Hermes"
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Talk to Pandora"
     static let caseDisplayRepresentations: [WatchCallTarget: DisplayRepresentation] = [
-        .call: "Talk to Hermes",
+        .call: "Talk to Pandora",
     ]
 }
 

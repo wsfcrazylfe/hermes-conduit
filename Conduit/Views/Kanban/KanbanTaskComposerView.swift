@@ -169,7 +169,7 @@ struct KanbanTaskComposerView: View {
             ) {
                 Text("Assigned to").foregroundStyle(.secondary)
             }
-            Text("Default uses Hermes' resolved default assignee (\(resolvedDefaultAssignee)). Parked leaves the task unassigned so no worker claims it.")
+            Text("Default uses Pandora' resolved default assignee (\(resolvedDefaultAssignee)). Parked leaves the task unassigned so no worker claims it.")
                 .settingsCaption()
         }
     }
@@ -358,7 +358,7 @@ struct KanbanTaskComposerView: View {
         ConduitSettingsSection(title: AppLocalization.string("Lands in", table: .tasks), symbol: "slider.horizontal.3", tint: .conduitAccent) {
             Label(statusPresentation.displayName, systemImage: statusPresentation.systemImage)
                 .foregroundStyle(statusPresentation.tint)
-            Text("The board selection is local to this device; creating this task will not switch Hermes' global board.")
+            Text("The board selection is local to this device; creating this task will not switch Pandora' global board.")
                 .settingsCaption()
         }
     }
@@ -578,11 +578,11 @@ struct KanbanModelOverrideSheet: View {
     @ViewBuilder
     private var catalogFooter: some View {
         if optionsAnswered && !isLoadingOptions && !loadFailed && providers.isEmpty {
-            Text("No curated model catalog available from Hermes — enter a provider and model below.")
+            Text("No curated model catalog available from Pandora — enter a provider and model below.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
-        Text("Curated by Hermes so a worker can always spawn what you pick.")
+        Text("Curated by Pandora so a worker can always spawn what you pick.")
             .settingsCaption()
         if loadFailed || (optionsAnswered && providers.isEmpty) {
             customEntrySection

@@ -9,7 +9,7 @@
 import Foundation
 
 enum WatchVoiceStartFailure {
-    static var hermesUnreachable: String { AppLocalization.string("Pandora on your iPhone couldn't reach Hermes. Open it once and try again.", table: .watchCarPlay) }
+    static var hermesUnreachable: String { AppLocalization.string("Pandora on your iPhone couldn't reach Pandora. Open it once and try again.", table: .watchCarPlay) }
     /// A Watch call to another combined dashboard's bot, when that
     /// dashboard can't be reached: named, so it doesn't read as the one on
     /// screen being down.
@@ -20,6 +20,6 @@ enum WatchVoiceStartFailure {
     }
     static var ended: String { AppLocalization.string("The call ended before it connected.", table: .watchCarPlay) }
     static var callRunning: String { AppLocalization.string("A voice call is already running on your iPhone.", table: .watchCarPlay) }
-    static var connectionChanged: String { AppLocalization.string("Pandora on your iPhone switched to another Hermes profile or server, so this call ended.", table: .watchCarPlay) }
+    static var connectionChanged: String { AppLocalization.string("Pandora on your iPhone switched to another Pandora profile or server, so this call ended.", table: .watchCarPlay) }
     static var versionMismatch: String { AppLocalization.string("Update Pandora on your iPhone and Watch to the same version.", table: .watchCarPlay) }
 }

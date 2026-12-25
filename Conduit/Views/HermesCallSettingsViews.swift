@@ -137,15 +137,15 @@ struct HermesCallsHowToSection: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Ask in any chat or voice call: “Call me when the tests finish.” Your iPhone rings once the job is done, and answering opens voice in that chat.", systemImage: "phone.arrow.down.left")
                 if settings?.decides != nil {
-                    Label("To be called when something happens, ask Hermes to watch for it: “Check my homelab every 5 minutes and call me if it's down for more than 10 minutes.” Hermes sets up a scheduled check that calls you.", systemImage: "binoculars")
+                    Label("To be called when something happens, ask Pandora to watch for it: “Check my homelab every 5 minutes and call me if it's down for more than 10 minutes.” Pandora sets up a scheduled check that calls you.", systemImage: "binoculars")
                 }
                 if settings?.rules != nil {
-                    Label("To let Hermes call on its own, turn on Hermes decides when to call and write what's worth a call. Hermes checks your note before each call it decides to make.", systemImage: "sparkles")
+                    Label("To let Pandora call on its own, turn on Pandora decides when to call and write what's worth a call. Pandora checks your note before each call it decides to make.", systemImage: "sparkles")
                 } else if settings?.decides != nil {
-                    Label("To let Hermes call on its own when news can't wait, turn on Hermes decides when to call.", systemImage: "sparkles")
+                    Label("To let Pandora call on its own when news can't wait, turn on Pandora decides when to call.", systemImage: "sparkles")
                 }
                 if hearsMissedCalls {
-                    Label("If you decline or miss a call, Hermes knows the next time you write in that chat.", systemImage: "phone.down")
+                    Label("If you decline or miss a call, Pandora knows the next time you write in that chat.", systemImage: "phone.down")
                 }
             }
             .scaledFont(.caption)
@@ -314,7 +314,7 @@ struct HermesCallSettingsSection: View {
                 Label(AppLocalization.string("Add \(model.botName) to Contacts", table: .voice), systemImage: "person.crop.circle.badge.plus")
             }
             .accessibilityIdentifier("hermesCalls.addContact")
-            Text("A Focus or Do Not Disturb silences Hermes' calls. To let them ring through one, save this contact once, then add it to that Focus's People in Settings > Focus. Other callers still follow the Focus's settings.")
+            Text("A Focus or Do Not Disturb silences Pandora' calls. To let them ring through one, save this contact once, then add it to that Focus's People in Settings > Focus. Other callers still follow the Focus's settings.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -421,15 +421,15 @@ struct HermesCallSettingsSection: View {
     }
 
     var body: some View {
-        ConduitSettingsSection(title: AppLocalization.string("Calls from Hermes"), symbol: "phone.arrow.down.left", tint: .green) {
+        ConduitSettingsSection(title: AppLocalization.string("Calls from Pandora"), symbol: "phone.arrow.down.left", tint: .green) {
             if let status = model.status {
-                Toggle("Hermes can call me", isOn: binding(\.enabled))
+                Toggle("Pandora can call me", isOn: binding(\.enabled))
                     .disabled(!status.paired)
-                Text("When a job you asked about is done, Hermes calls you so you can talk it through. Your iPhone rings like a phone call; where it can't, a “Hermes wants to talk” notification comes instead: tap Talk to answer.")
+                Text("When a job you asked about is done, Pandora calls you so you can talk it through. Your iPhone rings like a phone call; where it can't, a “Pandora wants to talk” notification comes instead: tap Talk to answer.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if !status.paired {
-                    Text("Turn on notifications for this profile first, in Settings under Notifications: Hermes calls you through them.")
+                    Text("Turn on notifications for this profile first, in Settings under Notifications: Pandora calls you through them.")
                         .scaledFont(.caption)
                         .foregroundStyle(.orange)
                 }
@@ -442,7 +442,7 @@ struct HermesCallSettingsSection: View {
                             set: { rings in withAnimation(ConduitMotion.ease(reduceMotion: reduceMotion)) { ringsLikeCall = rings } }
                         ))
                             .onChange(of: ringsLikeCall) { _, _ in HermesNativeCalls.shared.ringingSettingChanged() }
-                        Text("On this iPhone and your Apple Watch. Off, a “Hermes wants to talk” notification comes instead: tap Talk to answer.")
+                        Text("On this iPhone and your Apple Watch. Off, a “Pandora wants to talk” notification comes instead: tap Talk to answer.")
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                         if ringsLikeCall, notifications.watchRingsForAnotherIPhone {
@@ -464,7 +464,7 @@ struct HermesCallSettingsSection: View {
                         }
                     }
                     Toggle("Call when I ask", isOn: binding(\.whenAsked))
-                    Text("Say “call me when it's done” during a live call, or ask Hermes in a chat to call you. Hermes calls about that job once the call has ended; if it finishes while you're still talking, you hear about it in the call instead.")
+                    Text("Say “call me when it's done” during a live call, or ask Pandora in a chat to call you. Pandora calls about that job once the call has ended; if it finishes while you're still talking, you hear about it in the call instead.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                     // The call tool came with plugin 0.14, as did "decides".
@@ -472,8 +472,8 @@ struct HermesCallSettingsSection: View {
                         testCallRow(startTestCall)
                     }
                     if draft.decides != nil {
-                        Toggle("Hermes decides when to call", isOn: optionalBinding(\.decides))
-                        Text("Hermes may also call on its own when news can't wait, within your limits. It never calls for routine updates.")
+                        Toggle("Pandora decides when to call", isOn: optionalBinding(\.decides))
+                        Text("Pandora may also call on its own when news can't wait, within your limits. It never calls for routine updates.")
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -490,9 +490,9 @@ struct HermesCallSettingsSection: View {
                         Group {
                             // The wait is the next row's to tell while it's on.
                             if draft.alerts == true, draft.quietAtScreen == true {
-                                Text("Hermes calls when it has waited for your OK or an answer, or when a request fails. In a live call you can answer out loud.")
+                                Text("Pandora calls when it has waited for your OK or an answer, or when a request fails. In a live call you can answer out loud.")
                             } else {
-                                Text("Hermes calls when it has waited a minute for your OK or an answer, or when a request fails. In a live call you can answer out loud.")
+                                Text("Pandora calls when it has waited a minute for your OK or an answer, or when a request fails. In a live call you can answer out loud.")
                             }
                         }
                         .scaledFont(.caption)
@@ -500,7 +500,7 @@ struct HermesCallSettingsSection: View {
                     }
                     if draft.alerts == true, draft.quietAtScreen != nil {
                         Toggle("Wait while I'm at a screen", isOn: optionalBinding(\.quietAtScreen))
-                        Text("When this is on, Hermes waits longer before calling, up to 10 minutes, while you're talking to it in Hermes Desktop, the dashboard or a terminal, or have the chat open in Pandora, and a failed request there only sends a notification.")
+                        Text("When this is on, Pandora waits longer before calling, up to 10 minutes, while you're talking to it in Pandora Desktop, the dashboard or a terminal, or have the chat open in Pandora, and a failed request there only sends a notification.")
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -518,7 +518,7 @@ struct HermesCallSettingsSection: View {
                     Stepper(value: binding(\.perDay), in: status.perDayBounds) {
                         Text(AppLocalization.string("Calls per day: \(String(draft.perDay))", table: .voice))
                     }
-                    Text("Past a limit, a finished job sends its usual notification instead of calling. These settings are this profile's, kept on your Hermes host.")
+                    Text("Past a limit, a finished job sends its usual notification instead of calling. These settings are this profile's, kept on your Pandora host.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                     if draft.avoidPlaces != nil || draft.avoidUnknownPlace != nil {
@@ -526,7 +526,7 @@ struct HermesCallSettingsSection: View {
                     }
                 }
             } else if loadFailed {
-                Text("Couldn't read Hermes' call settings.")
+                Text("Couldn't read Pandora' call settings.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 Button(AppLocalization.string("Try again")) {
@@ -600,7 +600,7 @@ struct HermesCallSettingsSection: View {
                         }
                     }
                 }
-                Text("A call Hermes would make while you're at one of these places comes as the usual “Hermes wants to talk” notification instead. Needs location shared in the background.")
+                Text("A call Pandora would make while you're at one of these places comes as the usual “Pandora wants to talk” notification instead. Needs location shared in the background.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -634,7 +634,7 @@ struct HermesCallSettingsSection: View {
             }
             .buttonStyle(.settings)
             .accessibilityIdentifier("settings.hermesCallsTest")
-            Text(AppLocalization.string("Opens a new chat with “\(HermesCallSettingsFormat.testCallPrompt)” ready to send. Send it, and your iPhone rings when Hermes replies.", table: .voice))
+            Text(AppLocalization.string("Opens a new chat with “\(PandoraCallSettingsFormat.testCallPrompt)” ready to send. Send it, and your iPhone rings when Pandora replies.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -643,11 +643,11 @@ struct HermesCallSettingsSection: View {
     private func watchRow(_ start: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Button(action: start) {
-                Label(AppLocalization.string("Have Hermes watch for this", table: .voice), systemImage: "binoculars.fill")
+                Label(AppLocalization.string("Have Pandora watch for this", table: .voice), systemImage: "binoculars.fill")
             }
             .buttonStyle(.settings)
             .accessibilityIdentifier("settings.hermesCallsWatch")
-            Text("Hermes doesn't check for what your note describes on its own. This opens a new chat asking it to set up scheduled checks that call you when it happens. After you change the note, tap it again to bring the checks up to date.")
+            Text("Pandora doesn't check for what your note describes on its own. This opens a new chat asking it to set up scheduled checks that call you when it happens. After you change the note, tap it again to bring the checks up to date.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -679,7 +679,7 @@ struct HermesCallSettingsSection: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .opacity(rulesFocused ? 1 : 0)
                 .accessibilityHidden(!rulesFocused)
-            Text("Hermes reads this before each call it decides to make, and calls only if the news fits. Calls you ask for don't depend on it.")
+            Text("Pandora reads this before each call it decides to make, and calls only if the news fits. Calls you ask for don't depend on it.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }

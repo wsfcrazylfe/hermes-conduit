@@ -33,18 +33,18 @@ enum GeminiLiveAvailability: Equatable {
     /// no more specific reason says.
     static func notAvailable(for provider: DirectLiveProvider) -> String {
         provider == .qwen
-            ? AppLocalization.string("Qwen Live is not available on this Hermes server.")
-            : AppLocalization.string("Gemini Live is not available on this Hermes server.")
+            ? AppLocalization.string("Qwen Live is not available on this Pandora server.")
+            : AppLocalization.string("Gemini Live is not available on this Pandora server.")
     }
 
     func userFacingReason(for provider: DirectLiveProvider) -> String? {
         if provider == .qwen {
             switch self {
             case .available: return nil
-            case .pluginMissing: return AppLocalization.string("Install or update the Hermes notifier plugin on your Hermes server.")
+            case .pluginMissing: return AppLocalization.string("Install or update the Pandora notifier plugin on your Pandora server.")
             case .unavailable(let reason):
-                if reason == "no_api_key" { return AppLocalization.string("Add a DashScope API key on your Hermes server.") }
-                if let reason, !reason.isEmpty { return AppLocalization.string("Qwen Live is not available on this Hermes server: \(reason)") }
+                if reason == "no_api_key" { return AppLocalization.string("Add a DashScope API key on your Pandora server.") }
+                if let reason, !reason.isEmpty { return AppLocalization.string("Qwen Live is not available on this Pandora server: \(reason)") }
                 return Self.notAvailable(for: provider)
             }
         }
@@ -54,13 +54,13 @@ enum GeminiLiveAvailability: Equatable {
         case .unavailable(let reason):
             if let reason, !reason.isEmpty {
                 if reason == "no_api_key" {
-                    return AppLocalization.string("Add a Gemini API key on your Hermes server.")
+                    return AppLocalization.string("Add a Gemini API key on your Pandora server.")
                 }
-                return AppLocalization.string("Gemini Live is not available on this Hermes server: \(reason)")
+                return AppLocalization.string("Gemini Live is not available on this Pandora server: \(reason)")
             }
             return Self.notAvailable(for: provider)
         case .pluginMissing:
-            return AppLocalization.string("Install or update the Hermes notifier plugin on your Hermes server.")
+            return AppLocalization.string("Install or update the Pandora notifier plugin on your Pandora server.")
         }
     }
 }
@@ -133,11 +133,11 @@ enum GeminiLiveTokenError: LocalizedError, Equatable {
         case .unavailable(let availability):
             return availability.userFacingReason
         case .malformedResponse:
-            return AppLocalization.string("Hermes returned an invalid Gemini Live token.")
+            return AppLocalization.string("Pandora returned an invalid Gemini Live token.")
         case .providerUnavailable(let availability, let provider):
             return availability.userFacingReason(for: provider)
         case .invalidProviderToken(let provider):
-            return provider == .qwen ? AppLocalization.string("Hermes returned an invalid Qwen Live token.") : AppLocalization.string("Hermes returned an invalid Gemini Live token.")
+            return provider == .qwen ? AppLocalization.string("Pandora returned an invalid Qwen Live token.") : AppLocalization.string("Pandora returned an invalid Gemini Live token.")
         }
     }
 }

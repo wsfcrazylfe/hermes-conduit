@@ -37,15 +37,15 @@ enum LocalLiveProtocol {
     static let readinessTimeout: Duration = .seconds(90)
 
     static var pluginMissingReason: String {
-        AppLocalization.string("Update the Pandora plugin on your Hermes host to use Local Live.")
+        AppLocalization.string("Update the Pandora plugin on your Pandora host to use Local Live.")
     }
 
     static var answeredWithoutHermesReason: String {
-        AppLocalization.string("Your speech server answered without asking Hermes. Check that its model address and key match Settings > Voice > Local Live, then restart it.")
+        AppLocalization.string("Your speech server answered without asking Pandora. Check that its model address and key match Settings > Voice > Local Live, then restart it.")
     }
 
     static var readinessTimedOutReason: String {
-        AppLocalization.string("Your speech server didn't ask Hermes for a reply. Check that it's running and that its model address and key match Settings > Voice > Local Live.")
+        AppLocalization.string("Your speech server didn't ask Pandora for a reply. Check that it's running and that its model address and key match Settings > Voice > Local Live.")
     }
 
     /// The relay socket's query: the dashboard's own profile goes without

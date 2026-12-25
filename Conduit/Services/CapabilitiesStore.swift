@@ -27,13 +27,13 @@ enum CapabilitiesStoreError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .notConnected:
-            return AppLocalization.string("Connect to a Hermes dashboard to load capabilities.", table: .bots)
+            return AppLocalization.string("Connect to a Pandora dashboard to load capabilities.", table: .bots)
         case .timedOut:
-            return AppLocalization.string("Hermes is still working on it. Check again in a moment.", table: .bots)
+            return AppLocalization.string("Pandora is still working on it. Check again in a moment.", table: .bots)
         case .declined(let reason):
             return reason
         case .editUnsupported:
-            return AppLocalization.string("This Hermes can't change servers yet. Update Hermes and try again.", table: .bots)
+            return AppLocalization.string("This Pandora can't change servers yet. Update Pandora and try again.", table: .bots)
         case .profileChanged:
             return AppLocalization.string("Pandora switched to another profile, so nothing was saved.", table: .bots)
         }
@@ -539,7 +539,7 @@ final class CapabilitiesStore {
                 timeout: 45_000
             )
             guard let action = started["name"] as? String else {
-                throw CapabilitiesStoreError.declined(AppLocalization.string("Hermes didn't start the install.", table: .bots))
+                throw CapabilitiesStoreError.declined(AppLocalization.string("Pandora didn't start the install.", table: .bots))
             }
             let status = try await waitForAction(action, token: token)
             if status.succeeded {
@@ -634,7 +634,7 @@ final class CapabilitiesStore {
                 timeout: 45_000
             )
             guard let action = started["name"] as? String else {
-                throw CapabilitiesStoreError.declined(AppLocalization.string("Hermes didn't start removing it.", table: .bots))
+                throw CapabilitiesStoreError.declined(AppLocalization.string("Pandora didn't start removing it.", table: .bots))
             }
             let status = try await waitForAction(action, token: token)
             guard token == generation else { return false }
@@ -716,7 +716,7 @@ final class CapabilitiesStore {
         } catch {
             guard token == generation, check == hubUpdatesCheck, !(error is CancellationError) else { return }
             hubSkillUpdates = Self.isMissingRoute(error)
-                ? .failed(AppLocalization.string("Update Hermes to check hub skills for updates.", table: .bots))
+                ? .failed(AppLocalization.string("Update Pandora to check hub skills for updates.", table: .bots))
                 : .failed(UserFacingError.message(for: error))
         }
     }
@@ -1531,7 +1531,7 @@ final class CapabilitiesStore {
             if response["ok"] as? Bool == false, !(action == "update" && response["consent_required"] as? Bool == true) {
                 throw CapabilitiesStoreError.declined(
                     (response["error"] as? String).flatMap { $0.isEmpty ? nil : $0 }
-                        ?? AppLocalization.string("Hermes didn't make the change.", table: .bots)
+                        ?? AppLocalization.string("Pandora didn't make the change.", table: .bots)
                 )
             }
             return response

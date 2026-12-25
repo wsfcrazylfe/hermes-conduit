@@ -256,7 +256,7 @@ final class OwnerGuestsModel: ObservableObject {
                 table: .rooms)
         }
         return AppLocalization.string(
-            "Missing bots are no longer on this Hermes. Remove them or add a ready replacement first.", table: .rooms)
+            "Missing bots are no longer on this Pandora. Remove them or add a ready replacement first.", table: .rooms)
     }
 
     static var staleDeviceInviteMessage: String {
@@ -274,7 +274,7 @@ final class OwnerGuestsModel: ObservableObject {
 
     static func commandsCaption(_ name: String) -> String {
         String(format: AppLocalization.string(
-            "Lets %1$@'s turns use the terminal, run code, schedule jobs and control the desktop, and reach the Hermes folder. Off keeps those out; the bot tells %2$@ why.",
+            "Lets %1$@'s turns use the terminal, run code, schedule jobs and control the desktop, and reach the Pandora folder. Off keeps those out; the bot tells %2$@ why.",
             table: .rooms), name, name)
     }
 

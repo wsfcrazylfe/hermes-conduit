@@ -611,9 +611,9 @@ extension NotifierPluginStatus {
     static func degradedText(_ code: String) -> String {
         switch code {
         case "workstream-recovery":
-            return AppLocalization.string("A workstream that a Hermes restart stops stays interrupted instead of picking up again, because the plugin couldn't find how this Hermes stops its turns.", table: .notifications)
+            return AppLocalization.string("A workstream that a Pandora restart stops stays interrupted instead of picking up again, because the plugin couldn't find how this Pandora stops its turns.", table: .notifications)
         case "workspace-files":
-            return AppLocalization.string("The Folder is closed: Hermes couldn't say which folder it keeps files in. Check the files settings on the host.", table: .notifications)
+            return AppLocalization.string("The Folder is closed: Pandora couldn't say which folder it keeps files in. Check the files settings on the host.", table: .notifications)
         default:
             return AppLocalization.string("The plugin reports a limit on this host that this version of Pandora doesn't know (\(code)).", table: .notifications)
         }
@@ -669,7 +669,7 @@ enum PluginUpdateAsk {
     /// asks to install or update the plugin, reworded on a host that manages it.
     static func reason(_ reason: String?) -> String? {
         guard let reason else { return nil }
-        return [AppLocalization.string("Install or update the Hermes notifier plugin on your Hermes server."),
+        return [AppLocalization.string("Install or update the Pandora notifier plugin on your Pandora server."),
                 LocalLiveProtocol.pluginMissingReason].contains(reason)
             ? text(reason) : reason
     }

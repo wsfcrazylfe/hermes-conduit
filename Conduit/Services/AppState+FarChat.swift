@@ -303,7 +303,7 @@ extension AppState {
     /// Moves the chat on screen's folder there, on its own dashboard's
     /// runtime for a far chat.
     func moveChatOnScreenFolder(to folder: String) async -> ChatFolderMoveResult {
-        let unreachable = ChatFolderMoveResult.failed(AppLocalization.string("Reconnect to Hermes to move this conversation."))
+        let unreachable = ChatFolderMoveResult.failed(AppLocalization.string("Reconnect to Pandora to move this conversation."))
         if let routed = await onChatRuntime(unreachable: unreachable, { await moveOpenChatFolder(to: folder, reloadsProjects: false) }) {
             return routed
         }
@@ -373,7 +373,7 @@ extension AppState {
         var local = session
         local.combinedDashboardID = nil
         guard let runtime = runtime(for: dashboardID) else {
-            showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to change this conversation."))
+            showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to change this conversation."))
             return false
         }
         return await actAcrossAwaits(onRuntime: runtime) { await body(local) }

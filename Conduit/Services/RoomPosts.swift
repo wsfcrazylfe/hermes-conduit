@@ -104,8 +104,8 @@ enum RoomPostText {
         case "not_in": return AppLocalization.string("Not posted: your agents aren't in this room.", table: .rooms)
         case "too_long": return AppLocalization.string("Not posted: it's too long for this room.", table: .rooms)
         case "too_many": return AppLocalization.string("Not posted: too many posts this hour. Try again later.", table: .rooms)
-        case "unavailable": return AppLocalization.string("Not posted: the host's Hermes couldn't take it. Try again.", table: .rooms)
-        case "bad_post": return AppLocalization.string("Not posted: the host's Hermes couldn't read it.", table: .rooms)
+        case "unavailable": return AppLocalization.string("Not posted: the host's Pandora couldn't take it. Try again.", table: .rooms)
+        case "bad_post": return AppLocalization.string("Not posted: the host's Pandora couldn't read it.", table: .rooms)
         default: return AppLocalization.string("Not posted.", table: .rooms)
         }
     }
@@ -145,7 +145,7 @@ enum RoomPostText {
             // A refusal's reason stands, whatever the plugin says now.
             if case .refused(let error)? = post?.status { return .closed(refusal(error)) }
             guard canAsk else {
-                return .closed(PluginUpdateAsk.text(AppLocalization.string("Can't check this post: update the Pandora plugin on your Hermes.", table: .rooms),
+                return .closed(PluginUpdateAsk.text(AppLocalization.string("Can't check this post: update the Pandora plugin on your Pandora.", table: .rooms),
                                                     lead: AppLocalization.string("Can't check this post.", table: .rooms)))
             }
             if settling { return .sending }

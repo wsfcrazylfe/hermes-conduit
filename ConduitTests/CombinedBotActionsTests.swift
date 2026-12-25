@@ -55,7 +55,7 @@ final class CombinedBotActionsTests: XCTestCase {
         let appState = try makeAppState()
         let far = UUID()
         let furina = bot("furina")
-        let connect = AppLocalization.string("Connect to Hermes to manage bots.")
+        let connect = AppLocalization.string("Connect to Pandora to manage bots.")
         let pinned = await appState.setCombinedBotPinned(furina, in: far, pinned: true)
         XCTAssertEqual(pinned, connect)
         let hidden = await appState.setCombinedBotHidden(furina, in: far, hidden: true)

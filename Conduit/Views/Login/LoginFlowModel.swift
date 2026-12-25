@@ -869,8 +869,8 @@ final class LoginFlowModel {
     /// A sign-in code naming localhost: the computer running Hermes.
     static var onlyOnHermesComputerNotice: ConnectionFailurePresentation {
         .notice(
-            title: AppLocalization.string("This address only works on the computer running Hermes.", table: .connection),
-            message: AppLocalization.string("Ask Hermes for its Tailscale or network address instead.", table: .connection)
+            title: AppLocalization.string("This address only works on the computer running Pandora.", table: .connection),
+            message: AppLocalization.string("Ask Pandora for its Tailscale or network address instead.", table: .connection)
         )
     }
 

@@ -69,14 +69,14 @@ struct PhoneSettingsPage: View {
 
     var body: some View {
         SettingsDetailContainer {
-            ConduitSettingsSection(title: AppLocalization.string("Calendar & phone for Hermes", table: .phone), symbol: "calendar", tint: .red) {
-                Text("Share your calendar, reminders, Focus and phone status with Hermes so your agent can plan around your day, keep your reminders and pick good moments to reach you. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.")
+            ConduitSettingsSection(title: AppLocalization.string("Calendar & phone for Pandora", table: .phone), symbol: "calendar", tint: .red) {
+                Text("Share your calendar, reminders, Focus and phone status with Pandora so your agent can plan around your day, keep your reminders and pick good moments to reach you. It goes straight from this iPhone to your Pandora host, sealed end to end, and never through Pandora's notification relay.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if preferences.isOn {
                     statusRows
                 } else if !pluginServes {
-                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to share your calendar and phone status.", table: .phone)))
+                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to share your calendar and phone status.", table: .phone)))
                         .scaledFont(.caption)
                         .foregroundStyle(.orange)
                 }
@@ -126,7 +126,7 @@ struct PhoneSettingsPage: View {
             Button("Turn off, keep data on the host") { turnOff(delete: false) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Pandora stops sending your calendar, reminders, Focus and phone status, and Hermes can't ask for calendar changes. Deleting removes what this iPhone sent from the host.")
+            Text("Pandora stops sending your calendar, reminders, Focus and phone status, and Pandora can't ask for calendar changes. Deleting removes what this iPhone sent from the host.")
         }
     }
 
@@ -200,11 +200,11 @@ struct PhoneSettingsPage: View {
                     .scaledFont(.subheadline)
                     .padding(.leading, 28)
                     .accessibilityLabel(Text("Reminders read only"))
-                    .accessibilityHint(Text(AppLocalization.string("Hermes reads your reminders but can't add, change, complete or delete any.", table: .phone)))
+                    .accessibilityHint(Text(AppLocalization.string("Pandora reads your reminders but can't add, change, complete or delete any.", table: .phone)))
                     .accessibilityIdentifier("settings.phone.reminders-read-only")
                 Text(choices.remindersReadOnly
-                     ? AppLocalization.string("Hermes reads your reminders but can't add, change, complete or delete any.", table: .phone)
-                     : AppLocalization.string("Hermes reads your reminders and can ask to add, change or complete them.", table: .phone))
+                     ? AppLocalization.string("Pandora reads your reminders but can't add, change, complete or delete any.", table: .phone)
+                     : AppLocalization.string("Pandora reads your reminders and can ask to add, change or complete them.", table: .phone))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.leading, 28)
@@ -216,7 +216,7 @@ struct PhoneSettingsPage: View {
                         .scaledFont(.subheadline)
                         .padding(.leading, 28)
                 }
-                Text("Without these, Hermes gets titles, times, places and lists, not what's written in notes or who's invited.")
+                Text("Without these, Pandora gets titles, times, places and lists, not what's written in notes or who's invited.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -256,18 +256,18 @@ struct PhoneSettingsPage: View {
     private var calendarCaption: String {
         switch choices.calendar {
         case .full:
-            return AppLocalization.string("Hermes reads events from the last week and the time ahead you choose, and can ask to add or change them.", table: .phone)
+            return AppLocalization.string("Pandora reads events from the last week and the time ahead you choose, and can ask to add or change them.", table: .phone)
         case .readOnly:
-            return AppLocalization.string("Hermes reads events from the last week and the time ahead you choose, but can't add, change or delete any. Good for calendars you share with other people.", table: .phone)
+            return AppLocalization.string("Pandora reads events from the last week and the time ahead you choose, but can't add, change or delete any. Good for calendars you share with other people.", table: .phone)
         case .writeOnly:
-            return AppLocalization.string("Hermes can ask to add events but can't read your calendar.", table: .phone)
+            return AppLocalization.string("Pandora can ask to add events but can't read your calendar.", table: .phone)
         case .off:
-            return AppLocalization.string("Hermes doesn't see your calendar.", table: .phone)
+            return AppLocalization.string("Pandora doesn't see your calendar.", table: .phone)
         }
     }
 
     private var changesSection: some View {
-        ConduitSettingsSection(title: AppLocalization.string("Changes from Hermes"), symbol: "calendar.badge.plus", tint: .conduitAccent) {
+        ConduitSettingsSection(title: AppLocalization.string("Changes from Pandora"), symbol: "calendar.badge.plus", tint: .conduitAccent) {
             ConduitMenuPicker(
                 value: choices.autoAdd,
                 choices: [
@@ -279,7 +279,7 @@ struct PhoneSettingsPage: View {
                 Text("New events and reminders").foregroundStyle(.secondary)
             }
             .accessibilityIdentifier("settings.phone.auto-add")
-            Text("Hermes always asks before it changes or deletes anything. Without asking, new items go in when Pandora next runs, with Undo. In a voice call, Hermes asks you out loud.")
+            Text("Pandora always asks before it changes or deletes anything. Without asking, new items go in when Pandora next runs, with Undo. In a voice call, Pandora asks you out loud.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -291,7 +291,7 @@ struct PhoneSettingsPage: View {
                 Label("Focus", systemImage: "moon")
             }
             .accessibilityIdentifier("settings.phone.focus")
-            Text("Add Pandora to a Focus in Settings > Focus > Focus Filters, give it a name for Hermes such as Work, and choose whether Hermes holds its calls while it's on.")
+            Text("Add Pandora to a Focus in Settings > Focus > Focus Filters, give it a name for Pandora such as Work, and choose whether Pandora holds its calls while it's on.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Toggle(isOn: binding(\.status)) {
@@ -306,7 +306,7 @@ struct PhoneSettingsPage: View {
                     Text(AppLocalization.string("With each message", table: .phone))
                 }
                 .accessibilityIdentifier("settings.phone.turn-status")
-                Text(AppLocalization.string("Each message you send from Pandora tells Hermes your battery, Low Power Mode, CarPlay and Focus, as shared above, so it can answer to fit.", table: .phone))
+                Text(AppLocalization.string("Each message you send from Pandora tells Pandora your battery, Low Power Mode, CarPlay and Focus, as shared above, so it can answer to fit.", table: .phone))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -318,10 +318,10 @@ struct PhoneSettingsPage: View {
     private var alarmsSection: some View {
         ConduitSettingsSection(title: AppLocalization.string("Alarms and timers", table: .phone), symbol: "alarm", tint: .conduitAccent) {
             Toggle(isOn: binding(\.alarms)) {
-                Label("Let Hermes set alarms and timers", systemImage: "alarm")
+                Label("Let Pandora set alarms and timers", systemImage: "alarm")
             }
             .accessibilityIdentifier("settings.phone.alarms")
-            Text("They ring like the Clock app's, even in Silent mode or a Focus. Hermes asks each time unless new items go in without asking, and always asks before cancelling one. Hermes sees only the alarms it set.")
+            Text("They ring like the Clock app's, even in Silent mode or a Focus. Pandora asks each time unless new items go in without asking, and always asks before cancelling one. Pandora sees only the alarms it set.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -332,10 +332,10 @@ struct PhoneSettingsPage: View {
     private var shortcutsSection: some View {
         ConduitSettingsSection(title: AppLocalization.string("Shortcuts"), symbol: "square.2.layers.3d", tint: .conduitAccent) {
             Toggle(isOn: binding(\.shortcuts)) {
-                Label("Let Hermes run shortcuts you list", systemImage: "square.2.layers.3d")
+                Label("Let Pandora run shortcuts you list", systemImage: "square.2.layers.3d")
             }
             .accessibilityIdentifier("settings.phone.shortcuts")
-            Text("Add shortcuts from the Shortcuts app by name, with a note on what each does. Hermes can ask to run one, with some text as its input, and gets back the text it ends with. A run opens the Shortcuts app, so it happens with Pandora open: Hermes' request waits on a card until you tap Run. With Run without asking on, it runs straight away when Pandora is open.")
+            Text("Add shortcuts from the Shortcuts app by name, with a note on what each does. Pandora can ask to run one, with some text as its input, and gets back the text it ends with. A run opens the Shortcuts app, so it happens with Pandora open: Pandora' request waits on a card until you tap Run. With Run without asking on, it runs straight away when Pandora is open.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if choices.shortcuts {
@@ -378,7 +378,7 @@ struct PhoneSettingsPage: View {
                     Text("Run without asking")
                 }
                 .accessibilityIdentifier("settings.phone.shortcuts.auto")
-                Text("When Pandora is open, a shortcut Hermes asks for runs straight away. When it isn't, it waits on its card.")
+                Text("When Pandora is open, a shortcut Pandora asks for runs straight away. When it isn't, it waits on its card.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -402,16 +402,16 @@ struct PhoneSettingsPage: View {
     private var photosSection: some View {
         ConduitSettingsSection(title: AppLocalization.string("Photos", table: .phone), symbol: "photo.on.rectangle", tint: .conduitAccent) {
             Toggle(isOn: binding(\.photos)) {
-                Label("Let Hermes search your photos", systemImage: "photo.on.rectangle")
+                Label("Let Pandora search your photos", systemImage: "photo.on.rectangle")
             }
             .accessibilityIdentifier("settings.phone.photos")
-            Text("Pandora describes each photo on this iPhone, a few at a time while it's open: what's in it (Apple's on-device labels), words in the picture, the town or area, and when it was taken. Only that description goes to your Hermes host, for your newest 5,000 photos, never the photo itself.")
+            Text("Pandora describes each photo on this iPhone, a few at a time while it's open: what's in it (Apple's on-device labels), words in the picture, the town or area, and when it was taken. Only that description goes to your Pandora host, for your newest 5,000 photos, never the photo itself.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text("To name the town or area, Pandora looks up the photo's location with Apple's map service. The description also says whether it's a favorite or a screenshot, and its size.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("When Hermes wants to see a photo, it shows on a card and goes to your host only if you tap Send.")
+            Text("When Pandora wants to see a photo, it shows on a card and goes to your host only if you tap Send.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if choices.photos, preferences.photos {
@@ -423,7 +423,7 @@ struct PhoneSettingsPage: View {
                         .monospacedDigit()
                 }
                 if engine.photoSource.access == .limited {
-                    Text("Pandora sees only the photos you chose for it. To let Hermes search them all, allow full access for Pandora in Settings.")
+                    Text("Pandora sees only the photos you chose for it. To let Pandora search them all, allow full access for Pandora in Settings.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -437,7 +437,7 @@ struct PhoneSettingsPage: View {
                 Label("Share the people you pick", systemImage: "person.2")
             }
             .accessibilityIdentifier("settings.phone.contacts")
-            Text("Pick the people Hermes should know, and say who they are to you, such as wife or boss, so \"text my wife\" or \"Mum's birthday\" just works. Hermes gets their name, phone numbers, email addresses and birthday. Pandora reads only the people you pick here, nothing else in your contacts.")
+            Text("Pick the people Pandora should know, and say who they are to you, such as wife or boss, so \"text my wife\" or \"Mum's birthday\" just works. Pandora gets their name, phone numbers, email addresses and birthday. Pandora reads only the people you pick here, nothing else in your contacts.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text("Their nickname and company go too, when the contact has them.")
@@ -450,10 +450,10 @@ struct PhoneSettingsPage: View {
             }
             if choices.contacts, showsContactEdits {
                 Toggle(isOn: binding(\.contactsEdit)) {
-                    Text("Let Hermes ask to add or change contacts")
+                    Text("Let Pandora ask to add or change contacts")
                 }
                 .accessibilityIdentifier("settings.phone.contacts.edit")
-                Text("Hermes can ask to add someone to your contacts, or change or delete the card of someone you picked here. Each waits on a card for your yes. Changing contacts needs Contacts access.")
+                Text("Pandora can ask to add someone to your contacts, or change or delete the card of someone you picked here. Each waits on a card for your yes. Changing contacts needs Contacts access.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -522,7 +522,7 @@ struct PhoneSettingsPage: View {
             }
             .accessibilityIdentifier("settings.phone.contacts.access")
         case .denied:
-            Text("Edits you make in Contacts reach Hermes only when you pick the person again. To bring them in at each sync, allow Contacts for Pandora in Settings.")
+            Text("Edits you make in Contacts reach Pandora only when you pick the person again. To bring them in at each sync, allow Contacts for Pandora in Settings.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Button(AppLocalization.string("Open Settings")) {
@@ -530,7 +530,7 @@ struct PhoneSettingsPage: View {
             }
             .scaledFont(.subheadline)
         case .limited, .full:
-            Text("Each sync reads the people you picked again, so edits you make in Contacts reach Hermes.")
+            Text("Each sync reads the people you picked again, so edits you make in Contacts reach Pandora.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -547,7 +547,7 @@ struct PhoneSettingsPage: View {
         ConduitSettingsSection(title: AppLocalization.string("Other profiles", table: .phone), symbol: "person.2", tint: .conduitAccent) {
             Toggle("Share with this host's other profiles", isOn: binding(\.otherProfiles))
                 .accessibilityIdentifier("settings.phone.other-profiles")
-            Text(AppLocalization.string("When this is on, other Hermes profiles on \(preferences.destination?.host ?? hostLabel) that are paired with this iPhone can read your calendar, reminders and phone status, and ask for the same changes.", table: .phone))
+            Text(AppLocalization.string("When this is on, other Pandora profiles on \(preferences.destination?.host ?? hostLabel) that are paired with this iPhone can read your calendar, reminders and phone status, and ask for the same changes.", table: .phone))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -565,13 +565,13 @@ struct PhoneSettingsPage: View {
                 }
                 .accessibilityIdentifier("settings.phone.voice.\(mode.storageID)")
             }
-            Text("Let a live voice call read what you share here when you ask, add events and reminders you ask for, and ask you out loud about Hermes' changes. What it reads goes to the company that runs that voice mode, under its terms. Classic voice is Hermes itself and needs nothing here.")
+            Text("Let a live voice call read what you share here when you ask, add events and reminders you ask for, and ask you out loud about Pandora' changes. What it reads goes to the company that runs that voice mode, under its terms. Classic voice is Pandora itself and needs nothing here.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text("A call starts knowing your phone's battery, CarPlay and Focus, as you share them, so it can keep things short while you drive or focus.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("Pandora on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
+            Text("Pandora on your computer follows these switches too: its live calls on the same Pandora profile may read this, once your iPhone has told your Pandora host.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if !voiceUses.entries.isEmpty {
@@ -819,7 +819,7 @@ struct PhonePersonRow: View {
     private func problemNote(_ problem: PhonePersonProblem) -> some View {
         switch problem {
         case .notShared:
-            Label("Pandora can't see this contact, so edits to it don't reach Hermes. Hermes keeps what Pandora last read.",
+            Label("Pandora can't see this contact, so edits to it don't reach Pandora. Pandora keeps what Pandora last read.",
                   systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
@@ -830,12 +830,12 @@ struct PhonePersonRow: View {
                     .buttonStyle(.borderless)
             }
         case .notFound:
-            Label("This contact isn't in Contacts any more. Hermes keeps what Pandora last read.",
+            Label("This contact isn't in Contacts any more. Pandora keeps what Pandora last read.",
                   systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
         case .unreadable:
-            Label("Contacts couldn't be read just now. Hermes keeps what Pandora last read.",
+            Label("Contacts couldn't be read just now. Pandora keeps what Pandora last read.",
                   systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
@@ -888,13 +888,13 @@ struct PhoneSharingConsentSheet: View {
                         .font(.system(size: 44))
                         .foregroundStyle(.red)
                         .accessibilityHidden(true)
-                    Text("Share your calendar and phone with Hermes?")
+                    Text("Share your calendar and phone with Pandora?")
                         .scaledFont(.title2.weight(.semibold))
                     Label(AppLocalization.string("Pandora sends what you chose to the \(profile) profile on \(host), sealed end to end. It never goes through Pandora's notification relay, and Pandora's developer can't see it.", table: .phone), systemImage: "lock.shield")
-                    Label("Your agent reads it when you ask, or when a task you set up needs it. Whatever it reads goes to the AI model provider your Hermes uses, under that provider's terms. If your Hermes is hosted by someone else, such as Hermes Cloud, they can read it too.", systemImage: "sparkles")
+                    Label("Your agent reads it when you ask, or when a task you set up needs it. Whatever it reads goes to the AI model provider your Pandora uses, under that provider's terms. If your Pandora is hosted by someone else, such as Pandora Cloud, they can read it too.", systemImage: "sparkles")
                     Label("Events can include other people's names. Notes, attendees and email addresses stay on this iPhone unless you turn them on.", systemImage: "person.2")
-                    Label("Hermes can only ask for calendar changes. You approve each one unless you choose to let new items in without asking, and changes or deletions always ask.", systemImage: "hand.raised")
-                    Label("Alarms and timers Hermes sets ring even in Silent mode or a Focus. People are shared only if you pick them.", systemImage: "alarm")
+                    Label("Pandora can only ask for calendar changes. You approve each one unless you choose to let new items in without asking, and changes or deletions always ask.", systemImage: "hand.raised")
+                    Label("Alarms and timers Pandora sets ring even in Silent mode or a Focus. People are shared only if you pick them.", systemImage: "alarm")
                     Label("You can turn sharing off at any time in Settings > Calendar & phone and delete what was sent from the host.", systemImage: "calendar.badge.minus")
                 }
                 .scaledFont(.subheadline)
@@ -927,24 +927,24 @@ struct PhoneSharingConsentSheet: View {
 enum PhoneChangeWording {
     static func headline(_ change: PhoneChange) -> String {
         switch change.kind {
-        case .addEvent: return AppLocalization.string("Hermes wants to add an event")
-        case .updateEvent: return AppLocalization.string("Hermes wants to change an event", table: .phone)
-        case .deleteEvent: return AppLocalization.string("Hermes wants to delete an event", table: .phone)
-        case .addReminder: return AppLocalization.string("Hermes wants to add a reminder")
-        case .updateReminder: return AppLocalization.string("Hermes wants to change a reminder")
+        case .addEvent: return AppLocalization.string("Pandora wants to add an event")
+        case .updateEvent: return AppLocalization.string("Pandora wants to change an event", table: .phone)
+        case .deleteEvent: return AppLocalization.string("Pandora wants to delete an event", table: .phone)
+        case .addReminder: return AppLocalization.string("Pandora wants to add a reminder")
+        case .updateReminder: return AppLocalization.string("Pandora wants to change a reminder")
         case .completeReminder:
             return change.fields.completed == false
-                ? AppLocalization.string("Hermes wants to reopen a reminder", table: .phone)
-                : AppLocalization.string("Hermes wants to mark a reminder done", table: .phone)
-        case .deleteReminder: return AppLocalization.string("Hermes wants to delete a reminder", table: .phone)
-        case .setAlarm: return AppLocalization.string("Hermes wants to set an alarm")
-        case .setTimer: return AppLocalization.string("Hermes wants to start a timer")
-        case .cancelAlarm: return AppLocalization.string("Hermes wants to cancel an alarm")
-        case .runShortcut: return AppLocalization.string("Hermes wants to run a shortcut")
-        case .addContact: return AppLocalization.string("Hermes wants to add a contact")
-        case .updateContact: return AppLocalization.string("Hermes wants to change a contact")
-        case .deleteContact: return AppLocalization.string("Hermes wants to delete a contact")
-        case .sendPhoto: return AppLocalization.string("Hermes wants to see a photo")
+                ? AppLocalization.string("Pandora wants to reopen a reminder", table: .phone)
+                : AppLocalization.string("Pandora wants to mark a reminder done", table: .phone)
+        case .deleteReminder: return AppLocalization.string("Pandora wants to delete a reminder", table: .phone)
+        case .setAlarm: return AppLocalization.string("Pandora wants to set an alarm")
+        case .setTimer: return AppLocalization.string("Pandora wants to start a timer")
+        case .cancelAlarm: return AppLocalization.string("Pandora wants to cancel an alarm")
+        case .runShortcut: return AppLocalization.string("Pandora wants to run a shortcut")
+        case .addContact: return AppLocalization.string("Pandora wants to add a contact")
+        case .updateContact: return AppLocalization.string("Pandora wants to change a contact")
+        case .deleteContact: return AppLocalization.string("Pandora wants to delete a contact")
+        case .sendPhoto: return AppLocalization.string("Pandora wants to see a photo")
         }
     }
 
@@ -1124,7 +1124,7 @@ struct PhoneChangeCard: View {
                             .resizable()
                             .scaledToFit()
                             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            .accessibilityLabel(Text(AppLocalization.string("The photo Hermes asks for", table: .phone)))
+                            .accessibilityLabel(Text(AppLocalization.string("The photo Pandora asks for", table: .phone)))
                     } else if pictureMissing {
                         VStack(spacing: 6) {
                             Text(AppLocalization.string("This photo isn't on your iPhone any more.", table: .phone))
@@ -1224,9 +1224,9 @@ struct PhoneAutoAddedBanner: View {
             Image(systemName: added.isAlarm ? "alarm" : added.isEvent ? "calendar.badge.checkmark" : "checklist.checked")
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(added.isAlarm ? AppLocalization.string("Hermes set \(added.title)", table: .phone)
-                     : added.calendarTitle.map { AppLocalization.string("Hermes added \(added.title) to \($0)", table: .phone) }
-                     ?? AppLocalization.string("Hermes added \(added.title)", table: .phone))
+                Text(added.isAlarm ? AppLocalization.string("Pandora set \(added.title)", table: .phone)
+                     : added.calendarTitle.map { AppLocalization.string("Pandora added \(added.title) to \($0)", table: .phone) }
+                     ?? AppLocalization.string("Pandora added \(added.title)", table: .phone))
                     .scaledFont(.subheadline)
                     .lineLimit(2)
             }

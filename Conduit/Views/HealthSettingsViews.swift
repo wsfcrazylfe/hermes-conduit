@@ -36,8 +36,8 @@ struct HealthSettingsPage: View {
 
     var body: some View {
         SettingsDetailContainer {
-            ConduitSettingsSection(title: AppLocalization.string("Health data for Hermes", table: .phone), symbol: "heart.text.square", tint: .pink) {
-                Text("Share Apple Health data with Hermes so your agent can answer questions about your health, from activity, sleep and workouts to symptoms and nutrition. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.")
+            ConduitSettingsSection(title: AppLocalization.string("Health data for Pandora", table: .phone), symbol: "heart.text.square", tint: .pink) {
+                Text("Share Apple Health data with Pandora so your agent can answer questions about your health, from activity, sleep and workouts to symptoms and nutrition. It goes straight from this iPhone to your Pandora host, sealed end to end, and never through Pandora's notification relay.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if !engine.source.isAvailable {
@@ -47,7 +47,7 @@ struct HealthSettingsPage: View {
                 } else if preferences.isOn {
                     statusRows
                 } else if !pluginServesHealth {
-                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to share health data.", table: .phone)))
+                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to share health data.", table: .phone)))
                         .scaledFont(.caption)
                         .foregroundStyle(.orange)
                 }
@@ -105,7 +105,7 @@ struct HealthSettingsPage: View {
             Button("Turn off, keep data on the host") { turnOff(delete: false) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Pandora stops sending health data. Deleting removes what this iPhone sent from the host; Hermes can no longer read it.")
+            Text("Pandora stops sending health data. Deleting removes what this iPhone sent from the host; Pandora can no longer read it.")
         }
     }
 
@@ -164,7 +164,7 @@ struct HealthSettingsPage: View {
                 }
             ))
             .accessibilityIdentifier("settings.health.other-profiles")
-            Text(AppLocalization.string("When this is on, other Hermes profiles on \(preferences.destination?.host ?? hostLabel) that are paired with this iPhone can read your health data.", table: .phone))
+            Text(AppLocalization.string("When this is on, other Pandora profiles on \(preferences.destination?.host ?? hostLabel) that are paired with this iPhone can read your health data.", table: .phone))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -182,10 +182,10 @@ struct HealthSettingsPage: View {
                 }
                 .accessibilityIdentifier("settings.health.voice.\(mode.storageID)")
             }
-            Text("Let a live voice call read your health data when you ask about it, straight from your Hermes host. What it reads goes to the company that runs that voice mode, under its terms. Classic voice is Hermes itself and needs nothing here.")
+            Text("Let a live voice call read your health data when you ask about it, straight from your Pandora host. What it reads goes to the company that runs that voice mode, under its terms. Classic voice is Pandora itself and needs nothing here.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("Pandora on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
+            Text("Pandora on your computer follows these switches too: its live calls on the same Pandora profile may read this, once your iPhone has told your Pandora host.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if !voiceReads.entries.isEmpty {
@@ -265,7 +265,7 @@ struct HealthSettingsPage: View {
                     }
                 }
             }
-            Text("Hermes gets hourly and daily summaries computed by Apple Health, a summary of each night's sleep, each workout, each day of a period you log, and each symptom or other entry you log. Detailed readings add every individual measurement, such as each heart rate reading.")
+            Text("Pandora gets hourly and daily summaries computed by Apple Health, a summary of each night's sleep, each workout, each day of a period you log, and each symptom or other entry you log. Detailed readings add every individual measurement, such as each heart rate reading.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if preferences.isOn {
@@ -455,10 +455,10 @@ struct HealthSharingConsentSheet: View {
                         .font(.system(size: 44))
                         .foregroundStyle(.pink)
                         .accessibilityHidden(true)
-                    Text("Share health data with Hermes?")
+                    Text("Share health data with Pandora?")
                         .scaledFont(.title2.weight(.semibold))
                     Label(AppLocalization.string("Pandora sends the health data you chose to the \(profile) profile on \(host), sealed end to end. It never goes through Pandora's notification relay, and Pandora's developer can't see it.", table: .phone), systemImage: "lock.shield")
-                    Label("Your agent reads it when you ask, or when a task needs it. Whatever it reads goes to the AI model provider your Hermes uses, under that provider's terms. If your Hermes is hosted by someone else, such as Hermes Cloud, they can read it too.", systemImage: "sparkles")
+                    Label("Your agent reads it when you ask, or when a task needs it. Whatever it reads goes to the AI model provider your Pandora uses, under that provider's terms. If your Pandora is hosted by someone else, such as Pandora Cloud, they can read it too.", systemImage: "sparkles")
                     Label("Health data is never used for advertising and is not stored in iCloud by Pandora.", systemImage: "hand.raised")
                     Label("You can turn sharing off at any time in Settings > Health and delete what was sent from the host.", systemImage: "heart.slash")
                 }

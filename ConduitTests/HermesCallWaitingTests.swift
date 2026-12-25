@@ -217,7 +217,7 @@ extension VoiceConversationControllerTests {
         XCTAssertTrue(HermesCallOpening(kind: .question, title: nil, result: nil, reason: "Which tests?")
             .spokenBrief(waiting: waiting, name: "Cortana").hasPrefix("Hi, it's Cortana. Cortana has a question for you.\nCortana asks: Which tests?"))
         XCTAssertEqual(LocalLiveTurnRunner.needsInputLine(name: "Cortana"), "Cortana needs your answer in the chat before it can go on.")
-        XCTAssertEqual(LocalLiveTurnRunner.needsInputLine, "Hermes needs your answer in the chat before it can go on.")
+        XCTAssertEqual(LocalLiveTurnRunner.needsInputLine, "Pandora needs your answer in the chat before it can go on.")
         // Not the job's "… to go on" key, whose translations name a job.
         UserDefaults.standard.set("it", forKey: AppLanguageStore.defaultsKey)
         defer { UserDefaults.standard.removeObject(forKey: AppLanguageStore.defaultsKey) }

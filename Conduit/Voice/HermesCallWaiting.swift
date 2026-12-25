@@ -190,7 +190,7 @@ struct HermesCallWaiting: Equatable {
     /// answer. `asker`: who asks, for a job ("Check the server asks: …").
     static func spokenQuestion(_ question: Question, asker: String? = nil) -> String {
         var line = asker.map { AppLocalization.string("\($0) asks: \(question.text)", table: .voice) }
-            ?? AppLocalization.string("Hermes asks: \(question.text)")
+            ?? AppLocalization.string("Pandora asks: \(question.text)")
         for (number, choice) in question.choices.enumerated() {
             line += "\n\(number + 1). \(choice.label)"
         }

@@ -285,7 +285,7 @@ extension SessionNestingModelTests {
         )
         appState.toggleSessionPinned(v2)
         XCTAssertEqual(appState.combinedDashboardChats[vps.id]?.sessions.first(where: { $0.id == "v2" })?.isPinned, true)
-        XCTAssertEqual(appState.pinSyncNotice?.message, AppLocalization.string("Reconnect to Hermes to change this conversation."))
+        XCTAssertEqual(appState.pinSyncNotice?.message, AppLocalization.string("Reconnect to Pandora to change this conversation."))
         appState.pinSyncNotice = nil
 
         // With a live kept bridge, unpinning updates optimistically, shields against stale rows while in flight,

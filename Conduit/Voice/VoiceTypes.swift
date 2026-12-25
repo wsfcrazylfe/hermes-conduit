@@ -33,7 +33,7 @@ struct VoiceCapabilitySnapshot: Equatable {
             isGatewayConnected: false,
             supportsTranscription: false,
             supportsSpeech: false,
-            unavailableReason: AppLocalization.string("Your Hermes server doesn't offer voice. Update Hermes to use Voice.", table: .voice)
+            unavailableReason: AppLocalization.string("Your Pandora server doesn't offer voice. Update Pandora to use Voice.", table: .voice)
         )
     }
 }
@@ -681,7 +681,7 @@ struct PendingVoiceIntent: Equatable {
 
     /// `newCall`: the sidebar's New voice call, never attached to a chat.
     /// `screenQuestion`: the Ask Hermes About Screen action.
-    /// `hermesCall`: Talk on a "Hermes wants to talk" notification (#449),
+    /// `hermesCall`: Talk on a "Pandora wants to talk" notification (#449),
     /// in the job's chat it opened.
     enum Source: String, Equatable { case composer, wakePhrase, siri, newCall, screenQuestion, hermesCall }
 

@@ -22,10 +22,10 @@ struct SyncedPreferencesSettingsDetail: View {
     var body: some View {
         SettingsDetailContainer {
             ConduitSettingsSection(title: AppLocalization.string("Sync across devices", table: .settings), symbol: "arrow.triangle.2.circlepath", tint: .conduitAccent) {
-                Text("Your iPhone and iPad share Pandora's preferences through the Pandora plugin on your Hermes host: appearance, chat and voice settings, the order of your pinned chats, bots and group chats, CarPlay, and your other saved dashboards (their addresses only). Composer drafts and starred chats sync too; files attached to a draft stay on the device that added them, and a draft on a New Chat stays on the device that typed it until the chat starts.")
+                Text("Your iPhone and iPad share Pandora's preferences through the Pandora plugin on your Pandora host: appearance, chat and voice settings, the order of your pinned chats, bots and group chats, CarPlay, and your other saved dashboards (their addresses only). Composer drafts and starred chats sync too; files attached to a draft stay on the device that added them, and a draft on a New Chat stays on the device that typed it until the chat starts.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
-                Toggle(AppLocalization.string("Sync with this Hermes", table: .settings), isOn: Binding(
+                Toggle(AppLocalization.string("Sync with this Pandora", table: .settings), isOn: Binding(
                     // Holds on while the host is checked, so the tap reads as taken.
                     get: { controller.isEnabled || checkingHost },
                     set: { enabled in
@@ -65,7 +65,7 @@ struct SyncedPreferencesSettingsDetail: View {
 
             if appState.supportsSyncedPreferences && controller.isEnabled {
                 ConduitSettingsSection(title: AppLocalization.string("Another host", table: .settings), symbol: "server.rack", tint: .conduitAura) {
-                    Text("Each Hermes profile keeps its own copy. To bring yours to a new host or profile, connect to it and copy this device's settings there.")
+                    Text("Each Pandora profile keeps its own copy. To bring yours to a new host or profile, connect to it and copy this device's settings there.")
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                     Button {
@@ -99,11 +99,11 @@ struct SyncedPreferencesSettingsDetail: View {
             await appState.syncPreferences()
         }
         .confirmationDialog(
-            AppLocalization.string("This Hermes already has settings from another device", table: .settings),
+            AppLocalization.string("This Pandora already has settings from another device", table: .settings),
             isPresented: $choosingStart,
             titleVisibility: .visible
         ) {
-            Button(AppLocalization.string("Use the ones on Hermes", table: .settings)) {
+            Button(AppLocalization.string("Use the ones on Pandora", table: .settings)) {
                 Task { await appState.setSyncedPreferencesEnabled(true, start: .useHost) }
             }
             Button(AppLocalization.string("Use this device's", table: .settings)) {
@@ -112,7 +112,7 @@ struct SyncedPreferencesSettingsDetail: View {
             Button(AppLocalization.string("Cancel"), role: .cancel) {}
         }
         .confirmationDialog(
-            AppLocalization.string("Replace this Hermes' copy with this device's settings?", table: .settings),
+            AppLocalization.string("Replace this Pandora' copy with this device's settings?", table: .settings),
             isPresented: $confirmingCopy,
             titleVisibility: .visible
         ) {

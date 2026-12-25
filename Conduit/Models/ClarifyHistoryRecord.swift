@@ -82,9 +82,9 @@ extension ClarifyActivity {
             let timedOut = (result["outcome"] as? String) == "timed_out"
             switch (timedOut, questions.count > 1) {
             case (true, true):
-                record.error = AppLocalization.string("These questions are no longer active — Hermes timed them out and continued.")
+                record.error = AppLocalization.string("These questions are no longer active — Pandora timed them out and continued.")
             case (true, false):
-                record.error = AppLocalization.string("This question is no longer active — Hermes timed it out and continued.")
+                record.error = AppLocalization.string("This question is no longer active — Pandora timed it out and continued.")
             case (false, true):
                 record.error = AppLocalization.string("These questions are no longer active.")
             case (false, false):

@@ -389,7 +389,7 @@ struct BotEditorSheet: View {
             // A picked GIF or video lands in the draft once it's made, so
             // nothing else may change the picture meanwhile.
             .disabled(isPreparingAnimation)
-            Text(AppLocalization.string("A GIF, a short video or a picture brought to life moves on Bots Home and in Hermes Desktop.", table: .bots))
+            Text(AppLocalization.string("A GIF, a short video or a picture brought to life moves on Bots Home and in Pandora Desktop.", table: .bots))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -399,7 +399,7 @@ struct BotEditorSheet: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             } else if canGeneratePictures == false, playground != .available {
-                Text(AppLocalization.string("Set up image generation in Hermes to generate pictures.", table: .bots))
+                Text(AppLocalization.string("Set up image generation in Pandora to generate pictures.", table: .bots))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -428,7 +428,7 @@ struct BotEditorSheet: View {
                     Haptics.light()
                     showingGenerator = true
                 } label: {
-                    Label(AppLocalization.string("With Hermes", table: .bots), systemImage: "sparkles")
+                    Label(AppLocalization.string("With Pandora", table: .bots), systemImage: "sparkles")
                 }
             } label: {
                 Label(AppLocalization.string("Generate"), systemImage: "sparkles")
@@ -639,7 +639,7 @@ struct BotEditorSheet: View {
     private var createNameFooter: some View {
         let identity = appState.newBotSlug(for: draft.name, on: createDashboardID)
         if draft.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            Text(AppLocalization.string("The bot gets its own Hermes profile, chat, memory and skills.", table: .bots))
+            Text(AppLocalization.string("The bot gets its own Pandora profile, chat, memory and skills.", table: .bots))
         } else if !identity.isValid {
             Text(AppLocalization.string("Use at least one letter or number.", table: .bots))
                 .foregroundStyle(.red)
@@ -915,8 +915,8 @@ struct BotEditorSheet: View {
             // Nothing to diff against before the profile exists: a fresh
             // one starts with Hermes' own defaults.
             Text(draft.noSkills
-                ? AppLocalization.string("A fresh profile starts with Hermes' default tools. Edit the bot afterwards to change them.", table: .bots)
-                : AppLocalization.string("A fresh profile starts with Hermes' bundled skills and default tools. Edit the bot afterwards to change them.", table: .bots))
+                ? AppLocalization.string("A fresh profile starts with Pandora' default tools. Edit the bot afterwards to change them.", table: .bots)
+                : AppLocalization.string("A fresh profile starts with Pandora' bundled skills and default tools. Edit the bot afterwards to change them.", table: .bots))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         } else if draft.capabilities != nil || shownKeptCapabilities != nil {
@@ -1198,7 +1198,7 @@ struct BotEditorSheet: View {
                     guard appState.activeDashboardID == target, appState.isConnected else {
                         isSaving = false
                         Haptics.warning()
-                        error = AppLocalization.string("Connect to Hermes to manage bots.")
+                        error = AppLocalization.string("Connect to Pandora to manage bots.")
                         return
                     }
                 }

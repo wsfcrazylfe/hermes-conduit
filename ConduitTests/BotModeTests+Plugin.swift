@@ -28,7 +28,7 @@ extension BotModeTests {
     func testNewBotNeverAsksForAnUpdateThatCantHelp() {
         // A host that keeps the plugin itself is asked by nobody to update.
         var managed = NotifierPluginStatus(state: .predatesCapabilities)
-        managed.managedBy = "Hermes Cloud"
+        managed.managedBy = "Pandora Cloud"
         XCTAssertEqual(BotPlugin.newBotStep(plugin: managed, startsFresh: true), .nothing)
         var managedOlder = NotifierPluginStatus(state: .reported(version: "0.179.2", capabilities: []))
         managedOlder.managedBy = ""

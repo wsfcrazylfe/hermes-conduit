@@ -5853,84 +5853,84 @@
         }
       }
     },
-    "Default (Hermes' main model)": {
+    "Default (Pandora' main model)": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Standard (Hermes’ Hauptmodell)"
+            "value": "Standard (Pandora’ Hauptmodell)"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Predeterminado (modelo principal de Hermes)"
+            "value": "Predeterminado (modelo principal de Pandora)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Par défaut (modèle principal de Hermes)"
+            "value": "Par défaut (modèle principal de Pandora)"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Default (model utama Hermes)"
+            "value": "Default (model utama Pandora)"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Predefinito (modello principale di Hermes)"
+            "value": "Predefinito (modello principale di Pandora)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "デフォルト（Hermes のメインモデル）"
+            "value": "デフォルト（Pandora のメインモデル）"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "기본 (Hermes 기본 모델)"
+            "value": "기본 (Pandora 기본 모델)"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Domyślnie (główny model Hermesa)"
+            "value": "Domyślnie (główny model Pandora)"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Padrão (modelo principal do Hermes)"
+            "value": "Padrão (modelo principal do Pandora)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По умолчанию (основная модель Hermes)"
+            "value": "По умолчанию (основная модель Pandora)"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Varsayılan (Hermes'in ana modeli)"
+            "value": "Varsayılan (Pandora'in ana modeli)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "默认（Hermes 的主模型）"
+            "value": "默认（Pandora 的主模型）"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "預設（Hermes 的主要模型）"
+            "value": "預設（Pandora 的主要模型）"
           }
         }
       }
@@ -7575,84 +7575,84 @@
         }
       }
     },
-    "Hermes' notes": {
+    "Pandora' notes": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notizen von Hermes"
+            "value": "Notizen von Pandora"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notas de Hermes"
+            "value": "Notas de Pandora"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notes de Hermes"
+            "value": "Notes de Pandora"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan Hermes"
+            "value": "Catatan Pandora"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Note di Hermes"
+            "value": "Note di Pandora"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesのメモ"
+            "value": "Pandoraのメモ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes의 메모"
+            "value": "Pandora의 메모"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notatki Hermesa"
+            "value": "Notatki Pandora"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notas do Hermes"
+            "value": "Notas do Pandora"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Заметки Hermes"
+            "value": "Заметки Pandora"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes'in notları"
+            "value": "Pandora'in notları"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 的笔记"
+            "value": "Pandora 的笔记"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 的筆記"
+            "value": "Pandora 的筆記"
           }
         }
       }
@@ -13561,84 +13561,84 @@
         }
       }
     },
-    "Pulse couldn't read Hermes' chats on the host.": {
+    "Pulse couldn't read Pandora' chats on the host.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse konnte die Chats von Hermes auf dem Host nicht lesen."
+            "value": "Pulse konnte die Chats von Pandora auf dem Host nicht lesen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse no pudo leer los chats de Hermes en el host."
+            "value": "Pulse no pudo leer los chats de Pandora en el host."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse n’a pas pu lire les discussions de Hermes sur l’hôte."
+            "value": "Pulse n’a pas pu lire les discussions de Pandora sur l’hôte."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse tidak dapat membaca chat Hermes di host."
+            "value": "Pulse tidak dapat membaca chat Pandora di host."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse non è riuscito a leggere i chat di Hermes sull’host."
+            "value": "Pulse non è riuscito a leggere i chat di Pandora sull’host."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulseはホスト上のHermesのチャットを読み込めませんでした。"
+            "value": "Pulseはホスト上のPandoraのチャットを読み込めませんでした。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse가 호스트에서 Hermes의 채팅을 읽지 못했습니다."
+            "value": "Pulse가 호스트에서 Pandora의 채팅을 읽지 못했습니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse nie mógł odczytać czatów Hermesa na hoście."
+            "value": "Pulse nie mógł odczytać czatów Pandora na hoście."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Pulse não conseguiu ler as conversas do Hermes no host."
+            "value": "O Pulse não conseguiu ler as conversas do Pandora no host."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse не удалось прочитать чаты Hermes на хосте."
+            "value": "Pulse не удалось прочитать чаты Pandora на хосте."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse, sunucudaki Hermes sohbetlerini okuyamadı."
+            "value": "Pulse, sunucudaki Pandora sohbetlerini okuyamadı."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse 无法读取主机上 Hermes 的聊天。"
+            "value": "Pulse 无法读取主机上 Pandora 的聊天。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pulse 無法讀取主機上 Hermes 的聊天。"
+            "value": "Pulse 無法讀取主機上 Pandora 的聊天。"
           }
         }
       }
@@ -18973,166 +18973,166 @@
         }
       }
     },
-    "This iPhone couldn't get the change from Hermes yet. Pandora tries again the next time it syncs with Hermes.": {
+    "This iPhone couldn't get the change from Pandora yet. Pandora tries again the next time it syncs with Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses iPhone konnte die Änderung noch nicht von Hermes abholen. Pandora versucht es erneut, wenn es sich das nächste Mal mit Hermes abgleicht."
+            "value": "Dieses iPhone konnte die Änderung noch nicht von Pandora abholen. Pandora versucht es erneut, wenn es sich das nächste Mal mit Pandora abgleicht."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este iPhone aún no pudo recibir el cambio de Hermes. Pandora lo volverá a intentar la próxima vez que se sincronice con Hermes."
+            "value": "Este iPhone aún no pudo recibir el cambio de Pandora. Pandora lo volverá a intentar la próxima vez que se sincronice con Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cet iPhone n'a pas encore pu récupérer la modification auprès de Hermes. Pandora réessaiera la prochaine fois qu'il se synchronisera avec Hermes."
+            "value": "Cet iPhone n'a pas encore pu récupérer la modification auprès de Pandora. Pandora réessaiera la prochaine fois qu'il se synchronisera avec Pandora."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone ini belum dapat mengambil perubahan dari Hermes. Pandora akan mencoba lagi saat berikutnya menyinkronkan dengan Hermes."
+            "value": "iPhone ini belum dapat mengambil perubahan dari Pandora. Pandora akan mencoba lagi saat berikutnya menyinkronkan dengan Pandora."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo iPhone non è ancora riuscito a ricevere la modifica da Hermes. Pandora riproverà la prossima volta che si sincronizza con Hermes."
+            "value": "Questo iPhone non è ancora riuscito a ricevere la modifica da Pandora. Pandora riproverà la prossima volta che si sincronizza con Pandora."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このiPhoneはまだHermesから変更を受け取れていません。Conduitは次にHermesと同期するときにもう一度試します。"
+            "value": "このiPhoneはまだPandoraから変更を受け取れていません。Conduitは次にPandoraと同期するときにもう一度試します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 iPhone이 아직 Hermes에서 변경 사항을 받지 못했어요. Conduit이 다음에 Hermes와 동기화할 때 다시 시도해요."
+            "value": "이 iPhone이 아직 Pandora에서 변경 사항을 받지 못했어요. Conduit이 다음에 Pandora와 동기화할 때 다시 시도해요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ten iPhone nie mógł jeszcze pobrać zmiany z Hermesa. Pandora spróbuje ponownie przy następnej synchronizacji z Hermesem."
+            "value": "Ten iPhone nie mógł jeszcze pobrać zmiany z Pandora. Pandora spróbuje ponownie przy następnej synchronizacji z Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este iPhone ainda não conseguiu receber a alteração do Hermes. O Pandora tenta de novo na próxima vez que sincronizar com o Hermes."
+            "value": "Este iPhone ainda não conseguiu receber a alteração do Pandora. O Pandora tenta de novo na próxima vez que sincronizar com o Pandora."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот iPhone ещё не смог получить изменение от Hermes. Pandora попробует снова при следующей синхронизации с Hermes."
+            "value": "Этот iPhone ещё не смог получить изменение от Pandora. Pandora попробует снова при следующей синхронизации с Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu iPhone değişikliği henüz Hermes'ten alamadı. Pandora, Hermes ile bir sonraki eşitlemede yeniden dener."
+            "value": "Bu iPhone değişikliği henüz Pandora'ten alamadı. Pandora, Pandora ile bir sonraki eşitlemede yeniden dener."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 iPhone 还没能从 Hermes 获取这项更改。Pandora 会在下次与 Hermes 同步时再试一次。"
+            "value": "这台 iPhone 还没能从 Pandora 获取这项更改。Pandora 会在下次与 Pandora 同步时再试一次。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這部 iPhone 還無法從 Hermes 取得這項變更。Pandora 會在下次與 Hermes 同步時再試一次。"
+            "value": "這部 iPhone 還無法從 Pandora 取得這項變更。Pandora 會在下次與 Pandora 同步時再試一次。"
           }
         }
       }
     },
-    "This iPhone doesn't share its calendar with Hermes, so the change waits for a device that does.": {
+    "This iPhone doesn't share its calendar with Pandora, so the change waits for a device that does.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses iPhone teilt seinen Kalender nicht mit Hermes, daher wartet die Änderung auf ein Gerät, das ihn teilt."
+            "value": "Dieses iPhone teilt seinen Kalender nicht mit Pandora, daher wartet die Änderung auf ein Gerät, das ihn teilt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este iPhone no comparte su calendario con Hermes, así que el cambio espera a un dispositivo que sí lo comparta."
+            "value": "Este iPhone no comparte su calendario con Pandora, así que el cambio espera a un dispositivo que sí lo comparta."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cet iPhone ne partage pas son calendrier avec Hermes : la modification attend un appareil qui le partage."
+            "value": "Cet iPhone ne partage pas son calendrier avec Pandora : la modification attend un appareil qui le partage."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone ini tidak membagikan kalendernya dengan Hermes, jadi perubahan ini menunggu perangkat yang membagikannya."
+            "value": "iPhone ini tidak membagikan kalendernya dengan Pandora, jadi perubahan ini menunggu perangkat yang membagikannya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo iPhone non condivide il suo calendario con Hermes, quindi la modifica attende un dispositivo che lo condivida."
+            "value": "Questo iPhone non condivide il suo calendario con Pandora, quindi la modifica attende un dispositivo che lo condivida."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このiPhoneはカレンダーをHermesと共有していないため、変更は共有しているデバイスを待ちます。"
+            "value": "このiPhoneはカレンダーをPandoraと共有していないため、変更は共有しているデバイスを待ちます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 iPhone은 캘린더를 Hermes와 공유하지 않아서, 변경 사항은 공유하는 기기를 기다려요."
+            "value": "이 iPhone은 캘린더를 Pandora와 공유하지 않아서, 변경 사항은 공유하는 기기를 기다려요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ten iPhone nie udostępnia swojego kalendarza Hermesowi, więc zmiana czeka na urządzenie, które to robi."
+            "value": "Ten iPhone nie udostępnia swojego kalendarza Pandora, więc zmiana czeka na urządzenie, które to robi."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este iPhone não compartilha o calendário com o Hermes, então a alteração espera um dispositivo que compartilhe."
+            "value": "Este iPhone não compartilha o calendário com o Pandora, então a alteração espera um dispositivo que compartilhe."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот iPhone не делится календарём с Hermes, поэтому изменение ждёт устройство, которое делится."
+            "value": "Этот iPhone не делится календарём с Pandora, поэтому изменение ждёт устройство, которое делится."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu iPhone takvimini Hermes ile paylaşmıyor, bu yüzden değişiklik paylaşan bir cihazı bekliyor."
+            "value": "Bu iPhone takvimini Pandora ile paylaşmıyor, bu yüzden değişiklik paylaşan bir cihazı bekliyor."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这台 iPhone 没有与 Hermes 共享日历，因此这项更改会等待一台共享日历的设备。"
+            "value": "这台 iPhone 没有与 Pandora 共享日历，因此这项更改会等待一台共享日历的设备。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這部 iPhone 沒有與 Hermes 分享行事曆，因此這項變更會等待一部有分享行事曆的裝置。"
+            "value": "這部 iPhone 沒有與 Pandora 分享行事曆，因此這項變更會等待一部有分享行事曆的裝置。"
           }
         }
       }
@@ -22089,84 +22089,84 @@
         }
       }
     },
-    "You or Hermes are already on it": {
+    "You or Pandora are already on it": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Du oder Hermes kümmert euch schon darum"
+            "value": "Du oder Pandora kümmert euch schon darum"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tú o Hermes ya os estáis encargando"
+            "value": "Tú o Pandora ya os estáis encargando"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous ou Hermes vous en occupez déjà"
+            "value": "Vous ou Pandora vous en occupez déjà"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anda atau Hermes sudah mengerjakannya"
+            "value": "Anda atau Pandora sudah mengerjakannya"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu o Hermes ci state già lavorando"
+            "value": "Tu o Pandora ci state già lavorando"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "あなたか Hermes がすでに取りかかっています"
+            "value": "あなたか Pandora がすでに取りかかっています"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "사용자 또는 Hermes가 이미 처리하고 있습니다"
+            "value": "사용자 또는 Pandora가 이미 처리하고 있습니다"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ty albo Hermes już się tym zajmujecie"
+            "value": "Ty albo Pandora już się tym zajmujecie"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Você ou o Hermes já estão cuidando disso"
+            "value": "Você ou o Pandora já estão cuidando disso"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Вы или Hermes уже этим занимаетесь"
+            "value": "Вы или Pandora уже этим занимаетесь"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siz ya da Hermes zaten bununla ilgileniyorsunuz"
+            "value": "Siz ya da Pandora zaten bununla ilgileniyorsunuz"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你或 Hermes 已经在处理了"
+            "value": "你或 Pandora 已经在处理了"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你或 Hermes 已經在處理了"
+            "value": "你或 Pandora 已經在處理了"
           }
         }
       }
@@ -23155,84 +23155,84 @@
         }
       }
     },
-    "Your phone hasn't told Hermes about it yet. Try again in a moment.": {
+    "Your phone hasn't told Pandora about it yet. Try again in a moment.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein iPhone hat Hermes noch nichts davon mitgeteilt. Versuche es gleich noch einmal."
+            "value": "Dein iPhone hat Pandora noch nichts davon mitgeteilt. Versuche es gleich noch einmal."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu teléfono aún no se lo ha comunicado a Hermes. Vuelve a intentarlo en un momento."
+            "value": "Tu teléfono aún no se lo ha comunicado a Pandora. Vuelve a intentarlo en un momento."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre téléphone ne l'a pas encore signalé à Hermes. Réessayez dans un instant."
+            "value": "Votre téléphone ne l'a pas encore signalé à Pandora. Réessayez dans un instant."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ponsel Anda belum memberi tahu Hermes tentang ini. Coba lagi sebentar lagi."
+            "value": "Ponsel Anda belum memberi tahu Pandora tentang ini. Coba lagi sebentar lagi."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il telefono non l'ha ancora comunicato a Hermes. Riprova tra un momento."
+            "value": "Il telefono non l'ha ancora comunicato a Pandora. Riprova tra un momento."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhoneからHermesにまだ伝わっていません。少し待ってからもう一度お試しください。"
+            "value": "iPhoneからPandoraにまだ伝わっていません。少し待ってからもう一度お試しください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone이 아직 Hermes에 알리지 않았어요. 잠시 후 다시 시도하세요."
+            "value": "iPhone이 아직 Pandora에 알리지 않았어요. 잠시 후 다시 시도하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telefon jeszcze nie przekazał tego Hermesowi. Spróbuj ponownie za chwilę."
+            "value": "Telefon jeszcze nie przekazał tego Pandora. Spróbuj ponownie za chwilę."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seu telefone ainda não informou isso ao Hermes. Tente de novo em instantes."
+            "value": "Seu telefone ainda não informou isso ao Pandora. Tente de novo em instantes."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Телефон ещё не сообщил об этом Hermes. Повторите попытку чуть позже."
+            "value": "Телефон ещё не сообщил об этом Pandora. Повторите попытку чуть позже."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telefonunuz bunu henüz Hermes'e bildirmedi. Birazdan tekrar deneyin."
+            "value": "Telefonunuz bunu henüz Pandora'e bildirmedi. Birazdan tekrar deneyin."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的手机尚未将此告知 Hermes。请稍后再试。"
+            "value": "你的手机尚未将此告知 Pandora。请稍后再试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的手機尚未將此告知 Hermes。請稍後再試。"
+            "value": "你的手機尚未將此告知 Pandora。請稍後再試。"
           }
         }
       }

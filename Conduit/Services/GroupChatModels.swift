@@ -1507,12 +1507,12 @@ enum GroupRoomTurns {
             whose = AppLocalization.string("Your agent", table: .rooms)
         } else if ownHermes {
             whose = owner.isEmpty
-                ? AppLocalization.string("Your agent, on your other Hermes", table: .rooms)
+                ? AppLocalization.string("Your agent, on your other Pandora", table: .rooms)
                 : AppLocalization.string("Your agent, on \(owner)", table: .rooms)
         } else if let owner = member.owner?.trimmingCharacters(in: .whitespacesAndNewlines), !owner.isEmpty {
             whose = AppLocalization.string("\(owner)'s agent", table: .rooms)
         } else {
-            whose = AppLocalization.string("On another Hermes", table: .rooms)
+            whose = AppLocalization.string("On another Pandora", table: .rooms)
         }
         guard let out = member.out else { return whose }
         return AppLocalization.string("\(whose) · \(RoomLeaveText.outLine(out))")
@@ -2126,18 +2126,18 @@ enum GroupRoomDisband {
         if withPeers, ownHermes {
             return chatsKept
                 ? AppLocalization.string(
-                    "The room ends. This Hermes is set to keep its bots' sessions for it, and your other Hermes keeps its bots' sessions. This cannot be undone.", table: .rooms)
+                    "The room ends. This Pandora is set to keep its bots' sessions for it, and your other Pandora keeps its bots' sessions. This cannot be undone.", table: .rooms)
                 : AppLocalization.string(
-                    "The room ends, and this Hermes deletes its bots' sessions for it. Your other Hermes keeps its bots' sessions. This cannot be undone.", table: .rooms)
+                    "The room ends, and this Pandora deletes its bots' sessions for it. Your other Pandora keeps its bots' sessions. This cannot be undone.", table: .rooms)
         }
         switch (withPeers, chatsKept) {
         case (true, false):
             return AppLocalization.string(
-                "The room ends for everyone, and your agents' sessions for it are deleted. Agents on other people's Hermes keep theirs. This cannot be undone.", table: .rooms
+                "The room ends for everyone, and your agents' sessions for it are deleted. Agents on other people's Pandora keep theirs. This cannot be undone.", table: .rooms
             )
         case (true, true):
             return AppLocalization.string(
-                "The room ends for everyone. Your Hermes is set to keep your agents' sessions for it, and agents on other people's Hermes keep theirs. This cannot be undone."
+                "The room ends for everyone. Your Pandora is set to keep your agents' sessions for it, and agents on other people's Pandora keep theirs. This cannot be undone."
             )
         case (false, false):
             return AppLocalization.string(
@@ -2145,7 +2145,7 @@ enum GroupRoomDisband {
             )
         case (false, true):
             return AppLocalization.string(
-                "The room and its history end permanently. Your Hermes is set to keep its members' sessions. This cannot be undone."
+                "The room and its history end permanently. Your Pandora is set to keep its members' sessions. This cannot be undone."
             )
         }
     }

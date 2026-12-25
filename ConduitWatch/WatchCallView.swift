@@ -353,7 +353,7 @@ struct WatchTranscriptPage: View {
             ScrollView {
                 LazyVStack(spacing: 6) {
                     if call.transcript.isEmpty {
-                        Text("What you and Hermes say shows here.")
+                        Text("What you and Pandora say shows here.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -396,7 +396,7 @@ struct WatchTranscriptLine: View {
             if !isUser { Spacer(minLength: 16) }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text(verbatim: isUser ? String(localized: "You: \(turn.text)") : String(localized: "Hermes: \(turn.text)")))
+        .accessibilityLabel(Text(verbatim: isUser ? String(localized: "You: \(turn.text)") : String(localized: "Pandora: \(turn.text)")))
     }
 }
 

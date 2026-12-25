@@ -253,7 +253,7 @@ final class KanbanStore {
         let generation = loadGeneration
         guard let service else {
             // Said over a kept board too, which can't be changed offline.
-            setIfChanged(\.errorMessage, AppLocalization.string("Connect to a Hermes dashboard to use Kanban.", table: .tasks))
+            setIfChanged(\.errorMessage, AppLocalization.string("Connect to a Pandora dashboard to use Kanban.", table: .tasks))
             return
         }
 
@@ -503,7 +503,7 @@ final class KanbanStore {
                     throw KanbanServiceError.taskCreatedButMoveFailed(
                         taskID: nil,
                         targetStatus: targetStatus,
-                        reason: AppLocalization.string("Hermes did not return the created task ID.", table: .tasks)
+                        reason: AppLocalization.string("Pandora did not return the created task ID.", table: .tasks)
                     )
                 }
                 do {
@@ -896,7 +896,7 @@ final class KanbanStore {
     private func refuseDefaultBoardArchive(_ slug: String) throws {
         guard slug != "default" else {
             throw recordMutationError(KanbanServiceError.actionDeclined(
-                reason: AppLocalization.string("Hermes does not allow archiving the default board.", table: .tasks)
+                reason: AppLocalization.string("Pandora does not allow archiving the default board.", table: .tasks)
             ))
         }
     }
@@ -933,11 +933,11 @@ final class KanbanStore {
             if result.action != "archived" {
                 if let action = result.action {
                     throw KanbanServiceError.invalidResponse(
-                        AppLocalization.string("Hermes answered the board delete with an unexpected result: \(action)", table: .tasks)
+                        AppLocalization.string("Pandora answered the board delete with an unexpected result: \(action)", table: .tasks)
                     )
                 }
                 throw KanbanServiceError.invalidResponse(
-                    AppLocalization.string("Hermes answered the board delete without a result.", table: .tasks)
+                    AppLocalization.string("Pandora answered the board delete without a result.", table: .tasks)
                 )
             }
             if configurationGeneration == generation {

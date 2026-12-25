@@ -45,7 +45,7 @@ struct ScreenshotCallFixtureModifier: ViewModifier {
                     phase: phase,
                     statusText: phase == .speaking ? AppLocalization.string("Speaking") : AppLocalization.string("Listening"),
                     transcript: ScreenshotCallFixture.transcript,
-                    assistantLabel: { "Hermes: \($0)" },
+                    assistantLabel: { "Pandora: \($0)" },
                     jobs: appState.voiceBackgroundJobSupervisor,
                     appState: appState,
                     isMicrophoneMuted: false,

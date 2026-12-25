@@ -2,11 +2,11 @@
 //  SendToHermesIntent.swift
 //  Conduit
 //
-//  The "Send to Hermes" Shortcuts action: a shortcut hands Conduit some
+//  The "Send to Pandora" Shortcuts action: a shortcut hands Conduit some
 //  text (a note, the weather, anything a Shortcut can read, on any
 //  automation trigger) and Hermes gets it as a chat message, without
 //  Conduit opening. With Wait for Answer on, the action gives Hermes's
-//  reply back to the shortcut, so "Ask Hermes" from Siri speaks it.
+//  reply back to the shortcut, so "Ask Pandora" from Siri speaks it.
 //
 //  It goes over the same gateway connection the app uses, so it needs no
 //  plugin and works with any Hermes Conduit can reach. iOS gives an action
@@ -68,11 +68,11 @@ enum ShortcutSendOutcome: Equatable {
     var text: String {
         switch self {
         case .answered(let reply): return reply
-        case .sent: return AppLocalization.string("Sent to Hermes.")
-        case .stillWorking: return AppLocalization.string("Hermes is still working on it. The answer will be in the chat in Pandora.", table: .phone)
-        case .needsInput: return AppLocalization.string("Hermes needs your answer. Open the chat in Pandora.", table: .phone)
-        case .queued: return AppLocalization.string("Hermes is busy in that chat, so it will read this when its current reply finishes.", table: .phone)
-        case .joinedRunningReply: return AppLocalization.string("Hermes added this to the reply already running in that chat.", table: .phone)
+        case .sent: return AppLocalization.string("Sent to Pandora.")
+        case .stillWorking: return AppLocalization.string("Pandora is still working on it. The answer will be in the chat in Pandora.", table: .phone)
+        case .needsInput: return AppLocalization.string("Pandora needs your answer. Open the chat in Pandora.", table: .phone)
+        case .queued: return AppLocalization.string("Pandora is busy in that chat, so it will read this when its current reply finishes.", table: .phone)
+        case .joinedRunningReply: return AppLocalization.string("Pandora added this to the reply already running in that chat.", table: .phone)
         }
     }
 }
@@ -82,7 +82,7 @@ struct ShortcutSendError: LocalizedError, Equatable {
     var errorDescription: String? { message }
 
     static var empty: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("There's no text to send. Give Send to Hermes a message.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("There's no text to send. Give Send to Pandora a message.", table: .phone))
     }
 
     static var outOfTime: ShortcutSendError {
@@ -90,32 +90,32 @@ struct ShortcutSendError: LocalizedError, Equatable {
     }
 
     static var notConnected: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Pandora couldn't reach Hermes. Open Pandora and check the connection."))
+        ShortcutSendError(message: AppLocalization.string("Pandora couldn't reach Pandora. Open Pandora and check the connection."))
     }
 
     /// Conduit has no signed-in dashboard to connect to in the background.
     static var signInRequired: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Sign in to Hermes in Pandora first, then try again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Sign in to Pandora in Pandora first, then try again.", table: .phone))
     }
 
     /// The picked chat isn't on Hermes any more (deleted, or a bot removed).
     static var chatUnavailable: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Pandora couldn't find that chat on Hermes, so nothing was sent. Pick another chat.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Pandora couldn't find that chat on Pandora, so nothing was sent. Pick another chat.", table: .phone))
     }
 
     /// Hermes didn't confirm the picked bot's chat either way: worth a retry.
     static var chatUnconfirmed: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Pandora couldn't confirm that chat on Hermes, so nothing was sent. Try again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Pandora couldn't confirm that chat on Pandora, so nothing was sent. Try again.", table: .phone))
     }
 
     /// The picked chat is on a dashboard Conduit isn't connected to.
     static var chatOnAnotherDashboard: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("That chat is on another Hermes dashboard. Switch to it in Pandora first, then run this again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("That chat is on another Pandora dashboard. Switch to it in Pandora first, then run this again.", table: .phone))
     }
 
     /// The Profile set is another combined dashboard's.
     static var profileOnAnotherDashboard: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("That profile is on another Hermes dashboard. Switch to it in Pandora first, then run this again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("That profile is on another Pandora dashboard. Switch to it in Pandora first, then run this again.", table: .phone))
     }
 
     /// The chat's runtime was gone and reopening it failed too: Hermes's
@@ -494,9 +494,9 @@ struct ShortcutSender {
 
 /// Background-only: the text goes to Hermes without Conduit opening.
 struct SendToHermesIntent: AppIntent {
-    static let title: LocalizedStringResource = "Send to Hermes"
+    static let title: LocalizedStringResource = "Send to Pandora"
     static let description = IntentDescription(
-        "Send text to your Hermes agent as a chat message. With Wait for Answer on, Hermes's reply comes back to the shortcut."
+        "Send text to your Pandora agent as a chat message. With Wait for Answer on, Pandora's reply comes back to the shortcut."
     )
 
     /// iOS 18–25 declaration; see `StartVoiceConversationIntent`. Must stay
@@ -511,7 +511,7 @@ struct SendToHermesIntent: AppIntent {
 
     @Parameter(
         title: "Message",
-        requestValueDialog: "What should Hermes get?",
+        requestValueDialog: "What should Pandora get?",
         inputConnectionBehavior: .connectToPreviousIntentResult
     )
     var message: String
@@ -532,7 +532,7 @@ struct SendToHermesIntent: AppIntent {
     var chat: ConduitChatEntity?
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Send \(\.$message) to Hermes") {
+        Summary("Send \(\.$message) to Pandora") {
             \.$waitForAnswer
             \.$chat
             \.$chatName

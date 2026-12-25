@@ -139,7 +139,7 @@ extension AppState {
     @discardableResult
     func discardKeptChatLostPrompt(_ chat: BackgroundChat, _ row: QueuedPrompt, onUnreachable: (@MainActor () -> Void)? = nil) async -> Bool {
         guard let generation = row.executionGeneration else {
-            chat.state.authorityQueue.notice = AppLocalization.string("Hermes didn't say which turn this was. Reopen the chat and try again.")
+            chat.state.authorityQueue.notice = AppLocalization.string("Pandora didn't say which turn this was. Reopen the chat and try again.")
             return false
         }
         return await keptChatQueueAction(chat, row, onUnreachable: onUnreachable) { client, sessionID in
@@ -188,7 +188,7 @@ extension AppState {
               let targetRuntime = keptChatRuntime(for: chat) else { return false }
         return await actAcrossAwaits(onRuntime: targetRuntime) {
             guard let client, client.speaksSessionAuthority else {
-                store.notice = AppLocalization.string("Hermes isn't connected. Try again once it is.")
+                store.notice = AppLocalization.string("Pandora isn't connected. Try again once it is.")
                 return false
             }
             // Its queue verbs name the profile it runs in.

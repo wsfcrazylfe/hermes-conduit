@@ -659,7 +659,7 @@ extension AppState {
             // older message: this one is why the message didn't go. A
             // chat starting, a sync or a profile switch passes on its own.
             if !isConnected || client == nil {
-                errorMessage = AppLocalization.string("Connect to Hermes to start a conversation.")
+                errorMessage = AppLocalization.string("Connect to Pandora to start a conversation.")
             }
             return nil
         }

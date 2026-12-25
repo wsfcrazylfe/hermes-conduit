@@ -133,7 +133,7 @@ extension GroupChatModelsTests {
         XCTAssertEqual(appState.activeRoomCopyPost?.status, .refused("unavailable"))
         XCTAssertEqual(
             RoomPostText.rowState(post: appState.activeRoomCopyPost, inFlight: false),
-            .refused(AppLocalization.string("Not posted: the host's Hermes couldn't take it. Try again.", table: .rooms), retry: true)
+            .refused(AppLocalization.string("Not posted: the host's Pandora couldn't take it. Try again.", table: .rooms), retry: true)
         )
 
         // Retry sends it again under its id.
@@ -148,7 +148,7 @@ extension GroupChatModelsTests {
             ("ended", "Not posted: the room has ended."),
             ("not_in", "Not posted: your agents aren't in this room."),
             ("too_long", "Not posted: it's too long for this room."),
-            ("bad_post", "Not posted: the host's Hermes couldn't read it."),
+            ("bad_post", "Not posted: the host's Pandora couldn't read it."),
         ]
         for (error, words) in fixed {
             let post = RoomPost(eventID: eventID, text: "hello", status: .refused(error))

@@ -256,7 +256,7 @@ extension AppState {
             return await actAcrossAwaits(onRuntime: runtime) { await setGroupRoomPicture(image, roomID: roomID) }
         }
         guard let bridge = dashboardTicketBridge, let path = GroupRoomPictures.path(for: roomID) else {
-            errorMessage = AppLocalization.string("Connect to Hermes to change the group picture.", table: .rooms)
+            errorMessage = AppLocalization.string("Connect to Pandora to change the group picture.", table: .rooms)
             return
         }
         let dashboard = activeDashboardID

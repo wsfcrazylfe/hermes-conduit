@@ -180,7 +180,7 @@ extension AppState {
     /// A Bot Chat that can't open while Hermes isn't connected says this;
     /// Bots Home takes it down once the connection is back.
     static var connectToChatWithBotsMessage: String {
-        AppLocalization.string("Connect to Hermes to chat with bots.")
+        AppLocalization.string("Connect to Pandora to chat with bots.")
     }
 
     /// The key a Bot Chat's open flight is kept under: its bot's name, and
@@ -825,7 +825,7 @@ extension AppState {
             botModePhase = .gatewayUnsupported
             guard chatViewportTransitionIsCurrent(transition) else { return false }
             dropBotChatCopyHermesAnsweredFor(bot)
-            errorMessage = AppLocalization.string("Update Hermes to use Bot Mode.")
+            errorMessage = AppLocalization.string("Update Pandora to use Bot Mode.")
         } else if !Task.isCancelled, chatViewportTransitionIsCurrent(transition) {
             if showProfileMismatch(error, for: bot) { return false }
             if !Self.couldNotReachHermes(error) { dropBotChatCopyHermesAnsweredFor(bot) }

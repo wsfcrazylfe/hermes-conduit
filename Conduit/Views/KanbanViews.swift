@@ -945,7 +945,7 @@ struct KanbanView: View {
             Button("Delete", role: .destructive) { confirmCardDelete(staged) }
             Button("Cancel", role: .cancel) { pendingDelete = nil }
         } message: { _ in
-            Text("This permanently removes the task from the selected Hermes board.")
+            Text("This permanently removes the task from the selected Pandora board.")
         }
         // V3C: bulk destructive confirmations operate on the STAGED immutable
         // values (frozen ids + context), never on the live selection.
@@ -1958,7 +1958,7 @@ struct KanbanView: View {
                     // Audited contract: upstream applies the verbatim
                     // integer (direct SQL) - NO bounds exist; this control
                     // validates only that the value parses as Int.
-                    Text("Any integer is valid; Hermes stores it verbatim (no bounds upstream).")
+                    Text("Any integer is valid; Pandora stores it verbatim (no bounds upstream).")
                         .settingsCaption()
                 }
             }

@@ -141,7 +141,7 @@ enum KanbanProfileDescriptionPolicy {
             baselineIsAuto: true,
             draft: currentRawDraft,
             isDirtyAfter: true,
-            notice: AppLocalization.string("Hermes generated a new routing description. Your newer local edits were preserved and are still unsaved.", table: .tasks)
+            notice: AppLocalization.string("Pandora generated a new routing description. Your newer local edits were preserved and are still unsaved.", table: .tasks)
         )
     }
 }
@@ -271,7 +271,7 @@ enum KanbanOrchestrationDisplay {
         let configuredName = configured.trimmingCharacters(in: .whitespaces)
         if configuredName.isEmpty {
             if resolvedName.isEmpty {
-                return AppLocalization.string("Default inherits the active Hermes profile.", table: .tasks)
+                return AppLocalization.string("Default inherits the active Pandora profile.", table: .tasks)
             }
             return AppLocalization.string("Default resolves to \(resolvedName).", table: .tasks)
         }
@@ -300,7 +300,7 @@ enum KanbanTriageActionsPolicy {
     /// The confirmation dialog copy (title + message).
     static var decomposeConfirmationTitle: String { AppLocalization.string("Decompose this task?", table: .tasks) }
     static var decomposeConfirmationMessage: String {
-        AppLocalization.string("Hermes may create and assign multiple dependent tasks.", table: .tasks)
+        AppLocalization.string("Pandora may create and assign multiple dependent tasks.", table: .tasks)
     }
 
     /// Success notice after a completed decompose, built from the backend's

@@ -865,10 +865,10 @@ final class MissingSessionRecoveryTests: XCTestCase {
         XCTAssertNil(f.appState.chatOpenFailureShown)
 
         f.appState.showChatOpenFailure(failure)
-        f.appState.errorMessage = "Update Hermes to use Bot Mode."
+        f.appState.errorMessage = "Update Pandora to use Bot Mode."
         let openedAgain = await f.appState.requestOpenSession("third").value
         XCTAssertTrue(openedAgain)
-        XCTAssertEqual(f.appState.errorMessage, "Update Hermes to use Bot Mode.", "an error that isn't an open's stays")
+        XCTAssertEqual(f.appState.errorMessage, "Update Pandora to use Bot Mode.", "an error that isn't an open's stays")
     }
 
     // MARK: - New Chat while the saved copy is up

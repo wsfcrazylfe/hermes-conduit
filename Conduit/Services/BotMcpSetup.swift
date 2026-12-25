@@ -143,7 +143,7 @@ enum BotMcpSetup {
         guard body["ok"]?.boolValue == false else { return nil }
         let message = (body["error_message"]?.stringValue ?? body["error"]?.stringValue ?? "")
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        return message.isEmpty ? AppLocalization.string("Hermes did not finish the sign-in.", table: .bots) : message
+        return message.isEmpty ? AppLocalization.string("Pandora did not finish the sign-in.", table: .bots) : message
     }
 
     /// `oauth.start`'s flow id and authorization URL, once that URL sends

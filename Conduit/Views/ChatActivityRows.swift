@@ -1396,7 +1396,7 @@ struct ChatStepLookingBack: View {
         HStack(spacing: 6) {
             ProgressView()
                 .controlSize(.mini)
-            Text(AppLocalization.string("Hermes is looking back…", table: .chat))
+            Text(AppLocalization.string("Pandora is looking back…", table: .chat))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }

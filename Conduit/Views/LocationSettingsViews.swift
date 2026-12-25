@@ -25,7 +25,7 @@ enum LocationSettingsText {
 
     static func precisionSummary(_ precision: LocationPrecision) -> String {
         switch precision {
-        case .places: return AppLocalization.string("Hermes hears only which of your saved places you're at, and your iPhone's time zone.", table: .phone)
+        case .places: return AppLocalization.string("Pandora hears only which of your saved places you're at, and your iPhone's time zone.", table: .phone)
         case .area: return AppLocalization.string("Your neighbourhood and city, a position to about 1 km, and distances to your saved places.", table: .phone)
         case .precise: return AppLocalization.string("Your position as your iPhone measures it, and distances to your saved places.", table: .phone)
         }
@@ -202,7 +202,7 @@ struct LocationSettingsPage: View {
             Button("Delete everything, including place rules", role: .destructive) { wipe(everything: true) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Hermes can no longer read what was deleted. Sharing stays as it is; turn the layers off first to stop sending.")
+            Text("Pandora can no longer read what was deleted. Sharing stays as it is; turn the layers off first to stop sending.")
         }
     }
 
@@ -216,15 +216,15 @@ struct LocationSettingsPage: View {
     // MARK: Intro and status
 
     private var introSection: some View {
-        ConduitSettingsSection(title: AppLocalization.string("Location for Hermes", table: .phone), symbol: "location", tint: .blue) {
-            Text("Let Hermes know where you are, so it can answer “what's near me”, work out travel times and remind you at places. Your location goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.")
+        ConduitSettingsSection(title: AppLocalization.string("Location for Pandora", table: .phone), symbol: "location", tint: .blue) {
+            Text("Let Pandora know where you are, so it can answer “what's near me”, work out travel times and remind you at places. Your location goes straight from this iPhone to your Pandora host, sealed end to end, and never through Pandora's notification relay.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text("Maps lookups use Apple Maps on this iPhone, so Apple sees the start and destination.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if !pluginServesLocation, !settings.isOn {
-                Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to share your location.", table: .phone)))
+                Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to share your location.", table: .phone)))
                     .scaledFont(.caption)
                     .foregroundStyle(.orange)
             }
@@ -313,8 +313,8 @@ struct LocationSettingsPage: View {
     // MARK: Layers
 
     private var talkingSection: some View {
-        ConduitSettingsSection(title: AppLocalization.string("While I'm talking to Hermes", table: .phone), symbol: "bubble.left.and.bubble.right", tint: .conduitAccent) {
-            Toggle("Share while I'm talking to Hermes", isOn: layerBinding(.talking))
+        ConduitSettingsSection(title: AppLocalization.string("While I'm talking to Pandora", table: .phone), symbol: "bubble.left.and.bubble.right", tint: .conduitAccent) {
+            Toggle("Share while I'm talking to Pandora", isOn: layerBinding(.talking))
                 .disabled(isWorking || (!settings.talking && !canTurnOn))
                 .accessibilityIdentifier("settings.location.talking")
             // Movement during a call is followed only while Conduit is open:
@@ -332,13 +332,13 @@ struct LocationSettingsPage: View {
             Toggle("Share in the background", isOn: layerBinding(.background))
                 .disabled(isWorking || (!settings.background && !canTurnOn))
                 .accessibilityIdentifier("settings.location.background")
-            Text("Arriving at and leaving your saved places, places where you spend time, and longer moves. Lets Hermes run place rules and check where you are when it needs to. Needs location access Always.")
+            Text("Arriving at and leaving your saved places, places where you spend time, and longer moves. Lets Pandora run place rules and check where you are when it needs to. Needs location access Always.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             precisionPicker(.background, value: settings.backgroundPrecision)
             if settings.background,
                !appState.notifierPlugin.reports(LocationSharingController.locateCapability) || hostStatus?.locateAvailable == false {
-                Text("Hermes can't ask this iPhone for a fresh position yet; it uses the last one sent.")
+                Text("Pandora can't ask this iPhone for a fresh position yet; it uses the last one sent.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             } else if settings.background, controller.authorization == .authorizedAlways, notifications.isEnabled,
@@ -346,7 +346,7 @@ struct LocationSettingsPage: View {
                       notifications.relayMeta?.supportsLocationPush == true, !notifications.relayHasLocationToken {
                 // The token goes with the next registration update; until
                 // the relay has it, a locate finds nothing to wake (#287).
-                Text("Hermes can't ask this iPhone for a fresh position: the notification relay doesn't have its location token yet. Keep notifications on and open Pandora again in a moment.")
+                Text("Pandora can't ask this iPhone for a fresh position: the notification relay doesn't have its location token yet. Keep notifications on and open Pandora again in a moment.")
                     .scaledFont(.caption)
                     .foregroundStyle(.orange)
             }
@@ -421,7 +421,7 @@ struct LocationSettingsPage: View {
             }
             .disabled(controller.places.count >= LocationSharingController.maxPlaces)
             .accessibilityIdentifier("settings.location.add-place")
-            Text("Up to 20. Where they are stays on this iPhone: Hermes gets only their names, and at a private place only “at a private place”. Saved places need background sharing to report arriving and leaving.")
+            Text("Up to 20. Where they are stays on this iPhone: Pandora gets only their names, and at a private place only “at a private place”. Saved places need background sharing to report arriving and leaving.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -447,7 +447,7 @@ struct LocationSettingsPage: View {
                 }
                 .accessibilityIdentifier("settings.location.pause")
             }
-            Text("While paused nothing is sent, Hermes is told sharing is paused, and place rules don't run.")
+            Text("While paused nothing is sent, Pandora is told sharing is paused, and place rules don't run.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -499,7 +499,7 @@ struct LocationSettingsPage: View {
             ))
             .disabled(isWorking)
             .accessibilityIdentifier("settings.location.maps-on-iphone")
-            Text("Hermes looks up places and routes only through this iPhone, never from your Hermes server. Lookups don't work while the iPhone can't be reached.")
+            Text("Pandora looks up places and routes only through this iPhone, never from your Pandora server. Lookups don't work while the iPhone can't be reached.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -516,7 +516,7 @@ struct LocationSettingsPage: View {
             ))
             .disabled(isWorking)
             .accessibilityIdentifier("settings.location.other-profiles")
-            Text(AppLocalization.string("When this is on, other Hermes profiles on \(hostLabel) that are paired with this iPhone can read your location and ask for a fresh one. Place rules stay with \(controller.binding?.profile ?? appState.activeProfile).", table: .phone))
+            Text(AppLocalization.string("When this is on, other Pandora profiles on \(hostLabel) that are paired with this iPhone can read your location and ask for a fresh one. Place rules stay with \(controller.binding?.profile ?? appState.activeProfile).", table: .phone))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -539,13 +539,13 @@ struct LocationSettingsPage: View {
                     .scaledFont(.caption)
                     .foregroundStyle(.orange)
             }
-            Text("Let a live voice call read your location when you ask about it, straight from your Hermes host: the saved place you're at, your area and distances to your saved places, never coordinates. What it reads goes to the company that runs that voice mode, under its terms. Each read is listed under When Hermes read your location. Classic voice is Hermes itself and needs nothing here.")
+            Text("Let a live voice call read your location when you ask about it, straight from your Pandora host: the saved place you're at, your area and distances to your saved places, never coordinates. What it reads goes to the company that runs that voice mode, under its terms. Each read is listed under When Pandora read your location. Classic voice is Pandora itself and needs nothing here.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text("A call starts knowing the saved place you're at or your area, from the last 6 hours, so it doesn't have to ask.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("Pandora on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
+            Text("Pandora on your computer follows these switches too: its live calls on the same Pandora profile may read this, once your iPhone has told your Pandora host.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -572,7 +572,7 @@ struct LocationSettingsPage: View {
     // MARK: From the host
 
     private var readsSection: some View {
-        ConduitSettingsSection(title: AppLocalization.string("When Hermes read your location", table: .phone), symbol: "eye", tint: .conduitAccent) {
+        ConduitSettingsSection(title: AppLocalization.string("When Pandora read your location", table: .phone), symbol: "eye", tint: .conduitAccent) {
             if let hostStatus, !hostUnreachable {
                 Text(AppLocalization.string("Reads in the last 24 hours: \(String(hostStatus.readsToday))", table: .phone))
                     .scaledFont(.subheadline)
@@ -585,7 +585,7 @@ struct LocationSettingsPage: View {
             }
             if displayedReads.isEmpty {
                 if !hostUnreachable {
-                    Text("Hermes hasn't read your location yet.")
+                    Text("Pandora hasn't read your location yet.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -601,7 +601,7 @@ struct LocationSettingsPage: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
-            Text("Every time Hermes reads your location it's listed here, for 30 days. The list never holds the location itself.")
+            Text("Every time Pandora reads your location it's listed here, for 30 days. The list never holds the location itself.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -636,7 +636,7 @@ struct LocationSettingsPage: View {
     private var rulesSection: some View {
         ConduitSettingsSection(title: AppLocalization.string("Place rules", table: .phone), symbol: "list.bullet.rectangle", tint: .conduitAccent) {
             if rules.isEmpty {
-                Text("No place rules. Teach Hermes what to do at your places, for example: “When I get to the gym, remind me to log my workout.”")
+                Text("No place rules. Teach Pandora what to do at your places, for example: “When I get to the gym, remind me to log my workout.”")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             } else {
@@ -821,19 +821,19 @@ struct LocationSharingConsentSheet: View {
                         .font(.system(size: 44))
                         .foregroundStyle(.blue)
                         .accessibilityHidden(true)
-                    Text("Share your location with Hermes?")
+                    Text("Share your location with Pandora?")
                         .scaledFont(.title2.weight(.semibold))
                     Label(AppLocalization.string("Pandora sends your location, at the detail you choose, to the \(profile) profile on \(host), sealed end to end. It never goes through Pandora's notification relay, and Pandora's developer can't see it.", table: .phone), systemImage: "lock.shield")
                     if otherProfiles {
-                        Label(AppLocalization.string("Other Hermes profiles on \(host) that are paired with this iPhone can read it too. You can turn this off in Settings > Location.", table: .phone), systemImage: "person.2")
+                        Label(AppLocalization.string("Other Pandora profiles on \(host) that are paired with this iPhone can read it too. You can turn this off in Settings > Location.", table: .phone), systemImage: "person.2")
                     }
-                    Label("Your iPhone's time zone is always sent too, at every level of detail, so Hermes knows your local time. At Area and Precise, so are distances to your saved places, except private ones.", systemImage: "clock")
-                    Label("Your agent reads it when you ask, or when a task or place rule needs it. Whatever it reads goes to the AI model provider your Hermes uses, under that provider's terms.", systemImage: "sparkles")
+                    Label("Your iPhone's time zone is always sent too, at every level of detail, so Pandora knows your local time. At Area and Precise, so are distances to your saved places, except private ones.", systemImage: "clock")
+                    Label("Your agent reads it when you ask, or when a task or place rule needs it. Whatever it reads goes to the AI model provider your Pandora uses, under that provider's terms.", systemImage: "sparkles")
                     if isHermesCloud {
-                        Label("This Hermes runs on Hermes Cloud, so Nous Research hosts what Pandora sends.", systemImage: "cloud")
+                        Label("This Pandora runs on Pandora Cloud, so Nous Research hosts what Pandora sends.", systemImage: "cloud")
                             .foregroundStyle(.orange)
                     } else {
-                        Label("If your Hermes is hosted by someone else, such as Hermes Cloud, they can read it too.", systemImage: "cloud")
+                        Label("If your Pandora is hosted by someone else, such as Pandora Cloud, they can read it too.", systemImage: "cloud")
                     }
                     Label("Every read is listed in Settings > Location. You can pause sharing, turn it off and delete what was sent at any time.", systemImage: "eye")
                     Label("Your location is never used for advertising and isn't stored in iCloud by Pandora.", systemImage: "hand.raised")
@@ -949,7 +949,7 @@ struct LocationPlaceEditor: View {
                     }
                     Toggle("Private", isOn: $draft.isPrivate)
                         .tint(.conduitAccent)
-                    Text("At a private place Hermes hears only “at a private place”, never its name or where it is, and your visits there aren't kept.")
+                    Text("At a private place Pandora hears only “at a private place”, never its name or where it is, and your visits there aren't kept.")
                         .settingsCaption()
                 }
                 ConduitSettingsSection(title: AppLocalization.string("Where", table: .phone), symbol: "map", tint: .blue) {

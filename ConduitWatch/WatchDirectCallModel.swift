@@ -891,7 +891,7 @@ final class WatchDirectCallModel: ObservableObject {
             return
         }
         guard audioBridge.version == Int(WatchAudioBridgeWire.version) else {
-            finish(String(localized: "Update the Hermes notifier plugin and Conduit to matching versions."))
+            finish(String(localized: "Update the Pandora notifier plugin and Conduit to matching versions."))
             return
         }
         memoryTicket = grok.memoryTicket
@@ -962,7 +962,7 @@ final class WatchDirectCallModel: ObservableObject {
             return
         }
         guard audioBridge.version == Int(WatchAudioBridgeWire.version) else {
-            finish(String(localized: "Update the Hermes notifier plugin and Conduit to matching versions."))
+            finish(String(localized: "Update the Pandora notifier plugin and Conduit to matching versions."))
             return
         }
         endPhrases = call.endPhrases ?? []
@@ -1093,9 +1093,9 @@ final class WatchDirectCallModel: ObservableObject {
             }
             let detail = (body["detail"] as? String).flatMap { $0.isEmpty ? nil : $0 }
             fields["status"] = body["status"] as Any
-            throw WatchDirectError.relayToken(detail ?? (provider == .qwen ? String(localized: "Hermes sent no usable Qwen token.") : String(localized: "Hermes sent no usable Gemini token.")), provider)
+            throw WatchDirectError.relayToken(detail ?? (provider == .qwen ? String(localized: "Pandora sent no usable Qwen token.") : String(localized: "Pandora sent no usable Gemini token.")), provider)
         case .timedOut:
-            throw WatchDirectError.relayToken(String(localized: "Hermes didn't answer in time."), provider)
+            throw WatchDirectError.relayToken(String(localized: "Pandora didn't answer in time."), provider)
         case .unavailable(let reason, let grantGone, _):
             fields["reason"] = reason
             fields["grantGone"] = grantGone
@@ -1103,7 +1103,7 @@ final class WatchDirectCallModel: ObservableObject {
                 toolRelay = nil
                 closeIfUnused(relay)
             }
-            throw WatchDirectError.relayToken(String(localized: "The relay couldn't reach Hermes (\(reason))."), provider)
+            throw WatchDirectError.relayToken(String(localized: "The relay couldn't reach Pandora (\(reason))."), provider)
         }
     }
 

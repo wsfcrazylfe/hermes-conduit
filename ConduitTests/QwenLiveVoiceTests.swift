@@ -49,7 +49,7 @@ extension HermesVoiceGatewayTimeoutTests {
     @MainActor
     func testQwenFailureMessagesAndWireIdentityDoNotFallBackToGemini() throws {
         let missing = GeminiLiveAvailability.unavailable(reason: "no_api_key")
-        XCTAssertEqual(missing.userFacingReason(for: .qwen), AppLocalization.string("Add a DashScope API key on your Hermes server."))
+        XCTAssertEqual(missing.userFacingReason(for: .qwen), AppLocalization.string("Add a DashScope API key on your Pandora server."))
         let close = GeminiLiveServerClose(code: 401, reason: "refused", isHTTPStatus: true)
         XCTAssertEqual(GeminiLiveSession.refusalMessage(close, provider: .qwen),
             AppLocalization.string("Qwen Live refused the connection: \(close.summary)"))

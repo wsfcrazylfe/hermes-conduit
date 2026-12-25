@@ -199,7 +199,7 @@ final class ChatCategoriesTests: XCTestCase {
         appState.fileChat(far, under: "Work")
         XCTAssertEqual(appState.chatCategory(far), "Work", "filed on its own dashboard")
         XCTAssertTrue(appState.isSessionPinned(far), "its host's pin can't change without its connection")
-        XCTAssertEqual(appState.pinSyncNotice?.message, AppLocalization.string("Reconnect to Hermes to change this conversation."))
+        XCTAssertEqual(appState.pinSyncNotice?.message, AppLocalization.string("Reconnect to Pandora to change this conversation."))
 
         let farHeld = HeldDashboardRequests(baseURL: vps.normalizedURL)
         addTeardownBlock { @MainActor in farHeld.shutdown() }

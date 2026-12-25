@@ -476,7 +476,7 @@ struct DesktopGroupPortrait: View {
         }
         .accessibilityLabel(Text(group.name))
         .accessibilityValue(Text(AppLocalization.string("\(group.members.count) members")))
-        .accessibilityHint(Text(AppLocalization.string("Shows this Hermes Desktop group chat.")))
+        .accessibilityHint(Text(AppLocalization.string("Shows this Pandora Desktop group chat.")))
     }
 }
 

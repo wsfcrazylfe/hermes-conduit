@@ -143,7 +143,7 @@ struct LiveVoiceStyleSettingsSection: View {
                     }
                     .onDisappear { flushPendingSave() }
             }
-            Text("The voice model greets you as soon as a call connects, so you know it's live. Leave the greeting empty for one in its own words. Local Live says a short fixed line instead. GPT-Live needs an up-to-date Hermes notifier plugin for this. Applies to the next call.")
+            Text("The voice model greets you as soon as a call connects, so you know it's live. Leave the greeting empty for one in its own words. Local Live says a short fixed line instead. GPT-Live needs an up-to-date Pandora notifier plugin for this. Applies to the next call.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             ConduitMenuPicker(
@@ -156,7 +156,7 @@ struct LiveVoiceStyleSettingsSection: View {
             ) {
                 Text("Tone").foregroundStyle(.secondary)
             }
-            Text("How live calls sound. Model default keeps the voice model's tone and your Hermes server's persona. Applies to the next call.")
+            Text("How live calls sound. Model default keeps the voice model's tone and your Pandora server's persona. Applies to the next call.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             ConduitMenuPicker(
@@ -182,14 +182,14 @@ struct LiveVoiceStyleSettingsSection: View {
             Text("Short sounds like “mm-hmm” while you talk. Turn them off for a quieter listener. Applies to the next call.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Toggle("Ask before sending to Hermes", isOn: Binding(
+            Toggle("Ask before sending to Pandora", isOn: Binding(
                 get: { asksBeforeSending },
                 set: { requested in
                     asksBeforeSending = requested
                     save()
                 }
             ))
-            Text("The voice model tells you what it will send and waits for your OK before Hermes starts on it. Say “send it to Hermes” to skip the question. Change it during a call with the call screen's button or by asking. Applies to the next call.")
+            Text("The voice model tells you what it will send and waits for your OK before Pandora starts on it. Say “send it to Pandora” to skip the question. Change it during a call with the call screen's button or by asking. Applies to the next call.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             TextField(AppLocalization.string("Your instructions"), text: $extraInstructions, prompt: Text("Your instructions for the voice model"), axis: .vertical)
@@ -288,7 +288,7 @@ struct LiveVoiceInstructionsPreview: View {
                         // no server adds a persona of its own.
                         Text(preview.isLocalLive
                             ? AppLocalization.string("Pandora sends this to your fast model as its instructions for every call; nothing else is added before it. Personality is read when a call starts.", table: .voice)
-                            : AppLocalization.string("Pandora adds this to \(preview.mode)'s instructions for every call. Your Hermes server adds its own voice persona before it. Memory and personality are read when a call starts.", table: .voice))
+                            : AppLocalization.string("Pandora adds this to \(preview.mode)'s instructions for every call. Your Pandora server adds its own voice persona before it. Memory and personality are read when a call starts.", table: .voice))
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                         Text(verbatim: preview.instructions)

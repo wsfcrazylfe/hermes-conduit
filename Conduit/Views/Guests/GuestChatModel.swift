@@ -892,7 +892,7 @@ final class GuestChatModel: ObservableObject {
             closed = true
         default:
             notice = Self.refusal(error.code, bot: bot.name) ?? String(
-                format: AppLocalization.string("Couldn't reach %@'s Hermes. Check your connection and try again.", table: .rooms), ownerName)
+                format: AppLocalization.string("Couldn't reach %@'s Pandora. Check your connection and try again.", table: .rooms), ownerName)
         }
     }
 }

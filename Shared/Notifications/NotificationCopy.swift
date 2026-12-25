@@ -21,20 +21,20 @@ enum NotificationCopy {
         switch type {
         case "approval.needed":
             return (AppLocalization.string("Approval needed"),
-                    named ? AppLocalization.string("\(name) is waiting for your approval.") : AppLocalization.string("Hermes is waiting for your approval."))
+                    named ? AppLocalization.string("\(name) is waiting for your approval.") : AppLocalization.string("Pandora is waiting for your approval."))
         case "input.needed":
             return (AppLocalization.string("Input needed"),
                     named ? AppLocalization.string("\(name) needs your response before it can continue.")
-                        : AppLocalization.string("Hermes needs your response before it can continue."))
+                        : AppLocalization.string("Pandora needs your response before it can continue."))
         case "turn.failed":
-            return (AppLocalization.string("Turn failed"), AppLocalization.string("A Hermes turn could not be completed."))
+            return (AppLocalization.string("Turn failed"), AppLocalization.string("A Pandora turn could not be completed."))
         case "background_task.finished":
             return (AppLocalization.string("Background task finished"), AppLocalization.string("A delegated task has finished."))
         case "call.requested":
             return (callTitle(name: name),
-                    named ? AppLocalization.string("Tap to talk to \(name).") : AppLocalization.string("Tap to talk to Hermes."))
+                    named ? AppLocalization.string("Tap to talk to \(name).") : AppLocalization.string("Tap to talk to Pandora."))
         case "phone.changes":
-            return (named ? AppLocalization.string("\(name) has a change for you") : AppLocalization.string("Hermes has a change for you"),
+            return (named ? AppLocalization.string("\(name) has a change for you") : AppLocalization.string("Pandora has a change for you"),
                     AppLocalization.string("Tap to review it in Pandora."))
         case "room.invite":
             return (AppLocalization.string("Room invite"), AppLocalization.string("Someone you've linked with invited you to a room."))
@@ -42,14 +42,14 @@ enum NotificationCopy {
             return (AppLocalization.string("New report"), AppLocalization.string("One of your Inbox feeds has a new report."))
         default:
             return (AppLocalization.string("Response ready"),
-                    named ? AppLocalization.string("\(name) has finished responding.") : AppLocalization.string("Hermes has finished responding."))
+                    named ? AppLocalization.string("\(name) has finished responding.") : AppLocalization.string("Pandora has finished responding."))
         }
     }
 
     /// A call's title, from the bot that calls (issue 2540): "Cortana wants
     /// to talk", "Hermes wants to talk" for a main bot nobody named.
     static func callTitle(name: String) -> String {
-        name == mainBotName ? AppLocalization.string("Hermes wants to talk") : AppLocalization.string("\(name) wants to talk")
+        name == mainBotName ? AppLocalization.string("Pandora wants to talk") : AppLocalization.string("\(name) wants to talk")
     }
 
     /// The bot a push is from, as its call rings it (HermesCallerName.name,
@@ -177,7 +177,7 @@ enum NotificationCopy {
     /// Conduit, `mainName`, wins over its bot's name, and an unnamed one is
     /// "Hermes", not "Default". The host titles a Bot Chat with the bot's
     /// name, so a chat title that is only that name is renamed with it.
-    static let mainBotName = "Hermes"
+    static let mainBotName = "Pandora"
 
     /// The name given the main profile on a push's dashboard: the one its
     /// key was made for, else the dashboard open in the app.
@@ -257,27 +257,27 @@ enum NotificationCopy {
     /// (`phone.<kind>`) or makes on its own (`phone.auto.<kind>`).
     private static func phoneTitle(for label: String) -> String? {
         switch label {
-        case "phone.add_event": return AppLocalization.string("Hermes wants to add an event")
-        case "phone.update_event": return AppLocalization.string("Hermes has a calendar change")
-        case "phone.delete_event": return AppLocalization.string("Hermes wants to remove an event")
-        case "phone.add_reminder": return AppLocalization.string("Hermes wants to add a reminder")
-        case "phone.update_reminder": return AppLocalization.string("Hermes wants to change a reminder")
-        case "phone.complete_reminder": return AppLocalization.string("Hermes wants to complete a reminder")
-        case "phone.delete_reminder": return AppLocalization.string("Hermes wants to remove a reminder")
-        case "phone.set_alarm": return AppLocalization.string("Hermes wants to set an alarm")
-        case "phone.set_timer": return AppLocalization.string("Hermes wants to start a timer")
-        case "phone.cancel_alarm": return AppLocalization.string("Hermes wants to cancel an alarm")
-        case "phone.run_shortcut": return AppLocalization.string("Hermes wants to run a shortcut")
-        case "phone.add_contact": return AppLocalization.string("Hermes wants to add a contact")
-        case "phone.update_contact": return AppLocalization.string("Hermes wants to change a contact")
-        case "phone.delete_contact": return AppLocalization.string("Hermes wants to delete a contact")
-        case "phone.send_photo": return AppLocalization.string("Hermes wants to see a photo")
-        case "phone.auto.add_event": return AppLocalization.string("Hermes is adding an event")
-        case "phone.auto.add_reminder": return AppLocalization.string("Hermes is adding a reminder")
-        case "phone.auto.set_alarm": return AppLocalization.string("Hermes is setting an alarm")
-        case "phone.auto.set_timer": return AppLocalization.string("Hermes is starting a timer")
-        case "phone.auto.run_shortcut": return AppLocalization.string("Hermes is running a shortcut")
-        case "phone.change": return AppLocalization.string("Hermes has a change for you")
+        case "phone.add_event": return AppLocalization.string("Pandora wants to add an event")
+        case "phone.update_event": return AppLocalization.string("Pandora has a calendar change")
+        case "phone.delete_event": return AppLocalization.string("Pandora wants to remove an event")
+        case "phone.add_reminder": return AppLocalization.string("Pandora wants to add a reminder")
+        case "phone.update_reminder": return AppLocalization.string("Pandora wants to change a reminder")
+        case "phone.complete_reminder": return AppLocalization.string("Pandora wants to complete a reminder")
+        case "phone.delete_reminder": return AppLocalization.string("Pandora wants to remove a reminder")
+        case "phone.set_alarm": return AppLocalization.string("Pandora wants to set an alarm")
+        case "phone.set_timer": return AppLocalization.string("Pandora wants to start a timer")
+        case "phone.cancel_alarm": return AppLocalization.string("Pandora wants to cancel an alarm")
+        case "phone.run_shortcut": return AppLocalization.string("Pandora wants to run a shortcut")
+        case "phone.add_contact": return AppLocalization.string("Pandora wants to add a contact")
+        case "phone.update_contact": return AppLocalization.string("Pandora wants to change a contact")
+        case "phone.delete_contact": return AppLocalization.string("Pandora wants to delete a contact")
+        case "phone.send_photo": return AppLocalization.string("Pandora wants to see a photo")
+        case "phone.auto.add_event": return AppLocalization.string("Pandora is adding an event")
+        case "phone.auto.add_reminder": return AppLocalization.string("Pandora is adding a reminder")
+        case "phone.auto.set_alarm": return AppLocalization.string("Pandora is setting an alarm")
+        case "phone.auto.set_timer": return AppLocalization.string("Pandora is starting a timer")
+        case "phone.auto.run_shortcut": return AppLocalization.string("Pandora is running a shortcut")
+        case "phone.change": return AppLocalization.string("Pandora has a change for you")
         default: return nil
         }
     }
@@ -335,12 +335,12 @@ enum NotificationCopy {
         let named = name != mainBotName
         switch wait {
         case .approval:
-            return named ? AppLocalization.string("\(name) needs your OK.") : AppLocalization.string("Hermes needs your OK.")
+            return named ? AppLocalization.string("\(name) needs your OK.") : AppLocalization.string("Pandora needs your OK.")
         case .question:
-            return named ? AppLocalization.string("\(name) has a question for you.") : AppLocalization.string("Hermes has a question for you.")
+            return named ? AppLocalization.string("\(name) has a question for you.") : AppLocalization.string("Pandora has a question for you.")
         case .problem:
             return named ? AppLocalization.string("\(name) ran into a problem with your request.")
-                : AppLocalization.string("Hermes ran into a problem with your request.")
+                : AppLocalization.string("Pandora ran into a problem with your request.")
         }
     }
 

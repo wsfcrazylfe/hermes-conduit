@@ -2,7 +2,7 @@
 //  ShortcutInbox.swift
 //  Conduit
 //
-//  What the "Log to Hermes" Shortcuts action keeps for Hermes. An iOS
+//  What the "Log to Pandora" Shortcuts action keeps for Hermes. An iOS
 //  automation (a notification from an app the user picks, a message, an
 //  email, a Wallet payment, an NFC tag, a sound the phone hears) hands its
 //  content to the action, and Conduit posts it to the plugin's inbox as one

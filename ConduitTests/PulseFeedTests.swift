@@ -358,7 +358,7 @@ final class PulseFeedTests: XCTestCase {
         XCTAssertEqual(found[5].detail, AppLocalization.string("Brings up less", table: .pulse) + dot + AppLocalization.string("Slight effect", table: .pulse))
         XCTAssertEqual(PulsePlace.area("travel"), AppLocalization.string("Trips and travel", table: .pulse))
         XCTAssertEqual(PulsePlace.area("something new"), AppLocalization.string("Other matters", table: .pulse))
-        XCTAssertEqual(PulsePlace.source("notes"), AppLocalization.string("Hermes' notes", table: .pulse))
+        XCTAssertEqual(PulsePlace.source("notes"), AppLocalization.string("Pandora' notes", table: .pulse))
         XCTAssertEqual(PulsePlace.source("chat"), AppLocalization.string("Chats"))
 
         // A reset says what it forgot; Undo takes it back like any lesson.
@@ -736,7 +736,7 @@ final class PulseFeedTests: XCTestCase {
                        AppLocalization.string("Could not open kai's Bot Chat."))
         // Offline, the Bot Chat's own words say so.
         state.isConnected = false
-        XCTAssertEqual(state.pulseNewChatRefusal(for: date), AppLocalization.string("Connect to Hermes to chat with bots."))
+        XCTAssertEqual(state.pulseNewChatRefusal(for: date), AppLocalization.string("Connect to Pandora to chat with bots."))
         XCTAssertEqual(state.pulseNewChatRefusal(for: date, in: .newChat),
                        AppLocalization.string("Couldn't start a new chat. Check your connection and try again."))
         state.isConnected = true
@@ -1990,7 +1990,7 @@ final class PulseFeedTests: XCTestCase {
             AppLocalization.string("You said before that it wasn't useful", table: .pulse),
             AppLocalization.string("Too minor to bring up", table: .pulse),
             AppLocalization.string("Pulse chose to leave it out", table: .pulse),
-            AppLocalization.string("You or Hermes are already on it", table: .pulse)
+            AppLocalization.string("You or Pandora are already on it", table: .pulse)
         ])
         let gym = found[0]
         XCTAssertEqual(gym.kind, "watch")

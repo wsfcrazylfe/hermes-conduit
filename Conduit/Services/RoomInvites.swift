@@ -196,7 +196,7 @@ enum RoomInviteText {
             case "too_few":
                 return AppLocalization.string("Too few joined, so it didn't start", table: .rooms)
             case "start_failed":
-                return AppLocalization.string("Their Hermes couldn't start it", table: .rooms)
+                return AppLocalization.string("Their Pandora couldn't start it", table: .rooms)
             case "refused":
                 return AppLocalization.string("It started, but your agents couldn't be added", table: .rooms)
             case "started_without_you":
@@ -338,7 +338,7 @@ struct RoomInvitesClient {
     /// request: the answer is still on its way.
     static func answerRefusal(for error: Error, joining: Bool) -> String {
         if case DashboardTicketBridgeError.http(504, _) = error {
-            return AppLocalization.string("Your Hermes is still sending your answer. The invite shows it once it has.", table: .rooms)
+            return AppLocalization.string("Your Pandora is still sending your answer. The invite shows it once it has.", table: .rooms)
         }
         let words = message(for: error)
         return joining
@@ -709,7 +709,7 @@ extension AppState {
         }
         guard isConnected, client != nil, notifierPlugin.state != .unknown else { return .waiting }
         guard canInviteLinkedPeople else {
-            errorMessage = AppLocalization.string("This invite isn't on your Hermes any more.", table: .rooms)
+            errorMessage = AppLocalization.string("This invite isn't on your Pandora any more.", table: .rooms)
             return .failed
         }
         let epoch = groupRoomEpoch
@@ -733,7 +733,7 @@ extension AppState {
             linkedRoomInvites = LinkedRoomInvites(dashboardID: reader.dashboardID, invites: invites)
         }
         guard let invite = invites.first(where: { $0.link == target.link && $0.roomID == target.roomID }) else {
-            errorMessage = AppLocalization.string("This invite isn't on your Hermes any more.", table: .rooms)
+            errorMessage = AppLocalization.string("This invite isn't on your Pandora any more.", table: .rooms)
             return .failed
         }
         presentedRoomInvite = invite

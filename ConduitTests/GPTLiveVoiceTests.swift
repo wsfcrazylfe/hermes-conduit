@@ -267,7 +267,7 @@ extension HermesVoiceGatewayTimeoutTests {
         let status = try await missing.availability()
 
         XCTAssertEqual(status, .pluginMissing)
-        XCTAssertEqual(status.userFacingReason, "Install or update the Hermes notifier plugin on your Hermes server.")
+        XCTAssertEqual(status.userFacingReason, "Install or update the Pandora notifier plugin on your Pandora server.")
     }
 
     func testGPTLiveSessionPostsTheOfferToTheProfileScopedRouteAndSurfacesHostErrorsAsIs() async throws {
@@ -5027,7 +5027,7 @@ extension VoiceConversationControllerTests {
     func testGPTLiveAnswersToSendItAreReadFromTheUsersWords() {
         XCTAssertEqual(VoiceThreadRouting.heldRequestAnswer("Yes"), .yes(addition: nil))
         XCTAssertEqual(VoiceThreadRouting.heldRequestAnswer("Send it"), .yes(addition: nil))
-        XCTAssertEqual(VoiceThreadRouting.heldRequestAnswer("Send to Hermes"), .yes(addition: nil))
+        XCTAssertEqual(VoiceThreadRouting.heldRequestAnswer("Send to Pandora"), .yes(addition: nil))
         XCTAssertEqual(VoiceThreadRouting.heldRequestAnswer("Yeah, go ahead."), .yes(addition: nil))
         XCTAssertEqual(VoiceThreadRouting.heldRequestAnswer("Yes please, send it to Hermes now"), .yes(addition: nil))
         XCTAssertEqual(VoiceThreadRouting.heldRequestAnswer("Yes, and make it for four"), .yes(addition: "Yes, and make it for four"))
@@ -6366,7 +6366,7 @@ extension HermesVoiceGatewayTimeoutTests {
         XCTAssertTrue(GPTLiveClient.availability(from: older).isAvailable)
         let olderAPI = GPTLiveClient.availability(from: older, billing: .api)
         XCTAssertFalse(olderAPI.isAvailable, "A plugin without the api block can't bill the API key")
-        XCTAssertEqual(olderAPI, .unavailable(reason: "GPT-Live on an API key needs the Hermes notifier plugin 0.22 or newer."))
+        XCTAssertEqual(olderAPI, .unavailable(reason: "GPT-Live on an API key needs the Pandora notifier plugin 0.22 or newer."))
 
         var status = older
         status["api"] = ["auth": "api", "enabled": false, "available": false, "reason": "It is off"]

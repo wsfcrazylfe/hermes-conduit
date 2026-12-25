@@ -217,7 +217,7 @@ extension GroupChatModelsTests {
             linkedRoomMember("furina"), linkedRoomMember("laifu", peer: true),
         ])
         XCTAssertEqual(linked, AppLocalization.string(
-            "The room ends for everyone, and your agents' sessions for it are deleted. Agents on other people's Hermes keep theirs. This cannot be undone.", table: .rooms
+            "The room ends for everyone, and your agents' sessions for it are deleted. Agents on other people's Pandora keep theirs. This cannot be undone.", table: .rooms
         ))
         let own = GroupRoomDisband.warning(members: [linkedRoomMember("furina"), linkedRoomMember("nahida")])
         XCTAssertEqual(own, AppLocalization.string(
@@ -228,18 +228,18 @@ extension GroupChatModelsTests {
             linkedRoomMember("furina"), linkedRoomMember("laifu", peer: true),
         ], chatsKept: true)
         XCTAssertEqual(linkedKept, AppLocalization.string(
-            "The room ends for everyone. Your Hermes is set to keep your agents' sessions for it, and agents on other people's Hermes keep theirs. This cannot be undone."
+            "The room ends for everyone. Your Pandora is set to keep your agents' sessions for it, and agents on other people's Pandora keep theirs. This cannot be undone."
         ))
         let ownKept = GroupRoomDisband.warning(members: [linkedRoomMember("furina")], chatsKept: true)
         XCTAssertEqual(ownKept, AppLocalization.string(
-            "The room and its history end permanently. Your Hermes is set to keep its members' sessions. This cannot be undone."
+            "The room and its history end permanently. Your Pandora is set to keep its members' sessions. This cannot be undone."
         ))
         // A room of only your own Hermes speaks of your other Hermes, not other people's.
         let ownHermes = [linkedRoomMember("furina"), linkedRoomMember("yelan", peer: true)]
         XCTAssertEqual(GroupRoomDisband.warning(members: ownHermes, ownHermes: true), AppLocalization.string(
-            "The room ends, and this Hermes deletes its bots' sessions for it. Your other Hermes keeps its bots' sessions. This cannot be undone.", table: .rooms))
+            "The room ends, and this Pandora deletes its bots' sessions for it. Your other Pandora keeps its bots' sessions. This cannot be undone.", table: .rooms))
         XCTAssertEqual(GroupRoomDisband.warning(members: ownHermes, chatsKept: true, ownHermes: true), AppLocalization.string(
-            "The room ends. This Hermes is set to keep its bots' sessions for it, and your other Hermes keeps its bots' sessions. This cannot be undone.", table: .rooms))
+            "The room ends. This Pandora is set to keep its bots' sessions for it, and your other Pandora keeps its bots' sessions. This cannot be undone.", table: .rooms))
         // Only your own agents: as before.
         XCTAssertEqual(GroupRoomDisband.warning(members: [linkedRoomMember("furina")], ownHermes: true), own)
     }
@@ -367,7 +367,7 @@ extension GroupChatModelsTests {
         none.customTools = []
         XCTAssertEqual(
             RoomAgentChoicesView.toolsDetail(none, freeBusy: true),
-            AppLocalization.string("No tools are picked for it on your Hermes.", table: .rooms)
+            AppLocalization.string("No tools are picked for it on your Pandora.", table: .rooms)
         )
     }
 

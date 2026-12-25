@@ -284,7 +284,7 @@ extension AppState {
             guard ownsDashboardRuntime(owner) else { return false }
             if result["confirm_required"] as? Bool == true {
                 if profile == activeProfile {
-                    errorMessage = result["confirm_message"] as? String ?? AppLocalization.string("Hermes requires confirmation before using this model.")
+                    errorMessage = result["confirm_message"] as? String ?? AppLocalization.string("Pandora requires confirmation before using this model.")
                 }
                 return false
             }
@@ -336,7 +336,7 @@ extension AppState {
             }
             return nil
         } catch is CancellationError {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         } catch {
             return UserFacingError.message(for: error)
         }

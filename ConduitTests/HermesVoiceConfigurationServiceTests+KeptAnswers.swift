@@ -66,7 +66,7 @@ extension HermesVoiceConfigurationServiceTests {
         await service.reload()
 
         XCTAssertEqual(service.answered, false)
-        XCTAssertEqual(service.unansweredReason, "Connect to Hermes before starting voice.", "The Hermes step says why")
+        XCTAssertEqual(service.unansweredReason, "Connect to Pandora before starting voice.", "The Hermes step says why")
         XCTAssertNil(service.errorMessage, "and the line under the steps doesn't say it again")
         XCTAssertTrue(service.snapshot.capability.isGatewayConnected, "The kept settings stay")
         XCTAssertEqual(service.snapshot.selectedTTSProvider, "edge")
@@ -86,12 +86,12 @@ extension HermesVoiceConfigurationServiceTests {
         await unkept.reload()
         XCTAssertEqual(unkept.answered, false)
         XCTAssertFalse(unkept.snapshot.capability.isGatewayConnected)
-        XCTAssertEqual(unkept.snapshot.capability.unavailableReason, "Connect to Hermes before starting voice.")
+        XCTAssertEqual(unkept.snapshot.capability.unavailableReason, "Connect to Pandora before starting voice.")
         unkeptRequester.missingRoutes = ["/api/config"]
         await unkept.reload()
         XCTAssertEqual(
             unkept.snapshot.capability.unavailableReason,
-            "This Hermes server doesn't offer voice settings. Update Hermes to use Voice. Text chat still works."
+            "This Pandora server doesn't offer voice settings. Update Pandora to use Voice. Text chat still works."
         )
     }
 
@@ -159,7 +159,7 @@ extension HermesVoiceConfigurationServiceTests {
         XCTAssertEqual(unkept.snapshot.capability.unavailableReason, reason)
         XCTAssertEqual(failing.recorded.filter { $0.path == "/api/config" }.count, 2)
         XCTAssertEqual(
-            unkept.unansweredReason(hermesConnected: false), "Connect to Hermes before starting voice.",
+            unkept.unansweredReason(hermesConnected: false), "Connect to Pandora before starting voice.",
             "Worded for the connection as it is now: one that dropped since asks to connect"
         )
 
@@ -322,10 +322,10 @@ extension HermesVoiceConfigurationServiceTests {
 
         picks.reasoning = "high"
         let refused = try XCTUnwrap(picks.writeAsked())
-        picks.writeEnded(refused, refusal: "Hermes requires confirmation before using this model.")
+        picks.writeEnded(refused, refusal: "Pandora requires confirmation before using this model.")
         XCTAssertEqual(picks.reasoning, "none", "What Hermes holds")
         XCTAssertEqual(picks.saved, fast)
-        XCTAssertEqual(picks.refusal, "Hermes requires confirmation before using this model.")
+        XCTAssertEqual(picks.refusal, "Pandora requires confirmation before using this model.")
         XCTAssertNil(picks.writeAsked(), "Putting it back writes nothing")
 
         let after = picks.readAsked()

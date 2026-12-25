@@ -1695,7 +1695,7 @@ extension KanbanTests {
         } catch {
             XCTAssertEqual(
                 error as? CapabilitiesStoreError,
-                .declined(AppLocalization.string("Hermes didn't make the change.", table: .bots))
+                .declined(AppLocalization.string("Pandora didn't make the change.", table: .bots))
             )
         }
         XCTAssertEqual(store.plugins.map(\.name), ["Weather"])

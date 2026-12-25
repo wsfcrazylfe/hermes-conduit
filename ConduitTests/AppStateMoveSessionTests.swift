@@ -218,7 +218,7 @@ extension AppStateDecisionFenceTests {
         XCTAssertTrue(appState.projectMoveTargets.isEmpty, "the action is no longer offered")
         XCTAssertEqual(
             appState.pinSyncNotice?.message,
-            "Update Hermes to move conversations between projects.",
+            "Update Pandora to move conversations between projects.",
             "the refusal shows over the Chats list, where the move started"
         )
         XCTAssertNil(appState.errorMessage)
@@ -293,7 +293,7 @@ extension AppStateDecisionFenceTests {
         XCTAssertFalse(moved)
         XCTAssertEqual(
             appState.pinSyncNotice?.message,
-            "Reconnect to Hermes to move this conversation.",
+            "Reconnect to Pandora to move this conversation.",
             "a refused move is explained over the Chats list"
         )
         client.disconnect()

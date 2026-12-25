@@ -1,273 +1,273 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "Start a ${applicationName} call" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starte einen ${applicationName}-Anruf"
+  "sourceLanguage": "en",
+  "strings": {
+    "Start a ${applicationName} call": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte einen ${applicationName}-Anruf"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start a ${applicationName} call"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a ${applicationName} call"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar una llamada de ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar una llamada de ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lancer un appel ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer un appel ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai panggilan ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai panggilan ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avvia una chiamata ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia una chiamata ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}の通話を開始"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}の通話を開始"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} 통화 시작"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 통화 시작"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rozpocznij rozmowę w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpocznij rozmowę w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar uma chamada do ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar uma chamada do ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начни звонок в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начни звонок в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} araması başlat"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} araması başlat"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开始${applicationName}通话"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始${applicationName}通话"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開始 ${applicationName} 通話"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始 ${applicationName} 通話"
           }
         }
       }
     },
-    "Talk to Hermes" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit Hermes sprechen"
+    "Talk to Pandora": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Pandora sprechen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talk to Hermes"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk to Pandora"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hablar con Hermes"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hablar con Pandora"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parler à Hermes"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parler à Pandora"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bicara dengan Hermes"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicara dengan Pandora"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parla con Hermes"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parla con Pandora"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes と話す"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandora と話す"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes와 대화하기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandora와 대화하기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porozmawiaj z Hermesem"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porozmawiaj z Pandora"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falar com o Hermes"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falar com o Pandora"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поговорить с Hermes"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поговорить с Pandora"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes ile konuş"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandora ile konuş"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "与 Hermes 交谈"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与 Pandora 交谈"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "與 Hermes 交談"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與 Pandora 交談"
           }
         }
       }
     },
-    "Talk to Hermes in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit Hermes in ${applicationName} sprechen"
+    "Talk to Pandora in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Pandora in ${applicationName} sprechen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talk to Hermes in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk to Pandora in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hablar con Hermes en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hablar con Pandora en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parler à Hermes dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parler à Pandora dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bicara dengan Hermes di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicara dengan Pandora di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parla con Hermes in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parla con Pandora in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}でHermesと話す"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}でPandoraと話す"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 Hermes와 대화하기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 Pandora와 대화하기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porozmawiaj z Hermesem w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porozmawiaj z Pandora w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falar com o Hermes no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falar com o Pandora no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поговорить с Hermes в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поговорить с Pandora в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} ile Hermes ile konuş"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile Pandora ile konuş"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中与 Hermes 对话"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中与 Pandora 对话"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中與 Hermes 對話"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中與 Pandora 對話"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

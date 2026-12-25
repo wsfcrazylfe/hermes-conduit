@@ -83,7 +83,7 @@ enum CustomHeaderPolicy {
     /// token sign-in (Hermes' own header) send it (issue 2442).
     static func note(for header: CustomHeader) -> String? {
         guard header.trimmedName.lowercased() == "authorization" else { return nil }
-        return AppLocalization.string("A sign-in through the system browser uses the Authorization header itself, so this one is left off its requests. Behind a proxy that needs this header, sign in with a password, or set HERMES_DASHBOARD_SESSION_TOKEN on the Hermes host and Pandora asks for that token instead.", table: .connection)
+        return AppLocalization.string("A sign-in through the system browser uses the Authorization header itself, so this one is left off its requests. Behind a proxy that needs this header, sign in with a password, or set HERMES_DASHBOARD_SESSION_TOKEN on the Pandora host and Pandora asks for that token instead.", table: .connection)
     }
 
     /// The headers that may go on the wire: valid ones, names trimmed, the

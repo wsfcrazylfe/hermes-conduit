@@ -985,7 +985,7 @@ struct V2FeedReportView: View {
                         asking = false
                     }
                 } label: {
-                    Label(AppLocalization.string("Ask Hermes"), systemImage: "bubble.left.and.text.bubble.right")
+                    Label(AppLocalization.string("Ask Pandora"), systemImage: "bubble.left.and.text.bubble.right")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -1115,7 +1115,7 @@ struct V2FeedCreateSheet: View {
                             }
                         }
                     } footer: {
-                        Text(AppLocalization.string("Hermes in that profile can read this feed's reports."))
+                        Text(AppLocalization.string("Pandora in that profile can read this feed's reports."))
                     }
                 }
                 if let failure {
@@ -1418,7 +1418,7 @@ struct V2FeedSettingsForm: View {
         } header: {
             Text(AppLocalization.string("Listener"))
         } footer: {
-            Text(AppLocalization.string("One listener on the Hermes host takes every feed's reports. Only the host's owner can change it."))
+            Text(AppLocalization.string("One listener on the Pandora host takes every feed's reports. Only the host's owner can change it."))
         }
     }
 

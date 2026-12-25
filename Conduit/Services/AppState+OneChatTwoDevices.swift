@@ -985,7 +985,7 @@ extension AppState {
             } else if let owner {
                 try await sendSessionMutation(session.id, body: body, profile: profile, bridge: owner.bridge)
             } else {
-                showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to change this conversation."))
+                showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to change this conversation."))
                 return false
             }
             guard sessionMutationResultIsCurrent(profile: profile, owner: owner) else { return false }
@@ -1071,7 +1071,7 @@ extension AppState {
         } else {
             guard let dashboardTicketBridge else {
                 // The connection dropped while title recovery was cancelled.
-                showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to change this conversation."))
+                showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to change this conversation."))
                 return false
             }
             let activeClient = client
@@ -1153,7 +1153,7 @@ extension AppState {
             } else if let owner {
                 try await sendSessionMutation(session.id, body: nil, profile: profile, bridge: owner.bridge)
             } else {
-                showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to change this conversation."))
+                showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to change this conversation."))
                 return false
             }
             // Hermes deleted it: its saved copy leaves the phone even if the
@@ -1250,7 +1250,7 @@ extension AppState {
             return false
         }
         guard hasTransport else {
-            showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to change this conversation."))
+            showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to change this conversation."))
             return false
         }
         return true

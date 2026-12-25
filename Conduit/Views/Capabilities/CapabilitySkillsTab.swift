@@ -141,7 +141,7 @@ struct CapabilitySkillsTab: View {
                     title: AppLocalization.string("Available to install", table: .bots),
                     symbol: "arrow.down.circle",
                     tint: .conduitAura,
-                    footer: AppLocalization.string("From Hermes' official skills catalog. Hermes scans each skill before it installs.", table: .bots)
+                    footer: AppLocalization.string("From Pandora' official skills catalog. Pandora scans each skill before it installs.", table: .bots)
                 ) {
                     if categories.count > 1 || chosen != nil {
                         categoryMenu(categories, chosen: chosen)
@@ -525,7 +525,7 @@ struct CapabilitySkillDetailPage: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Locked")
                                     .scaledFont(.subheadline.weight(.semibold))
-                                Text("While it's locked, Hermes can't change this skill. It can still use it.")
+                                Text("While it's locked, Pandora can't change this skill. It can still use it.")
                                     .scaledFont(.caption)
                                     .foregroundStyle(.secondary)
                             }

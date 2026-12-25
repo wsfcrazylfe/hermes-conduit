@@ -95,12 +95,12 @@ enum ConnectionSetupValidationError: Error, Equatable {
 
     var message: String {
         switch self {
-        case .methodRequired: return AppLocalization.string("Choose how this device will reach Hermes.", table: .connection)
+        case .methodRequired: return AppLocalization.string("Choose how this device will reach Pandora.", table: .connection)
         case .invalidHost: return AppLocalization.string("Enter a valid host or IP address.", table: .connection)
         case .invalidPort: return AppLocalization.string("Enter a port between 1 and 65535.", table: .connection)
         case .httpsRequired: return AppLocalization.string("Enter the full HTTPS dashboard address.", table: .connection)
-        case .schemeRequired: return AppLocalization.string("Choose HTTP or HTTPS to match the address Hermes supplied.", table: .connection)
-        case .credentialsRequired: return AppLocalization.string("Enter your Hermes dashboard username and password.", table: .connection)
+        case .schemeRequired: return AppLocalization.string("Choose HTTP or HTTPS to match the address Pandora supplied.", table: .connection)
+        case .credentialsRequired: return AppLocalization.string("Enter your Pandora dashboard username and password.", table: .connection)
         case .policy(let error): return error.errorDescription ?? AppLocalization.string("Enter a valid dashboard URL.", table: .connection)
         }
     }

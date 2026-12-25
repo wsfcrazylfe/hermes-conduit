@@ -100,7 +100,7 @@ struct HermesTestCallResult: Equatable {
             let lead = AppLocalization.string("\(name) got a notification instead of a ring.", table: .voice)
             switch ringRefused {
             case "no_ring_token"?:
-                return lead + " " + AppLocalization.string("It gave the relay no call token. Turn on Ring like a phone call in Settings > Calls from Hermes on that device.", table: .voice)
+                return lead + " " + AppLocalization.string("It gave the relay no call token. Turn on Ring like a phone call in Settings > Calls from Pandora on that device.", table: .voice)
             case "BadDeviceToken"?:
                 return lead + " " + devHint
             case let reason?:
@@ -118,7 +118,7 @@ struct HermesTestCallResult: Equatable {
         case .refused:
             return AppLocalization.string("Nothing rang: the relay no longer knows this profile's devices. Pair this profile again in Settings > Notifications.", table: .voice)
         case .blocked:
-            return AppLocalization.string("Nothing rang: something in front of the push relay, such as a firewall or blocklist, refused your Hermes host.", table: .voice)
+            return AppLocalization.string("Nothing rang: something in front of the push relay, such as a firewall or blocklist, refused your Pandora host.", table: .voice)
         case .relayFailed:
             return AppLocalization.string("Nothing rang: the push relay couldn't take the call. Try again in a moment.", table: .voice)
         case .nowhere:
@@ -155,9 +155,9 @@ enum HermesTestCallFailure: Error, Equatable {
     var message: String {
         switch self {
         case .unreachable:
-            return AppLocalization.string("Couldn't reach Hermes to ring. Check your connection and try again.", table: .voice)
+            return AppLocalization.string("Couldn't reach Pandora to ring. Check your connection and try again.", table: .voice)
         case .notUnderstood:
-            return AppLocalization.string("Hermes answered in a way this version of Pandora doesn't understand. Update Pandora and try again.", table: .voice)
+            return AppLocalization.string("Pandora answered in a way this version of Pandora doesn't understand. Update Pandora and try again.", table: .voice)
         case .signInNeeded:
             return AppLocalization.string("Your sign-in to this dashboard ran out, so nothing rang. Sign in again and try once more.", table: .voice)
         }
@@ -191,7 +191,7 @@ enum HermesTestCall {
 
     /// What an answered test call says, in the app's language.
     static func spokenLine(callerName: String) -> String {
-        AppLocalization.string("This is a test call from \(callerName). Calls from Hermes ring this iPhone. Goodbye.", table: .voice)
+        AppLocalization.string("This is a test call from \(callerName). Calls from Pandora ring this iPhone. Goodbye.", table: .voice)
     }
 }
 

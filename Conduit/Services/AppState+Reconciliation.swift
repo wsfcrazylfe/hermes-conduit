@@ -2238,7 +2238,7 @@ extension AppState {
                 if turnState == .synchronizing {
                     turnState = .idle
                 }
-                chatSyncErrorMessage = AppLocalization.string("Hermes returned a different conversation while resuming this one. Try reopening it.")
+                chatSyncErrorMessage = AppLocalization.string("Pandora returned a different conversation while resuming this one. Try reopening it.")
                 settleReconciliation(token, automaticSyncOperationID: automaticSyncOperationID)
                 chatResumeCoordinator.abandonPendingAutomaticSync(ownedBy: automaticSyncOperationID)
                 return false
@@ -3217,7 +3217,7 @@ extension AppState {
             if let returnedProfile = created.profile,
                !profilesMatch(returnedProfile, profile) {
                 turnState = .idle
-                errorMessage = AppLocalization.string("Hermes created this conversation in \(profileDisplayName(returnedProfile)), not \(profileDisplayName(profile)). It was not opened.")
+                errorMessage = AppLocalization.string("Pandora created this conversation in \(profileDisplayName(returnedProfile)), not \(profileDisplayName(profile)). It was not opened.")
                 settleReconciliation(token, automaticSyncOperationID: automaticSyncOperationID)
                 chatResumeCoordinator.abandonPendingAutomaticSync(ownedBy: automaticSyncOperationID)
                 await loadSessions(forceRefresh: true)
@@ -3226,7 +3226,7 @@ extension AppState {
             let runtimeSessionID = created.sessionId.isEmpty ? (created.storedSessionId ?? "") : created.sessionId
             guard !runtimeSessionID.isEmpty else {
                 turnState = .idle
-                errorMessage = AppLocalization.string("Hermes didn't finish creating the conversation. Try again.")
+                errorMessage = AppLocalization.string("Pandora didn't finish creating the conversation. Try again.")
                 settleReconciliation(token, automaticSyncOperationID: automaticSyncOperationID)
                 chatResumeCoordinator.abandonPendingAutomaticSync(ownedBy: automaticSyncOperationID)
                 return nil
@@ -3318,7 +3318,7 @@ extension AppState {
                     .compactMap { $0 }
                     .filter { $0 != storedID },
                 title: activeSessionTitle,
-                model: runtime.model.isEmpty ? "Hermes" : runtime.model,
+                model: runtime.model.isEmpty ? "Pandora" : runtime.model,
                 updatedLabel: AppLocalization.string("now"),
                 // A locally-created conversation's activity is NOW: without
                 // this instant its row would rank behind every dated row in
@@ -3714,7 +3714,7 @@ extension AppState {
             turnState = .running
         } else if TurnState.fromGatewayRunning(result.snapshot.running) == .unsupportedGateway {
             turnState = .unsupportedGateway
-            errorMessage = AppLocalization.string("Update Hermes to send, stop, and steer messages from Pandora. This version can't report whether a reply is still running.")
+            errorMessage = AppLocalization.string("Update Pandora to send, stop, and steer messages from Pandora. This version can't report whether a reply is still running.")
             return true
         } else if result.snapshot.running == false, queueIsStartingATurn(in: result.sessionId) {
             // About to start its queue's next turn: no turn ended.

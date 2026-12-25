@@ -90,13 +90,13 @@ enum PendingVoiceLaunchPolicy {
     /// User-visible explanation when an external launch cannot start voice
     /// and AppState has no classified failure to show.
     static var disconnectedFailureMessage: String {
-        AppLocalization.string("Pandora could not connect to Hermes, so voice did not start. Ask again after the connection is restored.", table: .voice)
+        AppLocalization.string("Pandora could not connect to Pandora, so voice did not start. Ask again after the connection is restored.", table: .voice)
     }
 
     /// User-visible explanation when a pending Siri request outlived its
     /// launch window without a conclusive ready/failed outcome.
     static var expiredFailureMessage: String {
-        AppLocalization.string("The Siri voice request expired before Hermes was ready. Ask Siri again now that Pandora is open.", table: .voice)
+        AppLocalization.string("The Siri voice request expired before Pandora was ready. Ask Siri again now that Pandora is open.", table: .voice)
     }
 
     static func normalizedProfile(_ raw: String?) -> String? {
@@ -132,7 +132,7 @@ enum PendingVoiceLaunchPolicy {
     static let wakePhraseLaunchBudget: TimeInterval = 10
 
     static var wakePhraseFailureMessage: String {
-        AppLocalization.string("Pandora lost the connection to Hermes, so voice did not start. Say the wake phrase again after the connection is restored.", table: .voice)
+        AppLocalization.string("Pandora lost the connection to Pandora, so voice did not start. Say the wake phrase again after the connection is restored.", table: .voice)
     }
 
     static func makeWakePhrasePendingIntent(
@@ -155,7 +155,7 @@ enum PendingVoiceLaunchPolicy {
     /// is attached once Hermes connects (`resumeParkedScreenQuestion`).
     static var screenQuestionFailureMessage: String {
         AppLocalization.string(
-            "Pandora couldn't reach Hermes. Your screenshot is kept and will be attached to a chat when Hermes is back.", table: .voice
+            "Pandora couldn't reach Pandora. Your screenshot is kept and will be attached to a chat when Pandora is back.", table: .voice
         )
     }
 

@@ -213,7 +213,7 @@ extension AppState {
             guard watchConnectionIsCurrent(connection) else {
                 throw WatchDirectPrepareError(WatchVoiceStartFailure.connectionChanged)
             }
-            throw WatchDirectPrepareError(status.userFacingReason ?? AppLocalization.string("GPT-Live is not available on this Hermes server."))
+            throw WatchDirectPrepareError(status.userFacingReason ?? AppLocalization.string("GPT-Live is not available on this Pandora server."))
         }
         let memory = await memoryLookup
         let personality = await personalityLookup
@@ -317,7 +317,7 @@ extension AppState {
             guard watchConnectionIsCurrent(connection) else {
                 throw WatchDirectPrepareError(WatchVoiceStartFailure.connectionChanged)
             }
-            throw WatchDirectPrepareError(PluginUpdateAsk.reason(status.userFacingReason) ?? AppLocalization.string("Grok Live is not available on this Hermes server."))
+            throw WatchDirectPrepareError(PluginUpdateAsk.reason(status.userFacingReason) ?? AppLocalization.string("Grok Live is not available on this Pandora server."))
         }
         // xAI's own search (#598), as on the phone.
         let search = GeminiLiveSearchSource.grok

@@ -190,7 +190,7 @@ struct DelegationRoutingSettings: View {
                 } icon: {
                     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                 }
-                Text("This mode is saved, so Hermes refuses every subagent instead of quietly using Default.")
+                Text("This mode is saved, so Pandora refuses every subagent instead of quietly using Default.")
                     .scaledFont(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 useDefaultButton
@@ -523,7 +523,7 @@ private struct DelegationModelRouteSheet: View {
                 }
                 ConduitSettingsSection(title: AppLocalization.string("Model"), symbol: "cpu", tint: .conduitAura) {
                     if providers.isEmpty {
-                        Text("Hermes hasn't listed its models yet. Close this and open it again in a moment.")
+                        Text("Pandora hasn't listed its models yet. Close this and open it again in a moment.")
                             .scaledFont(.caption).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }

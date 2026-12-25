@@ -200,7 +200,7 @@ extension AppState {
     func otherDashboardPluginUpdateBlocker(_ id: UUID) -> String? {
         if otherDashboardBridge(id) == nil { return AppLocalization.string("Connect to this dashboard first.") }
         if isVoiceCallInProgress, liveCallHolds(dashboard: id) {
-            return AppLocalization.string("End the call first: Hermes restarts during the update.", table: .notifications)
+            return AppLocalization.string("End the call first: Pandora restarts during the update.", table: .notifications)
         }
         return nil
     }

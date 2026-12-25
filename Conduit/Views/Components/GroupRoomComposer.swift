@@ -623,7 +623,7 @@ struct GroupRoomComposer: View {
                 }
             } else {
                 // Older plugins can't store a room's files; say what fixes it.
-                Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to send files to group chats.", table: .rooms)))
+                Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to send files to group chats.", table: .rooms)))
             }
         } label: {
             Image(systemName: "plus")
@@ -1103,7 +1103,7 @@ struct GroupRoomComposer: View {
     /// another room or chat opened meanwhile.
     private func retryDictationClip(_ clip: DictationClip) {
         guard let gateway = appState.makeVoiceGateway(), let surface = appState.activeRoomSurface else {
-            composerError = AppLocalization.string("Dictation with Hermes needs a connection to Hermes.")
+            composerError = AppLocalization.string("Dictation with Pandora needs a connection to Pandora.")
             return
         }
         let dashboardID = surface.dashboardID
@@ -1127,7 +1127,7 @@ struct GroupRoomComposer: View {
             } catch is DictationClipUnreadable {
                 composerError = AppLocalization.string("The recording couldn't be read. Try again in a moment.")
             } catch {
-                composerError = AppLocalization.string("Hermes couldn't transcribe that: \(UserFacingError.message(for: error))")
+                composerError = AppLocalization.string("Pandora couldn't transcribe that: \(UserFacingError.message(for: error))")
             }
         }
     }
@@ -1200,7 +1200,7 @@ struct GroupRoomComposer: View {
         // A disbanded room sends nothing, whichever target took the drop.
         guard !providers.isEmpty, surface?.room.isDisbanded == false else { return }
         guard appState.canAttachRoomFiles else {
-            composerError = PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to send files to group chats.", table: .rooms))
+            composerError = PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to send files to group chats.", table: .rooms))
             Haptics.error()
             return
         }

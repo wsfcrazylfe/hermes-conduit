@@ -305,9 +305,9 @@ extension GroupChatModelsTests {
         let timedOut = DashboardTicketBridgeError.http(
             status: 504, detail: "The rooms mailbox didn't answer in time; look at the room again in a minute")
         XCTAssertEqual(RoomInvitesClient.answerRefusal(for: timedOut, joining: true),
-                       AppLocalization.string("Your Hermes is still sending your answer. The invite shows it once it has.", table: .rooms))
+                       AppLocalization.string("Your Pandora is still sending your answer. The invite shows it once it has.", table: .rooms))
         XCTAssertEqual(RoomInvitesClient.answerRefusal(for: timedOut, joining: false),
-                       AppLocalization.string("Your Hermes is still sending your answer. The invite shows it once it has.", table: .rooms))
+                       AppLocalization.string("Your Pandora is still sending your answer. The invite shows it once it has.", table: .rooms))
     }
 
     // MARK: - What it says
@@ -339,7 +339,7 @@ extension GroupChatModelsTests {
         XCTAssertEqual(try line("cancelled", reason: "withdrawn", from: ""), AppLocalization.string("\(someone) took it back", table: .rooms))
         XCTAssertEqual(try line("cancelled", reason: "lapsed"), AppLocalization.string("It ran out before the room started", table: .rooms))
         XCTAssertEqual(try line("cancelled", reason: "too_few"), AppLocalization.string("Too few joined, so it didn't start", table: .rooms))
-        XCTAssertEqual(try line("cancelled", reason: "start_failed"), AppLocalization.string("Their Hermes couldn't start it", table: .rooms))
+        XCTAssertEqual(try line("cancelled", reason: "start_failed"), AppLocalization.string("Their Pandora couldn't start it", table: .rooms))
         XCTAssertEqual(try line("cancelled", reason: "refused"),
                        AppLocalization.string("It started, but your agents couldn't be added", table: .rooms))
         XCTAssertEqual(try line("cancelled", reason: "started_without_you"), AppLocalization.string("It started without you", table: .rooms))
@@ -689,7 +689,7 @@ extension GroupChatModelsTests {
         let gone = await appState.openRoomInvite(RoomInviteTarget(link: "lk1a2b3c4d5e6f", roomID: "conduit-9", dashboardID: dashboard))
         XCTAssertEqual(gone, .failed)
         XCTAssertNil(appState.presentedRoomInvite)
-        XCTAssertEqual(appState.errorMessage, AppLocalization.string("This invite isn't on your Hermes any more.", table: .rooms))
+        XCTAssertEqual(appState.errorMessage, AppLocalization.string("This invite isn't on your Pandora any more.", table: .rooms))
 
         let unknown = await appState.openRoomInvite(RoomInviteTarget(link: "lk1a2b3c4d5e6f", roomID: "conduit-1", dashboardID: UUID()))
         XCTAssertEqual(unknown, .failed)

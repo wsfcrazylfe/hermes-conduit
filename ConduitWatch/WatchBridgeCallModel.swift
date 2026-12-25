@@ -514,7 +514,7 @@ final class WatchBridgeCallModel: ObservableObject {
         approvals = []
         pendingApproval = nil
         stopFollowingJobs("approvalsRanOut")
-        caption = String(localized: "This call's access to Hermes ran out, so it can't answer the job's request.")
+        caption = String(localized: "This call's access to Pandora ran out, so it can't answer the job's request.")
     }
 
     // MARK: The call from the iPhone
@@ -603,7 +603,7 @@ final class WatchBridgeCallModel: ObservableObject {
             return
         }
         guard bridge.version == Int(WatchAudioBridgeWire.version) else {
-            finish(String(localized: "Update the Hermes notifier plugin and Conduit to matching versions."))
+            finish(String(localized: "Update the Pandora notifier plugin and Conduit to matching versions."))
             return
         }
         // Delegations, jobs and approvals all go through the grant.
@@ -650,7 +650,7 @@ final class WatchBridgeCallModel: ObservableObject {
             return
         }
         guard let stream = WatchAudioBridgeStream(grantID: grantID, root: grantRoot) else {
-            finish(String(localized: "Couldn't reconnect to Hermes."))
+            finish(String(localized: "Couldn't reconnect to Pandora."))
             return
         }
         closeSocket()
@@ -761,7 +761,7 @@ final class WatchBridgeCallModel: ObservableObject {
         // The call's grant ended: closed on Hermes or the relay, or expired.
         if code == 4010 {
             // An error from before a live session isn't why the grant ended.
-            finish((wasLive ? nil : hostError) ?? String(localized: "The call's access to Hermes ended."))
+            finish((wasLive ? nil : hostError) ?? String(localized: "The call's access to Pandora ended."))
             return
         }
         if !opened { openFailures += 1 }
@@ -777,7 +777,7 @@ final class WatchBridgeCallModel: ObservableObject {
         }
         drops += 1
         guard rejoins < Self.maxRejoins else {
-            finish(String(localized: "Lost the connection to Hermes."))
+            finish(String(localized: "Lost the connection to Pandora."))
             return
         }
         rejoins += 1
@@ -853,7 +853,7 @@ final class WatchBridgeCallModel: ObservableObject {
             // would play at the wrong speed and send mis-framed audio.
             if info.inputRate != Int(Self.captureRate) || info.outputRate != Int(Self.playbackRate) {
                 note("bridgeRateMismatch", ["input": info.inputRate, "output": info.outputRate])
-                finish(String(localized: "Hermes sends GPT-Live's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together."))
+                finish(String(localized: "Pandora sends GPT-Live's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together."))
                 return
             }
             // A call from Hermes: the model says what it called about, as
@@ -915,7 +915,7 @@ final class WatchBridgeCallModel: ObservableObject {
                 finish(endRequestedAt == nil ? WatchCallEnd.streamsSpent : WatchCallEnd.byUser)
                 return
             }
-            let text = message.isEmpty ? String(localized: "GPT-Live failed on Hermes.") : message
+            let text = message.isEmpty ? String(localized: "GPT-Live failed on Pandora.") : message
             switch code ?? "" {
             case "unreachable", "failed":
                 // Worth another try once it was working; "ended" follows.

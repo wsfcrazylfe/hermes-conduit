@@ -181,7 +181,7 @@ enum GroupCreateLimits {
 
     /// Under your other Hermes' bots in New Group Chat.
     static var farText: String {
-        AppLocalization.string("A room can bring bots from one of your other Hermes beside at least one of your bots here, and then invites no one else. They join by themselves.", table: .rooms)
+        AppLocalization.string("A room can bring bots from one of your other Pandora beside at least one of your bots here, and then invites no one else. They join by themselves.", table: .rooms)
     }
 
     /// One bot is enough when there's someone to invite, or a bot of your
@@ -216,7 +216,7 @@ enum RoomDraftText {
             case "too_few":
                 return AppLocalization.string("Nobody else joined, so it didn't start", table: .rooms)
             case "start_failed":
-                return AppLocalization.string("Your Hermes couldn't start it", table: .rooms)
+                return AppLocalization.string("Your Pandora couldn't start it", table: .rooms)
             case "withdrawn":
                 return AppLocalization.string("You took it back", table: .rooms)
             default:
@@ -367,7 +367,7 @@ struct RoomDraftsClient {
     /// still going out.
     static func createRefusal(for error: Error) -> String {
         if case DashboardTicketBridgeError.http(504, _) = error {
-            return AppLocalization.string("Your Hermes is still sending the invites. The room shows under Group Chats once it has.", table: .rooms)
+            return AppLocalization.string("Your Pandora is still sending the invites. The room shows under Group Chats once it has.", table: .rooms)
         }
         return AppLocalization.string("Could not create the group chat: \(message(for: error))")
     }
@@ -563,7 +563,7 @@ extension AppState {
                                farBots: [OwnHermesBot] = []) async -> LinkedRoomDraftCreation {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard canInviteLinkedPeople, isConnected else {
-            errorMessage = AppLocalization.string("Connect to Hermes to create a group chat.")
+            errorMessage = AppLocalization.string("Connect to Pandora to create a group chat.")
             return .refused
         }
         let far = Dictionary(grouping: farBots, by: \.linkID).mapValues(\.count)

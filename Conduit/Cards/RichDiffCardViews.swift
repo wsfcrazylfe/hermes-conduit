@@ -538,7 +538,7 @@ struct RichDiffSheet: View {
             }
         } else if failed {
             VStack(alignment: .leading, spacing: 6) {
-                Text(failure == .gone ? AppLocalization.string("These changes are no longer kept on Hermes.", table: .chat)
+                Text(failure == .gone ? AppLocalization.string("These changes are no longer kept on Pandora.", table: .chat)
                      : AppLocalization.string("The changes couldn't be loaded.", table: .chat))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)

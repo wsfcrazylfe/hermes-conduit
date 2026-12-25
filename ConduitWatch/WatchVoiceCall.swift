@@ -21,7 +21,7 @@ enum WatchCallEnd {
     static let goodbye = "Hermes said goodbye."
     /// The call's grant has no audio streams left (the host refused one, or
     /// the Watch used them all): only a new call gets more.
-    static let streamsSpent = String(localized: "This call can't reconnect to Hermes again. Start the call again.")
+    static let streamsSpent = String(localized: "This call can't reconnect to Pandora again. Start the call again.")
     /// A call from Hermes the iPhone kept on its headset (#1204): the
     /// model's part is over, and the call goes on as `onPhone`.
     static let onPhone = "kept on the iPhone's headset"
@@ -31,7 +31,7 @@ enum WatchCallEnd {
     /// watchOS 10 refuses every call socket (-1009) whatever the audio
     /// route, headphones included (#1346): a call there ends before it
     /// starts, and says so. Trying again can't help.
-    static let oldWatchOS = String(localized: "Calls from the Watch don't work on watchOS 10, which gives them no network connection. Talk to Hermes in Conduit on your iPhone instead.")
+    static let oldWatchOS = String(localized: "Calls from the Watch don't work on watchOS 10, which gives them no network connection. Talk to Pandora in Conduit on your iPhone instead.")
 
     static func canRetry(_ reason: String?) -> Bool {
         !isNormal(reason) && reason != oldWatchOS
@@ -69,7 +69,7 @@ enum WatchVoiceEngine: String, CaseIterable, Identifiable {
         switch self {
         case .geminiLive: return String(localized: "Connects directly from your Watch")
         case .qwenLive: return String(localized: "Connects directly from your Watch")
-        case .gptLive, .grokLive: return String(localized: "Runs on your Hermes host")
+        case .gptLive, .grokLive: return String(localized: "Runs on your Pandora host")
         case .localLive: return String(localized: "Your own speech server")
         }
     }

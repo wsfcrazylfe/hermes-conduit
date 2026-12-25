@@ -106,7 +106,7 @@ extension AppState {
         if let done = await onChatRuntime(unreachable: 0, { await self.cancelQueuedPrompts(rows) }) { return done }
         guard let sessionID = authorityQueue.sessionID else { return 0 }
         guard let client, client.speaksSessionAuthority else {
-            authorityQueue.notice = AppLocalization.string("Hermes isn't connected. Try again once it is.")
+            authorityQueue.notice = AppLocalization.string("Pandora isn't connected. Try again once it is.")
             return 0
         }
         // Cleared once: a later row's success never hides an earlier one's refusal.
@@ -236,7 +236,7 @@ extension AppState {
             await self.discardLostPrompt(row, onUnreachable: onUnreachable)
         }) { return done }
         guard let generation = row.executionGeneration else {
-            authorityQueue.notice = AppLocalization.string("Hermes didn't say which turn this was. Reopen the chat and try again.")
+            authorityQueue.notice = AppLocalization.string("Pandora didn't say which turn this was. Reopen the chat and try again.")
             return false
         }
         return await queueAction(row, onUnreachable: onUnreachable) { client, sessionID in
@@ -317,7 +317,7 @@ extension AppState {
         let open = authorityQueue.sessionID
         guard let sessionID = pinned?.sessionID ?? open, !authorityQueue.working.contains(row.admissionID) else { return false }
         guard let client = pinned?.client ?? self.client, client.speaksSessionAuthority else {
-            authorityQueue.notice = AppLocalization.string("Hermes isn't connected. Try again once it is.")
+            authorityQueue.notice = AppLocalization.string("Pandora isn't connected. Try again once it is.")
             return false
         }
         if pinned == nil, open == sessionID { authorityQueue.notice = nil }
@@ -354,13 +354,13 @@ extension AppState {
     /// turn runs to send it into; it stays queued in each.
     static func queueActionRefusal(_ error: Error) -> String {
         guard let refusal = error as? RpcError else {
-            return AppLocalization.string("Hermes couldn't be reached. Check the queue before you try again.")
+            return AppLocalization.string("Pandora couldn't be reached. Check the queue before you try again.")
         }
         switch refusal.reason ?? refusal.message {
         case "steer_unavailable":
-            return AppLocalization.string("Hermes can't take it into this reply yet. It stays queued.")
+            return AppLocalization.string("Pandora can't take it into this reply yet. It stays queued.")
         case "admission_started":
-            return AppLocalization.string("Hermes already started on it.")
+            return AppLocalization.string("Pandora already started on it.")
         case "session_idle":
             return AppLocalization.string("No reply is running to send it into. It runs next.")
         case "not_found", "stale_generation", "admission_terminal":

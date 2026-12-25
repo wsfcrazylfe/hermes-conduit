@@ -1110,7 +1110,7 @@ final class KanbanV3ATests: XCTestCase {
         XCTAssertEqual(KanbanTriageActionsPolicy.decomposeConfirmationTitle, "Decompose this task?")
         XCTAssertEqual(
             KanbanTriageActionsPolicy.decomposeConfirmationMessage,
-            "Hermes may create and assign multiple dependent tasks."
+            "Pandora may create and assign multiple dependent tasks."
         )
     }
 

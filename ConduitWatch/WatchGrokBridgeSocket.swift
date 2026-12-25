@@ -84,11 +84,11 @@ final class WatchGrokBridgeSocket: GeminiLiveSocket {
 
         var errorDescription: String? {
             switch self {
-            case .closed: return String(localized: "Lost the connection to Hermes.")
+            case .closed: return String(localized: "Lost the connection to Pandora.")
             case .timedOut(let engine) where engine == WatchAudioBridgeWire.localLive:
-                return String(localized: "Hermes didn't start Local Live in time.")
-            case .timedOut: return String(localized: "Hermes didn't start Grok in time.")
-            case .unsealable: return String(localized: "Couldn't reconnect to Hermes.")
+                return String(localized: "Pandora didn't start Local Live in time.")
+            case .timedOut: return String(localized: "Pandora didn't start Grok in time.")
+            case .unsealable: return String(localized: "Couldn't reconnect to Pandora.")
             }
         }
     }
@@ -311,7 +311,7 @@ final class WatchGrokBridgeSocket: GeminiLiveSocket {
             // The call's grant ended: closed on Hermes or the relay, or
             // expired. Nothing to reconnect to.
             if (fields["code"] as? Int ?? socket?.closeCode) == 4010 {
-                refusal = GeminiLiveServerClose(code: 4010, reason: String(localized: "The call's access to Hermes ended."))
+                refusal = GeminiLiveServerClose(code: 4010, reason: String(localized: "The call's access to Pandora ended."))
             } else if !started, let status = fields["http"] as? Int, status != 101 {
                 // The relay refused the upgrade (no plugin route, a bad
                 // grant): the session words it as an update to make.
@@ -357,8 +357,8 @@ final class WatchGrokBridgeSocket: GeminiLiveSocket {
             // audio.
             guard info.inputRate == Self.rate, info.outputRate == Self.rate else {
                 refusal = GeminiLiveServerClose(code: 4400, reason: bridge.isLocalLive
-                    ? String(localized: "Hermes sends Local Live's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together.")
-                    : String(localized: "Hermes sends Grok's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together."))
+                    ? String(localized: "Pandora sends Local Live's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together.")
+                    : String(localized: "Pandora sends Grok's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together."))
                 fail(Failure.closed)
                 return
             }
@@ -366,8 +366,8 @@ final class WatchGrokBridgeSocket: GeminiLiveSocket {
             // to this one. Only Grok's older hosts left the engine out.
             guard info.engine == bridge.engine || (info.engine.isEmpty && !bridge.isLocalLive) else {
                 refusal = GeminiLiveServerClose(code: 4400, reason: bridge.isLocalLive
-                    ? String(localized: "Hermes started \(info.engine), not Local Live. Update Conduit and the conduit_push plugin together.")
-                    : String(localized: "Hermes started \(info.engine), not Grok. Update Conduit and the conduit_push plugin together."))
+                    ? String(localized: "Pandora started \(info.engine), not Local Live. Update Conduit and the conduit_push plugin together.")
+                    : String(localized: "Pandora started \(info.engine), not Grok. Update Conduit and the conduit_push plugin together."))
                 fail(Failure.closed)
                 return
             }

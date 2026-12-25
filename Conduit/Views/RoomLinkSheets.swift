@@ -23,12 +23,12 @@ enum RoomLinkSheetText {
     static func stop(_ stop: RoomLinkPreview.Stop, name: String, existing: RoomLink?) -> String {
         switch stop {
         case .own:
-            return AppLocalization.string("This invite is from your own Hermes. Send it to the person you're linking with.", table: .rooms)
+            return AppLocalization.string("This invite is from your own Pandora. Send it to the person you're linking with.", table: .rooms)
         case .expired:
             return AppLocalization.string("This invite has run out. Ask \(name) for a new one.", table: .rooms)
         case .linked:
             let linked = existing?.name ?? name
-            return AppLocalization.string("Your Hermes is already linked with \(linked).", table: .rooms)
+            return AppLocalization.string("Your Pandora is already linked with \(linked).", table: .rooms)
         }
     }
 }
@@ -180,7 +180,7 @@ struct RoomLinkInviteSheet: View {
 
     private var ask: some View {
         ConduitSettingsSection(title: AppLocalization.string("Invite", table: .rooms), symbol: "link.badge.plus", tint: .conduitAccent) {
-            Text(AppLocalization.string("Make an invite for the person you're linking with. They open it in Pandora to link your Hermes with theirs.", table: .rooms))
+            Text(AppLocalization.string("Make an invite for the person you're linking with. They open it in Pandora to link your Pandora with theirs.", table: .rooms))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -220,7 +220,7 @@ struct RoomLinkInviteSheet: View {
                 ShareLink(
                     item: url,
                     subject: Text(AppLocalization.string("Link with me in Pandora", table: .rooms)),
-                    message: Text(AppLocalization.string("Open this in Pandora to link your Hermes with mine.", table: .rooms))
+                    message: Text(AppLocalization.string("Open this in Pandora to link your Pandora with mine.", table: .rooms))
                 ) {
                     Label(AppLocalization.string("Send the invite", table: .rooms), systemImage: "square.and.arrow.up")
                 }
@@ -230,9 +230,9 @@ struct RoomLinkInviteSheet: View {
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
-        ConduitSettingsSection(title: AppLocalization.string("Your Hermes' words", table: .rooms), symbol: "checkmark.shield", tint: .conduitAccent) {
+        ConduitSettingsSection(title: AppLocalization.string("Your Pandora' words", table: .rooms), symbol: "checkmark.shield", tint: .conduitAccent) {
             RoomLinkWordsCard(
-                title: AppLocalization.string("Your Hermes' words", table: .rooms),
+                title: AppLocalization.string("Your Pandora' words", table: .rooms),
                 words: made.words,
                 caption: AppLocalization.string("When they open the invite, their Pandora shows these four words. Check together that the words match before they link.", table: .rooms)
             )
@@ -367,22 +367,22 @@ struct RoomLinkOpenedSheet: View {
             if waitsForHermes {
                 HStack(spacing: 10) {
                     ProgressView()
-                    Text(AppLocalization.string("Pandora opens this invite once it's connected to your Hermes.", table: .rooms))
+                    Text(AppLocalization.string("Pandora opens this invite once it's connected to your Pandora.", table: .rooms))
                         .scaledFont(.subheadline)
                         .foregroundStyle(.secondary)
                 }
             } else {
-                Label(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to link with someone.", table: .rooms)), systemImage: "exclamationmark.triangle.fill")
+                Label(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to link with someone.", table: .rooms)), systemImage: "exclamationmark.triangle.fill")
                     .scaledFont(.subheadline)
                     .foregroundStyle(.orange)
             }
         } else if let shown {
             header(shown.preview)
-            ConduitSettingsSection(title: AppLocalization.string("Their Hermes' words", table: .rooms), symbol: "checkmark.shield", tint: .conduitAccent) {
+            ConduitSettingsSection(title: AppLocalization.string("Their Pandora' words", table: .rooms), symbol: "checkmark.shield", tint: .conduitAccent) {
                 RoomLinkWordsCard(
-                    title: AppLocalization.string("\(shown.preview.name)'s Hermes"),
+                    title: AppLocalization.string("\(shown.preview.name)'s Pandora"),
                     words: shown.preview.words,
-                    caption: AppLocalization.string("Check that these are the four words \(shown.preview.name)'s Pandora shows for their Hermes. If they don't match, the invite isn't from them: don't link.", table: .rooms)
+                    caption: AppLocalization.string("Check that these are the four words \(shown.preview.name)'s Pandora shows for their Pandora. If they don't match, the invite isn't from them: don't link.", table: .rooms)
                 )
             }
             details(shown.preview)
@@ -439,7 +439,7 @@ struct RoomLinkOpenedSheet: View {
             SettingsMetricRow(label: AppLocalization.string("Works until", table: .rooms), value: until)
             // Which Hermes links, when there's more than one.
             if registry.dashboards.count > 1, let label = registry.activeDashboardLabel {
-                SettingsMetricRow(label: AppLocalization.string("Your Hermes", table: .rooms), value: label, lineLimit: 1)
+                SettingsMetricRow(label: AppLocalization.string("Your Pandora", table: .rooms), value: label, lineLimit: 1)
             }
         }
     }
@@ -473,7 +473,7 @@ struct RoomLinkOpenedSheet: View {
                 .foregroundStyle(.orange)
         }
         if gone {
-            Label(AppLocalization.string("This Link is gone from your Hermes. Ask \(link.name) for a new invite.", table: .rooms), systemImage: "exclamationmark.triangle.fill")
+            Label(AppLocalization.string("This Link is gone from your Pandora. Ask \(link.name) for a new invite.", table: .rooms), systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.subheadline)
                 .foregroundStyle(.orange)
         } else if link.status == "linked" {
@@ -487,14 +487,14 @@ struct RoomLinkOpenedSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         } else if stillWaiting {
-            Text(AppLocalization.string("\(link.name)'s Hermes hasn't confirmed yet. It does once it reads its mailbox, and Settings › Multiplayer shows when it has.", table: .rooms))
+            Text(AppLocalization.string("\(link.name)'s Pandora hasn't confirmed yet. It does once it reads its mailbox, and Settings › Multiplayer shows when it has.", table: .rooms))
                 .scaledFont(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         } else if link.status == "waiting" {
             HStack(spacing: 10) {
                 ProgressView()
-                Text(AppLocalization.string("Waiting for \(link.name)'s Hermes to confirm", table: .rooms))
+                Text(AppLocalization.string("Waiting for \(link.name)'s Pandora to confirm", table: .rooms))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
             }

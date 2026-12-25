@@ -590,7 +590,7 @@ extension AppState {
 
     func pendingComposerSendNotice(for pending: PendingComposerSend, onScreen: Bool, chatIsGone: Bool = false) -> String {
         if chatIsGone {
-            return AppLocalization.string("Your message to “\(pending.title)” wasn't sent: Hermes no longer has that chat. It's in the composer now.", table: .chat)
+            return AppLocalization.string("Your message to “\(pending.title)” wasn't sent: Pandora no longer has that chat. It's in the composer now.", table: .chat)
         }
         if pending.isNewChat {
             return AppLocalization.string("Your message for a new chat wasn't sent. It's saved for your next new chat.", table: .chat)

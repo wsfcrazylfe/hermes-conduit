@@ -66,8 +66,8 @@ enum RoomBlock {
 
     static func message(_ name: String) -> String {
         name.isEmpty
-            ? AppLocalization.string("This unlinks their Hermes from yours, on both sides: nothing more from them reaches your Hermes, and the rooms you share with them stop. Linking again takes a new invite.", table: .rooms)
-            : AppLocalization.string("This unlinks \(name)'s Hermes from yours, on both sides: nothing more from them reaches your Hermes, and the rooms you share with them stop. Linking again takes a new invite.", table: .rooms)
+            ? AppLocalization.string("This unlinks their Pandora from yours, on both sides: nothing more from them reaches your Pandora, and the rooms you share with them stop. Linking again takes a new invite.", table: .rooms)
+            : AppLocalization.string("This unlinks \(name)'s Pandora from yours, on both sides: nothing more from them reaches your Pandora, and the rooms you share with them stop. Linking again takes a new invite.", table: .rooms)
     }
 
     static func refusalTitle(_ name: String) -> String {

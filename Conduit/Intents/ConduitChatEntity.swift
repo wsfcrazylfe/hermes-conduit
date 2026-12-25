@@ -24,7 +24,7 @@ import Foundation
 import os
 
 struct ConduitChatEntity: AppEntity, Identifiable, Hashable {
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Hermes chat")
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Pandora chat")
     static let defaultQuery = ConduitChatEntityQuery()
 
     let workspace: WidgetWorkspaceID
@@ -110,7 +110,7 @@ struct ConduitChatEntityQuery: EntityStringQuery {
 /// Opens a chat in Conduit: from Spotlight, Siri, or a shortcut.
 struct OpenConduitChatIntent: OpenIntent {
     static let title: LocalizedStringResource = "Open Chat"
-    static let description = IntentDescription("Open a Hermes chat in Pandora.")
+    static let description = IntentDescription("Open a Pandora chat in Pandora.")
 
     /// iOS 18–25 declaration; see `StartVoiceConversationIntent`. Must stay
     /// a boolean literal for the App Intents metadata processor.

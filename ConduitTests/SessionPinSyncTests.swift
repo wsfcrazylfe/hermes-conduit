@@ -1250,7 +1250,7 @@ extension ChatReadStateTests {
     }
 
     func testSessionWriteConflictReadsAsBusy() {
-        let busy = AppLocalization.string("Hermes is busy right now. Wait a moment, then try again.")
+        let busy = AppLocalization.string("Pandora is busy right now. Wait a moment, then try again.")
         XCTAssertEqual(DashboardTicketBridgeError.describe(status: 409, detail: #"{"detail":"mutation_identity_required"}"#), busy)
         XCTAssertEqual(DashboardTicketBridgeError.describe(status: 409, detail: "session_busy"), busy)
     }
@@ -1413,15 +1413,15 @@ extension ChatReadStateTests {
         XCTAssertFalse(SessionMutationIdentity.isRefusal(DashboardTicketBridgeError.signInRequired))
         XCTAssertEqual(
             DashboardTicketBridgeError.describe(status: 403, detail: "permission_denied"),
-            AppLocalization.string("Hermes only lets the computer it runs on change this older chat. Change it there instead.", table: .connection)
+            AppLocalization.string("Pandora only lets the computer it runs on change this older chat. Change it there instead.", table: .connection)
         )
         XCTAssertEqual(
             DashboardTicketBridgeError.describe(status: 403, detail: "profile_mismatch"),
-            AppLocalization.string("Hermes says this chat belongs to another profile. Switch to that profile, then try again.", table: .connection)
+            AppLocalization.string("Pandora says this chat belongs to another profile. Switch to that profile, then try again.", table: .connection)
         )
         XCTAssertEqual(
             DashboardTicketBridgeError.describe(status: 403, detail: "Forbidden"),
-            AppLocalization.string("Hermes turned this down because the dashboard sign-in expired or doesn't allow it. Sign in again, then try once more.", table: .connection)
+            AppLocalization.string("Pandora turned this down because the dashboard sign-in expired or doesn't allow it. Sign in again, then try once more.", table: .connection)
         )
     }
 

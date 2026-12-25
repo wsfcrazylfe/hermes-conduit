@@ -212,7 +212,7 @@ extension AppState {
             },
             save: { setting, confirmed in
                 guard let far = roomRuntime() else {
-                    return .refused(AppLocalization.string("Connect to Hermes to change this profile's models."))
+                    return .refused(AppLocalization.string("Connect to Pandora to change this profile's models."))
                 }
                 return await self.actAcrossAwaits(onRuntime: far) {
                     await self.setHelperModel(setting, confirmed: confirmed, profile: profile)
@@ -310,7 +310,7 @@ extension AppState {
     func setVoiceReplyModel(_ setting: VoiceReplyModelSetting, confirmed: Bool = false) async -> HelperModelSaveResult {
         await setHelperModel(
             setting, confirmed: confirmed,
-            offline: AppLocalization.string("Connect to Hermes to configure voice for this profile."),
+            offline: AppLocalization.string("Connect to Pandora to configure voice for this profile."),
             failure: { AppLocalization.string("Could not save the voice reply model: \($0)") }
         )
     }
@@ -320,7 +320,7 @@ extension AppState {
     func setHelperModel(_ setting: VoiceReplyModelSetting, confirmed: Bool, profile: String? = nil) async -> HelperModelSaveResult {
         await setHelperModel(
             setting, confirmed: confirmed, profile: profile,
-            offline: AppLocalization.string("Connect to Hermes to change this profile's models."),
+            offline: AppLocalization.string("Connect to Pandora to change this profile's models."),
             failure: { AppLocalization.string("Could not save the helper model: \($0)") }
         )
     }
@@ -331,7 +331,7 @@ extension AppState {
     func setDecisionModel(_ entry: DecisionModelEntry, confirmed: Bool, profile: String) async -> HelperModelSaveResult {
         await setHelperModel(
             entry.setting, confirmed: confirmed, profile: profile, endpoint: entry.endpointBody,
-            offline: AppLocalization.string("Connect to Hermes to change this profile's models."),
+            offline: AppLocalization.string("Connect to Pandora to change this profile's models."),
             failure: { AppLocalization.string("Could not save the helper model: \($0)") }
         )
     }
@@ -355,7 +355,7 @@ extension AppState {
             }
             if result["confirm_required"] as? Bool == true {
                 return .needsConfirmation(
-                    result["confirm_message"] as? String ?? AppLocalization.string("Hermes requires confirmation before using this model.")
+                    result["confirm_message"] as? String ?? AppLocalization.string("Pandora requires confirmation before using this model.")
                 )
             }
             // The kept slots take the save at once, so the pages open on

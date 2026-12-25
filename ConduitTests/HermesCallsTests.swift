@@ -1292,7 +1292,7 @@ extension VoiceConversationControllerTests {
 
         // A missed call offers both (Eric 2026-11-15): Call Back, the
         // Talk button's action, and Open Chat, which opens its chat with
-        // no call. "Hermes wants to talk" keeps Talk alone.
+        // no call. "Pandora wants to talk" keeps Talk alone.
         XCTAssertEqual(missed.content.categoryIdentifier, HermesCallNotifications.missedCategoryIdentifier)
         XCTAssertEqual(HermesCallNotifications.callRequest(for: target, missed: false)?.content.categoryIdentifier,
                        HermesCallNotifications.categoryIdentifier)

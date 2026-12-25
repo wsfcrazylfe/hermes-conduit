@@ -553,9 +553,9 @@ final class AppStateReasoningStreamTests: XCTestCase {
         XCTAssertNil(state.errorMessage, "Another chat doesn't show the chat it left's error")
         XCTAssertNil(state.shownChat.chatErrorShown)
 
-        state.errorMessage = "Update Hermes to use Bot Mode."
+        state.errorMessage = "Update Pandora to use Bot Mode."
         installActiveSession(state, id: "bot-c")
-        XCTAssertEqual(state.errorMessage, "Update Hermes to use Bot Mode.", "An error that isn't a chat's own stays")
+        XCTAssertEqual(state.errorMessage, "Update Pandora to use Bot Mode.", "An error that isn't a chat's own stays")
 
         // A failed restore's error is the chat's own too.
         let restoreFailure = "Failed to restore this conversation: The network connection was lost."

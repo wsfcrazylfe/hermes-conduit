@@ -335,7 +335,7 @@ final class SessionRenameTests: XCTestCase {
         let archived = await appState.archiveSession(session)
 
         XCTAssertFalse(archived)
-        XCTAssertEqual(appState.pinSyncNotice?.message, "Reconnect to Hermes to change this conversation.")
+        XCTAssertEqual(appState.pinSyncNotice?.message, "Reconnect to Pandora to change this conversation.")
     }
 
     func testTransportCancellationRemainsAUserVisibleFailure() async {
@@ -549,7 +549,7 @@ final class SessionRenameTests: XCTestCase {
 
         XCTAssertFalse(sent)
         XCTAssertEqual(created, 0)
-        XCTAssertEqual(appState.errorMessage, AppLocalization.string("Connect to Hermes to start a conversation."))
+        XCTAssertEqual(appState.errorMessage, AppLocalization.string("Connect to Pandora to start a conversation."))
         XCTAssertFalse(appState.isStartingNewChat)
     }
 
@@ -568,7 +568,7 @@ final class SessionRenameTests: XCTestCase {
 
         XCTAssertFalse(sent)
         XCTAssertEqual(created, 0)
-        XCTAssertNotEqual(appState.errorMessage, AppLocalization.string("Connect to Hermes to start a conversation."))
+        XCTAssertNotEqual(appState.errorMessage, AppLocalization.string("Connect to Pandora to start a conversation."))
     }
 
     // MARK: - New Chat leaves a chat mid-reply (all-live stage 2)

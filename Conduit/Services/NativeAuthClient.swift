@@ -58,7 +58,7 @@ enum AuthClientError: LocalizedError {
             }
             return AppLocalization.string("Login failed. Check your dashboard credentials and try again.", table: .connection)
         case .ticketFailed(_, let detail):
-            return AppLocalization.string("Could not start the Hermes session: \(detail)", table: .connection)
+            return AppLocalization.string("Could not start the Pandora session: \(detail)", table: .connection)
         case .providerDiscoveryFailed(_, let detail):
             return AppLocalization.string("Could not check dashboard sign-in options: \(detail)", table: .connection)
         case .cloudflareServiceTokenRejected:

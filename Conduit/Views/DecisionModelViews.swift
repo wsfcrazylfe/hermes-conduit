@@ -62,12 +62,12 @@ struct DecisionModelTest: Equatable {
     static func reason(_ code: String) -> String {
         switch code {
         case "no-model-picked": AppLocalization.string("Choose a model first.", table: .bots)
-        case "provider-unknown": AppLocalization.string("Hermes doesn’t know this provider.", table: .bots)
+        case "provider-unknown": AppLocalization.string("Pandora doesn’t know this provider.", table: .bots)
         case "endpoint-not-allowed": AppLocalization.string("That endpoint isn’t allowed. Use https, or http only on your own network.", table: .bots)
-        case "no-key": AppLocalization.string("Hermes has no key for this provider.", table: .bots)
+        case "no-key": AppLocalization.string("Pandora has no key for this provider.", table: .bots)
         case "key-not-readable": AppLocalization.string("The saved key can’t be read. Enter it again.", table: .bots)
         case "plan-used-up": AppLocalization.string("The OpenCode Go plan has almost nothing left for now.", table: .bots)
-        case "model-not-resolved": AppLocalization.string("Hermes couldn’t set this model up.", table: .bots)
+        case "model-not-resolved": AppLocalization.string("Pandora couldn’t set this model up.", table: .bots)
         case "answer-not-understood": AppLocalization.string("It answered, but not in a way Pandora understands. Check that the endpoint fits the model.", table: .bots)
         case "timed-out": AppLocalization.string("It took too long to answer.", table: .bots)
         case "http-401", "http-403": AppLocalization.string("The provider refused the key.", table: .bots)
@@ -147,7 +147,7 @@ struct DecisionModelControls: View {
             if !decision.endpoint.isEmpty { caption(decision.endpoint) }
             if let words = decision.formatCaption { caption(words) }
             if decision.isAutomatic {
-                caption(AppLocalization.string("Hermes chooses the helper model. Pick one to use a decision model instead.", table: .bots))
+                caption(AppLocalization.string("Pandora chooses the helper model. Pick one to use a decision model instead.", table: .bots))
             }
             AdaptiveStack(spacing: 10) {
                 NavigationLink {
@@ -246,9 +246,9 @@ struct DecisionModelEntryPage: View {
                     )
                     .textContentType(.password)
                 }
-                caption(AppLocalization.string("The key stays on your Hermes computer and isn’t shown again.", table: .bots))
+                caption(AppLocalization.string("The key stays on your Pandora computer and isn’t shown again.", table: .bots))
                 if sendsKeyInTheOpen {
-                    caption(AppLocalization.string("This Hermes is reached without encryption, so the key is sent that way too. Save it only on a network you trust.", table: .bots))
+                    caption(AppLocalization.string("This Pandora is reached without encryption, so the key is sent that way too. Save it only on a network you trust.", table: .bots))
                         .accessibilityIdentifier("bot.work.decision.key.open")
                 }
                 Button {

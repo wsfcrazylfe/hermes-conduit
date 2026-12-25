@@ -148,7 +148,7 @@ struct ShareDraftSheet: View {
                     }
                 }
             } header: {
-                Text("What should Hermes do?")
+                Text("What should Pandora do?")
             } footer: {
                 switch model.action {
                 case .chat:

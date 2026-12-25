@@ -112,9 +112,9 @@ struct VoiceAPIKeyRow: View {
                 Text(verbatim: masked)
                     .scaledFont(.caption.monospaced())
                     .foregroundStyle(.secondary)
-                    .accessibilityLabel(Text(verbatim: AppLocalization.string("Key set on Hermes", table: .voice) + ", " + masked))
+                    .accessibilityLabel(Text(verbatim: AppLocalization.string("Key set on Pandora", table: .voice) + ", " + masked))
             } else {
-                Text(AppLocalization.string("Key set on Hermes", table: .voice))
+                Text(AppLocalization.string("Key set on Pandora", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.green)
             }
@@ -127,7 +127,7 @@ struct VoiceAPIKeyRow: View {
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
         } else {
-            Text(AppLocalization.string("Hermes didn’t say whether a key is set", table: .voice))
+            Text(AppLocalization.string("Pandora didn’t say whether a key is set", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }

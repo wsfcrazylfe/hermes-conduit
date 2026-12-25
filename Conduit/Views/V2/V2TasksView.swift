@@ -493,7 +493,7 @@ struct V2ScheduledList: View {
     /// there lists them, one tap away.
     private var listFooter: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(AppLocalization.string("Each run is saved as its own conversation. Chats lists them under the Scheduled filter. Ask Hermes to add or change a schedule.", table: .tasks))
+            Text(AppLocalization.string("Each run is saved as its own conversation. Chats lists them under the Scheduled filter. Ask Pandora to add or change a schedule.", table: .tasks))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Button {

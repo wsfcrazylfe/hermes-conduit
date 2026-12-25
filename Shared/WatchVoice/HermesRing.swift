@@ -44,7 +44,7 @@ struct HermesRing: Equatable {
 /// names the caller. Another bot goes by its name in Hermes, else its
 /// capitalized profile id.
 enum HermesCallerName {
-    static let fallback = "Hermes"
+    static let fallback = "Pandora"
     /// The address a call from a profile rings from, on the iPhone and the
     /// Watch: `hermes+<profile>@hermesconduit.app`, one per bot. A Focus
     /// lets a call through only from a caller it matches to a contact in

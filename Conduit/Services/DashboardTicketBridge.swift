@@ -497,18 +497,18 @@ enum DashboardTicketBridgeError: LocalizedError {
             .compactMap { name in items.first(where: { $0.name == name })?.value?.trimmingCharacters(in: .whitespaces) }
             .first(where: { !$0.isEmpty })
         guard let profile = named, profile != "default" else {
-            return AppLocalization.string("Hermes has the \(plugin) plugin turned off. On the Hermes host, run hermes plugins enable \(plugin), then restart Hermes.", table: .connection)
+            return AppLocalization.string("Pandora has the \(plugin) plugin turned off. On the Pandora host, run hermes plugins enable \(plugin), then restart Pandora.", table: .connection)
         }
         if plugin == "conduit_push" {
             // Conduit can turn its own plugin on for a bot (issue 2803).
-            return AppLocalization.string("Hermes has the Pandora plugin turned off for the “\(profile)” profile. Turn it on in that bot's Edit Bot, or on the Hermes host add conduit_push to plugins.enabled in that profile's config.yaml (and take it out of plugins.disabled), then restart Hermes.", table: .connection)
+            return AppLocalization.string("Pandora has the Pandora plugin turned off for the “\(profile)” profile. Turn it on in that bot's Edit Bot, or on the Pandora host add conduit_push to plugins.enabled in that profile's config.yaml (and take it out of plugins.disabled), then restart Pandora.", table: .connection)
         }
         return pluginOffOnHost(plugin: plugin, profile: profile)
     }
 
     /// The host steps for a plugin a profile has off.
     static func pluginOffOnHost(plugin: String, profile: String) -> String {
-        AppLocalization.string("Hermes has the \(plugin) plugin turned off for the “\(profile)” profile. On the Hermes host, add \(plugin) to plugins.enabled in that profile's config.yaml (and take it out of plugins.disabled), then restart Hermes.", table: .connection)
+        AppLocalization.string("Pandora has the \(plugin) plugin turned off for the “\(profile)” profile. On the Pandora host, add \(plugin) to plugins.enabled in that profile's config.yaml (and take it out of plugins.disabled), then restart Pandora.", table: .connection)
     }
 
     /// Runs `request` to `path`, turning Hermes' bare "Plugin not found" for
@@ -577,40 +577,40 @@ enum DashboardTicketBridgeError: LocalizedError {
             if slowAnswerWords.contains(where: lowered.contains) {
                 return HermesError.timeoutMessage
             }
-            return AppLocalization.string("Pandora couldn't reach your Hermes dashboard. Check this device's network connection and that the dashboard is running.", table: .connection)
+            return AppLocalization.string("Pandora couldn't reach your Pandora dashboard. Check this device's network connection and that the dashboard is running.", table: .connection)
         case 403 where trimmed.range(of: "profile_mismatch", options: .caseInsensitive) != nil:
-            return AppLocalization.string("Hermes says this chat belongs to another profile. Switch to that profile, then try again.", table: .connection)
+            return AppLocalization.string("Pandora says this chat belongs to another profile. Switch to that profile, then try again.", table: .connection)
         case 403 where SessionMutationIdentity.isRefusalDetail(trimmed):
-            return AppLocalization.string("Hermes only lets the computer it runs on change this older chat. Change it there instead.", table: .connection)
+            return AppLocalization.string("Pandora only lets the computer it runs on change this older chat. Change it there instead.", table: .connection)
         case 403 where isMeaningful:
             // Hermes' own refusal to someone signed in (a sensitive path, a
             // file it can't write): its reason says what to do.
             return trimmed
         case 401, 403:
             if trimmed == signInRefreshedDetail { return trimmed }
-            return AppLocalization.string("Hermes turned this down because the dashboard sign-in expired or doesn't allow it. Sign in again, then try once more.", table: .connection)
+            return AppLocalization.string("Pandora turned this down because the dashboard sign-in expired or doesn't allow it. Sign in again, then try once more.", table: .connection)
         case 404, 405, 501:
             if isMeaningful, status == 404 || status == 501 { return trimmed }
-            return AppLocalization.string("Your Hermes server doesn't support this yet. Update Hermes, then try again.", table: .connection)
+            return AppLocalization.string("Your Pandora server doesn't support this yet. Update Pandora, then try again.", table: .connection)
         case 408, 504, 524:
             return HermesError.timeoutMessage
         case 409 where (SessionMutationIdentity.retryableConflicts + ["session_busy"]).contains(where: { trimmed.localizedCaseInsensitiveContains($0) }):
             // A session write that still conflicted after its one retry.
-            return AppLocalization.string("Hermes is busy right now. Wait a moment, then try again.")
+            return AppLocalization.string("Pandora is busy right now. Wait a moment, then try again.")
         case 429:
             if isMeaningful { return trimmed }
-            return AppLocalization.string("Hermes is busy right now. Wait a moment, then try again.")
+            return AppLocalization.string("Pandora is busy right now. Wait a moment, then try again.")
         case 502, 503, 520...523:
             if isMeaningful, status == 502 || status == 503 { return trimmed }
-            return AppLocalization.string("Your dashboard couldn't reach Hermes. Hermes may be restarting, so try again in a moment.", table: .connection)
+            return AppLocalization.string("Your dashboard couldn't reach Pandora. Pandora may be restarting, so try again in a moment.", table: .connection)
         case 500...599:
             if isMeaningful {
-                return AppLocalization.string("Hermes ran into a problem: \(trimmed). Check the Hermes logs, then try again.", table: .connection)
+                return AppLocalization.string("Pandora ran into a problem: \(trimmed). Check the Pandora logs, then try again.", table: .connection)
             }
-            return AppLocalization.string("Hermes ran into a problem on the server. Check the Hermes logs, then try again.", table: .connection)
+            return AppLocalization.string("Pandora ran into a problem on the server. Check the Pandora logs, then try again.", table: .connection)
         default:
             if isMeaningful { return trimmed }
-            return AppLocalization.string("Hermes didn't accept this request. Updating Hermes and Pandora usually fixes this.", table: .connection)
+            return AppLocalization.string("Pandora didn't accept this request. Updating Pandora and Pandora usually fixes this.", table: .connection)
         }
     }
 

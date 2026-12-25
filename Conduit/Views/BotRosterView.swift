@@ -2028,7 +2028,7 @@ struct BotRosterView: View {
             shareWithGuest: appState.servesGuests(onFarDashboard: dashboardID) && !bot.isHiddenByMeta ? {
                 guard let client = appState.guestsClient(onFarDashboard: dashboardID) else {
                     // Its kept connection went since the menu was drawn: say so, as every far action does.
-                    managementNotice = AppLocalization.string("Connect to Hermes to manage bots.")
+                    managementNotice = AppLocalization.string("Connect to Pandora to manage bots.")
                     return
                 }
                 guestShareTarget = GuestShareTarget(
@@ -2235,7 +2235,7 @@ struct BotRosterView: View {
 
     /// This Hermes has no Bot Mode: said by the empty page, and over the
     /// other combined dashboards' bots when they take its place.
-    private static var updateHermesForBotMode: String { AppLocalization.string("Update Hermes to use Bot Mode.") }
+    private static var updateHermesForBotMode: String { AppLocalization.string("Update Pandora to use Bot Mode.") }
 
     private func botModeFailure(_ message: String, retries: Bool = false) -> some View {
         BotModeNoticeRow(
@@ -2743,7 +2743,7 @@ struct BotRosterView: View {
                     systemImage: "person.2"
                 )
             } description: {
-                Text(AppLocalization.string("Bots you create with Hermes appear here.", table: .bots))
+                Text(AppLocalization.string("Bots you create with Pandora appear here.", table: .bots))
             } actions: {
                 if canManageBots {
                     Button(AppLocalization.string("New Bot", table: .bots)) {

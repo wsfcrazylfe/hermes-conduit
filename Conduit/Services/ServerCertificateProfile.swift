@@ -183,7 +183,7 @@ enum ServerCertificateProfile {
             "PayloadIdentifier": identifier,
             "PayloadUUID": UUID().uuidString,
             "PayloadDisplayName": name,
-            "PayloadDescription": AppLocalization.string("Lets this device trust the certificate of your Hermes dashboard at \(host).", table: .connection),
+            "PayloadDescription": AppLocalization.string("Lets this device trust the certificate of your Pandora dashboard at \(host).", table: .connection),
             "PayloadRemovalDisallowed": false,
             "PayloadContent": [root]
         ]

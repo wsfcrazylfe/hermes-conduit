@@ -1156,7 +1156,7 @@ enum PulsePlace {
         switch source {
         case "calendar": AppLocalization.string("Calendar")
         case "reminders": AppLocalization.string("Reminders")
-        case "notes": AppLocalization.string("Hermes' notes", table: .pulse)
+        case "notes": AppLocalization.string("Pandora' notes", table: .pulse)
         case "jobs": AppLocalization.string("Scheduled jobs")
         case "tools": AppLocalization.string("Tools")
         case "inbox": AppLocalization.string("Shortcuts inbox")
@@ -1239,7 +1239,7 @@ struct PulseLeftOut: Equatable, Identifiable {
             case "done": return AppLocalization.string("Already done", table: .pulse)
             case "covered": return AppLocalization.string("Your calendar, reminders or a scheduled job covers it", table: .pulse)
             // 0.234.0: already being done (a recent chat, background work, or a card's Do it still followed).
-            case "underway": return AppLocalization.string("You or Hermes are already on it", table: .pulse)
+            case "underway": return AppLocalization.string("You or Pandora are already on it", table: .pulse)
             case "raised": return AppLocalization.string("Brought up lately, and nothing changed since", table: .pulse)
             case "rated": return AppLocalization.string("You said before that it wasn't useful", table: .pulse)
             case "minor": return AppLocalization.string("Too minor to bring up", table: .pulse)

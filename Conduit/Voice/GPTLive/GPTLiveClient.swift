@@ -47,11 +47,11 @@ enum GPTLiveAvailability: Equatable {
             return nil
         case .unavailable(let reason):
             if let reason, !reason.isEmpty {
-                return AppLocalization.string("GPT-Live is not available on this Hermes server: \(reason)", table: .voice)
+                return AppLocalization.string("GPT-Live is not available on this Pandora server: \(reason)", table: .voice)
             }
-            return AppLocalization.string("GPT-Live is not available on this Hermes server.")
+            return AppLocalization.string("GPT-Live is not available on this Pandora server.")
         case .pluginMissing:
-            return PluginUpdateAsk.text(AppLocalization.string("Install or update the Hermes notifier plugin on your Hermes server."))
+            return PluginUpdateAsk.text(AppLocalization.string("Install or update the Pandora notifier plugin on your Pandora server."))
         }
     }
 }
@@ -124,13 +124,13 @@ enum GPTLiveClientError: LocalizedError, Equatable {
         case .host(let detail), .hostRefused(_, let detail):
             return detail
         case .malformedResponse:
-            return AppLocalization.string("Hermes returned an invalid GPT-Live answer.", table: .voice)
+            return AppLocalization.string("Pandora returned an invalid GPT-Live answer.", table: .voice)
         case .notSubscription:
-            return AppLocalization.string("Hermes did not start GPT-Live on the ChatGPT subscription, so Pandora did not connect.", table: .voice)
+            return AppLocalization.string("Pandora did not start GPT-Live on the ChatGPT subscription, so Pandora did not connect.", table: .voice)
         case .notAPIKey:
             return PluginUpdateAsk.text(
-                AppLocalization.string("Hermes did not start GPT-Live on the API key, so Pandora did not connect. Update the Hermes notifier plugin.", table: .voice),
-                lead: AppLocalization.string("Hermes did not start GPT-Live on the API key, so Pandora did not connect.", table: .voice)
+                AppLocalization.string("Pandora did not start GPT-Live on the API key, so Pandora did not connect. Update the Pandora notifier plugin.", table: .voice),
+                lead: AppLocalization.string("Pandora did not start GPT-Live on the API key, so Pandora did not connect.", table: .voice)
             )
         }
     }
@@ -284,7 +284,7 @@ final class GPTLiveClient: GPTLiveSessionProviding {
         }
         guard let api = response["api"] as? [String: Any] else {
             return .unavailable(reason: PluginUpdateAsk.text(
-                AppLocalization.string("GPT-Live on an API key needs the Hermes notifier plugin 0.22 or newer.", table: .voice),
+                AppLocalization.string("GPT-Live on an API key needs the Pandora notifier plugin 0.22 or newer.", table: .voice),
                 lead: AppLocalization.string("Needs Pandora plugin \("0.22") or later.")
             ))
         }

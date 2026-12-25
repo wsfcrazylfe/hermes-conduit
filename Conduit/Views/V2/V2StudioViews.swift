@@ -73,8 +73,8 @@ final class StudioFilmModel: ObservableObject {
     /// What the page, the Plan and the Room say while `sentUnread`: a withdraw is taken back, anything else sent.
     var sentUnreadNote: String {
         sentUnreadWasWithdraw
-            ? AppLocalization.string("Taken back. It leaves here once your Hermes answers again.")
-            : AppLocalization.string("Sent to the film. It shows here once your Hermes answers again.")
+            ? AppLocalization.string("Taken back. It leaves here once your Pandora answers again.")
+            : AppLocalization.string("Sent to the film. It shows here once your Pandora answers again.")
     }
     @Published private(set) var sending = false
     /// A file of the person's own is on its way (the busy flag above covers every act).
@@ -397,33 +397,33 @@ enum StudioWords {
     static func failure(_ error: Error) -> String {
         switch error {
         case StudioFilmsClient.Failure.refused:
-            return AppLocalization.string("This Hermes keeps no films. Studio keeps them on your computer.")
+            return AppLocalization.string("This Pandora keeps no films. Studio keeps them on your computer.")
         case StudioFilmsClient.Failure.gone:
-            return AppLocalization.string("This film is no longer on your Hermes.")
+            return AppLocalization.string("This film is no longer on your Pandora.")
         case StudioFilmsClient.Failure.full(let detail):
-            return detail.flatMap { StudioFilmsClient.text($0) } ?? AppLocalization.string("Your Hermes can’t take more for this film right now.")
+            return detail.flatMap { StudioFilmsClient.text($0) } ?? AppLocalization.string("Your Pandora can’t take more for this film right now.")
         default:
-            return AppLocalization.string("Couldn’t reach your Hermes. Try again.")
+            return AppLocalization.string("Couldn’t reach your Pandora. Try again.")
         }
     }
 
     /// Where a film lives, as its row in the list names it.
     static func place(onHost: Bool, computerName: String) -> String {
-        if onHost { return AppLocalization.string("Your Hermes host") }
+        if onHost { return AppLocalization.string("Your Pandora host") }
         return computerName.isEmpty ? AppLocalization.string("Your computer") : computerName
     }
 
     /// What a sent change waits on.
     static func waiting(onHost: Bool) -> String {
-        onHost ? AppLocalization.string("Waiting for Studio on your Hermes host") : AppLocalization.string("Waiting for Studio on your computer")
+        onHost ? AppLocalization.string("Waiting for Studio on your Pandora host") : AppLocalization.string("Waiting for Studio on your computer")
     }
 
     /// Where the film lives, and whether what the phone sends is done now.
     static func home(_ film: StudioFilm) -> String {
         if film.onHost {
             return film.online
-                ? AppLocalization.string("This film lives on your Hermes host, where its cuts are made, so what you send is done right away.")
-                : AppLocalization.string("Studio’s engine on your Hermes host isn’t running right now. What you send waits until it starts.")
+                ? AppLocalization.string("This film lives on your Pandora host, where its cuts are made, so what you send is done right away.")
+                : AppLocalization.string("Studio’s engine on your Pandora host isn’t running right now. What you send waits until it starts.")
         }
         let computer = place(onHost: false, computerName: film.computerName)
         return film.online
@@ -651,7 +651,7 @@ struct V2StudioScreen: View {
             }
         case .loaded where model.films.isEmpty:
             // a film the computer opens after this shows up on Refresh
-            StudioMessage(text: AppLocalization.string("Films you open in Pandora Studio on your computer, and the ones your bots make on your Hermes host, show up here."),
+            StudioMessage(text: AppLocalization.string("Films you open in Pandora Studio on your computer, and the ones your bots make on your Pandora host, show up here."),
                           action: AppLocalization.string("Refresh")) {
                 Task { await model.reload(client) }
             }
@@ -896,7 +896,7 @@ private struct StudioWatch: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             } else if let cut, model.failedPreviews.contains(cut.file) {
                 VStack(spacing: 10) {
-                    Text(verbatim: AppLocalization.string("Couldn’t reach your Hermes. Try again."))
+                    Text(verbatim: AppLocalization.string("Couldn’t reach your Pandora. Try again."))
                         .scaledFont(.callout)
                         .foregroundStyle(.white.opacity(0.75))
                         .multilineTextAlignment(.center)
@@ -1932,7 +1932,7 @@ private struct StudioShelfPreview: View {
                         .scaledToFit()
                 } else if tried, model.failedPreviews.contains(item.file) {
                     VStack(spacing: 10) {
-                        Text(verbatim: AppLocalization.string("Couldn’t reach your Hermes. Try again."))
+                        Text(verbatim: AppLocalization.string("Couldn’t reach your Pandora. Try again."))
                             .foregroundStyle(.white.opacity(0.75))
                             .multilineTextAlignment(.center)
                         Button(AppLocalization.string("Try again")) {

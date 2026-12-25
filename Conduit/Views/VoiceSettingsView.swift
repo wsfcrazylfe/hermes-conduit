@@ -485,7 +485,7 @@ struct VoiceSettingsView: View {
             .accessibilityIdentifier("voice.enableToggle")
             Text(voiceEnabled
                  ? AppLocalization.string("Voice is on for \(profileDisplayName) on this iPhone.", table: .voice)
-                 : AppLocalization.string("Turn this on to talk to \(profileDisplayName). Pandora asks for the microphone and Speech Recognition, and uses this iPhone to hear you and to speak the replies. Nothing to set up on Hermes.", table: .voice))
+                 : AppLocalization.string("Turn this on to talk to \(profileDisplayName). Pandora asks for the microphone and Speech Recognition, and uses this iPhone to hear you and to speak the replies. Nothing to set up on Pandora.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if isApplyingDefaults {
@@ -549,14 +549,14 @@ struct VoiceSettingsView: View {
     /// says what failed (issue 2711).
     private var hermesStep: SetupStep {
         if service.answered == true || (service.answered == nil && hermesConnected) {
-            return setupStep(AppLocalization.string("Hermes"), detail: AppLocalization.string("Connected to \(profileDisplayName)", table: .voice), state: .done)
+            return setupStep(AppLocalization.string("Pandora"), detail: AppLocalization.string("Connected to \(profileDisplayName)", table: .voice), state: .done)
         }
         if service.isChecking {
-            return setupStep(AppLocalization.string("Hermes"), detail: AppLocalization.string("Checking…"), state: .pending)
+            return setupStep(AppLocalization.string("Pandora"), detail: AppLocalization.string("Checking…"), state: .pending)
         }
         return setupStep(
-            AppLocalization.string("Hermes"),
-            detail: service.unansweredReason(hermesConnected: hermesConnected) ?? AppLocalization.string("Connect to Hermes before starting voice.", table: .voice),
+            AppLocalization.string("Pandora"),
+            detail: service.unansweredReason(hermesConnected: hermesConnected) ?? AppLocalization.string("Connect to Pandora before starting voice.", table: .voice),
             state: .attention
         )
     }
@@ -633,23 +633,23 @@ struct VoiceSettingsView: View {
         if !service.snapshot.capability.supportsTranscription {
             return setupStep(
                 title,
-                detail: service.snapshot.capability.unavailableReason ?? AppLocalization.string("This Hermes profile has no ready speech-to-text provider.", table: .voice),
+                detail: service.snapshot.capability.unavailableReason ?? AppLocalization.string("This Pandora profile has no ready speech-to-text provider.", table: .voice),
                 state: .attention,
                 fix: useIPhone
             )
         }
         switch VoiceSetupDefaults.providerReadiness(service.snapshot.selectedSTTProvider, in: service.snapshot.sttProviders) {
         case .ready:
-            return setupStep(title, detail: AppLocalization.string("\(name) on Hermes", table: .voice), state: .done)
+            return setupStep(title, detail: AppLocalization.string("\(name) on Pandora", table: .voice), state: .done)
         case .notReady(let status):
             return setupStep(
                 title,
-                detail: AppLocalization.string("\(name) on Hermes isn't ready (\(VoiceProviderReadiness.label(forStatus: status))). This iPhone can do it instead, with nothing to install.", table: .voice),
+                detail: AppLocalization.string("\(name) on Pandora isn't ready (\(VoiceProviderReadiness.label(forStatus: status))). This iPhone can do it instead, with nothing to install.", table: .voice),
                 state: .attention,
                 fix: useIPhone
             )
         case .unknown:
-            return setupStep(title, detail: AppLocalization.string("\(name) on Hermes. Hermes doesn't report whether it's ready.", table: .voice), state: .pending, fix: useIPhone)
+            return setupStep(title, detail: AppLocalization.string("\(name) on Pandora. Pandora doesn't report whether it's ready.", table: .voice), state: .pending, fix: useIPhone)
         }
     }
 
@@ -673,7 +673,7 @@ struct VoiceSettingsView: View {
             if voice.answersAlone, voice.lastRequestAt == nil {
                 // A server with a model of its own never asks for words:
                 // the switch is what it needs, not the address and key.
-                return setupStep(title, detail: AppLocalization.string("Your speech server answered a call by itself, so Hermes never got a turn. Turn on Hermes answers under Your speech server.", table: .voice), state: .attention)
+                return setupStep(title, detail: AppLocalization.string("Your speech server answered a call by itself, so Pandora never got a turn. Turn on Pandora answers under Your speech server.", table: .voice), state: .attention)
             }
             return voice.lastRequestAt == nil
                 ? setupStep(title, detail: waiting, state: .pending)
@@ -681,14 +681,14 @@ struct VoiceSettingsView: View {
         }
         let name = providerName(service.snapshot.selectedTTSProvider, kind: .tts)
         if service.snapshot.capability.supportsSpeech {
-            return setupStep(title, detail: AppLocalization.string("\(name) on Hermes", table: .voice), state: .done)
+            return setupStep(title, detail: AppLocalization.string("\(name) on Pandora", table: .voice), state: .done)
         }
         if !service.snapshot.capability.isGatewayConnected {
             return setupStep(title, detail: AppLocalization.string("Not checked yet"), state: .pending)
         }
         return setupStep(
             title,
-            detail: AppLocalization.string("\(name) isn't ready on Hermes. This iPhone can speak the replies instead, with nothing to set up.", table: .voice),
+            detail: AppLocalization.string("\(name) isn't ready on Pandora. This iPhone can speak the replies instead, with nothing to set up.", table: .voice),
             state: .attention,
             fix: (label: AppLocalization.string("Use this iPhone", table: .voice), action: { selectProvider(Self.iPhoneVoiceProviderID, kind: .tts) })
         )
@@ -913,12 +913,12 @@ struct VoiceSettingsView: View {
         case .gemini:
             if let geminiLive {
                 GeminiLiveSettingsSection(model: geminiLive, showsModeToggle: false)
-                liveModeKey(Self.geminiKeys, note: AppLocalization.string("Gemini Live connects to Google with this key on your Hermes server.", table: .voice))
+                liveModeKey(Self.geminiKeys, note: AppLocalization.string("Gemini Live connects to Google with this key on your Pandora server.", table: .voice))
             }
         case .qwen:
             if let qwenLive {
                 GeminiLiveSettingsSection(model: qwenLive, showsModeToggle: false)
-                liveModeKey(["DASHSCOPE_API_KEY"], note: AppLocalization.string("The API key stays on your Hermes server, except a Bailian Token Plan key, which your iPhone or Watch may get for a call.", table: .voice))
+                liveModeKey(["DASHSCOPE_API_KEY"], note: AppLocalization.string("The API key stays on your Pandora server, except a Bailian Token Plan key, which your iPhone or Watch may get for a call.", table: .voice))
             }
         case .gpt:
             if let gptLive {
@@ -928,7 +928,7 @@ struct VoiceSettingsView: View {
         case .grok:
             if let grokLive {
                 GrokLiveSettingsSection(model: grokLive, showsModeToggle: false)
-                liveModeKey(Self.xAIKeys, note: AppLocalization.string("Not needed when your Hermes server is signed in with SuperGrok.", table: .voice))
+                liveModeKey(Self.xAIKeys, note: AppLocalization.string("Not needed when your Pandora server is signed in with SuperGrok.", table: .voice))
             }
         case .local:
             if let localLive {
@@ -963,7 +963,7 @@ struct VoiceSettingsView: View {
                 ))
                 .onChange(of: pushToTalk.enabled) { _, newValue in pushToTalkEnabled = newValue }
                 .accessibilityHint("In Classic voice, hold the microphone button to speak and let go to send.")
-                Text("Classic voice: hold the microphone button while you speak and let go to send, so pauses never end your turn. Slide away before letting go to cancel. Pressing while Hermes speaks stops the reply. CarPlay, calls from Hermes and a locked phone stay hands-free.")
+                Text("Classic voice: hold the microphone button while you speak and let go to send, so pauses never end your turn. Slide away before letting go to cancel. Pressing while Pandora speaks stops the reply. CarPlay, calls from Pandora and a locked phone stay hands-free.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -981,7 +981,7 @@ struct VoiceSettingsView: View {
                     Text(AppLocalization.string("Pause before sending", table: .voice)).foregroundStyle(.secondary)
                 }
                 .onChange(of: turnPause.choice) { _, newValue in turnPauseChoice = newValue }
-                Text(AppLocalization.string("How long you can pause to think before Pandora sends what you said: about 1 second, 3.5 or 5. It counts wherever you talk hands-free: CarPlay, calls from Hermes and a locked phone too.", table: .voice))
+                Text(AppLocalization.string("How long you can pause to think before Pandora sends what you said: about 1 second, 3.5 or 5. It counts wherever you talk hands-free: CarPlay, calls from Pandora and a locked phone too.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1104,7 +1104,7 @@ struct VoiceSettingsView: View {
             device = [ProviderChoice(id: Self.appleProviderID, title: AppLocalization.string("On this iPhone", table: .voice),
                                      detail: AppLocalization.string("Apple's speech recognition, on the device. Free.", table: .voice))]
             own = [ProviderChoice(id: Self.speechServerProviderID, title: AppLocalization.string("Your speech server", table: .voice),
-                                  detail: AppLocalization.string("Understands what you say. For example, the speech-to-speech server Hermes Live Voice runs.", table: .voice))]
+                                  detail: AppLocalization.string("Understands what you say. For example, the speech-to-speech server Pandora Live Voice runs.", table: .voice))]
         } else {
             device = [ProviderChoice(id: Self.iPhoneVoiceProviderID, title: AppLocalization.string("On this iPhone", table: .voice),
                                      detail: AppLocalization.string("The voices built into iOS. Free.", table: .voice))]
@@ -1118,7 +1118,7 @@ struct VoiceSettingsView: View {
             own = services
         }
         var groups: [(title: String, choices: [ProviderChoice])] = [(AppLocalization.string("On this iPhone", table: .voice), device)]
-        if !hermes.isEmpty { groups.append((AppLocalization.string("On Hermes", table: .voice), hermes)) }
+        if !hermes.isEmpty { groups.append((AppLocalization.string("On Pandora", table: .voice), hermes)) }
         groups.append((AppLocalization.string("Your own service", table: .voice), own))
         return groups
     }
@@ -1197,8 +1197,8 @@ struct VoiceSettingsView: View {
                     providerDetail(selected)
                 } else if service.snapshot.capability.isGatewayConnected {
                     Text(kind == .stt
-                         ? AppLocalization.string("No transcription providers were discovered for this Hermes profile.", table: .voice)
-                         : AppLocalization.string("No speech providers were discovered for this Hermes profile.", table: .voice))
+                         ? AppLocalization.string("No transcription providers were discovered for this Pandora profile.", table: .voice)
+                         : AppLocalization.string("No speech providers were discovered for this Pandora profile.", table: .voice))
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -1227,7 +1227,7 @@ struct VoiceSettingsView: View {
                     }
                 ))
                 .accessibilityIdentifier("voice.localHandsFree")
-                Text(AppLocalization.string("Voice opens a call through your own speech server instead, and every utterance goes to Hermes as a turn in the call's chat. For quicker replies, pick Local under Voice mode.", table: .voice))
+                Text(AppLocalization.string("Voice opens a call through your own speech server instead, and every utterance goes to Pandora as a turn in the call's chat. For quicker replies, pick Local under Voice mode.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -1411,7 +1411,7 @@ struct VoiceSettingsView: View {
                 .onSubmit { saveVoiceServerAddress() }
                 .accessibilityIdentifier("voice.compatible.address")
             if !draft.isEmpty, !Self.isOwnVoiceServer(draft) {
-                Text(AppLocalization.string("For OpenAI itself, pick OpenAI under On Hermes.", table: .voice))
+                Text(AppLocalization.string("For OpenAI itself, pick OpenAI under On Pandora.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.orange)
             } else if let voiceServerSaveError {
@@ -1507,7 +1507,7 @@ struct VoiceSettingsView: View {
     /// The fields Hermes reads for the service, in tts.openai.
     static let compatibleFields = [
         VoiceTypedField(key: "tts.openai.base_url", label: AppLocalization.string("Address"), help: AppLocalization.string("Where the service answers, usually ending in /v1.", table: .voice), kind: .text, defaultValue: ""),
-        VoiceTypedField(key: "tts.openai.voice", label: AppLocalization.string("Voice ID", table: .voice), help: AppLocalization.string("The service's ID for the voice to speak with. Without one, Hermes asks for OpenAI's alloy.", table: .voice), kind: .text, defaultValue: ""),
+        VoiceTypedField(key: "tts.openai.voice", label: AppLocalization.string("Voice ID", table: .voice), help: AppLocalization.string("The service's ID for the voice to speak with. Without one, Pandora asks for OpenAI's alloy.", table: .voice), kind: .text, defaultValue: ""),
         VoiceTypedField(key: "tts.openai.model", label: AppLocalization.string("Model"), help: AppLocalization.string("Leave blank for the service's default.", table: .voice), kind: .text, defaultValue: "")
     ]
 
@@ -1720,7 +1720,7 @@ struct VoiceSettingsView: View {
     private var callsSection: some View {
         ConduitSettingsSection(title: AppLocalization.string("Calls", table: .voice), symbol: "phone.connection", tint: .conduitAccent) {
             if let speakerTalkOver {
-                Toggle("Talk over Hermes on the speaker", isOn: Binding(
+                Toggle("Talk over Pandora on the speaker", isOn: Binding(
                     get: { speakerTalkOverEnabled },
                     set: { requested in
                         speakerTalkOverEnabled = requested
@@ -1728,7 +1728,7 @@ struct VoiceSettingsView: View {
                     }
                 ))
                 .onChange(of: speakerTalkOver.enabled) { _, newValue in speakerTalkOverEnabled = newValue }
-                Text(AppLocalization.string("Experimental. Keeps the microphone open while Hermes reads its reply on the phone's speaker or in the car, with iOS echo cancellation, so you can speak over it to start a new turn. Headphones and AirPods always allow this. Turn it off if Hermes keeps cutting itself off. Shared with Qwen Live, Gemini Live, Grok Live and Local Live. Applies to the next conversation.", table: .voice) + " " + AppLocalization.string("Calls from Hermes don't use it, so their voice starts right away.", table: .voice))
+                Text(AppLocalization.string("Experimental. Keeps the microphone open while Pandora reads its reply on the phone's speaker or in the car, with iOS echo cancellation, so you can speak over it to start a new turn. Headphones and AirPods always allow this. Turn it off if Pandora keeps cutting itself off. Shared with Qwen Live, Gemini Live, Grok Live and Local Live. Applies to the next conversation.", table: .voice) + " " + AppLocalization.string("Calls from Pandora don't use it, so their voice starts right away.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1806,7 +1806,7 @@ struct VoiceSettingsView: View {
                 set: { enabled in Task { _ = await service.saveLiveTranscription(enabled) } }
             ))
             .disabled(service.answered != true || service.isLoading)
-            Text("Hermes transcribes while you talk, so your words show up as you say them and are ready as soon as you stop. Works with OpenAI, xAI and ElevenLabs speech to text. This is a Hermes setting, so Hermes Desktop and the terminal use it too.")
+            Text("Pandora transcribes while you talk, so your words show up as you say them and are ready as soon as you stop. Works with OpenAI, xAI and ElevenLabs speech to text. This is a Pandora setting, so Pandora Desktop and the terminal use it too.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -1814,7 +1814,7 @@ struct VoiceSettingsView: View {
 
     private var iPhoneVoiceDetail: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(AppLocalization.string("Replies are spoken with the voices built into iOS, on this iPhone. Nothing to set up or pay for on Hermes.", table: .voice), systemImage: "iphone")
+            Label(AppLocalization.string("Replies are spoken with the voices built into iOS, on this iPhone. Nothing to set up or pay for on Pandora.", table: .voice), systemImage: "iphone")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             IPhoneVoiceSettingsView(onPickedAppLanguageVoice: {
@@ -1890,7 +1890,7 @@ struct VoiceSettingsView: View {
             }
         }
         if descriptor.id == "local", descriptor.kind == .stt {
-            Label("Runs on the Hermes host using its local Whisper installation—not on this iPhone.", systemImage: "server.rack")
+            Label("Runs on the Pandora host using its local Whisper installation—not on this iPhone.", systemImage: "server.rack")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -2102,14 +2102,14 @@ struct VoiceSettingsView: View {
                 speechOutputChoice = .onDevice
                 testStatus = nil
             } else {
-                testStatus = AppLocalization.string("Connect to Hermes to configure voice for this profile.")
+                testStatus = AppLocalization.string("Connect to Pandora to configure voice for this profile.")
             }
         } else if kind == .tts, provider == Self.speechServerVoiceProviderID {
             if await setSpeechOutput(.speechServer) {
                 speechOutputChoice = .speechServer
                 testStatus = nil
             } else {
-                testStatus = AppLocalization.string("Connect to Hermes to configure voice for this profile.")
+                testStatus = AppLocalization.string("Connect to Pandora to configure voice for this profile.")
             }
         } else {
             let providerSaved: Bool
@@ -2129,7 +2129,7 @@ struct VoiceSettingsView: View {
                     speechOutputChoice = .hermes
                     testStatus = nil
                 } else {
-                    testStatus = AppLocalization.string("Connect to Hermes to configure voice for this profile.")
+                    testStatus = AppLocalization.string("Connect to Pandora to configure voice for this profile.")
                 }
             }
         }
@@ -2534,7 +2534,7 @@ private struct VoiceProviderFieldEditor: View {
         if let validationMessage {
             return Text("Cannot save. \(validationMessage)")
         }
-        return Text("Saves \(field.label) to this Hermes profile.")
+        return Text("Saves \(field.label) to this Pandora profile.")
     }
 
     var body: some View {
@@ -2660,8 +2660,8 @@ struct VoiceCallSaveStatusSection: View {
                 .scaledFont(.subheadline.weight(.semibold))
             Text(model.blocked
                  ? PluginUpdateAsk.text(
-                     AppLocalization.string("Your Hermes server can't save voice calls yet. Install or update the Hermes notifier plugin on your Hermes server, then tap Save Now.", table: .voice),
-                     lead: AppLocalization.string("Your Hermes server can't save voice calls yet.", table: .voice)
+                     AppLocalization.string("Your Pandora server can't save voice calls yet. Install or update the Pandora notifier plugin on your Pandora server, then tap Save Now.", table: .voice),
+                     lead: AppLocalization.string("Your Pandora server can't save voice calls yet.", table: .voice)
                  )
                  : AppLocalization.string("These calls are kept on this device and Pandora retries them automatically. It keeps up to 20 calls, and a call that still hasn't saved after 7 days is dropped.", table: .voice))
                 .scaledFont(.caption)
@@ -2693,17 +2693,17 @@ private extension VoiceModeChoice {
     var summary: String {
         switch self {
         case .classic:
-            return AppLocalization.string("Hermes listens and replies with the speech to text and assistant voice set up above. Works with any Hermes server.", table: .voice)
+            return AppLocalization.string("Pandora listens and replies with the speech to text and assistant voice set up above. Works with any Pandora server.", table: .voice)
         case .gemini:
-            return AppLocalization.string("A real-time conversation with Gemini that hands the work to Hermes. Needs the Hermes notifier plugin and a Gemini key on your Hermes server.", table: .voice)
+            return AppLocalization.string("A real-time conversation with Gemini that hands the work to Pandora. Needs the Pandora notifier plugin and a Gemini key on your Pandora server.", table: .voice)
         case .qwen:
-            return AppLocalization.string("A real-time conversation with Qwen that hands the work to Hermes. Needs the Hermes notifier plugin and a Qwen key on your Hermes server.", table: .voice)
+            return AppLocalization.string("A real-time conversation with Qwen that hands the work to Pandora. Needs the Pandora notifier plugin and a Qwen key on your Pandora server.", table: .voice)
         case .gpt:
-            return AppLocalization.string("A real-time conversation on your Hermes server's ChatGPT sign-in that hands the work to Hermes. Needs the Hermes notifier plugin.", table: .voice)
+            return AppLocalization.string("A real-time conversation on your Pandora server's ChatGPT sign-in that hands the work to Pandora. Needs the Pandora notifier plugin.", table: .voice)
         case .grok:
-            return AppLocalization.string("A real-time conversation with Grok through your Hermes server's SuperGrok sign-in that hands the work to Hermes. Needs the Hermes notifier plugin.", table: .voice)
+            return AppLocalization.string("A real-time conversation with Grok through your Pandora server's SuperGrok sign-in that hands the work to Pandora. Needs the Pandora notifier plugin.", table: .voice)
         case .local:
-            return AppLocalization.string("A real-time conversation through a speech server you run, with a fast model of your choosing that hands the work to Hermes. Needs the Hermes notifier plugin.", table: .voice)
+            return AppLocalization.string("A real-time conversation through a speech server you run, with a fast model of your choosing that hands the work to Pandora. Needs the Pandora notifier plugin.", table: .voice)
         }
     }
 }

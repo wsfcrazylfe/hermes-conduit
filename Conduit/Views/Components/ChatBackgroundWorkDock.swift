@@ -225,7 +225,7 @@ private struct ChatBackgroundWorkSheet: View {
                     } header: {
                         Text(AppLocalization.string("Background processes", table: .chat))
                     } footer: {
-                        Text(AppLocalization.string("Started by Hermes for this chat. They keep running until they finish or you stop them.", table: .chat))
+                        Text(AppLocalization.string("Started by Pandora for this chat. They keep running until they finish or you stop them.", table: .chat))
                     }
                 }
                 if !tasks.isEmpty {
@@ -242,7 +242,7 @@ private struct ChatBackgroundWorkSheet: View {
                             if let failure {
                                 Text(verbatim: failure).foregroundStyle(.red)
                             }
-                            Text(AppLocalization.string("Cards this chat put on the Kanban board. Hermes’ workers run them in the background.", table: .chat))
+                            Text(AppLocalization.string("Cards this chat put on the Kanban board. Pandora’ workers run them in the background.", table: .chat))
                         }
                     }
                 }

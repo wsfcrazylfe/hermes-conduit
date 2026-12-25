@@ -320,7 +320,7 @@ final class StreamEventParserTests: XCTestCase {
         guard case .messageError(_, let message) = event else {
             return XCTFail("Expected messageError")
         }
-        XCTAssertEqual(message, "Hermes reported an error.")
+        XCTAssertEqual(message, "Pandora reported an error.")
     }
 
     // MARK: - session.busy

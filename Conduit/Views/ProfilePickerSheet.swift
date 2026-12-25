@@ -34,7 +34,7 @@ struct ProfilePickerSheet: View {
 
     private var photosFootnote: String {
         appState.profilePhotosLiveOnHermes
-            ? AppLocalization.string("Sessions and settings follow the active profile. Photos are saved to Hermes, so bots and Hermes Desktop show them too.", table: .settings)
+            ? AppLocalization.string("Sessions and settings follow the active profile. Photos are saved to Pandora, so bots and Pandora Desktop show them too.", table: .settings)
             : AppLocalization.string("Sessions and settings follow the active profile. Photos stay only on this device.", table: .settings)
     }
 
@@ -281,7 +281,7 @@ private struct ProfilePickerRow: View {
         } message: {
             Text(BotManagement.isDefaultProfile(profile) || !appState.profilePhotosLiveOnHermes
                  ? AppLocalization.string("This only changes how the profile is named in Pandora.", table: .settings)
-                 : AppLocalization.string("Chats and settings stay with the profile. Bots and Hermes Desktop show the new name too.", table: .settings))
+                 : AppLocalization.string("Chats and settings stay with the profile. Bots and Pandora Desktop show the new name too.", table: .settings))
         }
     }
 
@@ -317,7 +317,7 @@ private struct ProfilePickerRow: View {
             Button(action: select) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(appState.profileDisplayName(profile)).scaledFont(.headline).foregroundStyle(.primary)
-                    Text(BotManagement.isDefaultProfile(profile) ? AppLocalization.string("Primary Hermes profile", table: .settings) : AppLocalization.string("Hermes profile", table: .settings)).scaledFont(.caption).foregroundStyle(.secondary)
+                    Text(BotManagement.isDefaultProfile(profile) ? AppLocalization.string("Primary Pandora profile", table: .settings) : AppLocalization.string("Pandora profile", table: .settings)).scaledFont(.caption).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }

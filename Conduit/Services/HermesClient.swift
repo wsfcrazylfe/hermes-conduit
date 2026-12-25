@@ -201,7 +201,7 @@ struct RpcError: Decodable, Error, LocalizedError, Sendable {
         }
         guard let method, !message.contains(" ") else { return message }
         let named = ([message] + (fields ?? [])).joined(separator: ", ")
-        return AppLocalization.string("Hermes refused \(method) (\(named))", table: .connection)
+        return AppLocalization.string("Pandora refused \(method) (\(named))", table: .connection)
     }
 
     /// The gateway doesn't serve the profile the request named.
@@ -4712,12 +4712,12 @@ final class HermesClient: ObservableObject {
     /// Queue on a Hermes without `prompt.submit`'s `queued` key.
     struct QueueUnsupportedError: LocalizedError {
         var errorDescription: String? {
-            AppLocalization.string("This Hermes can't queue messages. Update Hermes, or touch and hold send to steer or interrupt instead.", table: .connection)
+            AppLocalization.string("This Pandora can't queue messages. Update Pandora, or touch and hold send to steer or interrupt instead.", table: .connection)
         }
 
         /// Attachments have no steer or interrupt to fall back on.
         static var attachmentsMessage: String {
-            AppLocalization.string("This Hermes can't queue attachments. Update Hermes, or send them once the reply has finished.", table: .connection)
+            AppLocalization.string("This Pandora can't queue attachments. Update Pandora, or send them once the reply has finished.", table: .connection)
         }
     }
 
@@ -6882,20 +6882,20 @@ enum HermesError: Error, LocalizedError {
         case .invalidUrl:
             return AppLocalization.string("The dashboard address isn't valid. Check it in Settings > Connection.", table: .connection)
         case .invalidResponse:
-            return AppLocalization.string("Hermes sent a reply Pandora didn't understand. Updating Hermes and Pandora usually fixes this.", table: .connection)
+            return AppLocalization.string("Pandora sent a reply Pandora didn't understand. Updating Pandora and Pandora usually fixes this.", table: .connection)
         case .notConnected:
-            return AppLocalization.string("Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment.")
+            return AppLocalization.string("Pandora isn't connected to Pandora right now. It reconnects on its own, so try again in a moment.")
         case .connectionClosed:
-            return AppLocalization.string("The connection to Hermes dropped. Pandora reconnects on its own, so try again in a moment.", table: .connection)
+            return AppLocalization.string("The connection to Pandora dropped. Pandora reconnects on its own, so try again in a moment.", table: .connection)
         case .timeout:
             return Self.timeoutMessage
-        case .steerRejected: return AppLocalization.string("Hermes could not steer the active response.", table: .connection)
+        case .steerRejected: return AppLocalization.string("Pandora could not steer the active response.", table: .connection)
         }
     }
 
     /// What any request to Hermes that ran out of time tells people.
     static var timeoutMessage: String {
-        AppLocalization.string("Hermes didn't answer in time. Check that your Hermes server is running, then try again.")
+        AppLocalization.string("Pandora didn't answer in time. Check that your Pandora server is running, then try again.")
     }
 }
 
@@ -7106,7 +7106,7 @@ enum MessageNormalizer {
                 title: obj["title"]?.stringValue
                     ?? obj["preview"]?.stringValue.map { removingTurnContext($0, stored: true) }
                     ?? AppLocalization.string("Untitled conversation"),
-                model: obj["model"]?.stringValue ?? "Hermes",
+                model: obj["model"]?.stringValue ?? "Pandora",
                 updatedLabel: sessionUpdatedLabel(in: obj),
                 lastActivityAt: sessionActivityTimestamp(in: obj),
                 profile: explicitProfile ?? profile,

@@ -467,7 +467,7 @@ extension AppState {
     /// a far-specific notice if that host refuses or drops the write.
     func toggleFarSessionPinned(_ session: SessionSummary, in far: UUID) {
         guard let bridge = keptDashboardRuntimes[far]?.bridge else {
-            showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to change this conversation."))
+            showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to change this conversation."))
             return
         }
         let (row, profile) = farChatMarksRow(session, in: far)

@@ -587,7 +587,7 @@ extension GatewayRestartTests {
         XCTAssertEqual(PluginUpdateAsk.text(ask, then: "This one wasn't kept."),
                        "The Conduit plugin on this host doesn't have this yet. Family farm keeps the plugin up to date. This one wasn't kept.")
         // A live voice's reason from Shared/ (the Watch's code too) is reworded here.
-        let missing = "Install or update the Hermes notifier plugin on your Hermes server."
+        let missing = "Install or update the Pandora notifier plugin on your Pandora server."
         XCTAssertEqual(PluginUpdateAsk.reason(missing),
                        "The Conduit plugin on this host doesn't have this yet. Family farm keeps the plugin up to date.")
         XCTAssertEqual(PluginUpdateAsk.reason("Grok isn't signed in."), "Grok isn't signed in.")
@@ -1299,7 +1299,7 @@ extension GatewayRestartTests {
         // Notifier issue 774: "Restarting the gateway…" then "restart needed" read as a stuck update.
         let plugin = NotifierPluginStatus()
         let plain = NotifierPluginUpdateStatusView.row(for: .needsDashboardRestart(detail: nil), plugin: plugin)
-        XCTAssertEqual(plain?.title, "Restart the Hermes dashboard to finish")
+        XCTAssertEqual(plain?.title, "Restart the Pandora dashboard to finish")
         XCTAssertEqual(plain?.detail, "The new plugin is on the host, and only the dashboard still runs the old one. Restart the dashboard on the host once.")
         let hosts = NotifierPluginUpdateStatusView.row(for: .needsDashboardRestart(detail: "Restart Hermes Desktop to finish the update"), plugin: plugin)
         XCTAssertEqual(hosts?.detail, "The gateway restarted and runs the new plugin. Only the dashboard still runs the old one. Restart Hermes Desktop to finish the update")
@@ -1313,7 +1313,7 @@ extension GatewayRestartTests {
         let outcome = NotifierPluginUpdater.hostOutcome(job)
         XCTAssertEqual(outcome, .needsDashboardRestart(detail: "Restart Hermes Desktop to finish the update", gatewayRestarted: false))
         let row = NotifierPluginUpdateStatusView.row(for: outcome!, plugin: NotifierPluginStatus())
-        XCTAssertEqual(row?.title, "Restart Hermes")
+        XCTAssertEqual(row?.title, "Restart Pandora")
         XCTAssertEqual(row?.detail, "The new plugin is on the host. Hermes needs a restart to use it. Restart Hermes Desktop to finish the update")
         XCTAssertFalse(row?.detail?.contains("gateway restarted") == true)
     }
@@ -2312,7 +2312,7 @@ extension GatewayRestartTests {
         let work = try XCTUnwrap(GatewayWork(json: ["units": [], "count": 2, "draining": false]))
         XCTAssertEqual(work.count, 2)
         XCTAssertNil(work.restartsBy)
-        XCTAssertEqual(work.lines(now: Date()), ["Hermes doesn't say what's running."])
+        XCTAssertEqual(work.lines(now: Date()), ["Pandora doesn't say what's running."])
         XCTAssertNil(GatewayWork(json: ["count": 1]))
     }
 

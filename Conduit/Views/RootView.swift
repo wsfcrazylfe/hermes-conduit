@@ -362,7 +362,7 @@ struct RootView: View {
         // shown and sent only on Send, since any app or web page can open a
         // link (Eric 2026-11-27).
         .alert(
-            Text("Send this to Hermes?"),
+            Text("Send this to Pandora?"),
             isPresented: Binding(
                 get: { appState.newChatLinkConfirmation != nil },
                 set: { presented in

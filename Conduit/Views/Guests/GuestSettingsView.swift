@@ -81,7 +81,7 @@ struct GuestSettingsView: View {
                 Section {
                     Button(AppLocalization.string("Join another invite", table: .rooms)) { joining = true }
                     if !insideFullApp {
-                        Button(AppLocalization.string("Have your own Hermes? You can connect it too.", table: .rooms)) {
+                        Button(AppLocalization.string("Have your own Pandora? You can connect it too.", table: .rooms)) {
                             app.wantsOwnLogin = true
                             dismiss()
                         }

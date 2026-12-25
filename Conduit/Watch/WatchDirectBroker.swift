@@ -714,9 +714,9 @@ final class WatchDirectBroker {
             guard callID == id else { return .callRefused(callID: id, reason: WatchVoiceStartFailure.ended) }
             ledger.setGrant(grantScope, for: id)
             guard let grant, let audio = grant.audio else {
-                throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Hermes couldn't open GPT-Live for the Watch: \($0)", table: .watchCarPlay) }
-                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open GPT-Live for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
-                                         lead: AppLocalization.string("Hermes couldn't open GPT-Live for the Watch.", table: .watchCarPlay)))
+                throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Pandora couldn't open GPT-Live for the Watch: \($0)", table: .watchCarPlay) }
+                    ?? PluginUpdateAsk.text(AppLocalization.string("Pandora couldn't open GPT-Live for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
+                                         lead: AppLocalization.string("Pandora couldn't open GPT-Live for the Watch.", table: .watchCarPlay)))
             }
             if !audio.engines.contains(engine) {
                 try await prepareRuntime(id, profile: plan.connection.profile)
@@ -837,9 +837,9 @@ final class WatchDirectBroker {
             guard callID == id else { return .callRefused(callID: id, reason: WatchVoiceStartFailure.ended) }
             ledger.setGrant(grantScope, for: id)
             guard let grant, let audio = grant.audio, audio.engines.contains(WatchAudioBridgeWire.grok) else {
-                throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Hermes couldn't open Grok for the Watch: \($0)", table: .watchCarPlay) }
-                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open Grok for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
-                                         lead: AppLocalization.string("Hermes couldn't open Grok for the Watch.", table: .watchCarPlay)))
+                throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Pandora couldn't open Grok for the Watch: \($0)", table: .watchCarPlay) }
+                    ?? PluginUpdateAsk.text(AppLocalization.string("Pandora couldn't open Grok for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
+                                         lead: AppLocalization.string("Pandora couldn't open Grok for the Watch.", table: .watchCarPlay)))
             }
             guard appState.watchConnectionIsCurrent(plan.connection) else {
                 throw WatchDirectPrepareError(WatchVoiceStartFailure.connectionChanged)
@@ -973,9 +973,9 @@ final class WatchDirectBroker {
             guard callID == id else { return .callRefused(callID: id, reason: WatchVoiceStartFailure.ended) }
             ledger.setGrant(grantScope, for: id)
             guard let grant, let audio = grant.audio, audio.engines.contains(WatchAudioBridgeWire.localLive) else {
-                throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Hermes couldn't open Local Live for the Watch: \($0)", table: .watchCarPlay) }
-                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open Local Live for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
-                                         lead: AppLocalization.string("Hermes couldn't open Local Live for the Watch.", table: .watchCarPlay)))
+                throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Pandora couldn't open Local Live for the Watch: \($0)", table: .watchCarPlay) }
+                    ?? PluginUpdateAsk.text(AppLocalization.string("Pandora couldn't open Local Live for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
+                                         lead: AppLocalization.string("Pandora couldn't open Local Live for the Watch.", table: .watchCarPlay)))
             }
             guard appState.watchConnectionIsCurrent(plan.connection) else {
                 throw WatchDirectPrepareError(WatchVoiceStartFailure.connectionChanged)
@@ -1042,9 +1042,9 @@ final class WatchDirectBroker {
         case "ready":
             return
         case "preparing":
-            throw WatchDirectPrepareError(AppLocalization.string("Hermes is setting up GPT-Live for the Watch, which takes a few minutes the first time. Try again shortly.", table: .watchCarPlay))
+            throw WatchDirectPrepareError(AppLocalization.string("Pandora is setting up GPT-Live for the Watch, which takes a few minutes the first time. Try again shortly.", table: .watchCarPlay))
         default:
-            throw WatchDirectPrepareError(status.reason ?? AppLocalization.string("Hermes couldn't set up GPT-Live for the Watch.", table: .watchCarPlay))
+            throw WatchDirectPrepareError(status.reason ?? AppLocalization.string("Pandora couldn't set up GPT-Live for the Watch.", table: .watchCarPlay))
         }
     }
 
@@ -1563,7 +1563,7 @@ final class WatchDirectBroker {
         let renewed = await requestGrant(id, profile: profile, carryJobsFrom: carry)
         if callID == id { ledger.setGrant(grantScope, for: id) }
         guard let grant = renewed else {
-            return .callRefused(callID: id, reason: AppLocalization.string("Hermes couldn't renew the Watch lookups.", table: .watchCarPlay))
+            return .callRefused(callID: id, reason: AppLocalization.string("Pandora couldn't renew the Watch lookups.", table: .watchCarPlay))
         }
         // Ending the call revokes the new grant with the others.
         guard onCallsConnection(id) else { return .callRefused(callID: id, reason: WatchVoiceStartFailure.connectionChanged) }

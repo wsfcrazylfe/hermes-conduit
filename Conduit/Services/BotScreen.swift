@@ -348,7 +348,7 @@ final class BotScreenModel: ObservableObject {
 
     func load() async {
         guard let client else {
-            availability = .failed(AppLocalization.string("Not connected to Hermes.", table: .bots))
+            availability = .failed(AppLocalization.string("Not connected to Pandora.", table: .bots))
             return
         }
         // A hand back that didn't go through when the sheet last closed goes
@@ -399,7 +399,7 @@ final class BotScreenModel: ObservableObject {
 
     func install() async {
         guard let client else {
-            errorText = AppLocalization.string("Not connected to Hermes.", table: .bots)
+            errorText = AppLocalization.string("Not connected to Pandora.", table: .bots)
             return
         }
         installLog = []
@@ -575,7 +575,7 @@ final class BotScreenModel: ObservableObject {
 
     private func perform(_ work: @escaping (HermesClient) async throws -> Void) async {
         guard let client else {
-            errorText = AppLocalization.string("Not connected to Hermes.", table: .bots)
+            errorText = AppLocalization.string("Not connected to Pandora.", table: .bots)
             return
         }
         isBusy = true

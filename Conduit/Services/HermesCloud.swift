@@ -85,21 +85,21 @@ enum HermesCloudError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .signInEnded:
-            return AppLocalization.string("Your Hermes Cloud sign-in has ended. Sign in to Hermes Cloud again.", table: .connection)
+            return AppLocalization.string("Your Pandora Cloud sign-in has ended. Sign in to Pandora Cloud again.", table: .connection)
         case .accessLost:
-            return AppLocalization.string("Your Hermes Cloud account can no longer reach this agent.", table: .connection)
+            return AppLocalization.string("Your Pandora Cloud account can no longer reach this agent.", table: .connection)
         case .notListed:
-            return AppLocalization.string("Hermes Cloud no longer lists this agent at this address. Sign in to it again from Hermes Cloud.", table: .connection)
+            return AppLocalization.string("Pandora Cloud no longer lists this agent at this address. Sign in to it again from Pandora Cloud.", table: .connection)
         case .insecureAddress:
-            return AppLocalization.string("Hermes Cloud dashboards are reached over HTTPS.", table: .connection)
+            return AppLocalization.string("Pandora Cloud dashboards are reached over HTTPS.", table: .connection)
         case .wait(let seconds):
-            return AppLocalization.string("Hermes Cloud asked Pandora to wait \(String(seconds)) s before connecting again.", table: .connection)
+            return AppLocalization.string("Pandora Cloud asked Pandora to wait \(String(seconds)) s before connecting again.", table: .connection)
         case .unreachable:
-            return AppLocalization.string("Couldn’t reach Hermes Cloud. Check your connection and try again.", table: .connection)
+            return AppLocalization.string("Couldn’t reach Pandora Cloud. Check your connection and try again.", table: .connection)
         case .http(let status):
-            return AppLocalization.string("Hermes Cloud couldn’t answer (HTTP \(String(status))). Try again in a moment.", table: .connection)
+            return AppLocalization.string("Pandora Cloud couldn’t answer (HTTP \(String(status))). Try again in a moment.", table: .connection)
         case .unreadable:
-            return AppLocalization.string("Hermes Cloud sent an answer Pandora can’t read.", table: .connection)
+            return AppLocalization.string("Pandora Cloud sent an answer Pandora can’t read.", table: .connection)
         case .cancelled:
             return AppLocalization.string("Sign-in was cancelled.", table: .connection)
         }

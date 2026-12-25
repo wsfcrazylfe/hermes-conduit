@@ -51,20 +51,20 @@ enum RoomLeaveText {
     /// A bot of your other Hermes, in a room of only your own Hermes (either
     /// side's Take Out, and Leave on the far side).
     static func takeOutOwnMessage(_ name: String) -> String {
-        AppLocalization.string("\(name) stops taking part, and your other Hermes is told.", table: .rooms)
+        AppLocalization.string("\(name) stops taking part, and your other Pandora is told.", table: .rooms)
     }
 
     static var leaveOwnMessage: String {
         AppLocalization.string(
-            "Your bots stop taking part, and your other Hermes is told. Your copy of the room and their chats for it stay until you delete it.", table: .rooms)
+            "Your bots stop taking part, and your other Pandora is told. Your copy of the room and their chats for it stay until you delete it.", table: .rooms)
     }
 
     /// Another person's agent, in a room you host.
     static func takeOutMessage(_ name: String, owner: String?) -> String {
         if let owner = owner?.trimmingCharacters(in: .whitespacesAndNewlines), !owner.isEmpty {
-            return AppLocalization.string("\(name) stops taking part, and \(owner)'s Hermes is told.", table: .rooms)
+            return AppLocalization.string("\(name) stops taking part, and \(owner)'s Pandora is told.", table: .rooms)
         }
-        return AppLocalization.string("\(name) stops taking part, and their Hermes is told.", table: .rooms)
+        return AppLocalization.string("\(name) stops taking part, and their Pandora is told.", table: .rooms)
     }
 
     /// Your agent, in a room someone else hosts.
@@ -104,7 +104,7 @@ enum RoomLeaveText {
     static var stillSendingTitle: String { AppLocalization.string("Still on its way", table: .rooms) }
 
     static var stillSending: String {
-        AppLocalization.string("Your Hermes is still sending this. The room shows it once it has.", table: .rooms)
+        AppLocalization.string("Your Pandora is still sending this. The room shows it once it has.", table: .rooms)
     }
 
     /// A 504: the mailbox hasn't answered yet, and the change may be made.

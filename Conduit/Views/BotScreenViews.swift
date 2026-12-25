@@ -172,7 +172,7 @@ private struct BotScreenContent: View {
             ContentUnavailableView(
                 AppLocalization.string("No screen on this host", table: .bots),
                 systemImage: "display.trianglebadge.exclamationmark",
-                description: Text(AppLocalization.string("A bot's screen needs Hermes on a Linux host and a recent Hermes.", table: .bots))
+                description: Text(AppLocalization.string("A bot's screen needs Pandora on a Linux host and a recent Pandora.", table: .bots))
             )
         case .failed(let reason):
             ContentUnavailableView {
@@ -209,7 +209,7 @@ private struct BotScreenContent: View {
         VStack(alignment: .leading, spacing: 12) {
             Label(AppLocalization.string("The screen isn't set up on this host yet", table: .bots), systemImage: "display")
                 .scaledFont(.headline)
-            Text(AppLocalization.string("Installing adds a small desktop and its packages on the Hermes host (about 1 GB of disk). Hermes asks for the host's password if it needs one.", table: .bots))
+            Text(AppLocalization.string("Installing adds a small desktop and its packages on the Pandora host (about 1 GB of disk). Pandora asks for the host's password if it needs one.", table: .bots))
                 .scaledFont(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -224,7 +224,7 @@ private struct BotScreenContent: View {
             if let command = status.installCommand {
                 commandBox(command)
             } else {
-                Text(AppLocalization.string("This host has no package manager Hermes knows (apt, dnf or pacman).", table: .bots))
+                Text(AppLocalization.string("This host has no package manager Pandora knows (apt, dnf or pacman).", table: .bots))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -243,7 +243,7 @@ private struct BotScreenContent: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(AppLocalization.string("The host's sudo password", table: .bots))
                         .scaledFont(.subheadline.weight(.semibold))
-                    Text(AppLocalization.string("It goes to the Hermes host only, for this install, and isn't kept.", table: .bots))
+                    Text(AppLocalization.string("It goes to the Pandora host only, for this install, and isn't kept.", table: .bots))
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                     HStack {

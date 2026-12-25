@@ -512,7 +512,7 @@ final class HermesDictationRecognizer: DictationRecognizer {
         } catch {
             guard !Task.isCancelled else { return }
             releaseClip()
-            onUpdate?(.failed(AppLocalization.string("Hermes couldn't transcribe that: \(UserFacingError.message(for: error))")))
+            onUpdate?(.failed(AppLocalization.string("Pandora couldn't transcribe that: \(UserFacingError.message(for: error))")))
         }
     }
 

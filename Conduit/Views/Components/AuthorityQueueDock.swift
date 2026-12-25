@@ -200,7 +200,7 @@ struct AuthorityQueueDock: View {
 
     private func lostCard(_ row: QueuedPrompt) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("Hermes restarted before it finished this.", systemImage: "exclamationmark.arrow.circlepath")
+            Label("Pandora restarted before it finished this.", systemImage: "exclamationmark.arrow.circlepath")
                 .scaledFont(.subheadline.weight(.semibold))
                 .foregroundStyle(.primary)
             if !row.text.isEmpty {
@@ -211,7 +211,7 @@ struct AuthorityQueueDock: View {
             }
             if store.readOnly {
                 // `hermes dashboard` can't discard it: the gateway's own apps can.
-                Text(AppLocalization.string("Messages after it wait until it’s discarded in the Webapp or Hermes Desktop.", table: .chat))
+                Text(AppLocalization.string("Messages after it wait until it’s discarded in the Webapp or Pandora Desktop.", table: .chat))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
             } else {

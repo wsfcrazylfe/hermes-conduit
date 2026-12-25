@@ -299,7 +299,7 @@ private struct PulseWidgetView: View {
                 Image(systemName: "paperplane.fill")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                    .accessibilityLabel(Text(verbatim: string("Sent to Hermes.")))
+                    .accessibilityLabel(Text(verbatim: string("Sent to Pandora.")))
             } else if offersDoIt, card.offersDoIt {
                 Button(intent: PulseWidgetDoItIntent(card: card.id, dashboardID: snapshot.dashboardID)) {
                     icon("arrow.right.circle.fill", label: string("Do it"), prominent: true)

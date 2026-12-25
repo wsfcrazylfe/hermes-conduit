@@ -323,7 +323,7 @@ struct DelegateAgentsSheet: View {
                         // agents: servers, watchers and builds left running.
                         if let processes, !processes.isEmpty {
                             ConduitSettingsSection(title: AppLocalization.string("Background processes", table: .chat), symbol: "gearshape.2", tint: .conduitAccent) {
-                                Text(AppLocalization.string("Started by Hermes for this chat. They keep running until they finish or you stop them.", table: .chat))
+                                Text(AppLocalization.string("Started by Pandora for this chat. They keep running until they finish or you stop them.", table: .chat))
                                     .scaledFont(.footnote).foregroundStyle(.secondary)
                             }
                             ForEach(processes) { process in
@@ -588,7 +588,7 @@ struct BackgroundProcessCard: View {
         .confirmationDialog(AppLocalization.string("Stop this process?", table: .chat), isPresented: $confirmingStop, titleVisibility: .visible) {
             Button(AppLocalization.string("Stop process", table: .chat), role: .destructive) { stop() }
         } message: {
-            Text(AppLocalization.string("Hermes ends it on your host. Anything it was serving or watching stops with it.", table: .chat))
+            Text(AppLocalization.string("Pandora ends it on your host. Anything it was serving or watching stops with it.", table: .chat))
         }
     }
 
@@ -803,7 +803,7 @@ private struct DelegateAgentTailSheet: View {
                                 // The card's lines show at once; the caption
                                 // once Hermes' reads have come back empty.
                                 if loaded {
-                                    Text(AppLocalization.string("Hermes didn't send this agent's full output, so this is its recent activity.", table: .chat))
+                                    Text(AppLocalization.string("Pandora didn't send this agent's full output, so this is its recent activity.", table: .chat))
                                         .scaledFont(.caption).foregroundStyle(.secondary)
                                 }
                                 ForEach(cardLines) { line in
@@ -820,7 +820,7 @@ private struct DelegateAgentTailSheet: View {
                                 ContentUnavailableView(
                                     failed ? AppLocalization.string("Couldn't load output", table: .chat) : AppLocalization.string("No output yet", table: .chat),
                                     systemImage: "text.alignleft",
-                                    description: Text(failed ? AppLocalization.string("Hermes didn't send this agent's output.", table: .chat) : AppLocalization.string("Output appears here once the agent writes some.", table: .chat))
+                                    description: Text(failed ? AppLocalization.string("Pandora didn't send this agent's output.", table: .chat) : AppLocalization.string("Output appears here once the agent writes some.", table: .chat))
                                 )
                                 .padding(.top, 44)
                             }

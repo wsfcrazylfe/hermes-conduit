@@ -65,7 +65,7 @@ extension AppState {
             return false
         }
         guard let owner = currentDashboardRuntimeOwner() else {
-            showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to export this conversation.", table: .chat))
+            showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to export this conversation.", table: .chat))
             return false
         }
         let mutationToken = beginSessionMutation(session.id)

@@ -4156,7 +4156,7 @@ final class HermesClientTests: XCTestCase {
             XCTFail("Hermes refused it")
         } catch let error as RpcError {
             XCTAssertEqual(AppState.queueActionRefusal(error),
-                           AppLocalization.string("Hermes can't take it into this reply yet. It stays queued."))
+                           AppLocalization.string("Pandora can't take it into this reply yet. It stays queued."))
         }
 
         count = socket.sentTexts.count
@@ -4310,11 +4310,11 @@ final class HermesClientTests: XCTestCase {
         func words(_ reason: String) -> String {
             AppState.queueActionRefusal(RpcError(code: 4001, message: reason, reason: reason))
         }
-        XCTAssertEqual(words("steer_unavailable"), "Hermes can't take it into this reply yet. It stays queued.")
+        XCTAssertEqual(words("steer_unavailable"), "Pandora can't take it into this reply yet. It stays queued.")
         XCTAssertEqual(words("session_idle"), "No reply is running to send it into. It runs next.")
         XCTAssertEqual(words("admission_terminal"), "That message isn't waiting any more.")
         XCTAssertEqual(AppState.queueActionRefusal(URLError(.timedOut)),
-                       "Hermes couldn't be reached. Check the queue before you try again.")
+                       "Pandora couldn't be reached. Check the queue before you try again.")
         // Only a refusal saying the row is gone lets its words go back to the draft.
         for reason in ["not_found", "stale_generation", "admission_terminal"] {
             XCTAssertTrue(AppState.refusalMeansSettled(RpcError(code: 4001, message: reason, reason: reason)), reason)

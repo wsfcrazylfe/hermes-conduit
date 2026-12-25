@@ -173,7 +173,7 @@ struct PredictiveRow: View {
     }
 }
 
-/// Over a reply Hermes wrote on its own: "Hermes followed up", and a tap
+/// Over a reply Hermes wrote on its own: "Pandora followed up", and a tap
 /// shows why it chose to.
 struct PredictiveFollowUpTag: View {
     @ObservedObject var appLanguage = AppLanguageStore.shared
@@ -185,13 +185,13 @@ struct PredictiveFollowUpTag: View {
             Button {
                 showsWhy.toggle()
             } label: {
-                Label("Hermes followed up", systemImage: "sparkle")
+                Label("Pandora followed up", systemImage: "sparkle")
                     .scaledFont(.caption.weight(.semibold))
                     .foregroundStyle(Color.conduitAura)
             }
             .buttonStyle(.plain)
             .disabled(why.isEmpty)
-            .accessibilityHint(Text("Hermes wrote this without a new message from you. Shows why."))
+            .accessibilityHint(Text("Pandora wrote this without a new message from you. Shows why."))
             if showsWhy, !why.isEmpty {
                 Text(why)
                     .scaledFont(.caption)

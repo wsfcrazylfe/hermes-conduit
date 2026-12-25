@@ -69,11 +69,11 @@ struct DictationSettingsSection: View {
                 Text("Voice message").foregroundStyle(.secondary)
             }
             .accessibilityIdentifier("voice.voiceMessageEngine")
-            Text("The words sent with a voice message, which are what Hermes reads. Choose another engine here to keep dictation on this iPhone while voice messages use Hermes, or the other way round.")
+            Text("The words sent with a voice message, which are what Pandora reads. Choose another engine here to keep dictation on this iPhone while voice messages use Pandora, or the other way round.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if VoiceMessageEngine.current() == .hermes {
-                Text("With Hermes, a voice message goes as soon as you send it, and Hermes writes the words when it arrives.")
+                Text("With Pandora, a voice message goes as soon as you send it, and Pandora writes the words when it arrives.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -85,8 +85,8 @@ struct DictationSettingsSection: View {
             Text("Custom words")
                 .scaledFont(.subheadline.weight(.semibold))
             Text(vocabulary.isShared
-                 ? AppLocalization.string("Names and terms dictation and calls should expect, written the way you want them: your company, people, products. Kept on your Hermes, so your other devices and Hermes' own speech to text use them too.", table: .voice)
-                 : AppLocalization.string("Names and terms dictation and calls should expect, written the way you want them: your company, people, products. Update the Pandora plugin and your Hermes keeps them for your other devices and its own speech to text.", table: .voice))
+                 ? AppLocalization.string("Names and terms dictation and calls should expect, written the way you want them: your company, people, products. Kept on your Pandora, so your other devices and Pandora' own speech to text use them too.", table: .voice)
+                 : AppLocalization.string("Names and terms dictation and calls should expect, written the way you want them: your company, people, products. Update the Pandora plugin and your Pandora keeps them for your other devices and its own speech to text.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             ForEach(words, id: \.self) { word in

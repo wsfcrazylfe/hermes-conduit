@@ -96,7 +96,7 @@ struct BotWorkSettingsView: View {
         }
         ConduitSettingsSection(title: AppLocalization.string("Work (workstreams)", table: .bots), symbol: "arrow.triangle.branch", tint: .conduitAccent) {
             if settings.unavailable != nil {
-                Text(AppLocalization.string("Workstreams can’t run on this Hermes.", table: .bots))
+                Text(AppLocalization.string("Workstreams can’t run on this Pandora.", table: .bots))
                 if let reason = settings.unavailable {
                     caption(reason)
                 }
@@ -413,15 +413,15 @@ struct BotWorkSettingsView: View {
     static func approvalsCaption(_ settings: BotWorkSettings, botName: String) -> String {
         switch settings.approvals {
         case .chats where settings.chatApprovals == "off":
-            return AppLocalization.string("Approvals are off for this bot in Hermes, so its chats and workstreams run without asking.", table: .bots)
+            return AppLocalization.string("Approvals are off for this bot in Pandora, so its chats and workstreams run without asking.", table: .bots)
         case .chats:
-            return AppLocalization.string("Workstreams ask for approval as this bot’s chats do in Hermes.", table: .bots)
+            return AppLocalization.string("Workstreams ask for approval as this bot’s chats do in Pandora.", table: .bots)
         case .ask where settings.chatApprovals == "off":
-            return AppLocalization.string("Approvals are off for this bot in Hermes, so no approval card comes. Its workstreams are told to wait for your own go-ahead before a step that can’t be undone.", table: .bots)
+            return AppLocalization.string("Approvals are off for this bot in Pandora, so no approval card comes. Its workstreams are told to wait for your own go-ahead before a step that can’t be undone.", table: .bots)
         case .ask:
             return AppLocalization.string("Before a step that can’t be undone, workstreams wait for your own go-ahead, never \(botName)’s alone.", table: .bots)
         case .off:
-            return AppLocalization.string("Workstreams run commands without asking for approval. Commands Hermes never runs stay blocked.", table: .bots)
+            return AppLocalization.string("Workstreams run commands without asking for approval. Commands Pandora never runs stay blocked.", table: .bots)
         }
     }
 

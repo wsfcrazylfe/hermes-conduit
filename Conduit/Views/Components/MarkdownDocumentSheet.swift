@@ -200,7 +200,7 @@ struct MarkdownDocumentSheet: View {
             Button(AppLocalization.string("Replace It", table: .chat), role: .destructive) { save() }
             Button(AppLocalization.string("Keep Editing", table: .chat), role: .cancel) {}
         }
-        .alert(AppLocalization.string("This file changed on your Hermes host", table: .chat),
+        .alert(AppLocalization.string("This file changed on your Pandora host", table: .chat),
                isPresented: $confirmsConflictReplacement) {
             Button(AppLocalization.string("Replace It", table: .chat), role: .destructive) {
                 save(replacingChangedFile: true)
@@ -472,7 +472,7 @@ struct WorkspaceEnvironmentFileNotice: View {
         ContentUnavailableView {
             Label(AppLocalization.string("Couldn't open this file"), systemImage: "lock")
         } description: {
-            Text(AppLocalization.string("Hermes protects environment files. For a Hermes provider or tool key, use its settings in Pandora.", table: .chat))
+            Text(AppLocalization.string("Pandora protects environment files. For a Pandora provider or tool key, use its settings in Pandora.", table: .chat))
         }
     }
 }

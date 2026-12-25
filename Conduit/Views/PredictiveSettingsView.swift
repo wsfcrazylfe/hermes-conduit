@@ -27,7 +27,7 @@ struct PredictiveSettingsSection: View {
             symbol: "sparkles",
             tint: .conduitAura
         ) {
-            Text("Hermes guesses what you'll say next: replies to tap after an answer, words for a draft when you pause, and a follow-up of its own while you look at a chat.")
+            Text("Pandora guesses what you'll say next: replies to tap after an answer, words for a draft when you pause, and a follow-up of its own while you look at a chat.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             NavigationLink {
@@ -71,7 +71,7 @@ struct PredictiveSettingsPage: View {
             if !appState.predictiveIsServed {
                 Label {
                     Text(PluginUpdateAsk.text(
-                        AppLocalization.string("Needs a newer Pandora plugin on your Hermes host (\(Predictive.minimumPlugin) or later).", table: .settings),
+                        AppLocalization.string("Needs a newer Pandora plugin on your Pandora host (\(Predictive.minimumPlugin) or later).", table: .settings),
                         lead: AppLocalization.string("Needs Pandora plugin \(Predictive.minimumPlugin) or later.")
                     ))
                 } icon: {
@@ -145,11 +145,11 @@ struct PredictiveSettingsPage: View {
     }
 
     private var followUpSection: some View {
-        ConduitSettingsSection(title: AppLocalization.string("Hermes follows up", table: .settings), symbol: "sparkle", tint: .conduitAura) {
-            Text("While a chat is on screen and you aren't writing, Hermes is asked now and then whether it has something useful to add. At most one follow-up per message you send, marked \"Hermes followed up\".")
+        ConduitSettingsSection(title: AppLocalization.string("Pandora follows up", table: .settings), symbol: "sparkle", tint: .conduitAura) {
+            Text("While a chat is on screen and you aren't writing, Pandora is asked now and then whether it has something useful to add. At most one follow-up per message you send, marked \"Pandora followed up\".")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
-            Toggle("Let Hermes follow up", isOn: $followUp)
+            Toggle("Let Pandora follow up", isOn: $followUp)
                 .tint(.conduitAccent)
             if followUp {
                 ConduitMenuPicker(
@@ -222,10 +222,10 @@ struct PredictiveSettingsPage: View {
             .accessibilityIdentifier("settings.predictive.instructions.\(kind.rawValue)")
         Group {
             if served {
-                Text("Guides only these guesses, not your agent's usual replies. Kept on this device and sent with each of these requests to your Hermes host's model.")
+                Text("Guides only these guesses, not your agent's usual replies. Kept on this device and sent with each of these requests to your Pandora host's model.")
             } else {
                 Text(PluginUpdateAsk.text(
-                    AppLocalization.string("Instructions need a newer Pandora plugin on your Hermes host (\(Predictive.instructionsMinimumPlugin) or later).", table: .settings),
+                    AppLocalization.string("Instructions need a newer Pandora plugin on your Pandora host (\(Predictive.instructionsMinimumPlugin) or later).", table: .settings),
                     lead: AppLocalization.string("Needs Pandora plugin \(Predictive.instructionsMinimumPlugin) or later.")
                 ))
             }

@@ -641,7 +641,7 @@ extension GroupChatModelsTests {
             AppLocalization.string("Turn on Hermes' API server at \("127.0.0.1:8642"), with a new key that stays on your Hermes", table: .rooms),
             AppLocalization.string("Give \("Furina") its own key for the API server, which serves a profile's agent only with that profile's key", table: .rooms),
             AppLocalization.string("Save the tools rooms may let \("Furina") use", table: .rooms),
-            AppLocalization.string("Keep tools that plugins and Hermes updates add out of rooms until you add them here", table: .rooms),
+            AppLocalization.string("Keep tools that plugins and Pandora updates add out of rooms until you add them here", table: .rooms),
             AppLocalization.string("Restart the gateway, which starts the API server", table: .rooms),
         ])
 
@@ -817,7 +817,7 @@ extension GroupChatModelsTests {
 
         // What the sheet says in place of Link.
         XCTAssertEqual(RoomLinkSheetText.stop(.own, name: "Eric", existing: nil),
-                       AppLocalization.string("This invite is from your own Hermes. Send it to the person you're linking with.", table: .rooms))
+                       AppLocalization.string("This invite is from your own Pandora. Send it to the person you're linking with.", table: .rooms))
         XCTAssertEqual(RoomLinkSheetText.stop(.expired, name: "Eric", existing: nil),
                        AppLocalization.string("This invite has run out. Ask \("Eric") for a new one.", table: .rooms))
         // The Link's own name, as this Hermes keeps it, where the list has it.
@@ -967,7 +967,7 @@ extension GroupChatModelsTests {
         XCTAssertEqual(RoomBlock.targets(copy: unnamed, draft: nil).map(\.name), [""])
         XCTAssertEqual(RoomBlock.title(""), AppLocalization.string("Block this person?", table: .rooms))
         XCTAssertEqual(RoomBlock.button(""), AppLocalization.string("Block this person", table: .rooms))
-        XCTAssertEqual(RoomBlock.message(""), AppLocalization.string("This unlinks their Hermes from yours, on both sides: nothing more from them reaches your Hermes, and the rooms you share with them stop. Linking again takes a new invite.", table: .rooms))
+        XCTAssertEqual(RoomBlock.message(""), AppLocalization.string("This unlinks their Pandora from yours, on both sides: nothing more from them reaches your Pandora, and the rooms you share with them stop. Linking again takes a new invite.", table: .rooms))
         XCTAssertEqual(RoomBlock.refusalTitle(""), AppLocalization.string("Could not block this person", table: .rooms))
         XCTAssertEqual(RoomBlock.button("Mona"), AppLocalization.string("Block \("Mona")", table: .rooms))
         let quiet = RoomDraft(

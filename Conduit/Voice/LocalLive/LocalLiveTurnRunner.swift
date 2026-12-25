@@ -459,7 +459,7 @@ final class LocalLiveTurnRunner {
 
     // Spoken to the user by their speech server.
     static var busyLine: String {
-        AppLocalization.string("Hermes is still busy in this chat. Try again in a moment.", table: .voice)
+        AppLocalization.string("Pandora is still busy in this chat. Try again in a moment.", table: .voice)
     }
 
     /// What the call says when a turn couldn't go to Hermes: the reason,
@@ -471,11 +471,11 @@ final class LocalLiveTurnRunner {
     }
 
     static var failureLine: String {
-        AppLocalization.string("Hermes couldn't take that just now.", table: .voice)
+        AppLocalization.string("Pandora couldn't take that just now.", table: .voice)
     }
 
     static var errorLine: String {
-        AppLocalization.string("Hermes ran into a problem with that.", table: .voice)
+        AppLocalization.string("Pandora ran into a problem with that.", table: .voice)
     }
 
     static var onScreenLine: String {
@@ -487,7 +487,7 @@ final class LocalLiveTurnRunner {
         let asked = HermesApprovalText.description(approval.description).trimmingCharacters(in: .whitespacesAndNewlines)
         let what = asked.isEmpty ? HermesApprovalText.command(approval.command) : asked
         let clipped = what.count > 200 ? String(what.prefix(200)) + "…" : what
-        return AppLocalization.string("Hermes needs your OK to go on: \(clipped). Say yes to allow it once, or no.", table: .voice)
+        return AppLocalization.string("Pandora needs your OK to go on: \(clipped). Say yes to allow it once, or no.", table: .voice)
     }
 
     static var needsInputLine: String { needsInputLine(name: HermesCallerName.fallback) }
@@ -496,7 +496,7 @@ final class LocalLiveTurnRunner {
     /// names it (issue 2540); Hermes for a main bot nobody named.
     static func needsInputLine(name: String) -> String {
         name == HermesCallerName.fallback
-            ? AppLocalization.string("Hermes needs your answer in the chat before it can go on.", table: .voice)
+            ? AppLocalization.string("Pandora needs your answer in the chat before it can go on.", table: .voice)
             : AppLocalization.string("\(name) needs your answer in the chat before it can go on.", table: .voice)
     }
 }

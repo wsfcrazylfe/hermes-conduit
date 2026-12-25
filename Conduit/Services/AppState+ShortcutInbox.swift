@@ -2,7 +2,7 @@
 //  AppState+ShortcutInbox.swift
 //  Conduit
 //
-//  Binds the "Log to Hermes" Shortcuts action (LogToHermesIntent) to the
+//  Binds the "Log to Pandora" Shortcuts action (LogToHermesIntent) to the
 //  dashboard and profile in use. The event goes over that dashboard's own
 //  connection to the plugin's inbox, never through the push relay, and
 //  starts no chat. One that can't go now waits on the phone for the next
@@ -18,14 +18,14 @@ struct ShortcutLogError: LocalizedError, Equatable {
     var errorDescription: String? { message }
 
     static var empty: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("There's nothing to log. Give Log to Hermes some details.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("There's nothing to log. Give Log to Pandora some details.", table: .phone))
     }
 
     /// Kept on the phone: the host keeps events, but this plugin answered
     /// without its inbox.
     static var pluginTooOld: ShortcutLogError {
         ShortcutLogError(message: PluginUpdateAsk.text(
-            AppLocalization.string("Update the Pandora plugin on your Hermes host to log events. This one was kept on the phone and goes after the update.", table: .phone),
+            AppLocalization.string("Update the Pandora plugin on your Pandora host to log events. This one was kept on the phone and goes after the update.", table: .phone),
             then: AppLocalization.string("This one was kept on the phone and goes once the host's plugin keeps events.", table: .phone)))
     }
 
@@ -39,25 +39,25 @@ struct ShortcutLogError: LocalizedError, Equatable {
     /// would show or delete it.
     static var pluginMissing: ShortcutLogError {
         ShortcutLogError(message: PluginUpdateAsk.text(
-            AppLocalization.string("Update the Pandora plugin on your Hermes host to log events. This one wasn't kept.", table: .phone),
+            AppLocalization.string("Update the Pandora plugin on your Pandora host to log events. This one wasn't kept.", table: .phone),
             then: AppLocalization.string("This one wasn't kept.", table: .phone)))
     }
 
     /// Kept on the phone: it goes with the next event, or when Conduit
     /// next connects (AppState.drainShortcutInbox).
     static var notConnected: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("Pandora couldn't reach Hermes, so this was kept on the phone. It goes with the next event, or open Pandora.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("Pandora couldn't reach Pandora, so this was kept on the phone. It goes with the next event, or open Pandora.", table: .phone))
     }
 
     /// Not kept: no connection, and this profile's host isn't known to keep
     /// events yet.
     static var notReachable: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("Pandora couldn't reach Hermes, so this wasn't kept. Open Pandora once, then try again.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("Pandora couldn't reach Pandora, so this wasn't kept. Open Pandora once, then try again.", table: .phone))
     }
 
     /// Not kept: dated before the days the host keeps.
     static var tooOld: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("This event is older than the 30 days Hermes keeps, so it wasn't logged.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("This event is older than the 30 days Pandora keeps, so it wasn't logged.", table: .phone))
     }
 
     /// Not kept: the phone couldn't store it (not unlocked since restart).
@@ -67,7 +67,7 @@ struct ShortcutLogError: LocalizedError, Equatable {
 
     /// Not kept: Conduit has no signed-in dashboard to connect to in the background.
     static var signInRequired: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("Sign in to Hermes in Pandora first, then try again.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("Sign in to Pandora in Pandora first, then try again.", table: .phone))
     }
 }
 

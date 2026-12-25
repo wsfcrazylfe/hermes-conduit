@@ -13,10 +13,10 @@ struct ConduitWatchShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: TalkToHermesIntent(),
             phrases: [
-                "Talk to Hermes in \(.applicationName)",
+                "Talk to Pandora in \(.applicationName)",
                 "Start a \(.applicationName) call",
             ],
-            shortTitle: "Talk to Hermes",
+            shortTitle: "Talk to Pandora",
             systemImageName: "waveform"
         )
     }

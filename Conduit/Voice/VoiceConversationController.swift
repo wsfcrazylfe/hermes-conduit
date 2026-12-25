@@ -1091,7 +1091,7 @@ final class VoiceConversationController: ObservableObject {
                 return .failure(AppLocalization.string("The speech playback test was cancelled.", table: .voice))
             }
             guard deliveredAudio else {
-                return .failure(AppLocalization.string("Hermes connected, but the selected speech provider returned no audio.", table: .voice))
+                return .failure(AppLocalization.string("Pandora connected, but the selected speech provider returned no audio.", table: .voice))
             }
             return .success(AppLocalization.string("Speech playback completed.", table: .voice))
         } catch {
@@ -1620,7 +1620,7 @@ final class VoiceConversationController: ObservableObject {
                     // session and the sticky orphan — the user's next
                     // Listen + utterance retries the cancellation.
                     releaseRuntimeResources()
-                    state = .failed(AppLocalization.string("Hermes could not cancel the previous response.", table: .voice))
+                    state = .failed(AppLocalization.string("Pandora could not cancel the previous response.", table: .voice))
                     return
                 }
                 suspendedInFlightTurnOrphaned = false
@@ -1638,7 +1638,7 @@ final class VoiceConversationController: ObservableObject {
                 guard isCurrent(generation) else { return }
                 isAwaitingVoiceAssistant = false
                 state = .failed(submitRefusal()
-                    ?? AppLocalization.string("Hermes could not submit the transcription.", table: .voice))
+                    ?? AppLocalization.string("Pandora could not submit the transcription.", table: .voice))
                 return
             }
             guard isCurrent(generation) else { return }
@@ -1707,7 +1707,7 @@ final class VoiceConversationController: ObservableObject {
             }
             guard let server = session else {
                 throw VoiceSpeechServerError.message(speechServerFailure
-                    ?? AppLocalization.string("Could not reach your speech server through Hermes.", table: .voice))
+                    ?? AppLocalization.string("Could not reach your speech server through Pandora.", table: .voice))
             }
             finishingLiveTranscription = server
             let text = await server.finish()

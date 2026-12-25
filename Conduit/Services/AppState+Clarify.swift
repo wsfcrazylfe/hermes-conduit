@@ -322,7 +322,7 @@ extension AppState {
                 markClarifyQuestionError(
                     requestId: requestId,
                     questionId: question.id,
-                    message: AppLocalization.string("Hermes did not accept that answer."),
+                    message: AppLocalization.string("Pandora did not accept that answer."),
                     globalMessage: UserFacingError.message(for: error)
                 )
             }
@@ -1046,7 +1046,7 @@ extension AppState {
     private static func inputPromptWithdrawnNotice(reason: String?) -> String {
         switch reason {
         case "timeout":
-            return AppLocalization.string("This request is no longer active — Hermes stopped waiting and continued.")
+            return AppLocalization.string("This request is no longer active — Pandora stopped waiting and continued.")
         case "resolved":
             return AppLocalization.string("This request was answered elsewhere.")
         default:
@@ -1129,7 +1129,7 @@ extension AppState {
             }
             if settleWithdrawnInFlightInputPrompt(at: updated, requestId: current.requestId) { return }
             messages[updated].inputPrompt?.status = .error
-            messages[updated].inputPrompt?.error = AppLocalization.string("Hermes did not receive that answer.")
+            messages[updated].inputPrompt?.error = AppLocalization.string("Pandora did not receive that answer.")
             errorMessage = UserFacingError.message(for: error)
         }
     }
@@ -1280,7 +1280,7 @@ extension AppState {
             messages[index].connection?.status = .open
             return
         }
-        messages[index].connection?.error = AppLocalization.string("Hermes did not receive that answer.")
+        messages[index].connection?.error = AppLocalization.string("Pandora did not receive that answer.")
     }
 
     /// Applies `request.cancel` for an approval server request. Only a card
@@ -1296,7 +1296,7 @@ extension AppState {
         case "resolved":
             messages[index].approval?.error = AppLocalization.string("This approval was answered elsewhere.")
         case "timeout":
-            messages[index].approval?.error = AppLocalization.string("This approval is no longer active — Hermes timed it out and continued.")
+            messages[index].approval?.error = AppLocalization.string("This approval is no longer active — Pandora timed it out and continued.")
         default:
             messages[index].approval?.error = AppLocalization.string("This approval is no longer active.")
         }
@@ -1310,8 +1310,8 @@ extension AppState {
         if reason == "superseded" {
             // The user wrote a message instead of answering (issue 3105).
             return questionCount > 1
-                ? AppLocalization.string("You wrote a message instead, so Hermes stopped waiting for these questions.")
-                : AppLocalization.string("You wrote a message instead, so Hermes stopped waiting for this question.")
+                ? AppLocalization.string("You wrote a message instead, so Pandora stopped waiting for these questions.")
+                : AppLocalization.string("You wrote a message instead, so Pandora stopped waiting for this question.")
         }
         if reason == "answered_elsewhere" || reason == "resolved" {
             return questionCount > 1
@@ -1325,8 +1325,8 @@ extension AppState {
 
     private static func clarifyExpiredNotice(for questionCount: Int) -> String {
         questionCount > 1
-            ? AppLocalization.string("These questions are no longer active — Hermes timed them out and continued.")
-            : AppLocalization.string("This question is no longer active — Hermes timed it out and continued.")
+            ? AppLocalization.string("These questions are no longer active — Pandora timed them out and continued.")
+            : AppLocalization.string("This question is no longer active — Pandora timed it out and continued.")
     }
 
     /// Whether one of Hermes' own cards in `messages` still holds the
@@ -1643,7 +1643,7 @@ extension AppState {
     /// (conduit-push-notifier `events.py`, `REDACTED_APPROVAL_TEXT`, used by
     /// `redact_event` for profiles with `hermes conduit-push redact on`).
     /// Keep it in step with the notifier.
-    static let redactedApprovalPushDescription = "Hermes needs your approval. Open Pandora for details."
+    static let redactedApprovalPushDescription = "Pandora needs your approval. Open Pandora for details."
 
     /// How long a push's explanation can be: the notifier collapses its
     /// whitespace and cuts it at 500 code points, with no ellipsis
@@ -1693,7 +1693,7 @@ extension AppState {
     /// When the card has since changed to ask something else (a legacy card
     /// is updated in place by the next command), nothing is sent: the card
     /// on screen already shows the new question to answer.
-    /// The approval card's "Tell Hermes what to do instead" (Hermes' TUI
+    /// The approval card's "Tell Pandora what to do instead" (Hermes' TUI
     /// "No, and tell Hermes instead"): the words go into the waiting turn
     /// as a steer first, so they ride on the refused command's result, and
     /// then the command is rejected. A steer Hermes refuses (the turn ended
@@ -1922,7 +1922,7 @@ extension AppState {
             case .noLongerWaiting:
                 messages[updatedIndex].approval?.status = .expired
                 messages[updatedIndex].approval?.choice = nil
-                messages[updatedIndex].approval?.error = AppLocalization.string("This approval is no longer active — Hermes timed it out and continued.")
+                messages[updatedIndex].approval?.error = AppLocalization.string("This approval is no longer active — Pandora timed it out and continued.")
             case .ended:
                 // Its turn ended (stopped, or the chat moved on): not a timeout.
                 messages[updatedIndex].approval?.status = .expired
@@ -1941,7 +1941,7 @@ extension AppState {
                 // One Hermes said waits no longer ends saying so.
                 let noLongerActive: String?
                 if Self.isExpiredPromptError(error) {
-                    noLongerActive = AppLocalization.string("This approval is no longer active — Hermes timed it out and continued.")
+                    noLongerActive = AppLocalization.string("This approval is no longer active — Pandora timed it out and continued.")
                 } else if HermesClient.isSessionNotFoundError(error) {
                     noLongerActive = AppLocalization.string("This approval is no longer active.")
                 } else {
@@ -1963,7 +1963,7 @@ extension AppState {
             messages[updatedIndex].approval?.choice = nil
             if Self.isExpiredPromptError(error) {
                 messages[updatedIndex].approval?.status = .expired
-                messages[updatedIndex].approval?.error = AppLocalization.string("This approval is no longer active — Hermes timed it out and continued.")
+                messages[updatedIndex].approval?.error = AppLocalization.string("This approval is no longer active — Pandora timed it out and continued.")
             } else if HermesClient.isSessionNotFoundError(error) {
                 // The card's runtime is gone (reaped, or re-opened
                 // elsewhere), so nothing waits on this answer any more.
@@ -1974,7 +1974,7 @@ extension AppState {
                 // can be answered again.
                 messages[updatedIndex].approval?.error = UserFacingError.message(for: unsent.underlying)
             } else {
-                messages[updatedIndex].approval?.error = AppLocalization.string("Hermes did not accept that decision.")
+                messages[updatedIndex].approval?.error = AppLocalization.string("Pandora did not accept that decision.")
                 errorMessage = UserFacingError.message(for: error)
             }
             cacheMessagePresentation()
@@ -2028,7 +2028,7 @@ extension AppState {
             messages[index].approval?.status = .expired
             messages[index].approval?.choice = nil
             messages[index].approval?.error = endedBecause
-                ?? AppLocalization.string("The connection changed before Hermes confirmed this answer. It isn't sent again, since it could answer a different request.")
+                ?? AppLocalization.string("The connection changed before Pandora confirmed this answer. It isn't sent again, since it could answer a different request.")
         } else {
             messages[index].approval?.status = .pending
             messages[index].approval?.choice = nil

@@ -181,7 +181,7 @@ extension AppState {
     /// Nil when no live mode is on, and for Local Live outside agent mode,
     /// which sends none (the speech server's model is Hermes).
     func liveVoiceInstructionsPreview(profile: String? = nil) -> LiveVoiceInstructionsPreviewContent? {
-        let placeholderMemory = GeminiLiveMemoryContext(text: AppLocalization.string("(What your Hermes agent remembers about you, read when the call starts.)"), canRecall: false)
+        let placeholderMemory = GeminiLiveMemoryContext(text: AppLocalization.string("(What your Pandora agent remembers about you, read when the call starts.)"), canRecall: false)
         let placeholderPersona = AppLocalization.string("(This profile's SOUL.md, read when the call starts.)")
         let thread = liveVoiceThreadInstructions(delegation: isGPTLiveEnabled)
         let style = loadVoiceProfilePreferences(profile: profile ?? activeProfile).liveVoiceStyle
@@ -936,7 +936,7 @@ extension AppState {
             return AppLocalization.string("Calls save once the live call ends.")
         }
         let reason = drain.failure.map(voiceCallSaveFailureReason)
-            ?? AppLocalization.string("Pandora couldn't reach your Hermes server.")
+            ?? AppLocalization.string("Pandora couldn't reach your Pandora server.")
         if drain.saved > 0 {
             return AppLocalization.string("Saved \(String(drain.saved)). Still waiting: \(String(stillWaiting)). \(reason)")
         }
@@ -948,9 +948,9 @@ extension AppState {
         if let remedy = DashboardTicketBridgeError.pluginOffDetail(of: error) { return remedy }
         switch error {
         case VoiceHistoryError.pluginMissing, VoiceHistoryError.unsupported:
-            return AppLocalization.string("Your Hermes server can't save these calls yet.")
+            return AppLocalization.string("Your Pandora server can't save these calls yet.")
         case VoiceHistoryError.busy:
-            return AppLocalization.string("Hermes is busy with that conversation. Try again in a moment.")
+            return AppLocalization.string("Pandora is busy with that conversation. Try again in a moment.")
         case DashboardTicketBridgeError.http(let status, let detail):
             // The host's text, kept to one short line.
             let firstLine = detail.split(whereSeparator: \.isNewline).first.map(String.init) ?? ""
@@ -958,10 +958,10 @@ extension AppState {
             // A coded refusal is for the screen that asked; here it's just the error.
             // Checked before the cut, which would leave a long one unreadable.
             if detail.isEmpty || DashboardTicketBridgeError.isStructuredDetail(detail) {
-                return AppLocalization.string("Hermes answered with error \(String(status)).")
+                return AppLocalization.string("Pandora answered with error \(String(status)).")
             }
             if detail.count > 200 { detail = String(detail.prefix(200)) + "…" }
-            return AppLocalization.string("Hermes answered: \(detail)")
+            return AppLocalization.string("Pandora answered: \(detail)")
         default:
             return error.localizedDescription
         }
@@ -1198,7 +1198,7 @@ extension AppState {
                 // Busy or a garbled answer: worth another tap shortly.
                 guard self.chatCallTranscriptRequest == request else { return }
                 let name = AppLocalization.string("Voice call")
-                let reason = AppLocalization.string("Hermes is busy right now. Wait a moment, then try again.")
+                let reason = AppLocalization.string("Pandora is busy right now. Wait a moment, then try again.")
                 self.errorMessage = AppLocalization.string("Could not load \(name): \(reason)")
                 return
             } catch {
@@ -1815,7 +1815,7 @@ extension AppState {
                     // Admitted behind a turn a restart cut off: nothing runs
                     // until it's discarded in the chat.
                     if client.chatIsHeldByLostTurn(sessionID) {
-                        throw VoiceThreadNotStartedError(message: AppLocalization.string("Hermes queued this in the chat. Its reply will appear there."))
+                        throw VoiceThreadNotStartedError(message: AppLocalization.string("Pandora queued this in the chat. Its reply will appear there."))
                     }
                     return sessionID
                 }
@@ -1823,7 +1823,7 @@ extension AppState {
             if foundBusy { throw VoiceThreadBusyError() }
             noteCallChatIfGone(thread)
             throw VoiceAudioError.unavailable(callRefusalMessageForOpenChat()
-                ?? AppLocalization.string("Hermes could not send this to the chat."))
+                ?? AppLocalization.string("Pandora could not send this to the chat."))
         }
         let target = runtimeID.isEmpty ? thread.runtimeSessionID : runtimeID
         // Alongside the read below, so it adds no wait between the read and the send.
@@ -1872,15 +1872,15 @@ extension AppState {
         case .accepted where sender.chatIsHeldByLostTurn(target):
             // Admitted behind a turn a restart cut off: nothing runs until
             // it's discarded in the chat.
-            throw VoiceThreadNotStartedError(message: AppLocalization.string("Hermes queued this in the chat. Its reply will appear there."))
+            throw VoiceThreadNotStartedError(message: AppLocalization.string("Pandora queued this in the chat. Its reply will appear there."))
         case .accepted:
             return target
         case .steered, .redirected:
             // A turn started between the read and the send took it in.
             // Sending again would repeat it.
-            throw VoiceThreadNotStartedError(message: AppLocalization.string("Hermes added this to the reply already running in the chat."))
+            throw VoiceThreadNotStartedError(message: AppLocalization.string("Pandora added this to the reply already running in the chat."))
         case .queued:
-            throw VoiceThreadNotStartedError(message: AppLocalization.string("Hermes queued this in the chat. Its reply will appear there."))
+            throw VoiceThreadNotStartedError(message: AppLocalization.string("Pandora queued this in the chat. Its reply will appear there."))
         }
     }
 

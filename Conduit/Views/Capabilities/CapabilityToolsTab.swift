@@ -823,7 +823,7 @@ struct ImageGenerationSettingsSection: View {
 
     var body: some View {
         ConduitSettingsSection(title: AppLocalization.string("Image generation", table: .bots), symbol: "photo.on.rectangle", tint: .conduitAura) {
-            Text(AppLocalization.string("The backend and model Hermes makes pictures with, as in Skills & tools > Tools.", table: .bots))
+            Text(AppLocalization.string("The backend and model Pandora makes pictures with, as in Skills & tools > Tools.", table: .bots))
                 .scaledFont(.footnote).foregroundStyle(.secondary)
             NavigationLink {
                 CapabilityToolsetRoute(name: "image_gen")

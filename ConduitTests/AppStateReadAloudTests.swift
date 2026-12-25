@@ -314,7 +314,7 @@ final class AppStateReadAloudTests: XCTestCase {
         )
         XCTAssertEqual(
             harness.appState.readAloudUnavailableReason,
-            "This Hermes profile has no ready text-to-speech provider. Set one up in Settings > Voice."
+            "This Pandora profile has no ready text-to-speech provider. Set one up in Settings > Voice."
         )
 
         harness.appState.installVoiceCapabilityStateForTesting(
@@ -335,7 +335,7 @@ final class AppStateReadAloudTests: XCTestCase {
         harness.appState.isConnected = false
         XCTAssertEqual(
             harness.appState.readAloudUnavailableReason,
-            "Connect to Hermes before reading responses aloud."
+            "Connect to Pandora before reading responses aloud."
         )
     }
 

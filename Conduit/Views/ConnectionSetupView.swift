@@ -416,7 +416,7 @@ struct ConnectionSetupView: View {
         case .activated:
             UIAccessibility.post(
                 notification: .announcement,
-                argument: AppLocalization.string("Reconnected to Hermes.", table: .connection)
+                argument: AppLocalization.string("Reconnected to Pandora.", table: .connection)
             )
             dismiss()
         case .failed(let failure):
@@ -525,8 +525,8 @@ struct ConnectionSetupView: View {
     private var dashboardStep: some View {
         readinessQuestion(
             symbol: "server.rack",
-            question: AppLocalization.string("Is your Hermes dashboard running?", table: .connection),
-            explanation: AppLocalization.string("Hermes Pandora connects to a Hermes dashboard you (or your assistant) run yourself. The dashboard has to be up before Pandora can reach it.", table: .connection),
+            question: AppLocalization.string("Is your Pandora dashboard running?", table: .connection),
+            explanation: AppLocalization.string("Pandora Pandora connects to a Pandora dashboard you (or your assistant) run yourself. The dashboard has to be up before Pandora can reach it.", table: .connection),
             selectedAnswer: flow.dashboardAnswer,
             onAnswer: { flow.answerDashboard($0) },
             guidance: { dashboardGuidance }
@@ -554,8 +554,8 @@ struct ConnectionSetupView: View {
     private var credentialsStep: some View {
         readinessQuestion(
             symbol: "person.badge.key",
-            question: AppLocalization.string("Do you have your Hermes dashboard login credentials?", table: .connection),
-            explanation: AppLocalization.string("This means the Hermes dashboard username and password you sign in with — not Tailscale, Cloudflare, or Apple credentials.", table: .connection),
+            question: AppLocalization.string("Do you have your Pandora dashboard login credentials?", table: .connection),
+            explanation: AppLocalization.string("This means the Pandora dashboard username and password you sign in with — not Tailscale, Cloudflare, or Apple credentials.", table: .connection),
             selectedAnswer: flow.credentialsAnswer,
             onAnswer: { flow.answerCredentials($0) },
             guidance: { credentialsGuidance }
@@ -586,8 +586,8 @@ struct ConnectionSetupView: View {
                 symbol: "point.3.connected.trianglepath.dotted",
                 progress: flow.progressLabel,
                 progressStep: flow.progressStep,
-                title: AppLocalization.string("How will this iPhone or iPad reach Hermes?", table: .connection),
-                detail: AppLocalization.string("Pick how Pandora should reach your self-hosted Hermes dashboard. You can change this later.", table: .connection)
+                title: AppLocalization.string("How will this iPhone or iPad reach Pandora?", table: .connection),
+                detail: AppLocalization.string("Pick how Pandora should reach your self-hosted Pandora dashboard. You can change this later.", table: .connection)
             )
 
             let existingAddress = flow.draft.existingServerURL.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -608,7 +608,7 @@ struct ConnectionSetupView: View {
                 ConnectionSetupChoiceRow(
                     icon: "wifi",
                     title: ConnectionAccessMethod.lan.displayTitle,
-                    detail: AppLocalization.string("Use this when Pandora and the Hermes machine are on the same home or local network.", table: .connection),
+                    detail: AppLocalization.string("Use this when Pandora and the Pandora machine are on the same home or local network.", table: .connection),
                     identifier: "setup.method-lan"
                 ) {
                     flow.selectAccessMethod(.lan)
@@ -616,7 +616,7 @@ struct ConnectionSetupView: View {
                 ConnectionSetupChoiceRow(
                     icon: "lock.shield",
                     title: ConnectionAccessMethod.tailscale.displayTitle,
-                    detail: AppLocalization.string("Use Tailscale when you want to reach Hermes securely while away from home.", table: .connection),
+                    detail: AppLocalization.string("Use Tailscale when you want to reach Pandora securely while away from home.", table: .connection),
                     badge: AppLocalization.string("Recommended for remote access", table: .connection),
                     showsDivider: true,
                     identifier: "setup.method-tailscale"
@@ -626,7 +626,7 @@ struct ConnectionSetupView: View {
                 ConnectionSetupChoiceRow(
                     icon: "globe",
                     title: ConnectionAccessMethod.reverseProxy.displayTitle,
-                    detail: AppLocalization.string("Use this if you already access Hermes through an HTTPS hostname you manage.", table: .connection),
+                    detail: AppLocalization.string("Use this if you already access Pandora through an HTTPS hostname you manage.", table: .connection),
                     showsDivider: true,
                     identifier: "setup.method-reverseProxy"
                 ) {
@@ -655,9 +655,9 @@ struct ConnectionSetupView: View {
 
             if showNotSureGuidance {
                 VStack(alignment: .leading, spacing: 12) {
-                    ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Using Pandora at home, on the same network as the Hermes machine? Choose “I’m on the same network as Hermes”.", table: .connection))
+                    ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Using Pandora at home, on the same network as the Pandora machine? Choose “I’m on the same network as Pandora”.", table: .connection))
                     ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Need access away from home without existing remote access? Choose Tailscale — the simplest secure option.", table: .connection))
-                    ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Already operating an HTTPS domain or reverse proxy for Hermes? Choose “I already have a domain or reverse proxy”.", table: .connection))
+                    ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Already operating an HTTPS domain or reverse proxy for Pandora? Choose “I already have a domain or reverse proxy”.", table: .connection))
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
@@ -673,14 +673,14 @@ struct ConnectionSetupView: View {
     private var lanBranch: some View {
         branchShell(
             symbol: "wifi",
-            title: AppLocalization.string("Same network as Hermes", table: .connection),
+            title: AppLocalization.string("Same network as Pandora", table: .connection),
             intro: AppLocalization.string("Here is what you will need to connect Pandora over your local network:", table: .connection),
             prompt: .lanDetails
         ) {
             ConnectionSetupPanel {
-                ConnectionSetupListItem(marker: .check, text: AppLocalization.string("The Hermes dashboard is running.", table: .connection))
-                ConnectionSetupListItem(marker: .check, text: AppLocalization.string("You can sign in to the Hermes dashboard.", table: .connection))
-                ConnectionSetupListItem(marker: .check, text: AppLocalization.string("You know the Hermes machine’s local IP address.", table: .connection))
+                ConnectionSetupListItem(marker: .check, text: AppLocalization.string("The Pandora dashboard is running.", table: .connection))
+                ConnectionSetupListItem(marker: .check, text: AppLocalization.string("You can sign in to the Pandora dashboard.", table: .connection))
+                ConnectionSetupListItem(marker: .check, text: AppLocalization.string("You know the Pandora machine’s local IP address.", table: .connection))
                 ConnectionSetupListItem(marker: .check, text: AppLocalization.string("You know the dashboard port.", table: .connection))
                 ConnectionSetupListItem(marker: .check, text: AppLocalization.string("This device is on the same reachable network.", table: .connection))
                 ConnectionSetupListItem(marker: .check, text: AppLocalization.string("Pandora is allowed on your local network: tap Allow when asked, or turn it on in Settings > Privacy & Security > Local Network.", table: .connection))
@@ -693,21 +693,21 @@ struct ConnectionSetupView: View {
     private var tailscaleBranch: some View {
         branchShell(
             symbol: "lock.shield",
-            title: AppLocalization.string("Reach Hermes with Tailscale", table: .connection),
+            title: AppLocalization.string("Reach Pandora with Tailscale", table: .connection),
             intro: AppLocalization.string("Tailscale gives you secure access from anywhere, including the recommended Tailscale Serve path:", table: .connection),
             prompt: .tailscaleServe
         ) {
             ConnectionSetupPanel {
-                ConnectionSetupListItem(marker: .number(1), text: AppLocalization.string("Tailscale is installed on the Hermes machine.", table: .connection))
+                ConnectionSetupListItem(marker: .number(1), text: AppLocalization.string("Tailscale is installed on the Pandora machine.", table: .connection))
                 ConnectionSetupListItem(marker: .number(2), text: AppLocalization.string("Tailscale is installed on this iPhone or iPad.", table: .connection))
                 ConnectionSetupListItem(marker: .number(3), text: AppLocalization.string("Both are signed in to the same tailnet.", table: .connection))
-                ConnectionSetupListItem(marker: .number(4), text: AppLocalization.string("The Hermes dashboard is running.", table: .connection))
-                ConnectionSetupListItem(marker: .number(5), text: AppLocalization.string("Hermes configures Tailscale Serve for the dashboard.", table: .connection))
-                ConnectionSetupListItem(marker: .number(6), text: AppLocalization.string("Hermes tells you the address to enter into Pandora.", table: .connection))
+                ConnectionSetupListItem(marker: .number(4), text: AppLocalization.string("The Pandora dashboard is running.", table: .connection))
+                ConnectionSetupListItem(marker: .number(5), text: AppLocalization.string("Pandora configures Tailscale Serve for the dashboard.", table: .connection))
+                ConnectionSetupListItem(marker: .number(6), text: AppLocalization.string("Pandora tells you the address to enter into Pandora.", table: .connection))
             }
             ConnectionSetupNote(
                 symbol: "hand.raised",
-                text: AppLocalization.string("Pandora never installs or configures Tailscale, and it doesn’t assume an address or port — Hermes tells you what to use.", table: .connection)
+                text: AppLocalization.string("Pandora never installs or configures Tailscale, and it doesn’t assume an address or port — Pandora tells you what to use.", table: .connection)
             )
         }
     }
@@ -726,7 +726,7 @@ struct ConnectionSetupView: View {
                     .scaledFont(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .accessibilityAddTraits(.isHeader)
-                ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Your existing HTTPS Hermes dashboard URL — for example https://hermes.example.com, https://hermes.example.com:9443, or https://example.com/hermes.", table: .connection))
+                ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Your existing HTTPS Pandora dashboard URL — for example https://hermes.example.com, https://hermes.example.com:9443, or https://example.com/hermes.", table: .connection))
                 ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Any custom port.", table: .connection))
                 ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Any path prefix your proxy uses.", table: .connection))
                 ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("A way to sign in to the dashboard.", table: .connection))

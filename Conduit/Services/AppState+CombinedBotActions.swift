@@ -184,7 +184,7 @@ extension AppState {
     func setCombinedBotPinned(_ bot: BotProfile, in dashboardID: UUID, pinned: Bool) async -> String? {
         guard dashboardID != activeDashboardID, let kept = keptDashboardRuntimes[dashboardID],
               kept.client.isConnected, !bot.isKeptCopy else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         let saved = await writeCombinedBotMeta(bot, in: dashboardID, patch: ["pinned": pinned])
         return saved ? nil : AppLocalization.string("Could not update \(bot.displayLabel).")
@@ -194,7 +194,7 @@ extension AppState {
     func setCombinedBotHidden(_ bot: BotProfile, in dashboardID: UUID, hidden: Bool) async -> String? {
         guard dashboardID != activeDashboardID, let kept = keptDashboardRuntimes[dashboardID],
               kept.client.isConnected, !bot.isKeptCopy else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         let saved = await writeCombinedBotMeta(bot, in: dashboardID, patch: ["hidden": hidden])
         return saved ? nil : AppLocalization.string("Could not update \(bot.displayLabel).")
@@ -234,7 +234,7 @@ extension AppState {
     func duplicateCombinedBot(_ bot: BotProfile, in dashboardID: UUID) async -> String {
         guard dashboardID != activeDashboardID, let kept = keptDashboardRuntimes[dashboardID],
               kept.client.isConnected, !bot.isKeptCopy else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         let client = kept.client
         let roster: BotRosterSnapshot
@@ -314,7 +314,7 @@ extension AppState {
             return AppLocalization.string("This profile can't be deleted from here.")
         }
         guard let kept = keptDashboardRuntimes[dashboardID], kept.client.isConnected else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         var allowed = CharacterSet.alphanumerics
         allowed.insert(charactersIn: "-_.~")

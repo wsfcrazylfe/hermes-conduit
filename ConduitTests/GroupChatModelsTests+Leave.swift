@@ -359,7 +359,7 @@ extension GroupChatModelsTests {
         routes.leavingStatus = 504
         routes.people = leaveOwnPeople(laifu: "removed")
         let result = await appState.takeOut(laifu)
-        XCTAssertEqual(result, .sending(AppLocalization.string("Your Hermes is still sending this. The room shows it once it has.", table: .rooms)))
+        XCTAssertEqual(result, .sending(AppLocalization.string("Your Pandora is still sending this. The room shows it once it has.", table: .rooms)))
         XCTAssertEqual(appState.activeRoomPeople["m-laifu"]?.out, .removed, "who's in is read again")
         appState.closeGroupRoom()
     }
@@ -589,7 +589,7 @@ extension GroupChatModelsTests {
         routes.copies = [copiesCopy(status: "left", yours: [])]
         routes.invites = [routes.leftInvite]
         let result = await appState.leaveActiveRoom()
-        XCTAssertEqual(result, .sending(AppLocalization.string("Your Hermes is still sending this. The room shows it once it has.", table: .rooms)))
+        XCTAssertEqual(result, .sending(AppLocalization.string("Your Pandora is still sending this. The room shows it once it has.", table: .rooms)))
         XCTAssertEqual(appState.activeRoomSurface?.copy?.status, "left", "the copy is read again")
         XCTAssertEqual(appState.linkedRoomInvite(copy.id)?.status, "left", "and its invite")
         XCTAssertFalse(appState.canLeaveActiveRoom)

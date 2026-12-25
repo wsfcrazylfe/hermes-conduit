@@ -834,7 +834,7 @@ struct SettingsView: View {
             } else {
                 SettingsDetailContainer {
                     ConduitSettingsSection(title: AppLocalization.string("Voice"), symbol: "mic.slash", tint: .orange) {
-                        Text("Connect to Hermes to configure voice for this profile.")
+                        Text("Connect to Pandora to configure voice for this profile.")
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -945,7 +945,7 @@ struct SettingsView: View {
                 },
                 ringsTestCall: appState.supportsHermesTestRing
             )
-                .navigationTitle("Calls from Hermes")
+                .navigationTitle("Calls from Pandora")
         case .health:
             HealthSettingsPage(engine: appState.healthSync)
         case .location:
@@ -966,7 +966,7 @@ struct SettingsView: View {
                 ScreenQuestionSettingsSection()
                 ScreenQuestionHowItWorksSection()
             }
-                .navigationTitle("Ask Hermes About Screen")
+                .navigationTitle("Ask Pandora About Screen")
         case .about:
             AboutSettingsDetail(profile: snapshot.profile)
         case .conduitDesktop:
@@ -982,17 +982,17 @@ struct SettingsView: View {
             .init(key: "code_execution.mode", label: AppLocalization.string("Code execution mode", table: .settings), help: AppLocalization.string("Default execution boundary.", table: .settings), control: .options(["project", "strict"], defaultValue: "project")),
             .init(key: "terminal.persistent_shell", label: AppLocalization.string("Persistent shell", table: .settings), help: AppLocalization.string("SSH backend: keep exported variables between commands. The working directory always carries over.", table: .settings), control: .toggle(defaultValue: true), requiresSchema: true),
             .init(key: "terminal.env_passthrough", label: AppLocalization.string("Environment passthrough", table: .settings), help: AppLocalization.string("Environment variables passed into tool commands, one per line.", table: .settings), control: .stringList, requiresSchema: true),
-            .init(key: "file_read_max_chars", label: AppLocalization.string("File read limit", table: .settings), help: AppLocalization.string("Most characters Hermes reads from a file in one request.", table: .settings), control: .number(defaultValue: 100_000), requiresSchema: true),
+            .init(key: "file_read_max_chars", label: AppLocalization.string("File read limit", table: .settings), help: AppLocalization.string("Most characters Pandora reads from a file in one request.", table: .settings), control: .number(defaultValue: 100_000), requiresSchema: true),
         ]),
         ProfileSettingSection(title: AppLocalization.string("Safety"), symbol: "checkmark.shield", fields: [
-            .init(key: "approvals.mode", label: AppLocalization.string("Approval mode", table: .settings), help: AppLocalization.string("Manual asks before every action that needs approval, Smart lets Hermes judge each action and ask when it's risky, and Off runs without asking. It applies to every chat in this profile, and the Model sheet changes it too.", table: .settings), control: .options(["manual", "smart", "off"], defaultValue: "smart")),
+            .init(key: "approvals.mode", label: AppLocalization.string("Approval mode", table: .settings), help: AppLocalization.string("Manual asks before every action that needs approval, Smart lets Pandora judge each action and ask when it's risky, and Off runs without asking. It applies to every chat in this profile, and the Model sheet changes it too.", table: .settings), control: .options(["manual", "smart", "off"], defaultValue: "smart")),
             .init(key: "approvals.timeout", label: AppLocalization.string("Approval timeout", table: .settings), help: AppLocalization.string("Seconds an approval request waits before it times out.", table: .settings), control: .number(defaultValue: 300), requiresSchema: true),
-            .init(key: "agent.clarify_timeout", label: AppLocalization.string("Question timeout", table: .settings), help: AppLocalization.string("Seconds a question from Hermes waits for your answer before Hermes goes on without one. 0 means no limit.", table: .settings), control: .number(defaultValue: 90), requiresSchema: true),
-            .init(key: "approvals.mcp_reload_confirm", label: AppLocalization.string("Confirm connector reloads", table: .settings), help: AppLocalization.string("Ask before Hermes reloads its MCP connectors.", table: .settings), control: .toggle(defaultValue: true), requiresSchema: true),
+            .init(key: "agent.clarify_timeout", label: AppLocalization.string("Question timeout", table: .settings), help: AppLocalization.string("Seconds a question from Pandora waits for your answer before Pandora goes on without one. 0 means no limit.", table: .settings), control: .number(defaultValue: 90), requiresSchema: true),
+            .init(key: "approvals.mcp_reload_confirm", label: AppLocalization.string("Confirm connector reloads", table: .settings), help: AppLocalization.string("Ask before Pandora reloads its MCP connectors.", table: .settings), control: .toggle(defaultValue: true), requiresSchema: true),
             .init(key: "command_allowlist", label: AppLocalization.string("Command allowlist", table: .settings), help: AppLocalization.string("Command patterns you approved permanently, one per line. Remove a line to be asked again.", table: .settings), control: .stringList, requiresSchema: true),
             .init(key: "security.redact_secrets", label: AppLocalization.string("Redact secrets", table: .settings), help: AppLocalization.string("Hide detected credentials from tool output where possible.", table: .settings), control: .toggle(defaultValue: true)),
             .init(key: "security.allow_private_urls", label: AppLocalization.string("Allow private URLs", table: .settings), help: AppLocalization.string("Permit tool access to private-network URLs.", table: .settings), control: .toggle(defaultValue: false)),
-            .init(key: "checkpoints.enabled", label: AppLocalization.string("File checkpoints", table: .settings), help: AppLocalization.string("Snapshot files before Hermes edits them, so changes can be rolled back.", table: .settings), control: .toggle(defaultValue: false), requiresSchema: true),
+            .init(key: "checkpoints.enabled", label: AppLocalization.string("File checkpoints", table: .settings), help: AppLocalization.string("Snapshot files before Pandora edits them, so changes can be rolled back.", table: .settings), control: .toggle(defaultValue: false), requiresSchema: true),
         ]),
         ProfileSettingSection(title: AppLocalization.string("Browser", table: .settings), symbol: "globe", fields: [
             .init(key: "browser.use_real_profile", label: AppLocalization.string("Use my real browser profile", table: .settings), help: AppLocalization.string("Browse with a copy of the host's default Chromium browser profile, including its logins.", table: .settings), control: .toggle(defaultValue: false), requiresSchema: true),
@@ -1007,10 +1007,10 @@ struct SettingsView: View {
     static var memorySections: [ProfileSettingSection] { [
         ProfileSettingSection(title: AppLocalization.string("Memory"), symbol: "brain.head.profile", fields: [
             .init(key: "memory.provider", label: AppLocalization.string("Memory provider", table: .settings), help: AppLocalization.string("Provider used for long-term memory.", table: .settings), control: .options([], defaultValue: "")),
-            .init(key: "memory.memory_enabled", label: AppLocalization.string("Long-term memory", table: .settings), help: AppLocalization.string("Allow Hermes to retain relevant working memory.", table: .settings), control: .toggle(defaultValue: true)),
-            .init(key: "memory.user_profile_enabled", label: AppLocalization.string("User profile memory", table: .settings), help: AppLocalization.string("Allow Hermes to maintain user preferences.", table: .settings), control: .toggle(defaultValue: true)),
-            .init(key: "memory.memory_char_limit", label: AppLocalization.string("Memory budget", table: .settings), help: AppLocalization.string("Most characters of saved memory Hermes keeps.", table: .settings), control: .number(defaultValue: 2200), requiresSchema: true),
-            .init(key: "memory.user_char_limit", label: AppLocalization.string("Profile budget", table: .settings), help: AppLocalization.string("Most characters of user profile Hermes keeps.", table: .settings), control: .number(defaultValue: 1375), requiresSchema: true),
+            .init(key: "memory.memory_enabled", label: AppLocalization.string("Long-term memory", table: .settings), help: AppLocalization.string("Allow Pandora to retain relevant working memory.", table: .settings), control: .toggle(defaultValue: true)),
+            .init(key: "memory.user_profile_enabled", label: AppLocalization.string("User profile memory", table: .settings), help: AppLocalization.string("Allow Pandora to maintain user preferences.", table: .settings), control: .toggle(defaultValue: true)),
+            .init(key: "memory.memory_char_limit", label: AppLocalization.string("Memory budget", table: .settings), help: AppLocalization.string("Most characters of saved memory Pandora keeps.", table: .settings), control: .number(defaultValue: 2200), requiresSchema: true),
+            .init(key: "memory.user_char_limit", label: AppLocalization.string("Profile budget", table: .settings), help: AppLocalization.string("Most characters of user profile Pandora keeps.", table: .settings), control: .number(defaultValue: 1375), requiresSchema: true),
         ]),
         ProfileSettingSection(title: AppLocalization.string("Context"), symbol: "circle.dotted.circle", fields: [
             .init(key: "context.engine", label: AppLocalization.string("Context engine", table: .settings), help: AppLocalization.string("Installed context-management engine.", table: .settings), control: .options([], defaultValue: "compressor")),
@@ -1050,7 +1050,7 @@ struct SettingsView: View {
     }
 
     static var modelFields: [ProfileSettingField] { [
-        .init(key: "agent.service_tier", label: AppLocalization.string("Fast mode"), help: AppLocalization.string("When Hermes asks the provider for faster priority processing, on models that offer it.", table: .settings), control: .options([], defaultValue: ""), requiresSchema: true),
+        .init(key: "agent.service_tier", label: AppLocalization.string("Fast mode"), help: AppLocalization.string("When Pandora asks the provider for faster priority processing, on models that offer it.", table: .settings), control: .options([], defaultValue: ""), requiresSchema: true),
         .init(key: "model_context_length", label: AppLocalization.string("Context window", table: .settings), help: AppLocalization.string("Overrides the main model's context window, in tokens. 0 uses the model's own size.", table: .settings), control: .number(defaultValue: 0), requiresSchema: true),
     ]
     }
@@ -1059,8 +1059,8 @@ struct SettingsView: View {
 
     static var advancedSections: [ProfileSettingSection] { [
         ProfileSettingSection(title: AppLocalization.string("Runtime", table: .settings), symbol: "cpu", fields: [
-            .init(key: "agent.max_turns", label: AppLocalization.string("Turn limit", table: .settings), help: AppLocalization.string("Most tool-calling turns before Hermes stops a run. 0 means no limit.", table: .settings), control: .number(defaultValue: 0), requiresSchema: true),
-            .init(key: "agent.api_max_retries", label: AppLocalization.string("API retries", table: .settings), help: AppLocalization.string("How many times Hermes retries a failed model request.", table: .settings), control: .number(defaultValue: 3), requiresSchema: true),
+            .init(key: "agent.max_turns", label: AppLocalization.string("Turn limit", table: .settings), help: AppLocalization.string("Most tool-calling turns before Pandora stops a run. 0 means no limit.", table: .settings), control: .number(defaultValue: 0), requiresSchema: true),
+            .init(key: "agent.api_max_retries", label: AppLocalization.string("API retries", table: .settings), help: AppLocalization.string("How many times Pandora retries a failed model request.", table: .settings), control: .number(defaultValue: 3), requiresSchema: true),
         ]),
         ProfileSettingSection(title: AppLocalization.string("Terminal"), symbol: "terminal", fields: [
             .init(key: "terminal.timeout", label: AppLocalization.string("Command timeout", table: .settings), help: AppLocalization.string("Seconds a terminal command can run.", table: .settings), control: .number(defaultValue: 180), requiresSchema: true),
@@ -1070,13 +1070,13 @@ struct SettingsView: View {
             .init(key: "terminal.daytona_image", label: AppLocalization.string("Daytona image", table: .settings), help: AppLocalization.string("Image used when the terminal backend is Daytona.", table: .settings), control: .text(defaultValue: ""), requiresSchema: true),
         ]),
         ProfileSettingSection(title: AppLocalization.string("Files & output", table: .settings), symbol: "doc.text", fields: [
-            .init(key: "tool_output.max_bytes", label: AppLocalization.string("Terminal output limit", table: .settings), help: AppLocalization.string("Most bytes of command output Hermes reads.", table: .settings), control: .number(defaultValue: 50_000), requiresSchema: true),
-            .init(key: "tool_output.max_lines", label: AppLocalization.string("File page limit", table: .settings), help: AppLocalization.string("Most lines Hermes reads from a file at once.", table: .settings), control: .number(defaultValue: 2000), requiresSchema: true),
+            .init(key: "tool_output.max_bytes", label: AppLocalization.string("Terminal output limit", table: .settings), help: AppLocalization.string("Most bytes of command output Pandora reads.", table: .settings), control: .number(defaultValue: 50_000), requiresSchema: true),
+            .init(key: "tool_output.max_lines", label: AppLocalization.string("File page limit", table: .settings), help: AppLocalization.string("Most lines Pandora reads from a file at once.", table: .settings), control: .number(defaultValue: 2000), requiresSchema: true),
             .init(key: "tool_output.max_line_length", label: AppLocalization.string("Line length limit", table: .settings), help: AppLocalization.string("Longer lines are cut to this many characters.", table: .settings), control: .number(defaultValue: 2000), requiresSchema: true),
             .init(key: "checkpoints.max_snapshots", label: AppLocalization.string("Checkpoint limit", table: .settings), help: AppLocalization.string("Most file snapshots kept for rolling back.", table: .settings), control: .number(defaultValue: 20), requiresSchema: true),
         ]),
         ProfileSettingSection(title: AppLocalization.string("Updates", table: .settings), symbol: "arrow.down.circle", fields: [
-            .init(key: "updates.non_interactive_local_changes", label: AppLocalization.string("Local changes on update", table: .settings), help: AppLocalization.string("When Hermes updates itself from an app, keep local source edits or throw them away. Terminal updates always ask.", table: .settings), control: .options(["stash", "discard"], defaultValue: "stash"), requiresSchema: true),
+            .init(key: "updates.non_interactive_local_changes", label: AppLocalization.string("Local changes on update", table: .settings), help: AppLocalization.string("When Pandora updates itself from an app, keep local source edits or throw them away. Terminal updates always ask.", table: .settings), control: .options(["stash", "discard"], defaultValue: "stash"), requiresSchema: true),
         ]),
     ]
     }
@@ -1255,7 +1255,7 @@ private struct SettingsHome: View {
                 SettingsHomeGroupSection(group: group, perform: perform)
             }
         }
-        Text("Hermes settings follow the active profile. Appearance, notifications, and privacy controls stay on this device unless you turn on Sync across devices.")
+        Text("Pandora settings follow the active profile. Appearance, notifications, and privacy controls stay on this device unless you turn on Sync across devices.")
             .scaledFont(.footnote)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1308,7 +1308,7 @@ private struct SettingsHome: View {
             sections.map { SettingsSearch.FieldCard(title: $0.title, fields: $0.fields) }
         }
         fields(.model, [SettingsSearch.FieldCard(title: AppLocalization.string("Speed & limits", table: .settings), fields: SettingsView.modelFields)])
-        fields(.chat, [SettingsSearch.FieldCard(title: AppLocalization.string("Hermes"), fields: ChatSettingsDetail.fields, extraChoices: ["display.personality": ChatSettingsDetail.builtInPersonalities])])
+        fields(.chat, [SettingsSearch.FieldCard(title: AppLocalization.string("Pandora"), fields: ChatSettingsDetail.fields, extraChoices: ["display.personality": ChatSettingsDetail.builtInPersonalities])])
         fields(.workspace, cards(SettingsView.workspaceSections))
         fields(.memory, cards(SettingsView.memorySections))
         fields(.advanced, cards(SettingsView.advancedSections))
@@ -1356,7 +1356,7 @@ private struct SettingsHome: View {
             SettingsHomeRow(.open(.voice), icon: "mic.and.signal.meter", title: AppLocalization.string("Voice"), detail: AppLocalization.string("Voice mode, who listens and speaks, Read Aloud, calls", table: .settings)),
         ]
         if appState.settingsListsPluginPage(appState.supportsHermesCalls, capability: "hermes-calls") {
-            talk.append(SettingsHomeRow(.open(.hermesCalls), icon: "phone.arrow.down.left", title: AppLocalization.string("Calls from Hermes"), detail: AppLocalization.string("When Hermes may phone you", table: .settings), identifier: "settings.hermes-calls"))
+            talk.append(SettingsHomeRow(.open(.hermesCalls), icon: "phone.arrow.down.left", title: AppLocalization.string("Calls from Pandora"), detail: AppLocalization.string("When Pandora may phone you", table: .settings), identifier: "settings.hermes-calls"))
         }
         talk.append(SettingsHomeRow(.open(.carPlayWatch), icon: "car", title: AppLocalization.string("CarPlay & Watch", table: .settings), detail: AppLocalization.string("CarPlay, Apple Watch and Siri calls", table: .settings), identifier: "settings.carplay-watch"))
         let works = [
@@ -1365,16 +1365,16 @@ private struct SettingsHome: View {
             SettingsHomeRow(.open(.memory), icon: "brain.head.profile", title: AppLocalization.string("Memory & delegation", table: .settings), detail: AppLocalization.string("Memory, compression, and child agents", table: .settings)),
             SettingsHomeRow(.open(.capabilities), icon: "puzzlepiece.extension", title: AppLocalization.string("Skills & tools"), detail: AppLocalization.string("Skills, tools, connectors, and plugins", table: .settings), identifier: "settings.skills-tools"),
             SettingsHomeRow(.open(.workspace), icon: "checkmark.shield", title: AppLocalization.string("Approvals & safety", table: .settings), detail: AppLocalization.string("Working directory, approvals, and privacy", table: .settings)),
-            SettingsHomeRow(.open(.credentialVault), icon: "key", title: AppLocalization.string("Passwords & logins"), detail: AppLocalization.string("Logins, cards and password managers Hermes signs in with", table: .settings), identifier: "settings.vault"),
+            SettingsHomeRow(.open(.credentialVault), icon: "key", title: AppLocalization.string("Passwords & logins"), detail: AppLocalization.string("Logins, cards and password managers Pandora signs in with", table: .settings), identifier: "settings.vault"),
             SettingsHomeRow(.open(.advanced), icon: "wrench.and.screwdriver", title: AppLocalization.string("Advanced"), detail: AppLocalization.string("Turn limits, terminal, and tool output", table: .settings)),
         ]
         var sees: [SettingsHomeRow] = []
         // Where the plugin serves Pulse (AppState+Pulse.swift).
         if appState.settingsListsPluginPage(appState.showsPulseSettings, capability: PulseClient.capability) {
-            sees.append(SettingsHomeRow(.open(.pulse), icon: "waveform.path.ecg", title: AppLocalization.string("Pulse (beta)"), detail: AppLocalization.string("What Hermes would bring up on its own", table: .settings), identifier: "settings.pulse"))
+            sees.append(SettingsHomeRow(.open(.pulse), icon: "waveform.path.ecg", title: AppLocalization.string("Pulse (beta)"), detail: AppLocalization.string("What Pandora would bring up on its own", table: .settings), identifier: "settings.pulse"))
         }
         sees += deviceRows
-        sees.append(SettingsHomeRow(.open(.screenQuestion), icon: "camera.viewfinder", title: AppLocalization.string("Ask Hermes About Screen"), detail: AppLocalization.string("Action Button shortcut for screenshots", table: .settings), identifier: "settings.screen-question"))
+        sees.append(SettingsHomeRow(.open(.screenQuestion), icon: "camera.viewfinder", title: AppLocalization.string("Ask Pandora About Screen"), detail: AppLocalization.string("Action Button shortcut for screenshots", table: .settings), identifier: "settings.screen-question"))
         var people: [SettingsHomeRow] = []
         // Multiplayer also holds Guests and Shared with you, so a guest-only dashboard still reaches Join as guest.
         if appState.settingsListsPluginPage(appState.canLinkRooms || appState.canShareWithGuests || guestApp.hasAccess,
@@ -1386,9 +1386,9 @@ private struct SettingsHome: View {
             people.append(SettingsHomeRow(.open(.botDirectory), icon: "person.2.badge.key", title: AppLocalization.string("Bot directory"), detail: AppLocalization.string("Who can find what your bots have", table: .settings), identifier: "settings.bot-directory"))
         }
         var groups = [
-            SettingsHomeGroup(id: "talk", title: AppLocalization.string("Talk to Hermes", table: .settings), symbol: "waveform", tint: .conduitAccent, rows: talk),
-            SettingsHomeGroup(id: "hermes", title: AppLocalization.string("How Hermes works", table: .settings), symbol: "gearshape.2", tint: .conduitAura, rows: works),
-            SettingsHomeGroup(id: "sees", title: AppLocalization.string("What Hermes can see & do", table: .settings), symbol: "eye", tint: .conduitAura, rows: sees),
+            SettingsHomeGroup(id: "talk", title: AppLocalization.string("Talk to Pandora", table: .settings), symbol: "waveform", tint: .conduitAccent, rows: talk),
+            SettingsHomeGroup(id: "hermes", title: AppLocalization.string("How Pandora works", table: .settings), symbol: "gearshape.2", tint: .conduitAura, rows: works),
+            SettingsHomeGroup(id: "sees", title: AppLocalization.string("What Pandora can see & do", table: .settings), symbol: "eye", tint: .conduitAura, rows: sees),
         ]
         if !people.isEmpty {
             groups.append(SettingsHomeGroup(id: "people", title: AppLocalization.string("People"), symbol: "person.2", tint: .conduitAura, rows: people))
@@ -1423,16 +1423,16 @@ private struct SettingsHome: View {
     private var deviceRows: [SettingsHomeRow] {
         var rows: [SettingsHomeRow] = []
         if appState.settingsListsPluginPage(appState.showsHealthSettings, capability: AppState.healthSyncCapability) {
-            rows.append(SettingsHomeRow(.open(.health), icon: "heart.text.square", title: AppLocalization.string("Health"), detail: AppLocalization.string("Share Apple Health data with Hermes", table: .settings), identifier: "settings.health"))
+            rows.append(SettingsHomeRow(.open(.health), icon: "heart.text.square", title: AppLocalization.string("Health"), detail: AppLocalization.string("Share Apple Health data with Pandora", table: .settings), identifier: "settings.health"))
         }
         if appState.settingsListsPluginPage(appState.showsLocationSettings, capability: LocationSharingController.capability) {
-            rows.append(SettingsHomeRow(.open(.location), icon: "location", title: AppLocalization.string("Location"), detail: AppLocalization.string("Share where you are with Hermes", table: .settings), identifier: "settings.location"))
+            rows.append(SettingsHomeRow(.open(.location), icon: "location", title: AppLocalization.string("Location"), detail: AppLocalization.string("Share where you are with Pandora", table: .settings), identifier: "settings.location"))
         }
         if appState.settingsListsPluginPage(appState.showsPhoneSettings, capability: AppState.phoneSyncCapability) {
-            rows.append(SettingsHomeRow(.open(.phone), icon: "calendar", title: AppLocalization.string("Calendar & phone"), detail: AppLocalization.string("Share your calendar, reminders, Focus and phone status with Hermes", table: .settings), identifier: "settings.phone"))
+            rows.append(SettingsHomeRow(.open(.phone), icon: "calendar", title: AppLocalization.string("Calendar & phone"), detail: AppLocalization.string("Share your calendar, reminders, Focus and phone status with Pandora", table: .settings), identifier: "settings.phone"))
         }
         if appState.settingsListsPluginPage(appState.showsShortcutInboxSettings, capability: AppState.shortcutInboxCapability) {
-            rows.append(SettingsHomeRow(.open(.shortcutInbox), icon: "tray.full", title: AppLocalization.string("Shortcuts inbox"), detail: AppLocalization.string("What your automations logged for Hermes", table: .settings), identifier: "settings.shortcut-inbox"))
+            rows.append(SettingsHomeRow(.open(.shortcutInbox), icon: "tray.full", title: AppLocalization.string("Shortcuts inbox"), detail: AppLocalization.string("What your automations logged for Pandora", table: .settings), identifier: "settings.shortcut-inbox"))
         }
         return rows
     }
@@ -1474,7 +1474,7 @@ private struct SettingsHome: View {
     private var savedDashboardsDetail: String {
         let registry = appState.savedDashboardRegistry
         guard !registry.dashboards.isEmpty else {
-            return AppLocalization.string("Add your first Hermes dashboard", table: .settings)
+            return AppLocalization.string("Add your first Pandora dashboard", table: .settings)
         }
         let activeLabel = registry.activeDashboardLabel
         let count = AppLocalization.string("\(registry.dashboards.count) dashboards", table: .settings)
@@ -1672,17 +1672,17 @@ private struct ProfileSettingsDetail: View {
             }
             ConduitSettingsSection(title: namedOnDevice ? AppLocalization.string("On this device", table: .settings) : AppLocalization.string("Name"), symbol: "pencil", tint: .conduitAccent) {
                 Text("Display name").scaledFont(.subheadline.weight(.semibold))
-                TextField("Hermes", text: $name)
+                TextField("Pandora", text: $name)
                     .textInputAutocapitalization(.words)
                     // What's typed mid-save would be replaced by the saved name.
                     .disabled(isSaving)
                     .padding(10)
                     .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 Text(BotManagement.isDefaultProfile(profile)
-                     ? AppLocalization.string("This only changes how the default profile is named in Pandora. Hermes itself still uses the default profile.", table: .settings)
+                     ? AppLocalization.string("This only changes how the default profile is named in Pandora. Pandora itself still uses the default profile.", table: .settings)
                      : namedOnDevice
                         ? AppLocalization.string("This only changes how the profile is named in Pandora.", table: .settings)
-                        : AppLocalization.string("Chats and settings stay with the profile. Bots and Hermes Desktop show the new name too.", table: .settings))
+                        : AppLocalization.string("Chats and settings stay with the profile. Bots and Pandora Desktop show the new name too.", table: .settings))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 if let saveError {
                     Text(saveError).scaledFont(.footnote).foregroundStyle(.red)
@@ -1763,7 +1763,7 @@ struct ChatSettingsDetail: View {
             keptValues: keptValues,
             save: save,
             optionOverrides: ["display.personality": [""] + Self.builtInPersonalities + shownOptions.personalities],
-            fieldsHeader: AppLocalization.string("Hermes"),
+            fieldsHeader: AppLocalization.string("Pandora"),
             leadingSection: AnyView(
                 VStack(spacing: 24) {
                     ChatReturnBehaviorSettings(
@@ -1806,14 +1806,14 @@ struct ChatSettingsDetail: View {
     static var fields: [ProfileSettingField] { [
         .init(key: "display.personality", label: AppLocalization.string("Personality"), help: AppLocalization.string("Default response style for new conversations.", table: .settings), control: .options([], defaultValue: "")),
         .init(key: ProfileTimeZone.configKey, label: AppLocalization.string("Timezone", table: .settings), help: AppLocalization.string("Used for dates, reminders, and scheduled work.", table: .settings), control: .timeZone),
-        .init(key: ReasoningDisplayMode.settingKey, label: AppLocalization.string("Thinking (setting)"), help: AppLocalization.string("Show puts Hermes' thinking in every chat. On request hides it, with Show thinking in a run's menu and a reply's ⋯. Off hides it everywhere.", table: .settings), control: .labeledOptions([(value: ReasoningDisplayMode.show.rawValue, label: AppLocalization.string("Show in every chat", table: .settings)), (value: ReasoningDisplayMode.onRequest.rawValue, label: AppLocalization.string("On request", table: .settings)), (value: ReasoningDisplayMode.off.rawValue, label: AppLocalization.string("Off"))], defaultValue: ReasoningDisplayMode.show.rawValue)),
-        .init(key: ThinkingOpenMode.configKey, label: AppLocalization.string("Open thinking", table: .settings), help: AppLocalization.string("Always keeps Hermes' thinking open. While running opens it as Hermes thinks, then folds it when the reply is done. When I open them keeps it folded until you open it. Tool cards follow Open tool cards.", table: .settings), control: .labeledOptions([(value: ThinkingOpenMode.always.rawValue, label: AppLocalization.string("Always")), (value: ThinkingOpenMode.running.rawValue, label: AppLocalization.string("While running", table: .settings)), (value: ThinkingOpenMode.never.rawValue, label: AppLocalization.string("When I open them", table: .settings))], defaultValue: ThinkingOpenMode.never.rawValue)),
+        .init(key: ReasoningDisplayMode.settingKey, label: AppLocalization.string("Thinking (setting)"), help: AppLocalization.string("Show puts Pandora' thinking in every chat. On request hides it, with Show thinking in a run's menu and a reply's ⋯. Off hides it everywhere.", table: .settings), control: .labeledOptions([(value: ReasoningDisplayMode.show.rawValue, label: AppLocalization.string("Show in every chat", table: .settings)), (value: ReasoningDisplayMode.onRequest.rawValue, label: AppLocalization.string("On request", table: .settings)), (value: ReasoningDisplayMode.off.rawValue, label: AppLocalization.string("Off"))], defaultValue: ReasoningDisplayMode.show.rawValue)),
+        .init(key: ThinkingOpenMode.configKey, label: AppLocalization.string("Open thinking", table: .settings), help: AppLocalization.string("Always keeps Pandora' thinking open. While running opens it as Pandora thinks, then folds it when the reply is done. When I open them keeps it folded until you open it. Tool cards follow Open tool cards.", table: .settings), control: .labeledOptions([(value: ThinkingOpenMode.always.rawValue, label: AppLocalization.string("Always")), (value: ThinkingOpenMode.running.rawValue, label: AppLocalization.string("While running", table: .settings)), (value: ThinkingOpenMode.never.rawValue, label: AppLocalization.string("When I open them", table: .settings))], defaultValue: ThinkingOpenMode.never.rawValue)),
         .init(key: "display.tool_progress", label: AppLocalization.string("Tool cards", table: .settings), help: AppLocalization.string("Show tool calls and expandable details in conversations.", table: .settings), control: .textToggle(onValue: "all", offValue: "off", defaultValue: true)),
-        .init(key: ToolCardsOpenMode.settingKey, label: AppLocalization.string("Open tool cards", table: .settings), help: AppLocalization.string("Always keeps steps and tool details open. While running opens the steps Hermes is working on, then folds them when the reply is done. When I open them keeps steps folded until you open them.", table: .settings), control: .labeledOptions([(value: ToolCardsOpenMode.always.rawValue, label: AppLocalization.string("Always")), (value: ToolCardsOpenMode.running.rawValue, label: AppLocalization.string("While running", table: .settings)), (value: ToolCardsOpenMode.never.rawValue, label: AppLocalization.string("When I open them", table: .settings))], defaultValue: ToolCardsOpenMode.running.rawValue)),
-        .init(key: ProfileDisplayPreferences.foldNotesConfigKey, label: AppLocalization.string("Fold progress notes", table: .settings), help: AppLocalization.string("Folds what Hermes says while it works, with its steps, into one row that shows how long it worked. The reply stays out. Open tool cards decides when the row opens.", table: .settings), control: .toggle(defaultValue: false)),
-        .init(key: ProfileDisplayPreferences.proactiveBoardsConfigKey, label: AppLocalization.string("Proactive boards", table: .settings), help: AppLocalization.string("Hermes draws a board or a diagram without being asked when a picture makes an answer easier to understand, like how a system fits together or the steps of a process. The explanation stays in its reply. Off, it draws only when you ask or an answer would be hard to read without one. Needs a Pandora plugin update.", table: .settings), control: .toggle(defaultValue: false)),
-        .init(key: "display.memory_notifications", label: AppLocalization.string("Self-improvement updates", table: .settings), help: AppLocalization.string("Choose whether Pandora follows Hermes, always shows, or never shows maintenance updates.", table: .settings), control: .labeledOptions([(value: "default", label: AppLocalization.string("Use Hermes default", table: .settings)), (value: "on", label: AppLocalization.string("Always show", table: .settings)), (value: "off", label: AppLocalization.string("Never show", table: .settings))], defaultValue: "default")),
-        .init(key: "agent.image_input_mode", label: AppLocalization.string("Image attachments", table: .settings), help: AppLocalization.string("How Hermes supplies images to a model.", table: .settings), control: .options(["auto", "native", "text"], defaultValue: "auto")),
+        .init(key: ToolCardsOpenMode.settingKey, label: AppLocalization.string("Open tool cards", table: .settings), help: AppLocalization.string("Always keeps steps and tool details open. While running opens the steps Pandora is working on, then folds them when the reply is done. When I open them keeps steps folded until you open them.", table: .settings), control: .labeledOptions([(value: ToolCardsOpenMode.always.rawValue, label: AppLocalization.string("Always")), (value: ToolCardsOpenMode.running.rawValue, label: AppLocalization.string("While running", table: .settings)), (value: ToolCardsOpenMode.never.rawValue, label: AppLocalization.string("When I open them", table: .settings))], defaultValue: ToolCardsOpenMode.running.rawValue)),
+        .init(key: ProfileDisplayPreferences.foldNotesConfigKey, label: AppLocalization.string("Fold progress notes", table: .settings), help: AppLocalization.string("Folds what Pandora says while it works, with its steps, into one row that shows how long it worked. The reply stays out. Open tool cards decides when the row opens.", table: .settings), control: .toggle(defaultValue: false)),
+        .init(key: ProfileDisplayPreferences.proactiveBoardsConfigKey, label: AppLocalization.string("Proactive boards", table: .settings), help: AppLocalization.string("Pandora draws a board or a diagram without being asked when a picture makes an answer easier to understand, like how a system fits together or the steps of a process. The explanation stays in its reply. Off, it draws only when you ask or an answer would be hard to read without one. Needs a Pandora plugin update.", table: .settings), control: .toggle(defaultValue: false)),
+        .init(key: "display.memory_notifications", label: AppLocalization.string("Self-improvement updates", table: .settings), help: AppLocalization.string("Choose whether Pandora follows Pandora, always shows, or never shows maintenance updates.", table: .settings), control: .labeledOptions([(value: "default", label: AppLocalization.string("Use Pandora default", table: .settings)), (value: "on", label: AppLocalization.string("Always show", table: .settings)), (value: "off", label: AppLocalization.string("Never show", table: .settings))], defaultValue: "default")),
+        .init(key: "agent.image_input_mode", label: AppLocalization.string("Image attachments", table: .settings), help: AppLocalization.string("How Pandora supplies images to a model.", table: .settings), control: .options(["auto", "native", "text"], defaultValue: "auto")),
         .init(key: "sessions.auto_archive", label: AppLocalization.string("Auto-archive stale chats", table: .settings), help: AppLocalization.string("Archive chats nobody has touched for a while. Pinned chats stay, and nothing is deleted.", table: .settings), control: .toggle(defaultValue: false), requiresSchema: true),
         .init(key: "sessions.auto_archive_days", label: AppLocalization.string("Archive after (days)", table: .settings), help: AppLocalization.string("Days without activity before a chat is archived.", table: .settings), control: .number(defaultValue: 3), requiresSchema: true),
     ]
@@ -1907,7 +1907,7 @@ private struct ChatFontStyleSettings: View {
                 }
             }
             .pickerStyle(.segmented)
-            Text("Hermes replies like this.")
+            Text("Pandora replies like this.")
                 .scaledFont(.body)
                 .fontDesign(selected.fontDesign)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -2038,7 +2038,7 @@ private struct ChatTakeoverSettings: View {
             symbol: "desktopcomputer",
             tint: .conduitAura
         ) {
-            Text("Hermes lets one app use a chat at a time. When a chat is open in Hermes Desktop or a terminal, Pandora takes it over when you send. Calls always take it over; turn this off to be asked first when you type.")
+            Text("Pandora lets one app use a chat at a time. When a chat is open in Pandora Desktop or a terminal, Pandora takes it over when you send. Calls always take it over; turn this off to be asked first when you type.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Text("A reply running there always finishes first. If you go back to that app, reopen the chat there to see what you sent from Pandora.")
@@ -2046,7 +2046,7 @@ private struct ChatTakeoverSettings: View {
                 .foregroundStyle(.secondary)
             Toggle("Take over automatically", isOn: $automatic)
                 .tint(.conduitAccent)
-                .accessibilityHint("Sending in a chat open in Hermes Desktop or a terminal takes it over without asking. Needs the Pandora notifier plugin on your Hermes host.")
+                .accessibilityHint("Sending in a chat open in Pandora Desktop or a terminal takes it over without asking. Needs the Pandora notifier plugin on your Pandora host.")
         }
     }
 }
@@ -2065,7 +2065,7 @@ private struct StepSummarySettings: View {
             symbol: "text.line.first.and.arrowtriangle.forward",
             tint: .conduitAura
         ) {
-            Text("When a reply took several steps, Hermes looks back on them in a short paragraph: what it set out to do and why each step came next, shown under the folded steps.")
+            Text("When a reply took several steps, Pandora looks back on them in a short paragraph: what it set out to do and why each step came next, shown under the folded steps.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Text("Each summary is one more short request to your model. It reuses the chat's prompt cache and never changes the chat.")
@@ -2175,26 +2175,26 @@ private struct NotifierPluginUpdateNotice: View {
 
     private var detail: String {
         if status.isNotServed {
-            return AppLocalization.string("Installed on this dashboard's host, but the dashboard doesn't run it. Turn it on in Hermes, then restart the gateway and the dashboard.")
+            return AppLocalization.string("Installed on this dashboard's host, but the dashboard doesn't run it. Turn it on in Pandora, then restart the gateway and the dashboard.")
         }
         if status.offersInstall {
-            return AppLocalization.string("Missing or out of date on this dashboard's host, so features like taking chats over from Hermes Desktop won't work.")
+            return AppLocalization.string("Missing or out of date on this dashboard's host, so features like taking chats over from Pandora Desktop won't work.")
         }
         if onlyDashboardLeft && !status.updateRecommended {
             if let label = dashboardLabel {
                 return AppLocalization.string("The Pandora plugin on \(label) was updated, and only its dashboard needs a restart to use it.", table: .settings)
             }
-            return AppLocalization.string("The Pandora plugin on your Hermes host was updated, and only the Hermes dashboard needs a restart to use it.", table: .settings)
+            return AppLocalization.string("The Pandora plugin on your Pandora host was updated, and only the Pandora dashboard needs a restart to use it.", table: .settings)
         }
         switch (dashboardLabel, status.restartPending && !status.updateRecommended) {
         case (let label?, true):
             return AppLocalization.string("The Pandora plugin on \(label) was updated, and Hermes needs a restart to use it.", table: .settings)
         case (.none, true):
-            return AppLocalization.string("The Pandora plugin on your Hermes host was updated, and Hermes needs a restart to use it.", table: .settings)
+            return AppLocalization.string("The Pandora plugin on your Pandora host was updated, and Pandora needs a restart to use it.", table: .settings)
         case (let label?, false):
             return AppLocalization.string("A newer Pandora plugin is available for \(label). Pandora can update it for you.", table: .settings)
         case (.none, false):
-            return AppLocalization.string("A newer Pandora plugin is available for your Hermes host. Pandora can update it for you.", table: .settings)
+            return AppLocalization.string("A newer Pandora plugin is available for your Pandora host. Pandora can update it for you.", table: .settings)
         }
     }
 }
@@ -2252,9 +2252,9 @@ private struct ChatReturnBehaviorSettings: View {
         ) {
             Group {
                 if usesV2 {
-                    Text("Stored only on this device, not in your Hermes profile. If iOS closes Pandora while you're away, it reopens a chat when you come back. If you swipe Pandora away, it opens on Chats. Choose whether that chat is the one you left, at your exact reading position, the newest conversation, or a new chat.")
+                    Text("Stored only on this device, not in your Pandora profile. If iOS closes Pandora while you're away, it reopens a chat when you come back. If you swipe Pandora away, it opens on Chats. Choose whether that chat is the one you left, at your exact reading position, the newest conversation, or a new chat.")
                 } else {
-                    Text("Stored only on this device, not in your Hermes profile. Choose which surface Pandora opens to and whether it preserves your exact reading position, follows the newest conversation, or starts a new chat.")
+                    Text("Stored only on this device, not in your Pandora profile. Choose which surface Pandora opens to and whether it preserves your exact reading position, follows the newest conversation, or starts a new chat.")
                 }
             }
             .scaledFont(.footnote)
@@ -2903,7 +2903,7 @@ private struct DelegationPauseSettings: View {
                 Toggle(isOn: Binding(get: { paused }, set: { change(to: $0) })) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Pause new delegate agents").scaledFont(.subheadline.weight(.medium))
-                        Text("Hermes starts no new delegate agents while this is on. Agents already working carry on. This applies to every profile on this Hermes.")
+                        Text("Pandora starts no new delegate agents while this is on. Agents already working carry on. This applies to every profile on this Pandora.")
                             .scaledFont(.caption).foregroundStyle(.secondary)
                     }
                 }
@@ -2912,7 +2912,7 @@ private struct DelegationPauseSettings: View {
                 .padding(.vertical, 2)
                 .accessibilityIdentifier("settings.delegationPause")
             } else if loaded {
-                Text("This Hermes can't pause delegation, or Pandora isn't connected.")
+                Text("This Pandora can't pause delegation, or Pandora isn't connected.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 Button { Task { await reload() } } label: {
                     Label("Try again", systemImage: "arrow.clockwise")
@@ -2964,7 +2964,7 @@ private struct DelegationPauseSettings: View {
 private struct FallbackModelsSettings: View {
     @ObservedObject var appLanguage = AppLanguageStore.shared
     var title = AppLocalization.string("Fallback models", table: .settings)
-    var caption = AppLocalization.string("If the default model fails, Hermes tries these in order.", table: .settings)
+    var caption = AppLocalization.string("If the default model fails, Pandora tries these in order.", table: .settings)
     /// The list can follow another one (null) instead of having its own.
     var offersInherit = false
     /// The catalog and list Hermes gave last time, kept on the phone: the
@@ -3334,7 +3334,7 @@ private struct MemorySettingsDetail: View {
                     if hasDelegateFallbacks {
                         FallbackModelsSettings(
                             title: AppLocalization.string("Delegate fallback models", table: .settings),
-                            caption: AppLocalization.string("If a subagent's model fails, Hermes tries these in order. A subagent on the chat's model can use the chat's fallbacks; one on its own delegate model or route gets none unless these are its own.", table: .settings),
+                            caption: AppLocalization.string("If a subagent's model fails, Pandora tries these in order. A subagent on the chat's model can use the chat's fallbacks; one on its own delegate model or route gets none unless these are its own.", table: .settings),
                             offersInherit: true,
                             keptModels: keptModels,
                             kept: keptDelegateFallbacks,
@@ -3873,7 +3873,7 @@ private struct GatewaySettingsDetail: View {
                     .conduitGlassControl(cornerRadius: 16, tint: .orange.opacity(0.12))
                     .accessibilityIdentifier("settings.gateway.restart")
                 GatewayRestartStatusView()
-                Text("Reconnect only reconnects Pandora. Restart Gateway restarts Hermes' gateway on your host.")
+                Text("Reconnect only reconnects Pandora. Restart Gateway restarts Pandora' gateway on your host.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 // The gateway's state, connectors, last connection and logs,
                 // which the chat header used to open.
@@ -4526,7 +4526,7 @@ private struct NotificationsSettingsDetail: View {
                     )) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(AppLocalization.string("Show progress on the Lock Screen", table: .settings))
-                            Text(AppLocalization.string("While Hermes works on a message you sent: what it's doing, how long it has run, its tools and context. Keeps updating in the background when notifications are on.", table: .settings))
+                            Text(AppLocalization.string("While Pandora works on a message you sent: what it's doing, how long it has run, its tools and context. Keeps updating in the background when notifications are on.", table: .settings))
                                 .scaledFont(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -4591,7 +4591,7 @@ private struct NotificationsSettingsDetail: View {
                             .foregroundStyle(.secondary)
                     }
                     notificationToggle(AppLocalization.string("Approval needed"), detail: AppLocalization.string("A tool is waiting for approval", table: .settings), keyPath: \.approvalNeeded)
-                    notificationToggle(AppLocalization.string("Input needed"), detail: AppLocalization.string("Hermes needs your answer", table: .settings), keyPath: \.inputNeeded)
+                    notificationToggle(AppLocalization.string("Input needed"), detail: AppLocalization.string("Pandora needs your answer", table: .settings), keyPath: \.inputNeeded)
                     notificationToggle(AppLocalization.string("Response ready"), detail: AppLocalization.string("An active turn finishes", table: .settings), keyPath: \.responseReady)
                     notificationToggle(AppLocalization.string("Turn failed"), detail: AppLocalization.string("A turn stops with an error", table: .settings), keyPath: \.turnFailed)
                     notificationToggle(AppLocalization.string("Background task finished"), detail: AppLocalization.string("A delegated agent completes", table: .settings), keyPath: \.backgroundTaskFinished)
@@ -4604,7 +4604,7 @@ private struct NotificationsSettingsDetail: View {
                     if appState.offersFeeds {
                         notificationToggle(AppLocalization.string("Feed reports", table: .settings), detail: AppLocalization.string("A new report in an Inbox feed that notifies", table: .settings), keyPath: \.feedReport)
                     }
-                    notificationToggle(AppLocalization.string("Approval & input sound", table: .settings), detail: AppLocalization.string("Play a sound when Hermes is waiting on you", table: .settings), keyPath: \.attentionSound)
+                    notificationToggle(AppLocalization.string("Approval & input sound", table: .settings), detail: AppLocalization.string("Play a sound when Pandora is waiting on you", table: .settings), keyPath: \.attentionSound)
                     notificationToggle(AppLocalization.string("Completion sound", table: .settings), detail: AppLocalization.string("Play a sound when a turn or task finishes", table: .settings), keyPath: \.completionSound)
                     notificationSoundPicker
                     notificationDetailPicker
@@ -4749,19 +4749,19 @@ private struct NotificationsSettingsDetail: View {
                     await appState.refreshNotifierPluginStatus()
                 }
 
-                ConduitSettingsSection(title: AppLocalization.string("Connect a Hermes profile", table: .settings), symbol: "link.badge.plus", tint: .conduitAura) {
+                ConduitSettingsSection(title: AppLocalization.string("Connect a Pandora profile", table: .settings), symbol: "link.badge.plus", tint: .conduitAura) {
                     if appState.notifierPlugin.reports("pairing") {
                         oneTapPairing
                     } else {
                         // Installed but not running: installing again can't
                         // help, nor on a managed host, whose copy is the host's.
                         if appState.notifierPlugin.isNotServed || appState.notifierPlugin.isManaged {
-                            Text("Installed on this dashboard's host, but the dashboard doesn't run it. Turn it on in Hermes, then restart the gateway and the dashboard.")
+                            Text("Installed on this dashboard's host, but the dashboard doesn't run it. Turn it on in Pandora, then restart the gateway and the dashboard.")
                                 .scaledFont(.footnote)
                                 .foregroundStyle(.secondary)
                             pluginPageLink(AppLocalization.string("Open Pandora plugin", table: .settings))
                         } else {
-                            Text("Install the Pandora plugin on each dashboard's host, then create a short-lived pairing code here for each Hermes dashboard you want to reach.")
+                            Text("Install the Pandora plugin on each dashboard's host, then create a short-lived pairing code here for each Pandora dashboard you want to reach.")
                                 .scaledFont(.footnote)
                                 .foregroundStyle(.secondary)
                             pluginPageLink(AppLocalization.string("Install or update the Pandora plugin", table: .settings))
@@ -4802,7 +4802,7 @@ private struct NotificationsSettingsDetail: View {
                     }
                 }
                 ConduitSettingsSection(title: AppLocalization.string("Verify pairing", table: .settings), symbol: "checkmark.seal", tint: .conduitAccent) {
-                    Text("After pairing, run these on the same Hermes profile. First confirm the local relay credential, then send a test. You should receive the test notification on this iPhone within a few seconds.")
+                    Text("After pairing, run these on the same Pandora profile. First confirm the local relay credential, then send a test. You should receive the test notification on this iPhone within a few seconds.")
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                     NotificationSetupCommand(step: 4, title: AppLocalization.string("Check pairing status", table: .settings), command: "hermes conduit-push status")
@@ -4842,7 +4842,7 @@ private struct NotificationsSettingsDetail: View {
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 if notifications.isEnabled && relayDraftIsUnsaved {
-                    Text("Saving moves this iPhone to the new relay. You'll need to pair each Hermes profile again.")
+                    Text("Saving moves this iPhone to the new relay. You'll need to pair each Pandora profile again.")
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -5168,7 +5168,7 @@ private struct NotificationsSettingsDetail: View {
                 Text(AppLocalization.string("Notification sound", table: .settings))
             }
             .accessibilityIdentifier("notifications.sound")
-            Text(AppLocalization.string("Pandora's notifications play it, so you can tell them from other apps' by ear. Calls from Hermes ring with their own ringtone.", table: .settings))
+            Text(AppLocalization.string("Pandora's notifications play it, so you can tell them from other apps' by ear. Calls from Pandora ring with their own ringtone.", table: .settings))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -5285,7 +5285,7 @@ private struct AboutSettingsDetail: View {
                         assetName: "AppIconPreview",
                         size: 48
                     )
-                    Text("A touch-first native client for your Hermes gateway.")
+                    Text("A touch-first native client for your Pandora gateway.")
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -5293,7 +5293,7 @@ private struct AboutSettingsDetail: View {
                 SettingsMetricRow(label: AppLocalization.string("Version"), value: ConduitAppVersion.display)
             }
             ConduitSettingsSection(title: AppLocalization.string("Data handling", table: .settings), symbol: "hand.raised", tint: .conduitAura) {
-                Text("Pandora connects to the dashboard and gateway you configure. Conversations and attachments are handled by that Hermes installation.")
+                Text("Pandora connects to the dashboard and gateway you configure. Conversations and attachments are handled by that Pandora installation.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 Text("Pandora keeps your Chats lists, recent conversations and what each screen last showed on this device, so it opens straight to them while it connects. Each dashboard keeps its own until you sign out of it or remove it.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
@@ -5326,7 +5326,7 @@ private struct AboutSettingsDetail: View {
                 }
             }
             ConduitSettingsSection(title: AppLocalization.string("Disclaimer", table: .settings), symbol: "info.circle", tint: .conduitAura) {
-                Text("Hermes Pandora is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Hermes Pandora.")
+                Text("Pandora Pandora is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Pandora Pandora.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
             }
         }.navigationTitle("Help & privacy")
@@ -5353,7 +5353,7 @@ private struct AboutSettingsDetail: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This deletes the saved Chats lists, conversation copies, pictures, command notes and what each screen last showed, for every dashboard. Nothing changes on Hermes, and Pandora saves them again as you use it, except the command notes, which Hermes doesn't keep.")
+            Text("This deletes the saved Chats lists, conversation copies, pictures, command notes and what each screen last showed, for every dashboard. Nothing changes on Pandora, and Pandora saves them again as you use it, except the command notes, which Pandora doesn't keep.")
         }
     }
 }

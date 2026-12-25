@@ -27,7 +27,7 @@ enum DictationEngine: String, CaseIterable, Identifiable {
         // Names, the same in every language.
         case .apple: return "Apple"
         case .appleSpeechAnalyzer: return AppLocalization.string("Apple (new model)", table: .voice)
-        case .hermes: return "Hermes"
+        case .hermes: return "Pandora"
         }
     }
 
@@ -38,7 +38,7 @@ enum DictationEngine: String, CaseIterable, Identifiable {
         case .appleSpeechAnalyzer:
             return AppLocalization.string("Apple's newer speech model, on this iPhone. Better with long sentences, though it may not use your custom words. The first use may download it.", table: .voice)
         case .hermes:
-            return AppLocalization.string("The speech to text your Hermes uses, such as Whisper. Audio goes to your Hermes. Words appear as you speak when Hermes streams them, otherwise when you stop.", table: .voice)
+            return AppLocalization.string("The speech to text your Pandora uses, such as Whisper. Audio goes to your Pandora. Words appear as you speak when Pandora streams them, otherwise when you stop.", table: .voice)
         }
     }
 

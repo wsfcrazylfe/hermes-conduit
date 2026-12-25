@@ -285,7 +285,7 @@ final class ComposerDictationService: ObservableObject {
                 throw DictationError.message(AppLocalization.string("Dictation needs microphone access. You can allow it in Settings.", table: .voice))
             }
             guard let gateway = hermesGateway() else {
-                throw DictationError.message(AppLocalization.string("Dictation with Hermes needs a connection to Hermes."))
+                throw DictationError.message(AppLocalization.string("Dictation with Pandora needs a connection to Pandora."))
             }
             return HermesDictationRecognizer(gateway: gateway, clips: clips)
         case .apple, .appleSpeechAnalyzer:
@@ -329,7 +329,7 @@ final class ComposerDictationService: ObservableObject {
             guard let self, !Task.isCancelled, self.generation == generation else { return }
             // Its words never came: say so rather than end in silence.
             if self.isTranscribing {
-                self.onFailure?(AppLocalization.string("Hermes didn't answer in time. Check that your Hermes server is running, then try again."))
+                self.onFailure?(AppLocalization.string("Pandora didn't answer in time. Check that your Pandora server is running, then try again."))
             }
             self.finish()
         }

@@ -174,7 +174,7 @@ struct BotToolsView: View {
                     // (BotCapabilities.configureParams).
                     Text(capabilities.toolsetsPinned == true
                         ? AppLocalization.string("At least one tool stays on.", table: .bots)
-                        : AppLocalization.string("With every tool on, the bot follows Hermes' default tools. At least one tool stays on.", table: .bots))
+                        : AppLocalization.string("With every tool on, the bot follows Pandora' default tools. At least one tool stays on.", table: .bots))
                         .settingsCaption()
                 }
             }
@@ -268,17 +268,17 @@ struct BotMcpServersView: View {
                     if mcpProfile == nil {
                         Text(AppLocalization.string("Add MCP servers in Edit Bot, once the bot is made.", table: .bots))
                     } else if mcpSetup == nil && mcpSetupRead {
-                        Text(AppLocalization.string("Add new MCP servers from Hermes on your computer.", table: .bots))
+                        Text(AppLocalization.string("Add new MCP servers from Pandora on your computer.", table: .bots))
                     } else if mcpSetup != nil && !mcpSetupKept && appState.currentDashboardRuntimeOwner() == nil {
                         // The catalog reads without the dashboard's link
                         // (issue 2394); an add needs it to hold to. A kept
                         // read keeps its Try Again below, which needs no link.
-                        Text(AppLocalization.string("Adding a server needs Pandora's link to this Hermes' dashboard. It comes back when Pandora reconnects.", table: .bots))
+                        Text(AppLocalization.string("Adding a server needs Pandora's link to this Pandora' dashboard. It comes back when Pandora reconnects.", table: .bots))
                     } else if mcpSetupKept && mcpSetupRead {
                         // Hermes didn't answer: Add and Sign In wait over the
                         // kept catalog until it does.
                         VStack(alignment: .leading, spacing: 6) {
-                            Text(AppLocalization.string("Add new MCP servers from Hermes on your computer.", table: .bots))
+                            Text(AppLocalization.string("Add new MCP servers from Pandora on your computer.", table: .bots))
                             Button(AppLocalization.string("Try Again")) {
                                 Task { await readMcpSetup() }
                             }
@@ -290,11 +290,11 @@ struct BotMcpServersView: View {
                 .settingsCaption()
             }
             if let mcpSetup, !offeredServers(mcpSetup).isEmpty {
-                ConduitSettingsSection(title: AppLocalization.string("Hermes' MCP Catalog", table: .bots), symbol: "square.grid.2x2", tint: .purple) {
+                ConduitSettingsSection(title: AppLocalization.string("Pandora' MCP Catalog", table: .bots), symbol: "square.grid.2x2", tint: .purple) {
                     ForEach(offeredServers(mcpSetup)) { entry in
                         catalogRow(entry)
                     }
-                    Text(AppLocalization.string("Adding a server writes it to this bot's profile right away. Its keys and sign-ins stay on Hermes.", table: .bots))
+                    Text(AppLocalization.string("Adding a server writes it to this bot's profile right away. Its keys and sign-ins stay on Pandora.", table: .bots))
                         .settingsCaption()
                 }
             }
@@ -639,7 +639,7 @@ struct BotMcpKeysSheet: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    Text(AppLocalization.string("Hermes stores these in the bot's profile and checks that \(entry.name) connects. Leave one empty to set it on Hermes instead.", table: .bots))
+                    Text(AppLocalization.string("Pandora stores these in the bot's profile and checks that \(entry.name) connects. Leave one empty to set it on Pandora instead.", table: .bots))
                         .settingsCaption()
                 }
             }

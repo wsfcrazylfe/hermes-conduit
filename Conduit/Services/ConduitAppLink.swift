@@ -70,7 +70,7 @@ enum ConduitAppLink: Equatable {
     enum SettingsLink: String, Equatable {
         /// Calls from Hermes.
         case calls
-        /// Voice, where "Let Hermes change settings" lives.
+        /// Voice, where "Let Pandora change settings" lives.
         case voice
         /// The Conduit plugin on the dashboard's host.
         case plugin

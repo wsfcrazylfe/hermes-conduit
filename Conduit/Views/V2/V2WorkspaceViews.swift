@@ -259,8 +259,8 @@ struct WorkspaceFolderView: View {
             Button(AppLocalization.string("Cancel"), role: .cancel) { deleting = nil }
         } message: {
             Text(deleting?.isDirectory == true
-                 ? AppLocalization.string("The folder and everything in it are deleted from your Hermes host. This can't be undone.", table: .chat)
-                 : AppLocalization.string("The file is deleted from your Hermes host. This can't be undone.", table: .chat))
+                 ? AppLocalization.string("The folder and everything in it are deleted from your Pandora host. This can't be undone.", table: .chat)
+                 : AppLocalization.string("The file is deleted from your Pandora host. This can't be undone.", table: .chat))
         }
         .alert(AppLocalization.string("Couldn't do that", table: .chat), isPresented: Binding(
             get: { failure != nil }, set: { if !$0 { failure = nil } }
@@ -462,7 +462,7 @@ struct WorkspaceFolderView: View {
             unavailable(
                 title: Text("No Folder Yet"),
                 detail: Text(includesChat
-                    ? AppLocalization.string("Hermes hasn't said which folder this chat works in yet. Projects' folders show here too.", table: .chat)
+                    ? AppLocalization.string("Pandora hasn't said which folder this chat works in yet. Projects' folders show here too.", table: .chat)
                     : AppLocalization.string("Your projects' folders show here.", table: .chat)),
                 symbol: "folder.badge.questionmark"
             )
@@ -485,7 +485,7 @@ struct WorkspaceFolderView: View {
             // Not while the plugin hasn't said (offline, just connected).
             } else if !explorer.canChange, !appState.workspacePlugin(far).mayServe(WorkspaceFilesClient.capability) {
                 Label {
-                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to search this folder and make, move or delete files here. Settings › Pandora plugin can update it.", table: .chat)))
+                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to search this folder and make, move or delete files here. Settings › Pandora plugin can update it.", table: .chat)))
                 } icon: {
                     Image(systemName: "arrow.down.circle")
                 }
@@ -1387,7 +1387,7 @@ struct WorkspaceFileSheet: View {
                 } else if editing {
                     VStack(spacing: 0) {
                         if changedOnHost.contains(shown.path), drafts[shown.path]?.changed == true {
-                            Label(AppLocalization.string("This file changed on your Hermes host after you started editing. Saving asks before replacing it.", table: .chat),
+                            Label(AppLocalization.string("This file changed on your Pandora host after you started editing. Saving asks before replacing it.", table: .chat),
                                   systemImage: "exclamationmark.arrow.triangle.2.circlepath")
                                 .scaledFont(.footnote)
                                 .foregroundStyle(.secondary)
@@ -1450,7 +1450,7 @@ struct WorkspaceFileSheet: View {
         } message: {
             Text(verbatim: configToReplace?.path ?? "")
         }
-        .alert(AppLocalization.string("This file changed on your Hermes host", table: .chat), isPresented: Binding(
+        .alert(AppLocalization.string("This file changed on your Pandora host", table: .chat), isPresented: Binding(
             get: { conflicted != nil }, set: { if !$0 { conflicted = nil } }
         )) {
             Button(AppLocalization.string("Replace It", table: .chat), role: .destructive) {
@@ -1716,7 +1716,7 @@ struct WorkspaceFileSheet: View {
                 ContentUnavailableView {
                     Label(AppLocalization.string("Couldn't open this file"), systemImage: "exclamationmark.triangle")
                 } description: {
-                    Text("Hermes didn't say which file this is. Tap Refresh to try again.")
+                    Text("Pandora didn't say which file this is. Tap Refresh to try again.")
                 }
             } else if preview.binary {
                 ContentUnavailableView {

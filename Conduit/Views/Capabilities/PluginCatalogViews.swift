@@ -81,7 +81,7 @@ struct PluginCatalogShelf: View {
             title: AppLocalization.string("Plugin catalog"),
             symbol: "shippingbox",
             tint: .conduitAura,
-            footer: AppLocalization.string("Reviewed plugins from Hermes' catalog.", table: .bots)
+            footer: AppLocalization.string("Reviewed plugins from Pandora' catalog.", table: .bots)
         ) {
             if !featured.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -340,7 +340,7 @@ struct PluginCatalogDetailPage: View {
                                 .scaledFont(.caption.monospaced())
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        Text("Hermes reads them from the profile's .env once it's installed.")
+                        Text("Pandora reads them from the profile's .env once it's installed.")
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -357,7 +357,7 @@ struct PluginCatalogDetailPage: View {
                 }
                 details(entry)
             } else {
-                Text("This plugin is no longer in Hermes' catalog.")
+                Text("This plugin is no longer in Pandora' catalog.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 16)

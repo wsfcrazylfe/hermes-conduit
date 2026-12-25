@@ -149,7 +149,7 @@ struct PulseWidgetSnapshot: Codable, Equatable {
 /// The widget's own notes, as keys of the app's catalog.
 enum PulseWidgetNote {
     static let openConduit = "Open Pandora to refresh"
-    static let unreachable = "Pandora couldn't reach Hermes. Open Pandora and check the connection."
+    static let unreachable = "Pandora couldn't reach Pandora. Open Pandora and check the connection."
 }
 
 /// The Pulse widget's file, beside the launcher's in the widgets' App Group.

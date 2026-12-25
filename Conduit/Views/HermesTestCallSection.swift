@@ -19,7 +19,7 @@ struct HermesTestCallSection: View {
         ConduitSettingsSection(title: AppLocalization.string("Test a call", table: .voice), symbol: "phone.circle", tint: .conduitAccent) {
             VStack(alignment: .leading, spacing: 10) {
                 if HermesTestCall.isDevelopmentBuild {
-                    Label(AppLocalization.string("This is a development build of Pandora. Apple only rings TestFlight and App Store builds, so calls from Hermes can't ring this iPhone.", table: .voice),
+                    Label(AppLocalization.string("This is a development build of Pandora. Apple only rings TestFlight and App Store builds, so calls from Pandora can't ring this iPhone.", table: .voice),
                           systemImage: "hammer.fill")
                         .scaledFont(.caption)
                         .foregroundStyle(.orange)

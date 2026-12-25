@@ -1,95 +1,95 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "NSMicrophoneUsageDescription" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit verwendet das Mikrofon, damit du vom Handgelenk aus mit Hermes sprechen kannst."
+  "sourceLanguage": "en",
+  "strings": {
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit verwendet das Mikrofon, damit du vom Handgelenk aus mit Pandora sprechen kannst."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit uses the microphone to talk with Hermes from your wrist."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit uses the microphone to talk with Pandora from your wrist."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa el micrófono para hablar con Hermes desde tu muñeca."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa el micrófono para hablar con Pandora desde tu muñeca."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit utilise le micro pour parler avec Hermes depuis votre poignet."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit utilise le micro pour parler avec Pandora depuis votre poignet."
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit menggunakan mikrofon untuk berbicara dengan Hermes dari pergelangan tangan Anda."
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit menggunakan mikrofon untuk berbicara dengan Pandora dari pergelangan tangan Anda."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit usa il microfono per parlare con Hermes dal tuo polso."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit usa il microfono per parlare con Pandora dal tuo polso."
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit は手首から Hermes と話すためにマイクを使用します。"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit は手首から Pandora と話すためにマイクを使用します。"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit은 손목에서 Hermes와 대화하기 위해 마이크를 사용해요."
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit은 손목에서 Pandora와 대화하기 위해 마이크를 사용해요."
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit używa mikrofonu do rozmów z Hermesem na zegarku."
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit używa mikrofonu do rozmów z Pandora na zegarku."
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Conduit usa o microfone para você falar com o Hermes direto do pulso."
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Conduit usa o microfone para você falar com o Pandora direto do pulso."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit использует микрофон для разговоров с Hermes на часах."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit использует микрофон для разговоров с Pandora на часах."
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit, bileğinizden Hermes ile konuşmak için mikrofonu kullanır."
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit, bileğinizden Pandora ile konuşmak için mikrofonu kullanır."
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 使用麦克风让你在手腕上与 Hermes 交谈。"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 使用麦克风让你在手腕上与 Pandora 交谈。"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit 會使用麥克風，讓你從手腕上與 Hermes 交談。"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit 會使用麥克風，讓你從手腕上與 Pandora 交談。"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

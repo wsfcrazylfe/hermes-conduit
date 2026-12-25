@@ -64,12 +64,12 @@ extension ConnectionFailureTests {
         XCTAssertEqual(text(409, "task is not in triage"), "task is not in triage")
         XCTAssertTrue(text(500, "database is locked").contains("database is locked"))
         // Bare status phrases and fetch errors are not.
-        XCTAssertEqual(text(404, "Not Found"), "Your Hermes server doesn't support this yet. Update Hermes, then try again.")
-        XCTAssertEqual(text(500, "Internal Server Error"), "Hermes ran into a problem on the server. Check the Hermes logs, then try again.")
+        XCTAssertEqual(text(404, "Not Found"), "Your Pandora server doesn't support this yet. Update Pandora, then try again.")
+        XCTAssertEqual(text(500, "Internal Server Error"), "Pandora ran into a problem on the server. Check the Pandora logs, then try again.")
         XCTAssertEqual(text(0, "TypeError: Load failed"), "Conduit couldn't reach your Hermes dashboard. Check this device's network connection and that the dashboard is running.")
         XCTAssertEqual(text(0, "AbortError: The operation was aborted."), HermesError.timeoutMessage)
-        XCTAssertEqual(text(429, "Too Many Requests"), "Hermes is busy right now. Wait a moment, then try again.")
-        XCTAssertEqual(text(503, "Service Unavailable"), "Your dashboard couldn't reach Hermes. Hermes may be restarting, so try again in a moment.")
+        XCTAssertEqual(text(429, "Too Many Requests"), "Pandora is busy right now. Wait a moment, then try again.")
+        XCTAssertEqual(text(503, "Service Unavailable"), "Your dashboard couldn't reach Pandora. Pandora may be restarting, so try again in a moment.")
         XCTAssertTrue(text(401, "Unauthorized").contains("Sign in again"))
         XCTAssertEqual(
             text(401, DashboardTicketBridgeError.signInRefreshedDetail),

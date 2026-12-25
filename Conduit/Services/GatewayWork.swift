@@ -78,7 +78,7 @@ struct GatewayWork: Equatable {
             let name: String
             switch unit.kind {
             case "chat":
-                let bot = unit.bot ?? "Hermes"
+                let bot = unit.bot ?? "Pandora"
                 name = unit.title.map { AppLocalization.string("\(bot): \($0)") }
                     ?? AppLocalization.string("\(bot): a chat", table: .bots)
             case "cron":
@@ -90,7 +90,7 @@ struct GatewayWork: Equatable {
             return AppLocalization.string("\(name), running \(Self.duration(now.timeIntervalSince(startedAt)))", table: .bots)
         }
         if units.isEmpty, count > 0 {
-            lines.append(AppLocalization.string("Hermes doesn't say what's running.", table: .bots))
+            lines.append(AppLocalization.string("Pandora doesn't say what's running.", table: .bots))
         }
         return lines
     }

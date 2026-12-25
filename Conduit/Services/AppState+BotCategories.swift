@@ -117,14 +117,14 @@ extension AppState {
                 return await botCategoryWriterForTesting(bot.name, tag(among: botRoster)) ? nil : failure
             }
             guard let client, isConnected, !bot.isKeptCopy else {
-                return AppLocalization.string("Connect to Hermes to manage bots.")
+                return AppLocalization.string("Connect to Pandora to manage bots.")
             }
             let saved = await writeBotCategory(bot.name, tag: tag(among: botRoster), client: client)
             if refreshes { await refreshBotRosterAfterWrite() }
             return saved ? nil : failure
         case .other(let bot, let section):
             guard let runtime = keptDashboardRuntimes[section.dashboardID] else {
-                return AppLocalization.string("Connect to Hermes to manage bots.")
+                return AppLocalization.string("Connect to Pandora to manage bots.")
             }
             let saved = await writeBotCategory(bot.name, tag: tag(among: section.bots), client: runtime.client)
             if refreshes { await readOtherCombinedDashboardsBots(force: true) }

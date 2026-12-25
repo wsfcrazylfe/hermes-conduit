@@ -55,7 +55,7 @@ final class NotificationE2ETests: XCTestCase {
     private func delivered(envelope: [String: Any] = NotificationE2ETests.envelope, type: String = "input.needed", gatewayID: String = "relay-says-anything") -> [AnyHashable: Any] {
         let routing: [String: Any] = ["type": type, "e2e": 1, "gateway_id": gatewayID, "dashboard_id": "99999999-9999-4999-8999-999999999999"]
         return [
-            "aps": ["alert": ["title": "Input needed", "body": "Hermes needs your response before it can continue."], "mutable-content": 1],
+            "aps": ["alert": ["title": "Input needed", "body": "Pandora needs your response before it can continue."], "mutable-content": 1],
             "conduit": routing,
             "body": ["conduit": routing],
             "conduit_e2e": envelope,

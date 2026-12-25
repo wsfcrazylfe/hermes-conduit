@@ -28,7 +28,7 @@ struct WatchSettingsSection: View {
             }
             .scaledFont(.caption)
             .foregroundStyle(.secondary)
-            Text("Open Pandora on your Watch to talk to Hermes: the call starts right away, or with a tap if you turn off Call on open in the Watch's settings. Pick the voice on the Watch's home screen: Gemini Live and Qwen Live run on the Watch; GPT-Live, Grok and Local Live, your own speech server, run on your Hermes host. Calls keep going with your wrist down and your iPhone locked, and are saved to voice history.")
+            Text("Open Pandora on your Watch to talk to Pandora: the call starts right away, or with a tap if you turn off Call on open in the Watch's settings. Pick the voice on the Watch's home screen: Gemini Live and Qwen Live run on the Watch; GPT-Live, Grok and Local Live, your own speech server, run on your Pandora host. Calls keep going with your wrist down and your iPhone locked, and are saved to voice history.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
 
@@ -38,7 +38,7 @@ struct WatchSettingsSection: View {
                     : AppLocalization.string("Jobs per Watch call: \(String(jobsPerCall))", table: .watchCarPlay))
             }
             .accessibilityIdentifier("voice.watchJobsPerCall")
-            Text("Hermes jobs a Watch call can start, wrist up or down. Each runs as a normal Hermes chat under Voice Jobs, and Hermes' own approval settings apply.")
+            Text("Pandora jobs a Watch call can start, wrist up or down. Each runs as a normal Pandora chat under Voice Jobs, and Pandora' own approval settings apply.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             ConduitMenuPicker(
@@ -91,7 +91,7 @@ struct WatchSettingsSection: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("GPT-Live on the Watch")
                 .scaledFont(.subheadline.weight(.semibold))
-            Text("Your Hermes host holds GPT-Live's call for the Watch, with a small runtime it sets up once. The first call sets it up too, but that can take a few minutes.")
+            Text("Your Pandora host holds GPT-Live's call for the Watch, with a small runtime it sets up once. The first call sets it up too, but that can take a few minutes.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             HStack(spacing: 8) {
@@ -118,7 +118,7 @@ struct WatchSettingsSection: View {
         case .preparing:
             HStack(spacing: 6) {
                 ProgressView().controlSize(.mini)
-                Text("Setting up on Hermes…").foregroundStyle(.secondary)
+                Text("Setting up on Pandora…").foregroundStyle(.secondary)
             }
         case .notSetUp:
             Text("Not set up yet").foregroundStyle(.secondary)
@@ -171,7 +171,7 @@ final class WatchGPTLiveSetup: ObservableObject {
     func refresh() async {
         let appState = AppStateRuntimeRegistry.shared.appState
         guard appState.isConnected else {
-            state = .unavailable(AppLocalization.string("Connect to Hermes to check."))
+            state = .unavailable(AppLocalization.string("Connect to Pandora to check."))
             return
         }
         do {
@@ -180,7 +180,7 @@ final class WatchGPTLiveSetup: ObservableObject {
         } catch {
             // A profile that turned the plugin off says how to turn it on.
             state = .unavailable(DashboardTicketBridgeError.pluginOffDetail(of: error)
-                ?? PluginUpdateAsk.text(AppLocalization.string("Your Hermes host doesn't offer GPT-Live for the Watch. Update the Pandora notifier plugin.", table: .watchCarPlay)))
+                ?? PluginUpdateAsk.text(AppLocalization.string("Your Pandora host doesn't offer GPT-Live for the Watch. Update the Pandora notifier plugin.", table: .watchCarPlay)))
         }
     }
 
@@ -211,7 +211,7 @@ final class WatchGPTLiveSetup: ObservableObject {
         switch runtime.runtime {
         case "ready": state = .ready
         case "preparing": state = .preparing
-        case "failed": state = .failed(runtime.reason ?? AppLocalization.string("Hermes couldn't set up GPT-Live for the Watch.", table: .watchCarPlay))
+        case "failed": state = .failed(runtime.reason ?? AppLocalization.string("Pandora couldn't set up GPT-Live for the Watch.", table: .watchCarPlay))
         default: state = .notSetUp
         }
     }

@@ -392,7 +392,7 @@ final class AVSpeechPlaybackService: NSObject, SpeechPlaybackService {
                 player.rate = rate
             }
             player.prepareToPlay()
-            guard player.play() else { throw VoiceAudioError.unavailable(AppLocalization.string("Could not play Hermes fallback speech.", table: .voice)) }
+            guard player.play() else { throw VoiceAudioError.unavailable(AppLocalization.string("Could not play Pandora fallback speech.", table: .voice)) }
             encodedPlayer = player
             isPlaying = true
         } catch {

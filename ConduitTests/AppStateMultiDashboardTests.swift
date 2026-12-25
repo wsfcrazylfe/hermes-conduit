@@ -6413,7 +6413,7 @@ extension AppStateMultiDashboardTests {
 
         connectRoster(next, to: mac)
         let refused = await next.setBotPinned(atlas, pinned: true)
-        XCTAssertEqual(refused, AppLocalization.string("Connect to Hermes to manage bots."), "A kept bot has no ui_meta to send back")
+        XCTAssertEqual(refused, AppLocalization.string("Connect to Pandora to manage bots."), "A kept bot has no ui_meta to send back")
         answer = { throw RpcError(code: 5000, message: "state.db is locked") }
         await next.refreshBotRoster()
         XCTAssertEqual(next.botModePhase, .failed(message: AppLocalization.string("Could not refresh bots.")))
@@ -6633,7 +6633,7 @@ extension AppStateMultiDashboardTests {
 
         appState.isConnected = false
         let offline = await appState.saveProfileSoul("Offline.", profile: "default")
-        XCTAssertEqual(offline, AppLocalization.string("Connect to Hermes to change the personality."))
+        XCTAssertEqual(offline, AppLocalization.string("Connect to Pandora to change the personality."))
         XCTAssertEqual(hermes.configured.count, 2, "Offline writes nothing")
     }
 

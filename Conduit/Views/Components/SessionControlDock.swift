@@ -255,9 +255,9 @@ struct SessionControlDock: View {
 
     static func confirmMessage(_ action: SessionControlAction) -> String {
         switch action {
-        case .goalClear: return AppLocalization.string("Hermes stops working toward it. Set a new one with /goal.", table: .chat)
-        case .loopStop: return AppLocalization.string("Hermes stops running the prompt. Start another with /loop.", table: .chat)
-        case .heartbeatClear: return AppLocalization.string("Hermes stops coming back to this chat when it's idle.", table: .chat)
+        case .goalClear: return AppLocalization.string("Pandora stops working toward it. Set a new one with /goal.", table: .chat)
+        case .loopStop: return AppLocalization.string("Pandora stops running the prompt. Start another with /loop.", table: .chat)
+        case .heartbeatClear: return AppLocalization.string("Pandora stops coming back to this chat when it's idle.", table: .chat)
         default: return AppLocalization.string("The goal stays; only its extra criteria go.", table: .chat)
         }
     }

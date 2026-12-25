@@ -70,7 +70,7 @@ struct GrokLiveSettingsSection: View {
                     }
                 ))
             }
-            Text("Talk with Grok Live, xAI's realtime voice model, instead of the Hermes speech pipeline. Hermes still does the work: Grok hands requests to background jobs on this profile. Your Hermes server connects to xAI with its SuperGrok sign-in (or its XAI_API_KEY), which stays on the server. Turning this on turns Gemini Live and GPT-Live off.")
+            Text("Talk with Grok Live, xAI's realtime voice model, instead of the Pandora speech pipeline. Pandora still does the work: Grok hands requests to background jobs on this profile. Your Pandora server connects to xAI with its SuperGrok sign-in (or its XAI_API_KEY), which stays on the server. Turning this on turns Gemini Live and GPT-Live off.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             LiveVoiceSetupLink(mode: .grok)
@@ -95,17 +95,17 @@ struct GrokLiveSettingsSection: View {
                 }
                 .disabled(isChecking)
                 .conduitGlassControl(cornerRadius: 16, tint: .conduitAccent.opacity(0.14))
-                Text("The voice and model are set on your Hermes server (voice.grok_live in the profile's config).")
+                Text("The voice and model are set on your Pandora server (voice.grok_live in the profile's config).")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
-                Toggle("Use Hermes memory", isOn: Binding(
+                Toggle("Use Pandora memory", isOn: Binding(
                     get: { memory },
                     set: { requested in
                         memory = requested
                         model.setMemory(requested)
                     }
                 ))
-                Text("Grok Live gets what your Hermes agent remembers about you. That memory is sent to xAI with the conversation. Applies to the next conversation.")
+                Text("Grok Live gets what your Pandora agent remembers about you. That memory is sent to xAI with the conversation. Applies to the next conversation.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if model.watchMemoryPending {
@@ -113,7 +113,7 @@ struct GrokLiveSettingsSection: View {
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Toggle("Use Hermes personality", isOn: Binding(
+                Toggle("Use Pandora personality", isOn: Binding(
                     get: { personality },
                     set: { requested in
                         personality = requested
@@ -130,7 +130,7 @@ struct GrokLiveSettingsSection: View {
                         model.setSpeakerBargeIn(requested)
                     }
                 ))
-                Text(AppLocalization.string("Experimental. Keeps the microphone open while Grok talks on the phone's speaker or in the car, with iOS echo cancellation, so you can cut in by speaking. Headphones and AirPods always allow this. Turn it off if Grok keeps cutting itself off. Shared by Qwen Live, Gemini Live, Grok Live, Local Live and Classic voice. Applies to the next conversation.", table: .voice) + " " + AppLocalization.string("Calls from Hermes don't use it, so their voice starts right away.", table: .voice))
+                Text(AppLocalization.string("Experimental. Keeps the microphone open while Grok talks on the phone's speaker or in the car, with iOS echo cancellation, so you can cut in by speaking. Headphones and AirPods always allow this. Turn it off if Grok keeps cutting itself off. Shared by Qwen Live, Gemini Live, Grok Live, Local Live and Classic voice. Applies to the next conversation.", table: .voice) + " " + AppLocalization.string("Calls from Pandora don't use it, so their voice starts right away.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 Toggle("Save calls to Sessions", isOn: Binding(
@@ -140,7 +140,7 @@ struct GrokLiveSettingsSection: View {
                         model.setSaveCalls(requested)
                     }
                 ))
-                Text("Each call's transcript is saved to your Hermes server's history and shows under Voice in Sessions, where you can read it or resume the call. When a chat called you, or a call from a long chat ran in a side chat, the save also hands that chat what you said after its last request. Off: no transcript is saved and the chat gets no recap after you hang up, though requests and answers sent during the call still go through. Needs an up-to-date Hermes notifier plugin. Shared by every live voice mode. Applies to the next conversation.")
+                Text("Each call's transcript is saved to your Pandora server's history and shows under Voice in Sessions, where you can read it or resume the call. When a chat called you, or a call from a long chat ran in a side chat, the save also hands that chat what you said after its last request. Off: no transcript is saved and the chat gets no recap after you hang up, though requests and answers sent during the call still go through. Needs an up-to-date Pandora notifier plugin. Shared by every live voice mode. Applies to the next conversation.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }

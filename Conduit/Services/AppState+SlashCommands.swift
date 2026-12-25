@@ -28,26 +28,26 @@ extension AppState {
         SlashCommand(name: "model", description: AppLocalization.string("Open the model and run settings"), category: AppLocalization.string("Session")),
         SlashCommand(name: "yolo", description: AppLocalization.string("Toggle automatic tool approval"), category: AppLocalization.string("Session")),
         SlashCommand(name: "help", aliases: ["commands"], description: AppLocalization.string("Show available slash commands"), category: AppLocalization.string("Session")),
-        SlashCommand(name: "agents", aliases: ["tasks"], description: AppLocalization.string("Show this chat's agents and background processes"), category: "Hermes"),
-        SlashCommand(name: "approvals", description: AppLocalization.string("Show or set approval mode"), category: "Hermes"),
-        SlashCommand(name: "background", aliases: ["bg"], description: AppLocalization.string("Run a prompt in the background"), category: "Hermes"),
-        SlashCommand(name: "btw", description: AppLocalization.string("Ask a side question about this chat"), category: "Hermes"),
-        SlashCommand(name: "compress", aliases: ["compact"], description: AppLocalization.string("Compress this conversation context"), category: "Hermes"),
-        SlashCommand(name: "debug", description: AppLocalization.string("Create a debug report"), category: "Hermes"),
-        SlashCommand(name: "goal", description: AppLocalization.string("Manage this session's standing goal"), category: "Hermes"),
-        SlashCommand(name: "personality", description: AppLocalization.string("Switch the session personality"), category: "Hermes"),
-        SlashCommand(name: "reload-mcp", aliases: ["reload_mcp"], description: AppLocalization.string("Reload MCP servers from config"), category: "Hermes"),
-        SlashCommand(name: "reload-skills", aliases: ["reload_skills"], description: AppLocalization.string("Rescan installed skills"), category: "Hermes"),
-        SlashCommand(name: "queue", aliases: ["q"], description: AppLocalization.string("Queue a prompt for the next turn"), category: "Hermes"),
-        SlashCommand(name: "restart", description: AppLocalization.string("Restart the gateway"), category: "Hermes"),
-        SlashCommand(name: "retry", description: AppLocalization.string("Retry the last user message"), category: "Hermes"),
-        SlashCommand(name: "rollback", description: AppLocalization.string("List or restore file checkpoints"), category: "Hermes"),
-        SlashCommand(name: "status", description: AppLocalization.string("Show current session status"), category: "Hermes"),
-        SlashCommand(name: "steer", aliases: ["s"], description: AppLocalization.string("Steer the current run"), category: "Hermes"),
-        SlashCommand(name: "stop", description: AppLocalization.string("Stop the reply and background processes"), category: "Hermes"),
-        SlashCommand(name: "undo", description: AppLocalization.string("Remove the last user and assistant exchange"), category: "Hermes"),
-        SlashCommand(name: "usage", description: AppLocalization.string("Show this session's token usage"), category: "Hermes"),
-        SlashCommand(name: "version", description: AppLocalization.string("Show the Hermes Agent version"), category: "Hermes")
+        SlashCommand(name: "agents", aliases: ["tasks"], description: AppLocalization.string("Show this chat's agents and background processes"), category: "Pandora"),
+        SlashCommand(name: "approvals", description: AppLocalization.string("Show or set approval mode"), category: "Pandora"),
+        SlashCommand(name: "background", aliases: ["bg"], description: AppLocalization.string("Run a prompt in the background"), category: "Pandora"),
+        SlashCommand(name: "btw", description: AppLocalization.string("Ask a side question about this chat"), category: "Pandora"),
+        SlashCommand(name: "compress", aliases: ["compact"], description: AppLocalization.string("Compress this conversation context"), category: "Pandora"),
+        SlashCommand(name: "debug", description: AppLocalization.string("Create a debug report"), category: "Pandora"),
+        SlashCommand(name: "goal", description: AppLocalization.string("Manage this session's standing goal"), category: "Pandora"),
+        SlashCommand(name: "personality", description: AppLocalization.string("Switch the session personality"), category: "Pandora"),
+        SlashCommand(name: "reload-mcp", aliases: ["reload_mcp"], description: AppLocalization.string("Reload MCP servers from config"), category: "Pandora"),
+        SlashCommand(name: "reload-skills", aliases: ["reload_skills"], description: AppLocalization.string("Rescan installed skills"), category: "Pandora"),
+        SlashCommand(name: "queue", aliases: ["q"], description: AppLocalization.string("Queue a prompt for the next turn"), category: "Pandora"),
+        SlashCommand(name: "restart", description: AppLocalization.string("Restart the gateway"), category: "Pandora"),
+        SlashCommand(name: "retry", description: AppLocalization.string("Retry the last user message"), category: "Pandora"),
+        SlashCommand(name: "rollback", description: AppLocalization.string("List or restore file checkpoints"), category: "Pandora"),
+        SlashCommand(name: "status", description: AppLocalization.string("Show current session status"), category: "Pandora"),
+        SlashCommand(name: "steer", aliases: ["s"], description: AppLocalization.string("Steer the current run"), category: "Pandora"),
+        SlashCommand(name: "stop", description: AppLocalization.string("Stop the reply and background processes"), category: "Pandora"),
+        SlashCommand(name: "undo", description: AppLocalization.string("Remove the last user and assistant exchange"), category: "Pandora"),
+        SlashCommand(name: "usage", description: AppLocalization.string("Show this session's token usage"), category: "Pandora"),
+        SlashCommand(name: "version", description: AppLocalization.string("Show the Pandora Agent version"), category: "Pandora")
     ]
     }
 
@@ -177,7 +177,7 @@ extension AppState {
             let name = normalizedSlashName(rawName)
             guard !name.isEmpty else { return nil }
             let description = pair.dropFirst().first?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines)
-            return SlashCommand(name: name, description: description?.isEmpty == false ? description! : AppLocalization.string("Hermes command"), category: category)
+            return SlashCommand(name: name, description: description?.isEmpty == false ? description! : AppLocalization.string("Pandora command"), category: category)
         }
         guard let object = value.objectValue else { return nil }
         let name = normalizedSlashName(object["name"]?.stringValue ?? object["command"]?.stringValue ?? "")
@@ -188,7 +188,7 @@ extension AppState {
                 .compactMap { $0.stringValue }
                 .map { normalizedSlashName($0) }
                 .filter { !$0.isEmpty },
-            description: object["description"]?.stringValue ?? object["desc"]?.stringValue ?? AppLocalization.string("Hermes command"),
+            description: object["description"]?.stringValue ?? object["desc"]?.stringValue ?? AppLocalization.string("Pandora command"),
             category: category,
             argsHint: object["args_hint"]?.stringValue ?? object["argsHint"]?.stringValue
         )
@@ -336,7 +336,7 @@ extension AppState {
                 cancelChatResumeRestoration()
                 appendSlashOutput(
                     AppLocalization.string(
-                        "Bot chats never reset, so this one is compacted instead: Hermes carries on from a summary with fresh context, and keeps its memory and skills. For a separate chat, start one in Chats."
+                        "Bot chats never reset, so this one is compacted instead: Pandora carries on from a summary with fresh context, and keeps its memory and skills. For a separate chat, start one in Chats."
                     ),
                     context: submissionContext
                 )
@@ -615,7 +615,7 @@ extension AppState {
     /// alternative Hermes names (`data.detail`) when it has one.
     static func slashFailureNote(command: String, error: Error) -> String {
         if let rejection = error as? RpcError, rejection.reason == "unsupported_command" || rejection.message == "unsupported_command" {
-            let refusal = AppLocalization.string("Hermes doesn't run /\(command) for Pandora chats.")
+            let refusal = AppLocalization.string("Pandora doesn't run /\(command) for Pandora chats.")
             guard let detail = rejection.detail?.trimmingCharacters(in: .whitespacesAndNewlines), !detail.isEmpty else {
                 return refusal
             }
@@ -647,7 +647,7 @@ extension AppState {
             context: context
         ) else {
             appendSlashOutput(
-                AppLocalization.string("This Hermes can't take a message back. Update Hermes to edit and resend."),
+                AppLocalization.string("This Pandora can't take a message back. Update Pandora to edit and resend."),
                 context: context
             )
             return
@@ -705,7 +705,7 @@ extension AppState {
             turnCount = count
         } else {
             appendSlashOutput(
-                AppLocalization.string("Usage: /undo [N]. Takes back your last N messages and Hermes' replies, and puts the oldest back in the composer."),
+                AppLocalization.string("Usage: /undo [N]. Takes back your last N messages and Pandora' replies, and puts the oldest back in the composer."),
                 context: context
             )
             return true
@@ -1097,14 +1097,14 @@ extension AppState {
     }
 
     static var rollbackUsage: String {
-        AppLocalization.string("Usage: /rollback [list], /rollback diff <n>, or /rollback <n> [file] [--all]. Restores the files Hermes changed to a checkpoint.")
+        AppLocalization.string("Usage: /rollback [list], /rollback diff <n>, or /rollback <n> [file] [--all]. Restores the files Pandora changed to a checkpoint.")
     }
 
     /// `rollback.list`'s checkpoints, newest first, numbered as /rollback
     /// takes them.
     static func checkpointList(_ object: [String: AnyCodable]) -> String {
         if object["enabled"]?.boolValue == false {
-            return AppLocalization.string("File checkpoints are off for this chat. Turn them on with checkpoints.enabled in Hermes' config.yaml.")
+            return AppLocalization.string("File checkpoints are off for this chat. Turn them on with checkpoints.enabled in Pandora' config.yaml.")
         }
         let rows = object["checkpoints"]?.arrayValue?.compactMap(\.objectValue) ?? []
         guard !rows.isEmpty else {
@@ -1178,7 +1178,7 @@ extension AppState {
     /// naming a slash command the user didn't type.
     static func editFailureNote(error: Error) -> String {
         if let refusal = error as? RpcError, (refusal.reason ?? refusal.message) == "unsupported_command" {
-            return AppLocalization.string("This Hermes can't take a message back. Update Hermes to edit and resend.")
+            return AppLocalization.string("This Pandora can't take a message back. Update Pandora to edit and resend.")
         }
         return rewindFailureNote(command: "undo", error: error)
     }
@@ -1301,7 +1301,7 @@ extension AppState {
         let notFound: (Int) -> String = { index in
             AppLocalization.string("Queue item \(String(index)) not found. Messages waiting: \(String(rows.count))")
         }
-        let readOnly = AppLocalization.string("This server shows the gateway’s queue but can’t change it. Change it in the Webapp or Hermes Desktop.")
+        let readOnly = AppLocalization.string("This server shows the gateway’s queue but can’t change it. Change it in the Webapp or Pandora Desktop.")
         /// The dock is already changing this row: the command waits its turn.
         let busy: (Int) -> String = { index in
             AppLocalization.string("Queue item \(String(index)) is already being changed. Try again in a moment.")
@@ -1309,7 +1309,7 @@ extension AppState {
         /// Why Hermes didn't take the change: its own notice, else unreachable.
         func refusal() -> String {
             defer { store.notice = nil }
-            return store.notice ?? AppLocalization.string("Hermes couldn't be reached. Check the queue before you try again.")
+            return store.notice ?? AppLocalization.string("Pandora couldn't be reached. Check the queue before you try again.")
         }
         switch plan {
         case .usage(let usage):
@@ -1346,7 +1346,7 @@ extension AppState {
             if store.readOnly { return readOnly }
             let row = rows[index - 1]
             guard row.canEdit else {
-                return AppLocalization.string("Hermes can’t edit queue item \(String(index)). Remove it and queue the new words instead.")
+                return AppLocalization.string("Pandora can’t edit queue item \(String(index)). Remove it and queue the new words instead.")
             }
             let words = text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard words != BotMentions.strippingAnnotation(row.text).trimmingCharacters(in: .whitespacesAndNewlines) else {
@@ -1359,7 +1359,7 @@ extension AppState {
         case .move(let from, let to):
             guard rows.indices.contains(from - 1) else { return notFound(from) }
             guard rows.indices.contains(to - 1) else { return notFound(to) }
-            return AppLocalization.string("Hermes runs queued messages in the order they were sent, so one can’t be moved. Edit or remove it instead.")
+            return AppLocalization.string("Pandora runs queued messages in the order they were sent, so one can’t be moved. Edit or remove it instead.")
         }
     }
 

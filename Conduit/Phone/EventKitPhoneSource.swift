@@ -37,7 +37,7 @@ enum PhoneCalendarSourceError: LocalizedError {
         case .noSuchCalendar: return AppLocalization.string("The calendar or list to move it to isn't on this iPhone any more.", table: .phone)
         case .readOnly: return AppLocalization.string("That calendar can't be changed.", table: .phone)
         case .writeOnly: return AppLocalization.string("Pandora can only add events, so it can't find existing ones.", table: .phone)
-        case .locationAlarm: return AppLocalization.string("Reminders that go off at a place can't be set from Hermes yet.", table: .phone)
+        case .locationAlarm: return AppLocalization.string("Reminders that go off at a place can't be set from Pandora yet.", table: .phone)
         }
     }
 }

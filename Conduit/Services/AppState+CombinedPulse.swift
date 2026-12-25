@@ -358,11 +358,11 @@ extension AppState {
         // what's there now.
         guard !Task.isCancelled, stillWanted() else { return .failed(nil) }
         if let returned = created.profile, !profilesMatch(returned, profile) {
-            return .failed(AppLocalization.string("Hermes created this conversation in \(returned), not \(profile). It was not opened."))
+            return .failed(AppLocalization.string("Pandora created this conversation in \(returned), not \(profile). It was not opened."))
         }
         let chatID = created.sessionId.isEmpty ? (created.storedSessionId ?? "") : created.sessionId
         guard !chatID.isEmpty else {
-            return .failed(AppLocalization.string("Hermes didn't finish creating the conversation. Try again."))
+            return .failed(AppLocalization.string("Pandora didn't finish creating the conversation. Try again."))
         }
         guard let open = openFarWorkstreamInPlace(chatID, profile: profile, in: id) else { return .failed(nil) }
         return await open.value ? .started : .failed(nil)

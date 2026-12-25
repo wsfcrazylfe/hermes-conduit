@@ -2042,7 +2042,7 @@ extension HermesVoiceGatewayTimeoutTests {
                          "fields": ["taken": "2026-10-12T15:00:00Z", "place": "Brighton"]]]
         _ = await engine.sync(deadline: .distantFuture, request: host.handle)
         XCTAssertEqual(engine.prompts.map(\.id), ["ch_photo"])
-        XCTAssertEqual(PhoneChangeWording.headline(engine.prompts[0].change), "Hermes wants to see a photo")
+        XCTAssertEqual(PhoneChangeWording.headline(engine.prompts[0].change), "Pandora wants to see a photo")
 
         // Neither a voice call nor a Pulse card sends it, before or after it arrives; a call can dismiss one.
         let changesTool = try XCTUnwrap(PhoneVoiceTools.tools(for: preferences, access: .full, remindersAuthorized: true)

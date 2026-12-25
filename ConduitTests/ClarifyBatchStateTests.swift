@@ -250,7 +250,7 @@ final class ClarifyBatchStateTests: XCTestCase {
         XCTAssertEqual(settled.questions[0].status, .answered, "A sibling's failed submit must not corrupt an answered question")
         XCTAssertEqual(settled.questions[0].answer, "staging")
         XCTAssertEqual(settled.questions[1].status, .error, "Only the failed question returns to an error/answerable state")
-        XCTAssertEqual(settled.questions[1].error, "Hermes did not accept that answer.")
+        XCTAssertEqual(settled.questions[1].error, "Pandora did not accept that answer.")
         XCTAssertEqual(settled.questions[2].status, .pending)
         XCTAssertEqual(settled.status, .pending, "The batch still needs input")
     }
@@ -357,7 +357,7 @@ final class ClarifyBatchStateTests: XCTestCase {
 
         let written = try XCTUnwrap(clarifyCard(in: appState, requestId: "srq-1"))
         XCTAssertEqual(written.status, .expired)
-        XCTAssertEqual(written.error, AppLocalization.string("You wrote a message instead, so Hermes stopped waiting for this question."))
+        XCTAssertEqual(written.error, AppLocalization.string("You wrote a message instead, so Pandora stopped waiting for this question."))
         let elsewhere = try XCTUnwrap(clarifyCard(in: appState, requestId: "req-batch"))
         XCTAssertEqual(elsewhere.status, .expired)
         XCTAssertEqual(elsewhere.error, AppLocalization.string("These questions were answered elsewhere."))
@@ -573,7 +573,7 @@ final class ClarifyBatchStateTests: XCTestCase {
 
         let expired = try XCTUnwrap(approvalCard(appState, "queue-1"))
         XCTAssertEqual(expired.status, .expired, "A withdrawn approval must stop offering Run / Reject")
-        XCTAssertEqual(expired.error, AppLocalization.string("This approval is no longer active — Hermes timed it out and continued."))
+        XCTAssertEqual(expired.error, AppLocalization.string("This approval is no longer active — Pandora timed it out and continued."))
         XCTAssertEqual(approvalCard(appState, "queue-2")?.status, .pending, "Only the withdrawn request changes")
     }
 
@@ -661,7 +661,7 @@ final class ClarifyBatchStateTests: XCTestCase {
             let settled = try XCTUnwrap(appState.messages.first?.inputPrompt)
             XCTAssertEqual(settled.status, .expired,
                            "A withdrawn request never reads as Sent (or as a retryable error) — sendFails=\(sendFails)")
-            XCTAssertEqual(settled.error, AppLocalization.string("This request is no longer active — Hermes stopped waiting and continued."))
+            XCTAssertEqual(settled.error, AppLocalization.string("This request is no longer active — Pandora stopped waiting and continued."))
         }
     }
 
@@ -744,7 +744,7 @@ final class ClarifyBatchStateTests: XCTestCase {
 
         let settled = try XCTUnwrap(appState.messages.first?.inputPrompt)
         XCTAssertEqual(settled.status, .expired, "A withdrawn request must not stay `.submitting` with no send to settle it")
-        XCTAssertEqual(settled.error, AppLocalization.string("This request is no longer active — Hermes stopped waiting and continued."))
+        XCTAssertEqual(settled.error, AppLocalization.string("This request is no longer active — Pandora stopped waiting and continued."))
         XCTAssertFalse(AppState.hasPendingDecision(in: appState.messages))
     }
 
@@ -1489,9 +1489,9 @@ final class ClarifyBatchStateTests: XCTestCase {
         card.questions[0].status = .answered
         card.questions[0].answer = "staging"
         card.questions[1].status = .error
-        card.questions[1].error = "Hermes did not accept that answer."
+        card.questions[1].error = "Pandora did not accept that answer."
         card.questions[2].status = .error
-        card.questions[2].error = "Hermes did not accept that answer."
+        card.questions[2].error = "Pandora did not accept that answer."
         cache.recordPendingDecision(
             ChatMessage(id: "clarify-req-batch", role: .clarify, content: "batch", timestamp: "1", clarify: card),
             profile: appState.activeProfile,
@@ -1521,7 +1521,7 @@ final class ClarifyBatchStateTests: XCTestCase {
             question: "Pick",
             choices: [ClarifyChoice(label: "a", value: "a")],
             status: .error,
-            error: "Hermes did not accept that answer."
+            error: "Pandora did not accept that answer."
         )
         XCTAssertTrue(SessionPresentationCache.isPendingDecision(card))
         cache.recordPendingDecision(

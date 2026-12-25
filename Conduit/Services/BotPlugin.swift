@@ -113,7 +113,7 @@ extension AppState {
     /// Turns the plugin on for the bot. Nil once it's on; otherwise why not.
     func turnOnBotPlugin(profile: String) async -> String? {
         guard isConnected, let bridge = dashboardTicketBridge else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         do {
             // Hermes' enable writes the profile's config.yaml: queued with
@@ -128,7 +128,7 @@ extension AppState {
             }
             return BotPlugin.State(response: response)?.on == true
                 ? nil
-                : AppLocalization.string("Hermes still has the plugin off for this bot. Try again.", table: .bots)
+                : AppLocalization.string("Pandora still has the plugin off for this bot. Try again.", table: .bots)
         } catch {
             return UserFacingError.message(for: error)
         }

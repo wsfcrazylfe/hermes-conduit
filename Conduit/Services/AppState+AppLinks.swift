@@ -120,7 +120,7 @@ extension AppState {
             guard activeDashboardID == dashboardID else { return }
             guard read else {
                 errorMessage = AppLocalization.string(
-                    "Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."
+                    "Pandora isn't connected to Pandora right now. It reconnects on its own, so try again in a moment."
                 )
                 return
             }
@@ -244,7 +244,7 @@ extension AppState {
         case .failed(let message):
             return message
         case .gatewayUnsupported:
-            return AppLocalization.string("Update Hermes to use Bot Mode.")
+            return AppLocalization.string("Update Pandora to use Bot Mode.")
         case .idle, .loading:
             return AppLocalization.string("Could not load bots.")
         }

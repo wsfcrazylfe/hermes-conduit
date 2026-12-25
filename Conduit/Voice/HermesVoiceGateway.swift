@@ -104,7 +104,7 @@ final class HermesVoiceGateway: VoiceGatewayService {
             throw DashboardTicketBridgeError.requestFailed(HermesSpeechFailure.message(error))
         }
         guard let rawTranscript = response["transcript"] as? String ?? response["text"] as? String else {
-            throw DashboardTicketBridgeError.requestFailed(AppLocalization.string("Hermes didn't send back what you said. Try again.", table: .voice))
+            throw DashboardTicketBridgeError.requestFailed(AppLocalization.string("Pandora didn't send back what you said. Try again.", table: .voice))
         }
         // Hermes deliberately returns an empty transcript for quiet audio or
         // filtered hallucinations. The controller treats that as re-listen,
@@ -250,7 +250,7 @@ final class HermesVoiceGateway: VoiceGatewayService {
         }
         guard let dataURL = response["data_url"] as? String ?? response["dataUrl"] as? String,
               let data = DataURLLimits.decodeBase64DataURL(dataURL) else {
-            throw DashboardTicketBridgeError.requestFailed(AppLocalization.string("Hermes returned invalid fallback audio.", table: .voice))
+            throw DashboardTicketBridgeError.requestFailed(AppLocalization.string("Pandora returned invalid fallback audio.", table: .voice))
         }
         return data
     }
@@ -500,7 +500,7 @@ final class HermesSpeechStream: VoiceSpeechStream {
             // waiting forever.
             if self.fallbackAttempted { return }
             if self.receivedPCM {
-                self.complete(.failure(VoiceAudioError.unavailable(AppLocalization.string("Hermes speech streaming timed out.", table: .voice))))
+                self.complete(.failure(VoiceAudioError.unavailable(AppLocalization.string("Pandora speech streaming timed out.", table: .voice))))
             } else {
                 self.fallbackMode = true
                 // A send of {done:true} can remain suspended even after
@@ -565,7 +565,7 @@ final class HermesSpeechStream: VoiceSpeechStream {
 
     /// Not a timeout: the stream heard nothing back from a dead path.
     private static var pathLostError: Error {
-        VoiceAudioError.unavailable(AppLocalization.string("Lost the connection to Hermes speech.", table: .voice))
+        VoiceAudioError.unavailable(AppLocalization.string("Lost the connection to Pandora speech.", table: .voice))
     }
 
     private func sendJSON(_ object: [String: Any]) async throws {
@@ -630,7 +630,7 @@ final class HermesSpeechStream: VoiceSpeechStream {
             // After audio the part already played can't be spoken again:
             // the reply fails now rather than waiting out the idle window.
             if receivedPCM {
-                complete(.failure(DashboardTicketBridgeError.requestFailed(AppLocalization.string("Hermes speech stream failed.", table: .voice))))
+                complete(.failure(DashboardTicketBridgeError.requestFailed(AppLocalization.string("Pandora speech stream failed.", table: .voice))))
                 task.cancel(with: .goingAway, reason: nil)
                 return
             }
@@ -640,7 +640,7 @@ final class HermesSpeechStream: VoiceSpeechStream {
             startFallbackIfNeeded()
         case "error":
             let message = (object["message"] as? String).map(HermesSpeechFailure.message)
-            complete(.failure(DashboardTicketBridgeError.requestFailed(message ?? AppLocalization.string("Hermes speech stream failed.", table: .voice))))
+            complete(.failure(DashboardTicketBridgeError.requestFailed(message ?? AppLocalization.string("Pandora speech stream failed.", table: .voice))))
         default:
             break
         }
@@ -718,7 +718,7 @@ enum HermesSpeechFailure {
             // Microsoft changes Edge's read-aloud handshake from time to
             // time and refuses older edge-tts releases (7.2.x stopped working
             // in October 2026; 7.3.0 follows the new one).
-            return AppLocalization.string("Microsoft turned away Edge TTS because the edge-tts package on your Hermes host is out of date. Update it there (pip install -U edge-tts) and restart Hermes, or choose another speech provider in Settings > Voice.", table: .voice)
+            return AppLocalization.string("Microsoft turned away Edge TTS because the edge-tts package on your Pandora host is out of date. Update it there (pip install -U edge-tts) and restart Pandora, or choose another speech provider in Settings > Voice.", table: .voice)
         }
         return cleaned(raw)
     }
@@ -731,7 +731,7 @@ enum HermesSpeechFailure {
             text = text.replacingOccurrences(of: pattern, with: "", options: .regularExpression)
         }
         text = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-        guard text.count > 240 else { return text.isEmpty ? AppLocalization.string("Hermes speech stream failed.", table: .voice) : text }
+        guard text.count > 240 else { return text.isEmpty ? AppLocalization.string("Pandora speech stream failed.", table: .voice) : text }
         return String(text.prefix(240)) + "…"
     }
 }

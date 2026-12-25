@@ -20,7 +20,7 @@ struct OfflineChatBanner: View {
     private var title: String {
         showsCopy
             ? AppLocalization.string("Showing a saved copy", table: .chat)
-            : AppLocalization.string("Can't reach Hermes")
+            : AppLocalization.string("Can't reach Pandora")
     }
 
     var body: some View {

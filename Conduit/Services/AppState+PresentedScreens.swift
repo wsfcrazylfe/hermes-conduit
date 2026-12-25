@@ -238,7 +238,7 @@ extension AppState {
             parts.append(card)
         }
         classicVoiceCardParts = parts
-        let title = parts.count == 1 ? parts[0].title : AppLocalization.string("From Hermes")
+        let title = parts.count == 1 ? parts[0].title : AppLocalization.string("From Pandora")
         // Each card under its own heading when there are several, clipped as
         // the call screen clips its cards.
         let markdown = parts.count == 1 ? parts[0].markdown : parts.map { card in
@@ -394,7 +394,7 @@ extension AppState {
             await switchProfile(to: prompt.profile)
             guard Self.profilesMatch(prompt.profile, activeProfile), presentedScreensDashboard == dashboard else {
                 if errorMessage == nil {
-                    errorMessage = AppLocalization.string("Couldn't open the chat to edit it. Hermes knows you want changes.", table: .chat)
+                    errorMessage = AppLocalization.string("Couldn't open the chat to edit it. Pandora knows you want changes.", table: .chat)
                 }
                 return
             }
@@ -404,7 +404,7 @@ extension AppState {
             guard await openSession(session) else {
                 // Hermes already knows; say why the draft didn't appear.
                 if errorMessage == nil {
-                    errorMessage = AppLocalization.string("Couldn't open the chat to edit it. Hermes knows you want changes.", table: .chat)
+                    errorMessage = AppLocalization.string("Couldn't open the chat to edit it. Pandora knows you want changes.", table: .chat)
                 }
                 return
             }
@@ -433,7 +433,7 @@ extension AppState {
         // workspace profile can differ from its bot's, named session or not (CodeRabbit on #4844).
         guard opened, let owner = farChat, owner.dashboardID == far else {
             if errorMessage == nil {
-                errorMessage = AppLocalization.string("Couldn't open the chat to edit it. Hermes knows you want changes.", table: .chat)
+                errorMessage = AppLocalization.string("Couldn't open the chat to edit it. Pandora knows you want changes.", table: .chat)
             }
             return
         }

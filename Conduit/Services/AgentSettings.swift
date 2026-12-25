@@ -17,7 +17,7 @@
 import Foundation
 import UIKit
 
-/// The user's "Let Hermes change settings" choice, per device.
+/// The user's "Let Pandora change settings" choice, per device.
 enum AgentSettingsMode: String, CaseIterable, Identifiable {
     case off
     case ask
@@ -40,9 +40,9 @@ enum AgentSettingsMode: String, CaseIterable, Identifiable {
     var summary: String {
         switch self {
         case .off:
-            return AppLocalization.string("Hermes can explain Pandora's settings but can't change them.", table: .bots)
+            return AppLocalization.string("Pandora can explain Pandora's settings but can't change them.", table: .bots)
         case .ask:
-            return AppLocalization.string("When you ask Hermes to change a setting, Pandora shows the change and waits for you to approve it.", table: .bots)
+            return AppLocalization.string("When you ask Pandora to change a setting, Pandora shows the change and waits for you to approve it.", table: .bots)
         case .small:
             return AppLocalization.string("Changes to how voice sounds apply right away with an Undo. Anything that costs money, shares more with a voice model or keeps the microphone on still asks.", table: .bots)
         }
@@ -221,9 +221,9 @@ struct AgentSettingsAppliedNotice: Equatable, Identifiable {
 
     var message: String {
         if changes.count == 1, let change = changes.first {
-            return AppLocalization.string("Hermes changed \(change.title)", table: .bots)
+            return AppLocalization.string("Pandora changed \(change.title)", table: .bots)
         }
-        return AppLocalization.string("Hermes changed \(changes.count) settings", table: .bots)
+        return AppLocalization.string("Pandora changed \(changes.count) settings", table: .bots)
     }
 }
 

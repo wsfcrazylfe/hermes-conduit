@@ -169,7 +169,7 @@ private struct HermesTurnHeadline: View {
                     .privacySensitive()
             }
         } else {
-            Text(verbatim: title.isEmpty ? "Hermes" : title)
+            Text(verbatim: title.isEmpty ? "Pandora" : title)
                 .privacySensitive()
         }
     }

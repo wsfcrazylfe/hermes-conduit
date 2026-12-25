@@ -297,7 +297,7 @@ extension HermesVoiceGatewayTimeoutTests {
         )
         let unavailable = GrokLiveClient.availability(from: ["ok": true, "available": false, "reason": "No xAI sign-in"])
         XCTAssertEqual(unavailable, .unavailable(reason: "No xAI sign-in"))
-        XCTAssertEqual(unavailable.userFacingReason, AppLocalization.string("Grok Live is not available on this Hermes server: \("No xAI sign-in")"))
+        XCTAssertEqual(unavailable.userFacingReason, AppLocalization.string("Grok Live is not available on this Pandora server: \("No xAI sign-in")"))
         XCTAssertNil(GrokLiveAvailability.available(model: "m", voice: nil, auth: nil).userFacingReason)
     }
 

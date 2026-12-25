@@ -78,8 +78,8 @@ struct ConnectionCard: View {
                         .buttonStyle(.bordered)
                         .disabled(!card.needsUser)
                         Text(card.isDisplay
-                             ? AppLocalization.string("Continue when you're done; Hermes carries on with the apps you connected.", table: .connection)
-                             : AppLocalization.string("Continue lets Hermes carry on without what isn't connected yet.", table: .connection))
+                             ? AppLocalization.string("Continue when you're done; Pandora carries on with the apps you connected.", table: .connection)
+                             : AppLocalization.string("Continue lets Pandora carry on without what isn't connected yet.", table: .connection))
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -329,11 +329,11 @@ struct ConnectionCard: View {
     }
 
     private func title(_ card: ConnectionActivity) -> String {
-        if card.isDisplay { return AppLocalization.string("Apps Hermes can use for you", table: .connection) }
+        if card.isDisplay { return AppLocalization.string("Apps Pandora can use for you", table: .connection) }
         let installs = card.targets.allSatisfy { $0.kind == .plugin || $0.kind == .skill }
         return installs && !card.targets.isEmpty
-            ? AppLocalization.string("Install for Hermes", table: .connection)
-            : AppLocalization.string("Connect for Hermes", table: .connection)
+            ? AppLocalization.string("Install for Pandora", table: .connection)
+            : AppLocalization.string("Connect for Pandora", table: .connection)
     }
 
     private func tint(_ card: ConnectionActivity) -> Color {

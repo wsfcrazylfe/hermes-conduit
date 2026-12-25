@@ -155,10 +155,10 @@ extension AppState {
         switch chatRuntimeRoute {
         case .inScope: break
         case .far(let runtime): return await actAcrossAwaits(onRuntime: runtime) { await killBackgroundProcess(process) }
-        case .unreachable: return AppLocalization.string("Reconnect to Hermes to stop this process.", table: .chat)
+        case .unreachable: return AppLocalization.string("Reconnect to Pandora to stop this process.", table: .chat)
         }
         guard let client, let sessionID = backgroundProcessSessionID else {
-            return AppLocalization.string("Reconnect to Hermes to stop this process.", table: .chat)
+            return AppLocalization.string("Reconnect to Pandora to stop this process.", table: .chat)
         }
         do {
             if let kill = chatResumeLifecycleOperations.killBackgroundProcess {

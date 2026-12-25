@@ -80,37 +80,37 @@ struct ChatTakeoverState: Equatable {
     /// The offer, while another app holds the chat.
     var openElsewhereMessage: String {
         switch owner {
-        case .desktop: return AppLocalization.string("This chat is open in Hermes Desktop. Take it over to send from here.", table: .chat)
-        case .terminal: return AppLocalization.string("This chat is open in a Hermes terminal. Take it over to send from here.", table: .chat)
+        case .desktop: return AppLocalization.string("This chat is open in Pandora Desktop. Take it over to send from here.", table: .chat)
+        case .terminal: return AppLocalization.string("This chat is open in a Pandora terminal. Take it over to send from here.", table: .chat)
         case .otherBot: return AppLocalization.string("This bot is answering a message from another bot. Take the chat over, and Pandora sends yours when it finishes.", table: .chat)
-        case .otherWindow: return AppLocalization.string("This chat is open in another Hermes window. Take it over to send from here.", table: .chat)
+        case .otherWindow: return AppLocalization.string("This chat is open in another Pandora window. Take it over to send from here.", table: .chat)
         }
     }
 
     /// Progress, while Conduit waits for the other app to let go.
     var takingOverMessage: String {
         switch owner {
-        case .desktop: return AppLocalization.string("Taking this chat over from Hermes Desktop. If it's replying, Pandora waits for the reply to finish.", table: .chat)
-        case .terminal: return AppLocalization.string("Taking this chat over from a Hermes terminal. If it's replying, Pandora waits for the reply to finish.", table: .chat)
+        case .desktop: return AppLocalization.string("Taking this chat over from Pandora Desktop. If it's replying, Pandora waits for the reply to finish.", table: .chat)
+        case .terminal: return AppLocalization.string("Taking this chat over from a Pandora terminal. If it's replying, Pandora waits for the reply to finish.", table: .chat)
         case .otherBot: return AppLocalization.string("This bot is answering a message from another bot. Pandora sends yours when it finishes.", table: .chat)
-        case .otherWindow: return AppLocalization.string("Taking this chat over from another Hermes window. If it's replying, Pandora waits for the reply to finish.", table: .chat)
+        case .otherWindow: return AppLocalization.string("Taking this chat over from another Pandora window. If it's replying, Pandora waits for the reply to finish.", table: .chat)
         }
     }
 
     /// The failure when the other app is still running a turn at the deadline.
     var stillReplyingMessage: String {
         switch owner {
-        case .desktop: return AppLocalization.string("Hermes Desktop is still replying in this chat. Try again when it finishes.", table: .chat)
-        case .terminal: return AppLocalization.string("A Hermes terminal is still replying in this chat. Try again when it finishes.", table: .chat)
+        case .desktop: return AppLocalization.string("Pandora Desktop is still replying in this chat. Try again when it finishes.", table: .chat)
+        case .terminal: return AppLocalization.string("A Pandora terminal is still replying in this chat. Try again when it finishes.", table: .chat)
         case .otherBot: return AppLocalization.string("This bot is still answering a message from another bot. Try again when it finishes.", table: .chat)
-        case .otherWindow: return AppLocalization.string("Another Hermes window is still replying in this chat. Try again when it finishes.", table: .chat)
+        case .otherWindow: return AppLocalization.string("Another Pandora window is still replying in this chat. Try again when it finishes.", table: .chat)
         }
     }
 
     /// The notice while Conduit on another device or the web chat holds it.
     static var heldHereMessage: String {
         AppLocalization.string(
-            "This chat is open in Pandora on another device or in the Hermes web chat. Send from there, or close it there and try again.", table: .chat
+            "This chat is open in Pandora on another device or in the Pandora web chat. Send from there, or close it there and try again.", table: .chat
         )
     }
 

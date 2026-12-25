@@ -62,7 +62,7 @@ struct RichInfoSourceLine: View {
                 }
             } else {
                 Label {
-                    Text("From Hermes")
+                    Text("From Pandora")
                 } icon: {
                     Image(systemName: "text.bubble")
                 }

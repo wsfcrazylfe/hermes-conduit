@@ -52,11 +52,11 @@ enum HermesApprovalText {
         if let directory = between(trimmed, "Codex requests exec in ", ""), isName(directory) {
             return AppLocalization.string("Codex requests exec in \(directory)")
         }
-        if trimmed == "Hermes needs your approval. Open Pandora for details." {
+        if trimmed == "Pandora needs your approval. Open Pandora for details." {
             // The plugin's own line when Show in notifications hides the
             // request (events.py REDACTED_APPROVAL_TEXT), on the card a
             // push makes before the chat loads.
-            return AppLocalization.string("Hermes needs your approval. Open Pandora for details.")
+            return AppLocalization.string("Pandora needs your approval. Open Pandora for details.")
         }
         if let flag = between(trimmed, "arbitrary program execution via ", ""),
            case let words = flag.split(separator: " ", omittingEmptySubsequences: false),
@@ -135,7 +135,7 @@ enum HermesApprovalText {
         case "force stop service (Stop-Service -Force)": return AppLocalization.string("force stop service (Stop-Service -Force)")
         case "stop/delete service (sc)": return AppLocalization.string("stop/delete service (sc)")
         case "access to SSH keys (Windows path)": return AppLocalization.string("access to SSH keys (Windows path)")
-        case "access to Hermes secrets (Windows path)": return AppLocalization.string("access to Hermes secrets (Windows path)")
+        case "access to Pandora secrets (Windows path)": return AppLocalization.string("access to Pandora secrets (Windows path)")
         case "world/other-writable permissions": return AppLocalization.string("world/other-writable permissions")
         case "recursive world/other-writable (long flag)": return AppLocalization.string("recursive world/other-writable (long flag)")
         case "recursive chown to root": return AppLocalization.string("recursive chown to root")
@@ -197,9 +197,9 @@ enum HermesApprovalText {
         case "in-place edit of sensitive credential/SSH/shell-rc path (perl/ruby)": return AppLocalization.string("in-place edit of sensitive credential/SSH/shell-rc path (perl/ruby)")
         case "in-place edit of system config": return AppLocalization.string("in-place edit of system config")
         case "in-place edit of system config (long flag)": return AppLocalization.string("in-place edit of system config (long flag)")
-        case "in-place edit of Hermes config/env": return AppLocalization.string("in-place edit of Hermes config/env")
-        case "in-place edit of Hermes config/env (long flag)": return AppLocalization.string("in-place edit of Hermes config/env (long flag)")
-        case "in-place edit of Hermes config/env (perl/ruby)": return AppLocalization.string("in-place edit of Hermes config/env (perl/ruby)")
+        case "in-place edit of Pandora config/env": return AppLocalization.string("in-place edit of Pandora config/env")
+        case "in-place edit of Pandora config/env (long flag)": return AppLocalization.string("in-place edit of Pandora config/env (long flag)")
+        case "in-place edit of Pandora config/env (perl/ruby)": return AppLocalization.string("in-place edit of Pandora config/env (perl/ruby)")
         case "shell execution via heredoc": return AppLocalization.string("shell execution via heredoc")
         case "git reset --hard (destroys uncommitted changes)": return AppLocalization.string("git reset --hard (destroys uncommitted changes)")
         case "git force push (rewrites remote history)": return AppLocalization.string("git force push (rewrites remote history)")

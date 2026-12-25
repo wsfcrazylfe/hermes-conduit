@@ -51,10 +51,10 @@ final class PulseSettingsTests: XCTestCase {
         let openrouter = ProviderInfo(name: "openrouter", models: [])
         XCTAssertEqual(PulseSettingsPage.defaultModelTitle(pinned, providers: [openrouter, volcengine]),
                        "Default (deepseek-v4-1-flash)")
-        XCTAssertEqual(PulseSettingsPage.defaultModelTitle(pinned, providers: [openrouter]), "Default (Hermes' main model)")
+        XCTAssertEqual(PulseSettingsPage.defaultModelTitle(pinned, providers: [openrouter]), "Default (Pandora' main model)")
         let main = try XCTUnwrap(PulseState(json: json(#"{"enabled": true, "default_model": null}"#)))
         XCTAssertNil(main.defaultModel)
-        XCTAssertEqual(PulseSettingsPage.defaultModelTitle(main), "Default (Hermes' main model)")
+        XCTAssertEqual(PulseSettingsPage.defaultModelTitle(main), "Default (Pandora' main model)")
         // An older plugin doesn't say: just Default.
         let older = try XCTUnwrap(PulseState(json: json(#"{"enabled": true}"#)))
         XCTAssertFalse(older.reportsDefaultModel)
@@ -212,7 +212,7 @@ final class PulseSettingsTests: XCTestCase {
         XCTAssertFalse(running.hermesTooOld)
         let tooOld = try XCTUnwrap(PulseState(json: ["enabled": true, "running": false, "host_problem": "hermes_too_old"]))
         XCTAssertTrue(tooOld.hermesTooOld)
-        XCTAssertEqual(tooOld.stoppedMessage, "This Hermes is too old to run Pulse. Update Hermes, then restart the dashboard.")
+        XCTAssertEqual(tooOld.stoppedMessage, "This Pandora is too old to run Pulse. Update Pandora, then restart the dashboard.")
     }
 
     /// Notifier #1808: a stale tick under plugins.isolation: host sends a

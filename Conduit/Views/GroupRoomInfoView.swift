@@ -202,7 +202,7 @@ struct GroupRoomInfoSheet: View {
                 Text(AppLocalization.string("Tap one of your agents to choose what it may do and share here. Other people choose for theirs.", table: .rooms))
                     .settingsCaption()
             } else if appState.activeRoomOwnHermes == true {
-                Text(AppLocalization.string("Every Hermes here is yours, so each bot works as it does at home, with its own tools and memory.", table: .rooms))
+                Text(AppLocalization.string("Every Pandora here is yours, so each bot works as it does at home, with its own tools and memory.", table: .rooms))
                     .settingsCaption()
             }
         }
@@ -257,7 +257,7 @@ extension GroupRoomInfoSheet {
                     .buttonStyle(.settingsDestructive)
                     .disabled(working)
                 }
-                Text(AppLocalization.string("Blocking unlinks them: nothing more from them reaches your Hermes, and the rooms you share with them stop.", table: .rooms))
+                Text(AppLocalization.string("Blocking unlinks them: nothing more from them reaches your Pandora, and the rooms you share with them stop.", table: .rooms))
                     .settingsCaption()
             }
         }
@@ -404,9 +404,9 @@ private struct GroupRoomMemberRow: View {
     private var trouble: (text: String, symbol: String)? {
         switch route {
         case .cutOff:
-            return (AppLocalization.string("Cut off: its Hermes no longer accepts this room", table: .rooms), "exclamationmark.triangle")
+            return (AppLocalization.string("Cut off: its Pandora no longer accepts this room", table: .rooms), "exclamationmark.triangle")
         case .unreachable:
-            return (AppLocalization.string("Can't be reached. Hermes keeps trying.", table: .rooms), "wifi.exclamationmark")
+            return (AppLocalization.string("Can't be reached. Pandora keeps trying.", table: .rooms), "wifi.exclamationmark")
         case .ready, .other, nil:
             return nil
         }
@@ -590,14 +590,14 @@ struct RoomAgentChoicesView: View {
         case "talk":
             return AppLocalization.string("It answers from what it knows, without tools.", table: .rooms)
         case "data" where freeBusy:
-            return AppLocalization.string("It can search the web and X, read web pages and look at images, and say when you're busy from the calendar you share with Hermes: only the times, never what, where or with whom, as What it may share allows.", table: .rooms)
+            return AppLocalization.string("It can search the web and X, read web pages and look at images, and say when you're busy from the calendar you share with Pandora: only the times, never what, where or with whom, as What it may share allows.", table: .rooms)
         case "look", "data":
             return AppLocalization.string("It can search the web and X, read web pages and look at images.", table: .rooms)
         case "custom" where choices.customTools.isEmpty:
-            return AppLocalization.string("No tools are picked for it on your Hermes.", table: .rooms)
+            return AppLocalization.string("No tools are picked for it on your Pandora.", table: .rooms)
         case "custom":
             let tools = choices.customTools.joined(separator: ", ")
-            return AppLocalization.string("Only the tools picked on your Hermes: \(tools)", table: .rooms)
+            return AppLocalization.string("Only the tools picked on your Pandora: \(tools)", table: .rooms)
         default:
             return ""
         }

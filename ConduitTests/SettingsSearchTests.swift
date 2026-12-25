@@ -61,14 +61,14 @@ final class SettingsSearchTests: XCTestCase {
 
     func testLabelsStartingWithTheQueryComeFirst() {
         let results = [
-            result("Ask before sending to Hermes", words: ["wake"]),
+            result("Ask before sending to Pandora", words: ["wake"]),
             result("Listen for a wake phrase"),
             result("Wake phrase"),
             result("Awakens"),
         ]
         XCTAssertEqual(
             SettingsSearch.search(results, query: "wake").map(\.label),
-            ["Wake phrase", "Listen for a wake phrase", "Awakens", "Ask before sending to Hermes"]
+            ["Wake phrase", "Listen for a wake phrase", "Awakens", "Ask before sending to Pandora"]
         )
     }
 

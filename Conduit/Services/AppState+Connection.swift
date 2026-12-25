@@ -337,7 +337,7 @@ extension AppState {
             isConnecting = false
             turnState = .reconnecting
             lastConnectionFailure = failureKind
-            errorMessage = AppLocalization.string("The connection to Hermes was lost. (UI test stub)")
+            errorMessage = AppLocalization.string("The connection to Pandora was lost. (UI test stub)")
             showLogin = false
             return
         }

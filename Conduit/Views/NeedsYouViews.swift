@@ -180,7 +180,7 @@ struct NeedsYouSheet: View {
                         ContentUnavailableView(
                             AppLocalization.string("Nothing needs you", table: .chat),
                             systemImage: "checkmark.circle",
-                            description: Text(AppLocalization.string("When Hermes waits on your approval or answer in any chat, it shows here.", table: .chat))
+                            description: Text(AppLocalization.string("When Pandora waits on your approval or answer in any chat, it shows here.", table: .chat))
                         )
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)

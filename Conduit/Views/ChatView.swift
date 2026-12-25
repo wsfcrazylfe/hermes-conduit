@@ -4913,7 +4913,7 @@ enum ClarifyCardLayout {
         case .singleQuestion:
             return activity.questions.first?.question ?? ""
         case .batch:
-            return AppLocalization.string("Hermes asked \(activity.questions.count) questions before it can continue", table: .chat)
+            return AppLocalization.string("Pandora asked \(activity.questions.count) questions before it can continue", table: .chat)
         }
     }
 
@@ -5060,7 +5060,7 @@ struct ClarifyCard: View {
                         .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityHint(AppLocalization.string("Hermes goes on without answers to these questions.", table: .chat))
+                    .accessibilityHint(AppLocalization.string("Pandora goes on without answers to these questions.", table: .chat))
                 }
 
                 if layout.rowsShowTitles, rowState.canQuoteIntoComposer,
@@ -5288,7 +5288,7 @@ struct ClarifyQuestionRow: View {
                     .disabled(!isAnswerable)
                     // Several rows each have a Skip: VoiceOver names the question.
                     .accessibilityLabel(Text(AppLocalization.string("Skip")) + Text(verbatim: ": \(question.question)"))
-                    .accessibilityHint(AppLocalization.string("Hermes goes on without an answer to this question.", table: .chat))
+                    .accessibilityHint(AppLocalization.string("Pandora goes on without an answer to this question.", table: .chat))
                 }
                 if let error = question.error, !error.isEmpty {
                     Label(error, systemImage: "exclamationmark.circle")
@@ -5762,7 +5762,7 @@ struct ApprovalCard: View {
     /// The approval as drawn when Always allow was tapped: the confirmation
     /// answers that one, even if the card changes while it is up.
     @State private var alwaysShown: ApprovalActivity?
-    /// "Tell Hermes what to do instead" is open: the field for the words
+    /// "Tell Pandora what to do instead" is open: the field for the words
     /// that go to Hermes with the rejection.
     @State private var tellsInstead = false
     @State private var instead = ""
@@ -5824,7 +5824,7 @@ struct ApprovalCard: View {
                 } else if approval.status == .expired {
                     let explanation = approval.error?.isEmpty == false
                         ? approval.error!
-                        : AppLocalization.string("This approval is no longer active — Hermes timed it out and continued.")
+                        : AppLocalization.string("This approval is no longer active — Pandora timed it out and continued.")
                     // The gateway's text can carry the same hidden marks
                     // as the command.
                     Text(verbatim: ApprovalDisplayText.revealingHidden(explanation))
@@ -5884,7 +5884,7 @@ struct ApprovalCard: View {
                     send("always", for: shown)
                 }
             } message: { _ in
-                Text("Hermes will save this approval pattern for future commands.")
+                Text("Pandora will save this approval pattern for future commands.")
             }
         }
     }
@@ -5936,7 +5936,7 @@ struct ApprovalCard: View {
             if tellsInstead {
                 VStack(alignment: .leading, spacing: 8) {
                     TextField(
-                        AppLocalization.string("What should Hermes do instead?", table: .chat),
+                        AppLocalization.string("What should Pandora do instead?", table: .chat),
                         text: $instead,
                         axis: .vertical
                     )
@@ -5965,7 +5965,7 @@ struct ApprovalCard: View {
                     tellsInstead = true
                     insteadFocused = true
                 } label: {
-                    Label(AppLocalization.string("Tell Hermes what to do instead", table: .chat), systemImage: "text.bubble")
+                    Label(AppLocalization.string("Tell Pandora what to do instead", table: .chat), systemImage: "text.bubble")
                 }
                 .buttonStyle(.borderless)
                 .scaledFont(.footnote.weight(.medium))
@@ -6162,7 +6162,7 @@ struct InputPromptCard: View {
             // keychain under Conduit's own domain.
             TextField(AppLocalization.string("Email or username", table: .chat), text: $identifier)
                 .privacySensitive()
-                .accessibilityHint(AppLocalization.string("Save & sign in gives Hermes this login for the site. The model never sees the password.", table: .chat))
+                .accessibilityHint(AppLocalization.string("Save & sign in gives Pandora this login for the site. The model never sees the password.", table: .chat))
                 .keyboardType(.emailAddress)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -6171,7 +6171,7 @@ struct InputPromptCard: View {
                 .inputPromptField()
                 .disabled(!prompt.isAnswerable)
             SecureField(placeholder(for: prompt.kind), text: $value)
-                .accessibilityHint(AppLocalization.string("Save & sign in gives Hermes this login for the site. The model never sees the password.", table: .chat))
+                .accessibilityHint(AppLocalization.string("Save & sign in gives Pandora this login for the site. The model never sees the password.", table: .chat))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .focused($fieldFocused)
@@ -6185,7 +6185,7 @@ struct InputPromptCard: View {
             // code a text message or email just brought; letters come first
             // because an email's code can have them.
             TextField(placeholder(for: prompt.kind), text: $value)
-                .accessibilityHint(AppLocalization.string("Enter code has Hermes type it into the page. The model never sees it.", table: .chat))
+                .accessibilityHint(AppLocalization.string("Enter code has Pandora type it into the page. The model never sees it.", table: .chat))
                 .privacySensitive()
                 .textContentType(.oneTimeCode)
                 .keyboardType(.asciiCapable)
@@ -6201,7 +6201,7 @@ struct InputPromptCard: View {
             // a sudo or password-manager master password to the
             // system keychain.
             SecureField(placeholder(for: prompt.kind), text: $value)
-                .accessibilityHint(AppLocalization.string("Send gives Hermes this value. Skip lets it continue without one.", table: .chat))
+                .accessibilityHint(AppLocalization.string("Send gives Pandora this value. Skip lets it continue without one.", table: .chat))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .focused($fieldFocused)
@@ -6261,9 +6261,9 @@ struct InputPromptCard: View {
     private func explanation(for prompt: InputPromptActivity) -> String? {
         switch prompt.kind {
         case .vaultSaveLogin:
-            return AppLocalization.string("Hermes reached this sign-in page and has no login for it. It's saved encrypted where Hermes runs and filled into the page; the model never sees the password.", table: .chat)
+            return AppLocalization.string("Pandora reached this sign-in page and has no login for it. It's saved encrypted where Pandora runs and filled into the page; the model never sees the password.", table: .chat)
         case .vaultCode:
-            return AppLocalization.string("The site is asking for a one-time code from a text message, email or authenticator app. Hermes types it into the page; the model never sees it.", table: .chat)
+            return AppLocalization.string("The site is asking for a one-time code from a text message, email or authenticator app. Pandora types it into the page; the model never sees it.", table: .chat)
         case .sudo, .secret, .vaultUnlock:
             return nil
         }

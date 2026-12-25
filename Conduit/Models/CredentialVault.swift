@@ -150,13 +150,13 @@ struct VaultSource: Identifiable, Equatable, Codable, Sendable {
     /// What the state means for the agent, under the row's name.
     var caption: String {
         if !installed {
-            return AppLocalization.string("Not detected. Install the \(displayName) command-line tool on the Hermes computer and sign in to it; Hermes picks it up automatically.", table: .connection)
+            return AppLocalization.string("Not detected. Install the \(displayName) command-line tool on the Pandora computer and sign in to it; Pandora picks it up automatically.", table: .connection)
         }
-        if !enabled { return AppLocalization.string("Detected but turned off for Hermes.", table: .connection) }
+        if !enabled { return AppLocalization.string("Detected but turned off for Pandora.", table: .connection) }
         if unlocked {
-            return AppLocalization.string("Unlocked for this session. Locks itself after 30 minutes idle or when Hermes closes.", table: .connection)
+            return AppLocalization.string("Unlocked for this session. Locks itself after 30 minutes idle or when Pandora closes.", table: .connection)
         }
-        return AppLocalization.string("Detected. Hermes asks you to unlock it when it needs a login, or unlock it now.", table: .connection)
+        return AppLocalization.string("Detected. Pandora asks you to unlock it when it needs a login, or unlock it now.", table: .connection)
     }
 }
 

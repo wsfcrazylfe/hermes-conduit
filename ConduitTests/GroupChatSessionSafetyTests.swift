@@ -121,7 +121,7 @@ final class GroupChatSessionSafetyTests: XCTestCase {
         )
         await second.openGroupRoom(other)
         XCTAssertEqual(second.activeRoomSurface?.room.roomID, "room-1", "The room on screen stays")
-        XCTAssertEqual(second.errorMessage, AppLocalization.string("Connect to Hermes to open group chats."))
+        XCTAssertEqual(second.errorMessage, AppLocalization.string("Connect to Pandora to open group chats."))
 
         // Back: Hermes' own replace what was kept, on the next poll.
         host.events = [memberEvent(roomID: "room-1", seq: 2), memberEvent(roomID: "room-1", seq: 3)]
@@ -319,7 +319,7 @@ final class GroupChatSessionSafetyTests: XCTestCase {
         appState.isConnected = false
         await appState.openGroupRoom(room)
         XCTAssertNil(appState.activeRoomSurface, "Deleted messages stay deleted")
-        XCTAssertEqual(appState.errorMessage, AppLocalization.string("Connect to Hermes to open group chats."))
+        XCTAssertEqual(appState.errorMessage, AppLocalization.string("Connect to Pandora to open group chats."))
     }
 
     private func connect(_ appState: AppState) {

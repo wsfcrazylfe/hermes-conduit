@@ -167,15 +167,15 @@ enum RoomCopyText {
                 : AppLocalization.string("Hosted by \(host). You can read it here.", table: .rooms)
         }
         return host.isEmpty
-            ? PluginUpdateAsk.text(AppLocalization.string("Hosted elsewhere. Update the Pandora plugin on your Hermes to post in it.", table: .rooms),
+            ? PluginUpdateAsk.text(AppLocalization.string("Hosted elsewhere. Update the Pandora plugin on your Pandora to post in it.", table: .rooms),
                                    lead: AppLocalization.string("Hosted elsewhere.", table: .rooms))
-            : PluginUpdateAsk.text(AppLocalization.string("Hosted by \(host). Update the Pandora plugin on your Hermes to post in it.", table: .rooms),
+            : PluginUpdateAsk.text(AppLocalization.string("Hosted by \(host). Update the Pandora plugin on your Pandora to post in it.", table: .rooms),
                                    lead: AppLocalization.string("Hosted by \(host).", table: .rooms))
     }
 
     static var deleteTitle: String { AppLocalization.string("Delete this room?", table: .rooms) }
     static var deleteMessage: String {
-        AppLocalization.string("Your copy of it and your agents' chats for it are deleted from your Hermes. The others keep theirs.", table: .rooms)
+        AppLocalization.string("Your copy of it and your agents' chats for it are deleted from your Pandora. The others keep theirs.", table: .rooms)
     }
 
     static func deleteRefusal(for error: Error) -> String {

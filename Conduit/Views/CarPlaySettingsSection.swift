@@ -61,7 +61,7 @@ struct CarPlaySettingsSection: View {
                         .textFieldStyle(.roundedBorder)
                         .accessibilityLabel(Text(AppLocalization.string("Shortcut name", table: .watchCarPlay)))
                         .accessibilityIdentifier("voice.carPlayShortcutTitle")
-                    TextField(AppLocalization.string("What to ask Hermes", table: .watchCarPlay), text: $draftPrompt, axis: .vertical)
+                    TextField(AppLocalization.string("What to ask Pandora", table: .watchCarPlay), text: $draftPrompt, axis: .vertical)
                         .textFieldStyle(.roundedBorder)
                         .lineLimit(1...4)
                         .accessibilityLabel(Text(AppLocalization.string("Shortcut prompt", table: .watchCarPlay)))

@@ -50,7 +50,7 @@ extension NotificationCopyTests {
              "Execução de script do execute_code. O script pode iniciar subprocessos ou alterar arquivos sem passar pela aprovação de comandos do terminal; a aprovação vale só para esta execução."),
             ("The agent wants to enter your saved card details into this checkout page. The card number and CVC never enter the conversation. Approve only if you intend to pay here.",
              "O agente quer inserir os dados do seu cartão salvo nesta página de pagamento. O número do cartão e o CVC nunca entram na conversa. Aprove só se você pretende pagar aqui."),
-            ("Hermes needs your approval. Open Conduit for details.",
+            ("Pandora needs your approval. Open Conduit for details.",
              "O Hermes precisa da sua aprovação. Abra o Conduit para ver os detalhes."),
         ]
         for (english, portuguese) in cases {
@@ -120,7 +120,7 @@ extension NotificationCopyTests {
                        HermesCallCopy.outcome(kind: .question, title: nil) + " recursive delete",
                        "a question's reason is Hermes' own words")
         XCTAssertEqual(NotificationCopy.callLine(["kind": "approval", "reason": "recursive delete"]),
-                       AppLocalization.string("Hermes needs your OK.") + " exclusão recursiva")
+                       AppLocalization.string("Pandora needs your OK.") + " exclusão recursiva")
 
         let waiting = HermesCallWaiting(host: ["kind": "approval", "description": "recursive delete", "command": "rm -rf build"])
         let call = HermesCallOpening(kind: .approval, title: nil, result: nil, reason: "recursive delete")

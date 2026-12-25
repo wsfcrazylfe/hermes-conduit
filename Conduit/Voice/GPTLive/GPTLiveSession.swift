@@ -458,11 +458,11 @@ final class GPTLiveSession {
     nonisolated static func voiceNote(requested: String?, applied: String?) -> String? {
         guard let requested, !requested.isEmpty else { return nil }
         guard let applied else {
-            return PluginUpdateAsk.text(AppLocalization.string("The Pandora plugin on your Hermes server didn't confirm the voice you chose. Update the plugin to pick a voice.", table: .voice),
-                                        lead: AppLocalization.string("The Pandora plugin on your Hermes server didn't confirm the voice you chose.", table: .voice))
+            return PluginUpdateAsk.text(AppLocalization.string("The Pandora plugin on your Pandora server didn't confirm the voice you chose. Update the plugin to pick a voice.", table: .voice),
+                                        lead: AppLocalization.string("The Pandora plugin on your Pandora server didn't confirm the voice you chose.", table: .voice))
         }
         guard applied.lowercased() != requested.lowercased() else { return nil }
-        return AppLocalization.string("Your Hermes server used the voice \(applied) instead of \(requested).", table: .voice)
+        return AppLocalization.string("Your Pandora server used the voice \(applied) instead of \(requested).", table: .voice)
     }
 
     // MARK: Call trace

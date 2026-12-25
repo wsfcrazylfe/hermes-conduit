@@ -263,7 +263,7 @@ extension AppState {
     /// cleared there (issue 3767).
     func setFarSessionsUnread(_ sessions: [SessionSummary], in far: UUID, unread: Bool) {
         guard let bridge = keptDashboardRuntimes[far]?.bridge else {
-            showSessionMutationNotice(AppLocalization.string("Reconnect to Hermes to change this conversation."))
+            showSessionMutationNotice(AppLocalization.string("Reconnect to Pandora to change this conversation."))
             return
         }
         let rows = sessions.map { farChatMarksRow($0, in: far) }

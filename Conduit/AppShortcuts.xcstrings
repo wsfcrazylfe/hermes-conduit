@@ -802,268 +802,268 @@
         }
       }
     },
-    "Ask Hermes": {
+    "Ask Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes fragen"
+            "value": "Pandora fragen"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask Hermes"
+            "value": "Ask Pandora"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preguntar a Hermes"
+            "value": "Preguntar a Pandora"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demander à Hermes"
+            "value": "Demander à Pandora"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tanya Hermes"
+            "value": "Tanya Pandora"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chiedi a Hermes"
+            "value": "Chiedi a Pandora"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesに聞く"
+            "value": "Pandoraに聞く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes에게 묻기"
+            "value": "Pandora에게 묻기"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapytaj Hermesa"
+            "value": "Zapytaj Pandora"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perguntar ao Hermes"
+            "value": "Perguntar ao Pandora"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Спросить Hermes"
+            "value": "Спросить Pandora"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes'e sor"
+            "value": "Pandora'e sor"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "问 Hermes"
+            "value": "问 Pandora"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "問 Hermes"
+            "value": "問 Pandora"
           }
         }
       },
       "extractionState": "manual"
     },
-    "Ask Hermes in ${applicationName}": {
+    "Ask Pandora in ${applicationName}": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes in ${applicationName} fragen"
+            "value": "Pandora in ${applicationName} fragen"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask Hermes in ${applicationName}"
+            "value": "Ask Pandora in ${applicationName}"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preguntar a Hermes en ${applicationName}"
+            "value": "Preguntar a Pandora en ${applicationName}"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demander à Hermes dans ${applicationName}"
+            "value": "Demander à Pandora dans ${applicationName}"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tanya Hermes di ${applicationName}"
+            "value": "Tanya Pandora di ${applicationName}"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chiedi a Hermes in ${applicationName}"
+            "value": "Chiedi a Pandora in ${applicationName}"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "${applicationName}でHermesに聞く"
+            "value": "${applicationName}でPandoraに聞く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "${applicationName}에서 Hermes에게 묻기"
+            "value": "${applicationName}에서 Pandora에게 묻기"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapytaj Hermesa w ${applicationName}"
+            "value": "Zapytaj Pandora w ${applicationName}"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perguntar ao Hermes no ${applicationName}"
+            "value": "Perguntar ao Pandora no ${applicationName}"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Спросить Hermes в ${applicationName}"
+            "value": "Спросить Pandora в ${applicationName}"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "${applicationName} ile Hermes'e sor"
+            "value": "${applicationName} ile Pandora'e sor"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在${applicationName}中问 Hermes"
+            "value": "在${applicationName}中问 Pandora"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在${applicationName}中問 Hermes"
+            "value": "在${applicationName}中問 Pandora"
           }
         }
       },
       "extractionState": "manual"
     },
-    "Send to Hermes in ${applicationName}": {
+    "Send to Pandora in ${applicationName}": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In ${applicationName} an Hermes senden"
+            "value": "In ${applicationName} an Pandora senden"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send to Hermes in ${applicationName}"
+            "value": "Send to Pandora in ${applicationName}"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enviar a Hermes en ${applicationName}"
+            "value": "Enviar a Pandora en ${applicationName}"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Envoyer à Hermes dans ${applicationName}"
+            "value": "Envoyer à Pandora dans ${applicationName}"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kirim ke Hermes di ${applicationName}"
+            "value": "Kirim ke Pandora di ${applicationName}"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invia a Hermes in ${applicationName}"
+            "value": "Invia a Pandora in ${applicationName}"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "${applicationName}でHermesに送信"
+            "value": "${applicationName}でPandoraに送信"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "${applicationName}에서 Hermes에 보내기"
+            "value": "${applicationName}에서 Pandora에 보내기"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyślij do Hermesa w ${applicationName}"
+            "value": "Wyślij do Pandora w ${applicationName}"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enviar ao Hermes no ${applicationName}"
+            "value": "Enviar ao Pandora no ${applicationName}"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отправить Hermes в ${applicationName}"
+            "value": "Отправить Pandora в ${applicationName}"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "${applicationName} ile Hermes'e gönder"
+            "value": "${applicationName} ile Pandora'e gönder"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在${applicationName}中发送给 Hermes"
+            "value": "在${applicationName}中发送给 Pandora"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在${applicationName}中傳送給 Hermes"
+            "value": "在${applicationName}中傳送給 Pandora"
           }
         }
       },

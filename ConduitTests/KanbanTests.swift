@@ -705,7 +705,7 @@ final class KanbanTests: XCTestCase {
         }
         XCTAssertEqual(
             CapabilitiesView.localError(for: .unavailable(profile: "p"), hasData: false),
-            "Connect to a Hermes dashboard to load capabilities."
+            "Connect to a Pandora dashboard to load capabilities."
         )
         XCTAssertNil(CapabilitiesView.localError(for: .superseded(requested: rows("a"), active: rows("b")), hasData: true))
     }
@@ -943,10 +943,10 @@ final class KanbanTests: XCTestCase {
                 snapshot: nil,
                 active: rows("B"),
                 isLoading: false,
-                loadError: "Connect to a Hermes dashboard to load capabilities.",
+                loadError: "Connect to a Pandora dashboard to load capabilities.",
                 hasRows: false
             ),
-            .failure("Connect to a Hermes dashboard to load capabilities.")
+            .failure("Connect to a Pandora dashboard to load capabilities.")
         )
     }
 
@@ -1040,7 +1040,7 @@ final class KanbanTests: XCTestCase {
         unconnected.configure(requester: nil, serverIdentity: "https://example.test", answers: kept.answers)
         XCTAssertEqual(unconnected.board?.columns.first?.tasks.map(\.title), ["Ship it"])
         await unconnected.reload()
-        XCTAssertEqual(unconnected.errorMessage, "Connect to a Hermes dashboard to use Kanban.")
+        XCTAssertEqual(unconnected.errorMessage, "Connect to a Pandora dashboard to use Kanban.")
         XCTAssertNotNil(unconnected.board)
         XCTAssertNil(unconnected.loadedBoardSlug)
     }

@@ -85,7 +85,7 @@ enum BotDirectoryLevel: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .private: AppLocalization.string("Only the bot that registered it, and you.", table: .bots)
         case .selected: AppLocalization.string("The bots you pick.", table: .bots)
-        case .myBots: AppLocalization.string("All your bots on this Hermes.", table: .bots)
+        case .myBots: AppLocalization.string("All your bots on this Pandora.", table: .bots)
         }
     }
 }

@@ -273,7 +273,7 @@ extension AppStateVoiceCapabilityTests {
 
         XCTAssertTrue(appState.isGrokLiveEnabled, "the pick is still saved")
         XCTAssertFalse(appState.showGrokLiveSheet)
-        XCTAssertEqual(appState.errorMessage, AppLocalization.string("Reconnect to Hermes to start voice."))
+        XCTAssertEqual(appState.errorMessage, AppLocalization.string("Reconnect to Pandora to start voice."))
     }
 
     /// Waits until `condition` holds, failing after a few seconds.

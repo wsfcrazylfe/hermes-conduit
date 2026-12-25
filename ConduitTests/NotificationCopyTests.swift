@@ -32,8 +32,8 @@ final class NotificationCopyTests: XCTestCase {
     }
 
     func testGenericCopyCoversEveryAlertType() {
-        XCTAssertEqual(NotificationCopy.generic(for: "phone.changes").title, "Hermes has a change for you")
-        XCTAssertEqual(NotificationCopy.generic(for: "call.requested").body, "Tap to talk to Hermes.")
+        XCTAssertEqual(NotificationCopy.generic(for: "phone.changes").title, "Pandora has a change for you")
+        XCTAssertEqual(NotificationCopy.generic(for: "call.requested").body, "Tap to talk to Pandora.")
         XCTAssertEqual(NotificationCopy.generic(for: nil).title, "Response ready")
     }
 
@@ -270,12 +270,12 @@ final class NotificationCopyTests: XCTestCase {
                        "approval.needed")
         let changed = ApprovalNotifications.notSentRequest(.changed, approve: false, sessionID: "sk-1", push: push)
         XCTAssertEqual(changed?.content.title, "Not rejected")
-        XCTAssertEqual(changed?.content.body, "Hermes is waiting on another command now. Tap to review it.")
+        XCTAssertEqual(changed?.content.body, "Pandora is waiting on another command now. Tap to review it.")
         // One per chat.
         XCTAssertEqual(changed?.identifier, failed?.identifier)
         XCTAssertNotEqual(ApprovalNotifications.notSentIdentifier(sessionID: "sk-2"), failed?.identifier)
         XCTAssertEqual(ApprovalNotifications.notSentRequest(.notWaiting, approve: true, sessionID: nil, push: push)?.content.body,
-                       "Hermes wasn't waiting on it any more. Tap to open the chat.")
+                       "Pandora wasn't waiting on it any more. Tap to open the chat.")
         // One that never left the phone doesn't blame the connection.
         XCTAssertEqual(ApprovalNotifications.notSentRequest(.unavailable, approve: true, sessionID: nil, push: push)?.content.body,
                        "Conduit couldn't answer it from the notification. Tap to answer it in the chat.")
@@ -291,10 +291,10 @@ final class NotificationCopyTests: XCTestCase {
 
     func testPhoneChangeLabels() {
         XCTAssertEqual(NotificationCopy.preview([
-            "title_label": "phone.add_event", "title": "Hermes wants to add an event", "body": "Lunch, Fri 12:00",
-        ]).title, "Hermes wants to add an event")
+            "title_label": "phone.add_event", "title": "Pandora wants to add an event", "body": "Lunch, Fri 12:00",
+        ]).title, "Pandora wants to add an event")
         XCTAssertEqual(NotificationCopy.preview(["title_label": "phone.auto.set_timer"]).title,
-                       "Hermes is starting a timer")
+                       "Pandora is starting a timer")
         XCTAssertEqual(NotificationCopy.preview(["title_label": "phone.unknown", "title": "Host"]).title,
                        "Host", "an unknown label keeps the host's title")
     }
@@ -341,12 +341,12 @@ final class NotificationCopyTests: XCTestCase {
         XCTAssertEqual(line(["kind": "failed"]), "Your job failed.")
         XCTAssertEqual(line(["kind": "done", "reason": "The build is green"]), "The build is green")
         XCTAssertEqual(line(["kind": "approval", "reason": "Deploy now?"]), "Hermes needs your OK. Deploy now?")
-        XCTAssertEqual(line(["kind": "question"]), "Hermes has a question for you.")
-        XCTAssertEqual(line(["kind": "failed", "origin": "alert"]), "Hermes ran into a problem with your request.")
+        XCTAssertEqual(line(["kind": "question"]), "Pandora has a question for you.")
+        XCTAssertEqual(line(["kind": "failed", "origin": "alert"]), "Pandora ran into a problem with your request.")
         XCTAssertEqual(line(["title": "No kind"]), "host line", "a call without an outcome keeps the host's line")
         XCTAssertEqual(line(["kind": "paused", "title": "Backup"]), "“Backup” ended.", "as HermesCallCopy.outcome says it")
         XCTAssertEqual(NotificationCopy.preview(["title_label": "call.requested"]).title,
-                       "Hermes wants to talk")
+                       "Pandora wants to talk")
     }
 
     /// Issue 2540: a call, and the generic copy, name the bot rather than
@@ -374,7 +374,7 @@ final class NotificationCopyTests: XCTestCase {
         XCTAssertEqual(NotificationCopy.generic(for: "response.ready", name: "Cortana").body, "Cortana has finished responding.")
         XCTAssertEqual(NotificationCopy.generic(for: "approval.needed", name: "Cortana").body, "Cortana is waiting for your approval.")
         XCTAssertEqual(NotificationCopy.generic(for: "phone.changes", name: "Cortana").title, "Cortana has a change for you")
-        XCTAssertEqual(NotificationCopy.generic(for: "call.requested", name: "Hermes").title, "Hermes wants to talk")
+        XCTAssertEqual(NotificationCopy.generic(for: "call.requested", name: "Hermes").title, "Pandora wants to talk")
         XCTAssertEqual(NotificationCopy.callLine(["kind": "failed", "origin": "alert"], name: "Cortana"),
                        "Cortana ran into a problem with your request.")
         standardDefaults.set("de", forKey: AppLanguageStore.defaultsKey)

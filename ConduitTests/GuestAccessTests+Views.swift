@@ -45,7 +45,7 @@ extension GuestAccessTests {
         ])
         let two = try XCTUnwrap(GuestInvite.parse(GuestInvite.prefix + json.encoded().base64URLEncoded()))
         XCTAssertEqual(GuestJoinModel.sharingTitle(two), "Eric is sharing 2 bots with you")
-        XCTAssertEqual(GuestJoinModel.trustNote, "Only join if you trust who runs Hermes.")
+        XCTAssertEqual(GuestJoinModel.trustNote, "Only join if you trust who runs Pandora.")
         XCTAssertEqual(GuestJoinModel.privacyNote,
                        "Guest Access is for family members who trust each other. Private keeps your chats out of the host's chat list in Conduit. The host administrator can still read messages and files their machine processes. If the host uses a hosted AI model, its provider may also process what you send.")
     }

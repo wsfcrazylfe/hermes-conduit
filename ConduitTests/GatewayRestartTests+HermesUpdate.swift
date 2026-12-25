@@ -143,10 +143,10 @@ extension GatewayRestartTests {
         appState.hermesUpdateDashboardID = appState.activeDashboardID
         appState.hermesUpdate = .updating(.updating, detail: "Pulling…")
         XCTAssertFalse(appState.canRestartGateway, "Restart Gateway waits for the update's own restart")
-        XCTAssertEqual(appState.notifierPluginUpdateBlocker, "Wait for the Hermes update to finish.")
+        XCTAssertEqual(appState.notifierPluginUpdateBlocker, "Wait for the Pandora update to finish.")
         XCTAssertFalse(appState.canUpdateNotifierPlugin)
         await appState.restartGatewayNow()
-        XCTAssertEqual(appState.gatewayRestartNowFailure?.message, "Wait for the Hermes update to finish.",
+        XCTAssertEqual(appState.gatewayRestartNowFailure?.message, "Wait for the Pandora update to finish.",
                        "Restart Now says why instead of restarting mid-install")
 
         appState.hermesUpdate = .idle

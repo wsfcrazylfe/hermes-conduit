@@ -2649,7 +2649,7 @@ final class AppStateSessionCompressTests: XCTestCase {
     func testEditAndResendRefusalNamesNoSlashCommand() {
         XCTAssertEqual(
             AppState.editFailureNote(error: RpcError(code: 4001, message: "unsupported_command", reason: "unsupported_command")),
-            "This Hermes can't take a message back. Update Hermes to edit and resend."
+            "This Pandora can't take a message back. Update Pandora to edit and resend."
         )
         XCTAssertEqual(
             AppState.editFailureNote(error: RpcError(code: 4009, message: "session_busy", reason: "session_busy")),
@@ -2710,7 +2710,7 @@ final class AppStateSessionCompressTests: XCTestCase {
     func testRollbackWithCheckpointsOffSaysHowToTurnThemOn() {
         XCTAssertEqual(
             AppState.checkpointList(["enabled": .bool(false), "checkpoints": .array([])]),
-            "File checkpoints are off for this chat. Turn them on with checkpoints.enabled in Hermes' config.yaml."
+            "File checkpoints are off for this chat. Turn them on with checkpoints.enabled in Pandora' config.yaml."
         )
     }
 
@@ -2971,7 +2971,7 @@ final class AppStateSessionCompressTests: XCTestCase {
         guard case .queue(let rmFirst) = AppState.steerOrQueueMessage(name: "queue", argument: "rm 1") else { return XCTFail("rm") }
         let silent: (QueuedPrompt) async -> Bool = { _ in false }
         let staleRemove = await harness.appState.runQueueSlash(rmFirst, store: store, cancel: silent, cancelAll: cancelAll, edit: edit)
-        XCTAssertEqual(staleRemove, "Hermes couldn't be reached. Check the queue before you try again.")
+        XCTAssertEqual(staleRemove, "Pandora couldn't be reached. Check the queue before you try again.")
         XCTAssertTrue(calls.cancelled.isEmpty)
         store.notice = nil
         let edit1 = await run("edit 1 the first, reworded")
@@ -3657,7 +3657,7 @@ final class AppStateSessionCompressTests: XCTestCase {
         XCTAssertFalse(deleted)
         XCTAssertEqual(appState.sessions.map(\.id), [screenRow.id])
         XCTAssertEqual(appState.sessions.first?.title, screenRow.title)
-        XCTAssertEqual(appState.pinSyncNotice?.message, AppLocalization.string("Reconnect to Hermes to change this conversation."))
+        XCTAssertEqual(appState.pinSyncNotice?.message, AppLocalization.string("Reconnect to Pandora to change this conversation."))
     }
 
     func testAnUnreachableFarChatsActionsNeverReachTheDashboardOnScreen() async throws {
@@ -3714,7 +3714,7 @@ final class AppStateSessionCompressTests: XCTestCase {
         XCTAssertEqual(branched, 0)
         XCTAssertEqual(controlled, 0, "The goal dock's Pause never reaches the dashboard on screen")
         XCTAssertNil(processes)
-        XCTAssertEqual(failure, AppLocalization.string("Reconnect to Hermes to stop this process.", table: .chat))
+        XCTAssertEqual(failure, AppLocalization.string("Reconnect to Pandora to stop this process.", table: .chat))
         XCTAssertEqual(listed, 0)
         XCTAssertEqual(killed, 0)
     }

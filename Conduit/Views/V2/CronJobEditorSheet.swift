@@ -99,7 +99,7 @@ struct CronJobEditorSheet: View {
                         .textInputAutocapitalization(.sentences)
                 }
                 ConduitSettingsSection(title: AppLocalization.string("Prompt"), symbol: "text.bubble", tint: .blue) {
-                    TextField(AppLocalization.string("What Hermes should do each time", table: .tasks), text: $draft.prompt, axis: .vertical)
+                    TextField(AppLocalization.string("What Pandora should do each time", table: .tasks), text: $draft.prompt, axis: .vertical)
                         .textFieldStyle(.roundedBorder)
                         .lineLimit(3...10)
                 }
@@ -210,7 +210,7 @@ struct CronJobEditorSheet: View {
                 Text(AppLocalization.string("Deliver to", table: .tasks)).foregroundStyle(.secondary)
             }
             if selected?.homeTargetSet == false {
-                Text(AppLocalization.string("This platform has no home channel yet. Set one in Hermes, or the run is only saved.", table: .tasks))
+                Text(AppLocalization.string("This platform has no home channel yet. Set one in Pandora, or the run is only saved.", table: .tasks))
                     .settingsCaption()
             } else {
                 Text(AppLocalization.string("Each run is also saved as its own conversation.", table: .tasks))
@@ -251,7 +251,7 @@ struct CronJobEditorSheet: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .accessibilityIdentifier("cron.editor.script")
-                Text(AppLocalization.string("A file in Hermes' scripts folder. Its output is added to the prompt, or sent as the message when there's no agent.", table: .tasks))
+                Text(AppLocalization.string("A file in Pandora' scripts folder. Its output is added to the prompt, or sent as the message when there's no agent.", table: .tasks))
                     .settingsCaption()
                 if supportsAdvancedRun, draft.runsAgent {
                     monitorRows
@@ -261,7 +261,7 @@ struct CronJobEditorSheet: View {
                     Text(AppLocalization.string("Each run sees what the last one reported, so it can avoid repeats.", table: .tasks))
                         .settingsCaption()
                 } else if !supportsAdvancedRun, draft.runsAgent {
-                    Text(AppLocalization.string("Change monitors and using the previous run's output need Hermes 0.21.6 or later.", table: .tasks))
+                    Text(AppLocalization.string("Change monitors and using the previous run's output need Pandora 0.21.6 or later.", table: .tasks))
                         .settingsCaption()
                 }
                 if draft.runsAgent {
@@ -402,7 +402,7 @@ struct CronJobEditorSheet: View {
                 // A new job just shows by default, so only "act" is sent for
                 // it, which needs the id Hermes gave it.
                 if offersBotChoice, editedJob == nil, botActs, jobID == nil {
-                    failures.append(AppLocalization.string("The job is saved, but not whether the bot acts on it: \(HermesError.invalidResponse.localizedDescription)", table: .tasks))
+                    failures.append(AppLocalization.string("The job is saved, but not whether the bot acts on it: \(PandoraError.invalidResponse.localizedDescription)", table: .tasks))
                 } else if offersBotChoice, let jobID, editedJob == nil ? botActs : botChoiceChanged {
                     do {
                         try await appState.setCronJobLetsBotAct(botActs, jobID: jobID, profile: profile)
@@ -532,7 +532,7 @@ private struct CronScheduleEditor: View {
                     .scaledFont(.footnote.weight(.semibold))
                     .foregroundStyle(schedule.scheduleString == nil ? Color.red : Color.conduitScheduled)
                 if schedule.mode == .custom {
-                    Text(AppLocalization.string("A cron expression, or a phrase Hermes reads, like every 2h or weekdays at 9am.", table: .tasks))
+                    Text(AppLocalization.string("A cron expression, or a phrase Pandora reads, like every 2h or weekdays at 9am.", table: .tasks))
                 } else if schedule.mode == .time, let zoneLabel {
                     Text(AppLocalization.string("Times are in \(zoneLabel), the profile's time zone.", table: .tasks))
                 }
@@ -802,7 +802,7 @@ struct CronBlueprintGallerySheet: View {
                     ContentUnavailableView(
                         AppLocalization.string("No blueprints", table: .tasks),
                         systemImage: "square.grid.2x2",
-                        description: Text(AppLocalization.string("This Hermes doesn't offer any ready-made jobs.", table: .tasks))
+                        description: Text(AppLocalization.string("This Pandora doesn't offer any ready-made jobs.", table: .tasks))
                     )
                 } else {
                     SettingsDetailContainer {

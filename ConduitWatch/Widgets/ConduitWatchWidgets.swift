@@ -28,8 +28,8 @@ struct TalkToHermesComplication: Widget {
                 .widgetURL(WatchCallURL.talk)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Talk to Hermes")
-        .description("Starts a voice call to Hermes on your Watch.")
+        .configurationDisplayName("Talk to Pandora")
+        .description("Starts a voice call to Pandora on your Watch.")
         .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -59,7 +59,7 @@ struct TalkToHermesComplicationView: View {
         case .accessoryCorner:
             Image(systemName: "waveform")
                 .font(.title2.weight(.semibold))
-                .widgetLabel { Text("Talk to Hermes") }
+                .widgetLabel { Text("Talk to Pandora") }
         case .accessoryRectangular:
             HStack(spacing: 6) {
                 Image(systemName: "waveform")
@@ -67,20 +67,20 @@ struct TalkToHermesComplicationView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Conduit")
                         .font(.headline)
-                    Text("Talk to Hermes")
+                    Text("Talk to Pandora")
                         .font(.caption)
                 }
                 Spacer(minLength: 0)
             }
         case .accessoryInline:
-            Label("Talk to Hermes", systemImage: "waveform")
+            Label("Talk to Pandora", systemImage: "waveform")
         default:
             ZStack {
                 AccessoryWidgetBackground()
                 Image(systemName: "waveform")
                     .font(.title3.weight(.semibold))
             }
-            .accessibilityLabel(Text("Talk to Hermes"))
+            .accessibilityLabel(Text("Talk to Pandora"))
         }
     }
 }
@@ -90,10 +90,10 @@ struct TalkToHermesControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "com.milim.relay.watch.talk.control") {
             ControlWidgetButton(action: OpenTalkToHermesIntent()) {
-                Label("Talk to Hermes", systemImage: "waveform")
+                Label("Talk to Pandora", systemImage: "waveform")
             }
         }
-        .displayName("Talk to Hermes")
-        .description("Starts a voice call to Hermes on your Watch.")
+        .displayName("Talk to Pandora")
+        .description("Starts a voice call to Pandora on your Watch.")
     }
 }

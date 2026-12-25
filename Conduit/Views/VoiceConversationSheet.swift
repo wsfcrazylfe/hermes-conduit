@@ -386,7 +386,7 @@ struct VoiceConversationSheet: View {
         switch controller.state {
         case .idle: return AppLocalization.string("Tap Listen when you are ready.", table: .voice)
         case .listening: return AppLocalization.string("Pause the microphone whenever you need a break.", table: .voice)
-        case .transcribing: return AppLocalization.string("Sending your speech to Hermes.", table: .voice)
+        case .transcribing: return AppLocalization.string("Sending your speech to Pandora.", table: .voice)
         case .thinking: return AppLocalization.string("Speak to steer \(botName) without stopping the work.", table: .voice)
         case .speaking: return AppLocalization.string("Speak over \(botName) to start a new turn.", table: .voice)
         case .muted: return AppLocalization.string("Assistant text is still continuing in chat.", table: .voice)

@@ -220,7 +220,7 @@ struct LoginAddressStep: View {
 
     private var addressLabel: String {
         context == .firstLaunch
-            ? AppLocalization.string("Your Hermes dashboard address", table: .connection)
+            ? AppLocalization.string("Your Pandora dashboard address", table: .connection)
             : AppLocalization.string("Dashboard address")
     }
 
@@ -935,7 +935,7 @@ struct LoginHeader: View {
                 case .firstLaunch:
                     Text("Pandora")
                         .scaledFont(.system(.largeTitle, design: .rounded, weight: .bold))
-                    Text("A focused home for your Hermes work")
+                    Text("A focused home for your Pandora work")
                         .scaledFont(.subheadline)
                         .foregroundStyle(.secondary)
                 case .welcomeBack:
@@ -1268,7 +1268,7 @@ struct LoginFailureCard: View {
                     Button(AppLocalization.string("Cancel"), role: .cancel) {}
                 } message: {
                     Text(verbatim: AppLocalization.string(
-                        "Pandora will reach \(LoginAddress.warningHost(offer)) without encryption. Anyone on a network between this device and Hermes could read your password and chats, or change what Hermes sends. Use it only on a network you trust. Pandora asks once for this address.",
+                        "Pandora will reach \(LoginAddress.warningHost(offer)) without encryption. Anyone on a network between this device and Pandora could read your password and chats, or change what Pandora sends. Use it only on a network you trust. Pandora asks once for this address.",
                         table: .connection
                     ))
                 }
@@ -1584,7 +1584,7 @@ struct GuestJoinEntry: View {
             .tint(.conduitAccent)
             .accessibilityIdentifier("login.join-as-guest")
             // Short: the sheet says how (scan, open or paste), and the first screen is already tall.
-            Text(AppLocalization.string("Someone shared a bot with you? You don't need a Hermes of your own."))
+            Text(AppLocalization.string("Someone shared a bot with you? You don't need a Pandora of your own."))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

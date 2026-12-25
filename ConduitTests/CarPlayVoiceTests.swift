@@ -3600,7 +3600,7 @@ final class CarPlayVoicePrepareOutcomeTests: XCTestCase {
         guard case .failed(let message) = outcome else {
             return XCTFail("missing-session preparation must fail, got \(outcome)")
         }
-        XCTAssertEqual(message, "Hermes could not prepare a voice conversation.")
+        XCTAssertEqual(message, "Pandora could not prepare a voice conversation.")
         XCTAssertEqual(harness.appState.errorMessage, message)
         XCTAssertFalse(harness.controller.hasLiveVoiceSession)
         XCTAssertEqual(harness.capture.startCount, 0)
@@ -3619,7 +3619,7 @@ final class CarPlayVoicePrepareOutcomeTests: XCTestCase {
         guard case .failed(let message) = outcome else {
             return XCTFail("failed fresh creation must be a .failed rejection, got \(outcome)")
         }
-        XCTAssertEqual(message, "Hermes could not create the requested voice conversation.")
+        XCTAssertEqual(message, "Pandora could not create the requested voice conversation.")
         XCTAssertFalse(harness.controller.hasLiveVoiceSession)
         XCTAssertEqual(harness.capture.startCount, 0)
     }

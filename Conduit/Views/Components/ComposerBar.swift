@@ -1603,10 +1603,10 @@ struct ComposerBar: View {
                         .foregroundStyle(.orange)
                 }
                 Text(chat.turnState == .unsupportedGateway
-                     ? AppLocalization.string("Update this Hermes gateway to recover active turns safely.", table: .chat)
+                     ? AppLocalization.string("Update this Pandora gateway to recover active turns safely.", table: .chat)
                      : offline
                         ? AppLocalization.string("No network connection")
-                        : AppLocalization.string("Synchronizing with Hermes before enabling chat controls", table: .chat))
+                        : AppLocalization.string("Synchronizing with Pandora before enabling chat controls", table: .chat))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                     Spacer(minLength: 0)
@@ -2849,7 +2849,7 @@ struct ComposerBar: View {
     /// when it was tapped, even if another chat opened meanwhile.
     private func retryDictationClip(_ clip: DictationClip) {
         guard let gateway = chat.makeDictationGateway(), let dashboardID = chat.activeDashboardID else {
-            composerErrorMessage = AppLocalization.string("Dictation with Hermes needs a connection to Hermes.")
+            composerErrorMessage = AppLocalization.string("Dictation with Pandora needs a connection to Pandora.")
             return
         }
         let key = chat.durableComposerDraftKeyOnScreen
@@ -2875,7 +2875,7 @@ struct ComposerBar: View {
             } catch is DictationClipUnreadable {
                 composerErrorMessage = AppLocalization.string("The recording couldn't be read. Try again in a moment.")
             } catch {
-                composerErrorMessage = AppLocalization.string("Hermes couldn't transcribe that: \(UserFacingError.message(for: error))")
+                composerErrorMessage = AppLocalization.string("Pandora couldn't transcribe that: \(UserFacingError.message(for: error))")
             }
         }
     }

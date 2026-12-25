@@ -62,7 +62,7 @@ enum NativeMCPSignIn {
             try checkCurrent()
             if let problem = BotMcpSetup.failure(started) { return .failed(problem) }
             guard let flow = BotMcpSetup.startedFlow(started, redirectURI: redirectURI) else {
-                return .failed(AppLocalization.string("Update Hermes to sign in to MCP servers from Pandora.", table: .connection))
+                return .failed(AppLocalization.string("Update Pandora to sign in to MCP servers from Pandora.", table: .connection))
             }
             loopback.expect(flow.state)
             open(flow.authURL)

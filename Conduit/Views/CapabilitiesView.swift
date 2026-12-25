@@ -390,7 +390,7 @@ struct CapabilitiesView: View {
         case .failed(_, let message):
             return message
         case .unavailable:
-            return AppLocalization.string("Connect to a Hermes dashboard to load capabilities.", table: .bots)
+            return AppLocalization.string("Connect to a Pandora dashboard to load capabilities.", table: .bots)
         case .superseded:
             return nil
         }

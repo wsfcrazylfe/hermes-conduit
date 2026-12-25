@@ -48,7 +48,7 @@ struct ConduitNotificationTarget: Equatable, Identifiable {
     /// the one-shot gateway stream event was missed while the app was
     /// backgrounded. Nil for non-decision notifications.
     let decision: PendingDecisionPayload?
-    /// The call a "Hermes wants to talk" notification carries (#449); nil
+    /// The call a "Pandora wants to talk" notification carries (#449); nil
     /// for every other notification.
     let call: HermesCallRequest?
     /// Opened from a chat link (`conduit://session/<id>?profile=…&dashboard=…`),
@@ -740,8 +740,8 @@ enum NotificationDetail: CaseIterable {
     var caption: String {
         switch self {
         case .generic: return AppLocalization.string("Notifications say only what happened, like “Response ready”.", table: .notifications)
-        case .chatNames: return AppLocalization.string("Notifications name the chat, project, scheduled job or workstream they come from, and the bot, without what Hermes said.", table: .notifications)
-        case .previews: return AppLocalization.string("Notifications name the chat, project, scheduled job or workstream they come from, and the bot, and show what Hermes said. An approval shows its command, so you can approve it from the notification.", table: .notifications)
+        case .chatNames: return AppLocalization.string("Notifications name the chat, project, scheduled job or workstream they come from, and the bot, without what Pandora said.", table: .notifications)
+        case .previews: return AppLocalization.string("Notifications name the chat, project, scheduled job or workstream they come from, and the bot, and show what Pandora said. An approval shows its command, so you can approve it from the notification.", table: .notifications)
         }
     }
 }
@@ -2025,7 +2025,7 @@ final class PushNotificationService: ObservableObject {
             case .answerTooLarge:
                 return AppLocalization.string("That answer is too long to send from a notification card. Open the chat in Pandora and answer there.", table: .notifications)
             case .needsReconnect:
-                return AppLocalization.string("This answer can't be sent privately yet. Reconnect to this Hermes in Pandora, then answer again.", table: .notifications)
+                return AppLocalization.string("This answer can't be sent privately yet. Reconnect to this Pandora in Pandora, then answer again.", table: .notifications)
             }
         }
     }
@@ -2402,7 +2402,7 @@ final class PushNotificationService: ObservableObject {
         // the new relay could only fail or mis-route.
         relayGatewayIDsByRequestID.removeAll()
         relayGatewayIDOrder.removeAll()
-        relayNotice = AppLocalization.string("Moved to the new relay. Pair each Hermes profile again to keep receiving notifications.", table: .notifications)
+        relayNotice = AppLocalization.string("Moved to the new relay. Pair each Pandora profile again to keep receiving notifications.", table: .notifications)
         await refreshMeta()
     }
 
@@ -3313,7 +3313,7 @@ final class PushNotificationService: ObservableObject {
         return preferences?[key]
     }
 
-    /// A "Hermes wants to talk" notification Conduit posted itself (#449).
+    /// A "Pandora wants to talk" notification Conduit posted itself (#449).
     /// `opensChatOnly`: a missed call's Open Chat, which opens its chat
     /// without calling back.
     func receiveLocalCallNotification(_ userInfo: [AnyHashable: Any], opensChatOnly: Bool = false) {

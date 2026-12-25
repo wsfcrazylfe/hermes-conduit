@@ -115,7 +115,7 @@ struct GeminiLiveSettingsSection: View {
                     }
                 ))
             }
-            Text(model.provider == .qwenLive ? AppLocalization.string("Qwen Live talks with you while Hermes runs jobs. Your iPhone or Watch connects directly to the provider with a short-lived credential, and the API key stays on your server; a Bailian Token Plan key is the one exception.", table: .voice) : AppLocalization.string("Talk with Gemini Live instead of the Hermes speech pipeline. Hermes still does the work: Gemini starts background jobs on this profile and tells you their results. The API key stays on your Hermes server. Gemini answers what Hermes asks you only with what you say, and approves a command only on your yes.", table: .voice))
+            Text(model.provider == .qwenLive ? AppLocalization.string("Qwen Live talks with you while Pandora runs jobs. Your iPhone or Watch connects directly to the provider with a short-lived credential, and the API key stays on your server; a Bailian Token Plan key is the one exception.", table: .voice) : AppLocalization.string("Talk with Gemini Live instead of the Pandora speech pipeline. Pandora still does the work: Gemini starts background jobs on this profile and tells you their results. The API key stays on your Pandora server. Gemini answers what Pandora asks you only with what you say, and approves a command only on your yes.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             LiveVoiceSetupLink(mode: model.provider == .qwenLive ? .qwen : .gemini)
@@ -144,7 +144,7 @@ struct GeminiLiveSettingsSection: View {
                     value: search,
                     choices: [
                         (id: GeminiLiveSearchMode.automatic, title: AppLocalization.string("Automatic")),
-                        (id: GeminiLiveSearchMode.hermes, title: AppLocalization.string("Hermes web search")),
+                        (id: GeminiLiveSearchMode.hermes, title: AppLocalization.string("Pandora web search")),
                     ] + (model.provider == .geminiLive ? [(id: GeminiLiveSearchMode.google, title: AppLocalization.string("Google Search"))] : []) + [
                         (id: GeminiLiveSearchMode.off, title: AppLocalization.string("Off")),
                     ],
@@ -155,7 +155,7 @@ struct GeminiLiveSettingsSection: View {
                 ) {
                     Text("Web lookups").foregroundStyle(.secondary)
                 }
-                Text(model.provider == .qwenLive ? AppLocalization.string("Qwen uses Hermes web search. Native search is disabled while function tools are enabled.", table: .voice) : AppLocalization.string("How Gemini answers quick questions like weather or news. Hermes web search uses the search your Hermes server is set up with (SearXNG, Firecrawl…). Google Search has its own quota on your Gemini key. Automatic uses Hermes when it has a search set up, otherwise Google. Applies to the next conversation.", table: .voice))
+                Text(model.provider == .qwenLive ? AppLocalization.string("Qwen uses Pandora web search. Native search is disabled while function tools are enabled.", table: .voice) : AppLocalization.string("How Gemini answers quick questions like weather or news. Pandora web search uses the search your Pandora server is set up with (SearXNG, Firecrawl…). Google Search has its own quota on your Gemini key. Automatic uses Pandora when it has a search set up, otherwise Google. Applies to the next conversation.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if model.provider == .qwenLive {
@@ -175,7 +175,7 @@ struct GeminiLiveSettingsSection: View {
                         Text("Voice").foregroundStyle(.secondary)
                     }
                 }
-                Text(model.provider == .qwenLive ? AppLocalization.string("The voice Qwen speaks with. Applies to the next conversation.", table: .voice) + " " + AppLocalization.string("On a Bailian (百炼) Token Plan, Qwen speaks the plan's own voices (longanqian unless your Hermes server sets another) and takes no photos. If the plan can't give a short-lived credential, your iPhone or Watch uses the plan key for the call.", table: .voice) : AppLocalization.string("The voice Gemini speaks with. Applies to the next conversation.", table: .voice))
+                Text(model.provider == .qwenLive ? AppLocalization.string("The voice Qwen speaks with. Applies to the next conversation.", table: .voice) + " " + AppLocalization.string("On a Bailian (百炼) Token Plan, Qwen speaks the plan's own voices (longanqian unless your Pandora server sets another) and takes no photos. If the plan can't give a short-lived credential, your iPhone or Watch uses the plan key for the call.", table: .voice) : AppLocalization.string("The voice Gemini speaks with. Applies to the next conversation.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if model.provider == .geminiLive {
@@ -194,18 +194,18 @@ struct GeminiLiveSettingsSection: View {
                     ) {
                         Text(AppLocalization.string("Thinking (setting)")).foregroundStyle(.secondary)
                     }
-                    Text(AppLocalization.string("Lets Gemini think before it answers, so it hands more of your requests to Hermes and does better at tasks with several steps. Higher levels think longer, so replies take a little longer to start. Off answers fastest. Applies to the next conversation.", table: .voice))
+                    Text(AppLocalization.string("Lets Gemini think before it answers, so it hands more of your requests to Pandora and does better at tasks with several steps. Higher levels think longer, so replies take a little longer to start. Off answers fastest. Applies to the next conversation.", table: .voice))
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Toggle("Use Hermes memory", isOn: Binding(
+                Toggle("Use Pandora memory", isOn: Binding(
                     get: { memory },
                     set: { requested in
                         memory = requested
                         model.setMemory(requested)
                     }
                 ))
-                Text(model.provider == .qwenLive ? AppLocalization.string("Qwen gets what your Hermes agent remembers about you, from whichever memory Hermes is set up with, and can search it for more. That memory is sent to Alibaba Cloud with the conversation. Applies to the next conversation.", table: .voice) : AppLocalization.string("Gemini gets what your Hermes agent remembers about you, from whichever memory Hermes is set up with, and can search it for more. That memory is sent to Google with the conversation. Applies to the next conversation.", table: .voice))
+                Text(model.provider == .qwenLive ? AppLocalization.string("Qwen gets what your Pandora agent remembers about you, from whichever memory Pandora is set up with, and can search it for more. That memory is sent to Alibaba Cloud with the conversation. Applies to the next conversation.", table: .voice) : AppLocalization.string("Gemini gets what your Pandora agent remembers about you, from whichever memory Pandora is set up with, and can search it for more. That memory is sent to Google with the conversation. Applies to the next conversation.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if model.watchMemoryPending {
@@ -213,7 +213,7 @@ struct GeminiLiveSettingsSection: View {
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Toggle("Use Hermes personality", isOn: Binding(
+                Toggle("Use Pandora personality", isOn: Binding(
                     get: { personality },
                     set: { requested in
                         personality = requested
@@ -230,7 +230,7 @@ struct GeminiLiveSettingsSection: View {
                         model.setSpeakerBargeIn(requested)
                     }
                 ))
-                Text((model.provider == .qwenLive ? AppLocalization.string("Experimental. Keeps the microphone open while Qwen talks on the phone's speaker or in the car, with iOS echo cancellation, so you can cut in by speaking. Headphones and AirPods always allow this. Turn it off if Qwen keeps cutting itself off. Shared by Qwen Live, Gemini Live, Grok Live, Local Live and Classic voice. Applies to the next conversation.", table: .voice) : AppLocalization.string("Experimental. Keeps the microphone open while Gemini talks on the phone's speaker or in the car, with iOS echo cancellation, so you can cut in by speaking. Headphones and AirPods always allow this. Turn it off if Gemini keeps cutting itself off. Shared by Qwen Live, Gemini Live, Grok Live, Local Live and Classic voice. Applies to the next conversation.", table: .voice)) + " " + AppLocalization.string("Calls from Hermes don't use it, so their voice starts right away.", table: .voice))
+                Text((model.provider == .qwenLive ? AppLocalization.string("Experimental. Keeps the microphone open while Qwen talks on the phone's speaker or in the car, with iOS echo cancellation, so you can cut in by speaking. Headphones and AirPods always allow this. Turn it off if Qwen keeps cutting itself off. Shared by Qwen Live, Gemini Live, Grok Live, Local Live and Classic voice. Applies to the next conversation.", table: .voice) : AppLocalization.string("Experimental. Keeps the microphone open while Gemini talks on the phone's speaker or in the car, with iOS echo cancellation, so you can cut in by speaking. Headphones and AirPods always allow this. Turn it off if Gemini keeps cutting itself off. Shared by Qwen Live, Gemini Live, Grok Live, Local Live and Classic voice. Applies to the next conversation.", table: .voice)) + " " + AppLocalization.string("Calls from Pandora don't use it, so their voice starts right away.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 Toggle("Save calls to Sessions", isOn: Binding(
@@ -240,7 +240,7 @@ struct GeminiLiveSettingsSection: View {
                         model.setSaveCalls(requested)
                     }
                 ))
-                Text("Each call's transcript is saved to your Hermes server's history and shows under Voice in Sessions, where you can read it or resume the call. When a chat called you, or a call from a long chat ran in a side chat, the save also hands that chat what you said after its last request. Off: no transcript is saved and the chat gets no recap after you hang up, though requests and answers sent during the call still go through. Needs an up-to-date Hermes notifier plugin. Shared by every live voice mode. Applies to the next conversation.")
+                Text("Each call's transcript is saved to your Pandora server's history and shows under Voice in Sessions, where you can read it or resume the call. When a chat called you, or a call from a long chat ran in a side chat, the save also hands that chat what you said after its last request. Off: no transcript is saved and the chat gets no recap after you hang up, though requests and answers sent during the call still go through. Needs an up-to-date Pandora notifier plugin. Shared by every live voice mode. Applies to the next conversation.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -411,7 +411,7 @@ struct GeminiLiveVoiceSheet: View {
         case .qwen: return AppLocalization.string("Qwen: \(text)", table: .voice)
         case .grok: return AppLocalization.string("Grok: \(text)", table: .voice)
         // Hermes writes a Local Live call's replies; the server only speaks them.
-        case .local: return AppLocalization.string("Hermes: \(text)")
+        case .local: return AppLocalization.string("Pandora: \(text)")
         }
     }
 
@@ -546,7 +546,7 @@ struct VoiceJobModelSettingsSection: View {
                 // The models listed stay up; Hermes didn't answer.
                 ModelCatalogPlaceholder(state: .failed) { Task { await loadProviders() } }
             }
-            Text("The model Hermes uses for background jobs started by voice. A fast model with low reasoning keeps spoken requests quick; your chats keep the profile's model.")
+            Text("The model Pandora uses for background jobs started by voice. A fast model with low reasoning keeps spoken requests quick; your chats keep the profile's model.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -1020,7 +1020,7 @@ struct VoiceReplyModelSettingsSection: View {
                     case .failed:
                         ModelCatalogPlaceholder(state: .failed) { Task { await tryAgain() } }
                     case .noSlot:
-                        Text(AppLocalization.string("This Hermes no longer has this helper model.", table: .voice))
+                        Text(AppLocalization.string("This Pandora no longer has this helper model.", table: .voice))
                             .scaledFont(.subheadline).foregroundStyle(.secondary)
                     }
                     if let helper {
@@ -1029,7 +1029,7 @@ struct VoiceReplyModelSettingsSection: View {
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
-                        Text("The model Hermes answers you with in a voice conversation. Reasoning is off by default so replies start sooner; typed messages keep the chat's model. Hermes Desktop uses this setting too.")
+                        Text("The model Pandora answers you with in a voice conversation. Reasoning is off by default so replies start sooner; typed messages keep the chat's model. Pandora Desktop uses this setting too.")
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                     }

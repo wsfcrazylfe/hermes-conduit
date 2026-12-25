@@ -420,7 +420,7 @@ final class SystemPhotoLibrary: PhonePhotoSource {
 
 /// Saves pictures to an album called Hermes, made the first time.
 enum PhonePhotoAlbum {
-    static let title = "Hermes"
+    static let title = "Pandora"
 
     enum Failure: Error { case noAccess, failed }
 

@@ -1565,7 +1565,7 @@ final class PhoneSyncEngine: ObservableObject {
     /// Photos turned on without access to the library.
     struct PhotosNotAllowed: LocalizedError {
         var errorDescription: String? {
-            AppLocalization.string("Pandora can't see your photos. Allow Photos for Pandora in Settings to share them with Hermes.", table: .phone)
+            AppLocalization.string("Pandora can't see your photos. Allow Photos for Pandora in Settings to share them with Pandora.", table: .phone)
         }
     }
 

@@ -251,7 +251,7 @@ final class MessageReadAloudController: ObservableObject {
         snapshot: VoiceCapabilitySnapshot,
         speechOutput: VoiceSpeechOutput = .hermes
     ) -> String? {
-        if !isConnected { return AppLocalization.string("Connect to Hermes before reading responses aloud.", table: .voice) }
+        if !isConnected { return AppLocalization.string("Connect to Pandora before reading responses aloud.", table: .voice) }
         if !isVoiceEnabled { return VoiceSetupIssue.voiceOff.message }
         // This iPhone's voice needs nothing from Hermes' speech setup.
         if speechOutput == .hermes, !snapshot.supportsSpeech {
@@ -635,7 +635,7 @@ final class MessageReadAloudController: ObservableObject {
     private func runPlayback(generation: UInt64, content: String) async {
         defer { if operationGeneration == generation { playbackTask = nil } }
         guard let gateway = activeGateway else {
-            fail(message: AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Pandora to reconnect, then try again."), generation: generation)
+            fail(message: AppLocalization.string("Read aloud needs a connection to Pandora. Wait for Pandora to reconnect, then try again."), generation: generation)
             return
         }
         do {
@@ -740,7 +740,7 @@ final class MessageReadAloudController: ObservableObject {
     private func runLivePlayback(generation: UInt64, items: AsyncStream<LiveSpeech>) async {
         defer { if operationGeneration == generation { playbackTask = nil } }
         guard let gateway = activeGateway else {
-            fail(message: AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Pandora to reconnect, then try again."), generation: generation)
+            fail(message: AppLocalization.string("Read aloud needs a connection to Pandora. Wait for Pandora to reconnect, then try again."), generation: generation)
             return
         }
         preparePlayback(generation: generation)

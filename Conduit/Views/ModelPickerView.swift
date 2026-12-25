@@ -168,13 +168,13 @@ func runModelPickerSwitch(
         if confirmed {
             return .failed(
                 outcome.confirmMessage.isEmpty
-                    ? AppLocalization.string("Hermes did not accept the model switch.", table: .settings)
+                    ? AppLocalization.string("Pandora did not accept the model switch.", table: .settings)
                     : outcome.confirmMessage
             )
         }
         return .needsConfirmation(
             outcome.confirmMessage.isEmpty
-                ? AppLocalization.string("Hermes asks you to confirm switching to \(model).", table: .settings)
+                ? AppLocalization.string("Pandora asks you to confirm switching to \(model).", table: .settings)
                 : outcome.confirmMessage
         )
     } catch {
@@ -1342,7 +1342,7 @@ struct ModelPickerView: View {
         case .manual:
             return AppLocalization.string("Asks before every action that needs approval. Applies to every chat in this profile.", table: .settings)
         case .smart:
-            return AppLocalization.string("Hermes judges each action and asks when it's risky. Applies to every chat in this profile.", table: .settings)
+            return AppLocalization.string("Pandora judges each action and asks when it's risky. Applies to every chat in this profile.", table: .settings)
         case .off:
             return AppLocalization.string("Runs without asking. Applies to every chat in this profile.", table: .settings)
         }

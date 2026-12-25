@@ -11,7 +11,7 @@
 //  call and its watch removed. At hang-up the hold is released; if the
 //  phone can't say so, the hold lapses on the host by itself. The plugin
 //  fires the watch once the job's turn ends and sends a call request
-//  through the push relay: a "Hermes wants to talk" notification with a
+//  through the push relay: a "Pandora wants to talk" notification with a
 //  Talk button. Talk opens the profile's voice mode in the job's chat, and
 //  Hermes opens with what came of the job instead of a greeting. Step two
 //  rings the phone instead (HermesNativeCalls.swift), with the notification
@@ -111,7 +111,7 @@ enum HermesCallCopy {
     static var missedCallTitle: String { missedCallTitle(from: HermesCallerName.fallback) }
     /// Names the profile that called (HermesCallerName), as the call did.
     static func missedCallTitle(from name: String) -> String {
-        guard name != HermesCallerName.fallback else { return AppLocalization.string("Missed call from Hermes", table: .voice) }
+        guard name != HermesCallerName.fallback else { return AppLocalization.string("Missed call from Pandora", table: .voice) }
         return AppLocalization.string("Missed call from \(name)", table: .voice)
     }
 
@@ -364,7 +364,7 @@ struct HermesCallOpening: Equatable {
     /// call's model never opened the call: issue 4445).
     func spokenBrief(waiting: HermesCallWaiting?, name: String = HermesCallerName.fallback, readsResult: Bool = true) -> String {
         let named = name != HermesCallerName.fallback
-        let hello = named ? AppLocalization.string("Hi, it's \(name).", table: .voice) : AppLocalization.string("Hi, it's Hermes.", table: .voice)
+        let hello = named ? AppLocalization.string("Hi, it's \(name).", table: .voice) : AppLocalization.string("Hi, it's Pandora.", table: .voice)
         if let question = waiting?.openQuestion {
             return hello + " " + HermesCallCopy.outcome(kind: .question, title: nil, name: name) + "\n"
                 + HermesCallWaiting.spokenQuestion(question, asker: named ? name : nil)
@@ -377,7 +377,7 @@ struct HermesCallOpening: Equatable {
             return hello + " " + (named
                 // Its own key: "… to go on" is a job's (VoiceBackgroundJobs.waitingNotice).
                 ? AppLocalization.string("\(name) needs your OK to go ahead: \(clipped). Say yes to allow it once, or no.", table: .voice)
-                : AppLocalization.string("Hermes needs your OK to go on: \(clipped). Say yes to allow it once, or no.", table: .voice))
+                : AppLocalization.string("Pandora needs your OK to go on: \(clipped). Say yes to allow it once, or no.", table: .voice))
         }
         let intro = hello + " " + HermesCallCopy.summary(kind: kind, title: title, reason: reason, name: name)
         guard readsResult, let result, !waitsOnUser else { return intro }
@@ -652,7 +652,7 @@ struct VoiceCallbackBackend {
     /// Renews a watch's hold, or releases it with 0.
     var hold: @MainActor (_ watchID: String, _ profile: String?, _ seconds: Int) async throws -> HermesCallHoldAnswer
     var cancel: @MainActor (_ watchID: String, _ profile: String?) async throws -> Void
-    /// Posts the "Hermes wants to talk" notification for the job.
+    /// Posts the "Pandora wants to talk" notification for the job.
     var notify: @MainActor (_ target: VoiceCallbackTarget, _ kind: HermesCallRequest.Kind?) async -> Void
 }
 
@@ -1149,7 +1149,7 @@ struct HermesCallOutcomeOutbox: Codable, Equatable {
 
 // MARK: - Notifications
 
-/// The "Hermes wants to talk" notification: its category with the Talk
+/// The "Pandora wants to talk" notification: its category with the Talk
 /// button, and the copy Conduit posts itself when a job ended before its
 /// watch could be kept.
 enum HermesCallNotifications {

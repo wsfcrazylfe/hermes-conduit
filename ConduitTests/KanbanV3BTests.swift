@@ -659,7 +659,7 @@ final class KanbanV3BTests: XCTestCase {
             _ = try await store.archiveBoard(slug: "default", expectedContext: stampA)
             XCTFail("the default board must be refused before any request")
         } catch let error as KanbanServiceError {
-            XCTAssertEqual(error, .actionDeclined(reason: "Hermes does not allow archiving the default board."))
+            XCTAssertEqual(error, .actionDeclined(reason: "Pandora does not allow archiving the default board."))
         } catch {
             XCTFail("unexpected: \(error)")
         }

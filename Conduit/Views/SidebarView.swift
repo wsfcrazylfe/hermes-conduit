@@ -745,7 +745,7 @@ struct SessionList: View {
                 isSearching ? AppLocalization.string("No Matching Projects", table: .chat) : AppLocalization.string("No Projects", table: .chat),
                 systemImage: "folder",
                 description: Text(!isSearching
-                    ? AppLocalization.string("Projects you make here or in Hermes Desktop show here.", table: .chat)
+                    ? AppLocalization.string("Projects you make here or in Pandora Desktop show here.", table: .chat)
                     : AppLocalization.string("Try a different search.", table: .chat))
             )
         } else {
@@ -1890,7 +1890,7 @@ enum SessionStatusFilter: String, CaseIterable, Identifiable {
     var accessibilityHint: String {
         switch self {
         case .needsInput: return AppLocalization.string("Shows only chats waiting on your answer or approval", table: .chat)
-        case .working: return AppLocalization.string("Shows only chats where Hermes is working", table: .chat)
+        case .working: return AppLocalization.string("Shows only chats where Pandora is working", table: .chat)
         case .unread: return AppLocalization.string("Shows only chats with replies you haven't seen", table: .chat)
         }
     }
@@ -2332,7 +2332,7 @@ struct ProjectCreateSheet: View {
                         .textFieldStyle(.roundedBorder)
                         .lineLimit(5...12)
                         .accessibilityLabel(Text(AppLocalization.string("Idea (optional)", table: .chat)))
-                    Text(AppLocalization.string("Saved as IDEA.md in the first folder, as in Hermes Desktop, unless the folder already has one.", table: .chat))
+                    Text(AppLocalization.string("Saved as IDEA.md in the first folder, as in Pandora Desktop, unless the folder already has one.", table: .chat))
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -2413,7 +2413,7 @@ struct ProjectCreateSheet: View {
             madeProjectDashboard = dashboard
             validationMessage = message
         case .failed(let message):
-            validationMessage = message ?? AppLocalization.string("Hermes could not create this project.", table: .chat)
+            validationMessage = message ?? AppLocalization.string("Pandora could not create this project.", table: .chat)
         }
     }
 }
@@ -2523,7 +2523,7 @@ struct ProjectFolderPickerSheet: View {
                             }
                         }
                         if homeListsEmpty {
-                            Text(AppLocalization.string("Your Hermes host's home folder has no folders. Type a folder's path instead.", table: .chat))
+                            Text(AppLocalization.string("Your Pandora host's home folder has no folders. Type a folder's path instead.", table: .chat))
                                 .scaledFont(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -2552,7 +2552,7 @@ struct ProjectFolderPickerSheet: View {
                     }
                     .disabled(unsettled || isLoading)
                     .accessibilityHint(homeListsEmpty
-                        ? Text(AppLocalization.string("Your Hermes host's home folder has no folders. Type a folder's path instead.", table: .chat))
+                        ? Text(AppLocalization.string("Your Pandora host's home folder has no folders. Type a folder's path instead.", table: .chat))
                         : Text(verbatim: ""))
                 }
             }
@@ -2890,7 +2890,7 @@ enum CronJobFilter: String, CaseIterable, Identifiable {
             return (AppLocalization.string("No Inactive Jobs", table: .chat), AppLocalization.string("Every scheduled job is active.", table: .chat))
         default:
             // No jobs at all. All with jobs and no search always lists them.
-            return (AppLocalization.string("No Scheduled Jobs", table: .chat), AppLocalization.string("Scheduled jobs from Hermes appear here.", table: .chat))
+            return (AppLocalization.string("No Scheduled Jobs", table: .chat), AppLocalization.string("Scheduled jobs from Pandora appear here.", table: .chat))
         }
     }
 }
@@ -3072,7 +3072,7 @@ struct CronJobDetailSheet: View {
                             ForEach(appState.cronRunsJobID == job.id ? appState.cronRuns : []) { run in
                                 if run.opensChat {
                                     Button { appState.dismissSidebarDrawer(opening: true); dismiss(); openRun(run.id) } label: {
-                                        HStack { VStack(alignment: .leading) { Text(run.displayName).lineLimit(1); Text(run.model ?? "Hermes").scaledFont(.caption).foregroundStyle(.secondary); CronRunPushOutcomeLine(run: run) }; Spacer(); Text(run.timeLabel()).scaledFont(.caption2).foregroundStyle(.conduitTertiary) }
+                                        HStack { VStack(alignment: .leading) { Text(run.displayName).lineLimit(1); Text(run.model ?? "Pandora").scaledFont(.caption).foregroundStyle(.secondary); CronRunPushOutcomeLine(run: run) }; Spacer(); Text(run.timeLabel()).scaledFont(.caption2).foregroundStyle(.conduitTertiary) }
                                     }
                                     .buttonStyle(.plain)
                                 } else {
@@ -3104,7 +3104,7 @@ struct CronJobDetailSheet: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text(AppLocalization.string("This removes \(job.displayName) from Hermes, so it won't run again. Chats from its past runs are kept."))
+            Text(AppLocalization.string("This removes \(job.displayName) from Pandora, so it won't run again. Chats from its past runs are kept."))
         }
         .task {
             await appState.actingOnTasksRuntime(if: readsFarTasks) {

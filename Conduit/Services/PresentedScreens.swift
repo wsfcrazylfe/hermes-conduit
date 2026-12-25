@@ -1043,7 +1043,7 @@ enum PresentVoiceTool {
         }
         // A linked person's Hermes asks; a question has nothing to confirm.
         if let link = prompt.link {
-            entry["asked_by"] = link.name.isEmpty ? "a linked person's Hermes" : "\(link.name)'s Hermes"
+            entry["asked_by"] = link.name.isEmpty ? "a linked person's Hermes" : "\(link.name)'s Pandora"
             if !link.share { entry["can_confirm"] = false }
         }
         return entry

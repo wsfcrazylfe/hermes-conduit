@@ -580,7 +580,7 @@ struct V2PulsePage: View {
             ContentUnavailableView {
                 Label(AppLocalization.string("Nothing yet", table: .pulse), systemImage: "waveform.path.ecg")
             } description: {
-                Text("Your reports, your morning brief and the news on what Hermes promised to check land here.")
+                Text("Your reports, your morning brief and the news on what Pandora promised to check land here.")
             } actions: {
                 if appState.pulseExplainsLearning {
                     Button(AppLocalization.string("What Pulse left out")) { showsLeftOut = true }
@@ -2669,11 +2669,11 @@ struct V2PulsePage: View {
                 } else if outcome == .off {
                     // This phone never gets it: the device sharing the calendar does.
                     showError(AppLocalization.string(
-                        "This iPhone doesn't share its calendar with Hermes, so the change waits for a device that does.", table: .pulse))
+                        "This iPhone doesn't share its calendar with Pandora, so the change waits for a device that does.", table: .pulse))
                 } else if outcome != .synced {
                     // Still Adding… because this phone's pass didn't get the change, not just slow.
                     showError(AppLocalization.string(
-                        "This iPhone couldn't get the change from Hermes yet. Pandora tries again the next time it syncs with Hermes.", table: .pulse))
+                        "This iPhone couldn't get the change from Pandora yet. Pandora tries again the next time it syncs with Pandora.", table: .pulse))
                 }
                 // Synced and still Adding…: the label says so, and the next load settles it.
             } catch {

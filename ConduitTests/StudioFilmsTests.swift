@@ -272,17 +272,17 @@ final class StudioFilmsTests: XCTestCase {
         let film = try await stub.client().film("a1b2c3d4e5")
         XCTAssertTrue(film.onHost)
         // its words name the host, running or not, never a computer
-        XCTAssertEqual(StudioWords.place(onHost: true, computerName: "Hermes host"), AppLocalization.string("Your Hermes host"))
+        XCTAssertEqual(StudioWords.place(onHost: true, computerName: "Hermes host"), AppLocalization.string("Your Pandora host"))
         XCTAssertEqual(StudioWords.place(onHost: false, computerName: "Asuka"), "Asuka")
         XCTAssertEqual(StudioWords.place(onHost: false, computerName: ""), AppLocalization.string("Your computer"))
-        XCTAssertEqual(StudioWords.waiting(onHost: true), AppLocalization.string("Waiting for Studio on your Hermes host"))
+        XCTAssertEqual(StudioWords.waiting(onHost: true), AppLocalization.string("Waiting for Studio on your Pandora host"))
         XCTAssertEqual(StudioWords.waiting(onHost: false), AppLocalization.string("Waiting for Studio on your computer"))
-        XCTAssertEqual(StudioWords.home(film), AppLocalization.string("Studio’s engine on your Hermes host isn’t running right now. What you send waits until it starts."))
+        XCTAssertEqual(StudioWords.home(film), AppLocalization.string("Studio’s engine on your Pandora host isn’t running right now. What you send waits until it starts."))
         var running = filmRecord(online: true)
         running["computer"] = "hermes-host"
         stub.answers["GET \(base)/a1b2c3d4e5"] = .success(["ok": true, "film": running])
         let runningFilm = try await stub.client().film("a1b2c3d4e5")
-        XCTAssertEqual(StudioWords.home(runningFilm), AppLocalization.string("This film lives on your Hermes host, where its cuts are made, so what you send is done right away."))
+        XCTAssertEqual(StudioWords.home(runningFilm), AppLocalization.string("This film lives on your Pandora host, where its cuts are made, so what you send is done right away."))
         stub.answers["GET \(base)/a1b2c3d4e5"] = .success(["ok": true, "film": filmRecord(online: true)])
         let pcFilm = try await stub.client().film("a1b2c3d4e5")
         XCTAssertFalse(StudioWords.home(pcFilm).contains("Hermes host"))
@@ -579,7 +579,7 @@ final class StudioFilmsTests: XCTestCase {
         XCTAssertNil(model.actionFailure)
         XCTAssertTrue(model.sentUnread)
         XCTAssertTrue(model.sentUnreadWasWithdraw, "a withdraw is said as taken back, not as sent")
-        XCTAssertEqual(model.sentUnreadNote, AppLocalization.string("Taken back. It leaves here once your Hermes answers again."))
+        XCTAssertEqual(model.sentUnreadNote, AppLocalization.string("Taken back. It leaves here once your Pandora answers again."))
         // a read that works clears the withdraw with the note
         stub.answers["GET \(base)/a1b2c3d4e5"] = .success(["ok": true, "film": filmRecord()])
         await model.reload(stub.client())
@@ -590,7 +590,7 @@ final class StudioFilmsTests: XCTestCase {
         _ = await model.send(["op": "submit"], stub.client())
         XCTAssertTrue(model.sentUnread)
         XCTAssertFalse(model.sentUnreadWasWithdraw)
-        XCTAssertEqual(model.sentUnreadNote, AppLocalization.string("Sent to the film. It shows here once your Hermes answers again."))
+        XCTAssertEqual(model.sentUnreadNote, AppLocalization.string("Sent to the film. It shows here once your Pandora answers again."))
     }
 
     func testAFileGoesUpUnderItsNameForTheAskItFills() async throws {

@@ -142,13 +142,13 @@ enum KanbanBulkResultPolicy {
         var failures: [KanbanBulkFailure] = []
         for id in requestedIDs where !id.isEmpty {
             guard let result = byID[id] else {
-                failures.append(KanbanBulkFailure(id: id, reason: AppLocalization.string("Hermes returned no result for this task.", table: .tasks)))
+                failures.append(KanbanBulkFailure(id: id, reason: AppLocalization.string("Pandora returned no result for this task.", table: .tasks)))
                 continue
             }
             if result.ok {
                 succeeded.append(id)
             } else {
-                failures.append(KanbanBulkFailure(id: id, reason: result.error ?? AppLocalization.string("Hermes refused the change.", table: .tasks)))
+                failures.append(KanbanBulkFailure(id: id, reason: result.error ?? AppLocalization.string("Pandora refused the change.", table: .tasks)))
             }
         }
         return KanbanBulkOperationOutcome(succeededIDs: succeeded, failures: failures)

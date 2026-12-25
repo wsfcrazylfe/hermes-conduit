@@ -160,7 +160,7 @@ struct ScreenQuestionSettingsSection: View {
             Text("Put it on the Action Button")
                 .scaledFont(.subheadline.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
-            Text("Open Settings, then Action Button. Swipe to Shortcut and choose Ask Hermes About Screen. The Action Button is on iPhone 15 Pro and later.")
+            Text("Open Settings, then Action Button. Swipe to Shortcut and choose Ask Pandora About Screen. The Action Button is on iPhone 15 Pro and later.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -171,7 +171,7 @@ struct ScreenQuestionSettingsSection: View {
             Text("Other ways to run it")
                 .scaledFont(.subheadline.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
-            Label("Siri: say “Ask Hermes About Screen”.", systemImage: "mic")
+            Label("Siri: say “Ask Pandora About Screen”.", systemImage: "mic")
             Label("Back Tap: Settings, Accessibility, Touch, Back Tap.", systemImage: "hand.tap")
             Label("Control Center: add a Shortcut control and pick it.", systemImage: "switch.2")
             Label("Home Screen: in Shortcuts, touch and hold it, then Share, Add to Home Screen.", systemImage: "apps.iphone")

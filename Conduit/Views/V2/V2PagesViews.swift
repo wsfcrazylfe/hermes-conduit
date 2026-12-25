@@ -238,7 +238,7 @@ struct PagesListContent: View {
                     }
                 }
             } message: { _ in
-                Text(AppLocalization.string("Hermes removes the page, every version of it and what it saved.", table: .chat))
+                Text(AppLocalization.string("Pandora removes the page, every version of it and what it saved.", table: .chat))
             }
             .alert(Text(AppLocalization.string("Couldn't delete the page. Try again.", table: .chat)), isPresented: $deleteFailed) {
                 Button("OK", role: .cancel) {}
@@ -252,7 +252,7 @@ struct PagesListContent: View {
         if !appState.notifierPlugin.mayServe(PagesClient.capability), listed.isEmpty {
             unavailable(
                 title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Pandora plugin"))),
-                detail: Text(AppLocalization.string("Live Pages need a newer Pandora plugin on your Hermes host.", table: .chat)),
+                detail: Text(AppLocalization.string("Live Pages need a newer Pandora plugin on your Pandora host.", table: .chat)),
                 symbol: "arrow.down.circle"
             )
         } else if shown.isEmpty, case .failed(let message) = model.phase {
@@ -272,7 +272,7 @@ struct PagesListContent: View {
         } else if shown.isEmpty {
             unavailable(
                 title: Text(AppLocalization.string("No Live Pages Yet", table: .chat)),
-                detail: Text(AppLocalization.string("Ask Hermes for a tracker, a checklist or a calculator and it can publish one here.", table: .chat)),
+                detail: Text(AppLocalization.string("Ask Pandora for a tracker, a checklist or a calculator and it can publish one here.", table: .chat)),
                 symbol: "macwindow.badge.plus"
             )
         } else {

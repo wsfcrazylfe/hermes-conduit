@@ -329,84 +329,84 @@
         }
       }
     },
-    "Restart Hermes": {
+    "Restart Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes neu starten"
+            "value": "Pandora neu starten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reiniciar Hermes"
+            "value": "Reiniciar Pandora"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redémarrer Hermes"
+            "value": "Redémarrer Pandora"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mulai Ulang Hermes"
+            "value": "Mulai Ulang Pandora"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riavvia Hermes"
+            "value": "Riavvia Pandora"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesを再起動"
+            "value": "Pandoraを再起動"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 다시 시작"
+            "value": "Pandora 다시 시작"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uruchom ponownie Hermesa"
+            "value": "Uruchom ponownie Pandora"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reiniciar o Hermes"
+            "value": "Reiniciar o Pandora"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перезапустить Hermes"
+            "value": "Перезапустить Pandora"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes’i Yeniden Başlat"
+            "value": "Pandora’i Yeniden Başlat"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重启 Hermes"
+            "value": "重启 Pandora"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "重新啟動 Hermes"
+            "value": "重新啟動 Pandora"
           }
         }
       }
@@ -493,84 +493,84 @@
         }
       }
     },
-    "Hermes was updated on the host while its dashboard kept running. Restart the Hermes dashboard on the host, then update again.": {
+    "Pandora was updated on the host while its dashboard kept running. Restart the Pandora dashboard on the host, then update again.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes wurde auf dem Host aktualisiert, während sein Dashboard weiterlief. Starte das Hermes-Dashboard auf dem Host neu und aktualisiere dann erneut."
+            "value": "Pandora wurde auf dem Host aktualisiert, während sein Dashboard weiterlief. Starte das Pandora-Dashboard auf dem Host neu und aktualisiere dann erneut."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes se actualizó en el host mientras su panel seguía en marcha. Reinicia el panel de Hermes en el host y vuelve a actualizar."
+            "value": "Pandora se actualizó en el host mientras su panel seguía en marcha. Reinicia el panel de Pandora en el host y vuelve a actualizar."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a été mis à jour sur l'hôte pendant que son tableau de bord tournait. Redémarre le tableau de bord Hermes sur l'hôte, puis relance la mise à jour."
+            "value": "Pandora a été mis à jour sur l'hôte pendant que son tableau de bord tournait. Redémarre le tableau de bord Pandora sur l'hôte, puis relance la mise à jour."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes diperbarui di host saat dasbornya tetap berjalan. Mulai ulang dasbor Hermes di host, lalu perbarui lagi."
+            "value": "Pandora diperbarui di host saat dasbornya tetap berjalan. Mulai ulang dasbor Pandora di host, lalu perbarui lagi."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes è stato aggiornato sull'host mentre la sua dashboard era in esecuzione. Riavvia la dashboard di Hermes sull'host, poi aggiorna di nuovo."
+            "value": "Pandora è stato aggiornato sull'host mentre la sua dashboard era in esecuzione. Riavvia la dashboard di Pandora sull'host, poi aggiorna di nuovo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ダッシュボードの実行中にホストの Hermes が更新されました。ホストで Hermes ダッシュボードを再起動してから、もう一度アップデートしてください。"
+            "value": "ダッシュボードの実行中にホストの Pandora が更新されました。ホストで Pandora ダッシュボードを再起動してから、もう一度アップデートしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "대시보드가 실행 중인 동안 호스트의 Hermes가 업데이트되었습니다. 호스트에서 Hermes 대시보드를 다시 시작한 다음 다시 업데이트하세요."
+            "value": "대시보드가 실행 중인 동안 호스트의 Pandora가 업데이트되었습니다. 호스트에서 Pandora 대시보드를 다시 시작한 다음 다시 업데이트하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes został zaktualizowany na hoście, gdy jego panel nadal działał. Uruchom ponownie panel Hermes na hoście, a potem zaktualizuj jeszcze raz."
+            "value": "Pandora został zaktualizowany na hoście, gdy jego panel nadal działał. Uruchom ponownie panel Pandora na hoście, a potem zaktualizuj jeszcze raz."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes foi atualizado no host enquanto o painel continuava em execução. Reinicie o painel do Hermes no host e atualize de novo."
+            "value": "O Pandora foi atualizado no host enquanto o painel continuava em execução. Reinicie o painel do Pandora no host e atualize de novo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes обновился на хосте, пока его панель продолжала работать. Перезапустите панель Hermes на хосте и обновите ещё раз."
+            "value": "Pandora обновился на хосте, пока его панель продолжала работать. Перезапустите панель Pandora на хосте и обновите ещё раз."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panosu çalışmaya devam ederken Hermes ana makinede güncellendi. Ana makinede Hermes panosunu yeniden başlatın, ardından tekrar güncelleyin."
+            "value": "Panosu çalışmaya devam ederken Pandora ana makinede güncellendi. Ana makinede Pandora panosunu yeniden başlatın, ardından tekrar güncelleyin."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "主机上的 Hermes 在其仪表板运行期间已更新。请在主机上重启 Hermes 仪表板，然后再次更新。"
+            "value": "主机上的 Pandora 在其仪表板运行期间已更新。请在主机上重启 Pandora 仪表板，然后再次更新。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "主機上的 Hermes 在其儀表板執行期間已更新。請在主機上重新啟動 Hermes 儀表板，然後再次更新。"
+            "value": "主機上的 Pandora 在其儀表板執行期間已更新。請在主機上重新啟動 Pandora 儀表板，然後再次更新。"
           }
         }
       }
@@ -2731,84 +2731,84 @@
         }
       }
     },
-    "End the call first: Hermes restarts during the update.": {
+    "End the call first: Pandora restarts during the update.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beende zuerst den Anruf: Hermes startet während des Updates neu."
+            "value": "Beende zuerst den Anruf: Pandora startet während des Updates neu."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Termina primero la llamada: Hermes se reinicia durante la actualización."
+            "value": "Termina primero la llamada: Pandora se reinicia durante la actualización."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terminez d’abord l’appel : Hermes redémarre pendant la mise à jour."
+            "value": "Terminez d’abord l’appel : Pandora redémarre pendant la mise à jour."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Akhiri panggilan terlebih dahulu: Hermes dimulai ulang selama pembaruan."
+            "value": "Akhiri panggilan terlebih dahulu: Pandora dimulai ulang selama pembaruan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Termina prima la chiamata: Hermes si riavvia durante l’aggiornamento."
+            "value": "Termina prima la chiamata: Pandora si riavvia durante l’aggiornamento."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "先に通話を終了してください。アップデート中にHermesが再起動します。"
+            "value": "先に通話を終了してください。アップデート中にPandoraが再起動します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "먼저 통화를 종료하세요. 업데이트 중에 Hermes가 다시 시작됩니다."
+            "value": "먼저 통화를 종료하세요. 업데이트 중에 Pandora가 다시 시작됩니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Najpierw zakończ połączenie: Hermes uruchomi się ponownie podczas aktualizacji."
+            "value": "Najpierw zakończ połączenie: Pandora uruchomi się ponownie podczas aktualizacji."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Encerre a chamada primeiro: o Hermes reinicia durante a atualização."
+            "value": "Encerre a chamada primeiro: o Pandora reinicia durante a atualização."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сначала завершите звонок: во время обновления Hermes перезапустится."
+            "value": "Сначала завершите звонок: во время обновления Pandora перезапустится."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önce aramayı bitirin: Hermes güncelleme sırasında yeniden başlar."
+            "value": "Önce aramayı bitirin: Pandora güncelleme sırasında yeniden başlar."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请先结束通话：Hermes 会在更新期间重启。"
+            "value": "请先结束通话：Pandora 会在更新期间重启。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請先結束通話：Hermes 會在更新期間重新啟動。"
+            "value": "請先結束通話：Pandora 會在更新期間重新啟動。"
           }
         }
       }
@@ -3147,248 +3147,248 @@
         }
       }
     },
-    "Hermes Desktop and web": {
+    "Pandora Desktop and web": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop und Web"
+            "value": "Pandora Desktop und Web"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop y web"
+            "value": "Pandora Desktop y web"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop et web"
+            "value": "Pandora Desktop et web"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop dan web"
+            "value": "Pandora Desktop dan web"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop e web"
+            "value": "Pandora Desktop e web"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop とウェブ"
+            "value": "Pandora Desktop とウェブ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop 및 웹"
+            "value": "Pandora Desktop 및 웹"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop i przeglądarka"
+            "value": "Pandora Desktop i przeglądarka"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop e web"
+            "value": "Pandora Desktop e web"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop и веб"
+            "value": "Pandora Desktop и веб"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop ve web"
+            "value": "Pandora Desktop ve web"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop 和网页"
+            "value": "Pandora Desktop 和网页"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop 和網頁"
+            "value": "Pandora Desktop 和網頁"
           }
         }
       }
     },
-    "Hermes didn't apply the update. Update the plugin from the Hermes dashboard.": {
+    "Pandora didn't apply the update. Update the plugin from the Pandora dashboard.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat das Update nicht angewendet. Aktualisiere das Plugin über das Hermes-Dashboard."
+            "value": "Pandora hat das Update nicht angewendet. Aktualisiere das Plugin über das Pandora-Dashboard."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes no aplicó la actualización. Actualiza el plugin desde el panel de Hermes."
+            "value": "Pandora no aplicó la actualización. Actualiza el plugin desde el panel de Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes n’a pas appliqué la mise à jour. Mettez à jour le plugin depuis le tableau de bord Hermes."
+            "value": "Pandora n’a pas appliqué la mise à jour. Mettez à jour le plugin depuis le tableau de bord Pandora."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes tidak menerapkan pembaruan. Perbarui plugin dari dasbor Hermes."
+            "value": "Pandora tidak menerapkan pembaruan. Perbarui plugin dari dasbor Pandora."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes non ha applicato l’aggiornamento. Aggiorna il plugin dalla dashboard di Hermes."
+            "value": "Pandora non ha applicato l’aggiornamento. Aggiorna il plugin dalla dashboard di Pandora."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesはアップデートを適用しませんでした。Hermesのダッシュボードからプラグインをアップデートしてください。"
+            "value": "Pandoraはアップデートを適用しませんでした。Pandoraのダッシュボードからプラグインをアップデートしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 업데이트를 적용하지 않았습니다. Hermes 대시보드에서 플러그인을 업데이트하세요."
+            "value": "Pandora가 업데이트를 적용하지 않았습니다. Pandora 대시보드에서 플러그인을 업데이트하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes nie zastosował aktualizacji. Zaktualizuj wtyczkę w panelu Hermesa."
+            "value": "Pandora nie zastosował aktualizacji. Zaktualizuj wtyczkę w panelu Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes não aplicou a atualização. Atualize o plugin pelo painel do Hermes."
+            "value": "O Pandora não aplicou a atualização. Atualize o plugin pelo painel do Pandora."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes не применил обновление. Обновите плагин в дашборде Hermes."
+            "value": "Pandora не применил обновление. Обновите плагин в дашборде Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes güncellemeyi uygulamadı. Eklentiyi Hermes panelinden güncelleyin."
+            "value": "Pandora güncellemeyi uygulamadı. Eklentiyi Pandora panelinden güncelleyin."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 未应用此更新。请在 Hermes 仪表板中更新插件。"
+            "value": "Pandora 未应用此更新。请在 Pandora 仪表板中更新插件。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 未套用此更新。請在 Hermes 儀表板中更新外掛程式。"
+            "value": "Pandora 未套用此更新。請在 Pandora 儀表板中更新外掛程式。"
           }
         }
       }
     },
-    "Hermes said: %@": {
+    "Pandora said: %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes meldete: %@"
+            "value": "Pandora meldete: %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes dijo: %@"
+            "value": "Pandora dijo: %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes a répondu : %@"
+            "value": "Pandora a répondu : %@"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes menjawab: %@"
+            "value": "Pandora menjawab: %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ha risposto: %@"
+            "value": "Pandora ha risposto: %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesの応答: %@"
+            "value": "Pandoraの応答: %@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 응답: %@"
+            "value": "Pandora 응답: %@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes odpowiedział: %@"
+            "value": "Pandora odpowiedział: %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes respondeu: %@"
+            "value": "O Pandora respondeu: %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ответ Hermes: %@"
+            "value": "Ответ Pandora: %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes yanıtı: %@"
+            "value": "Pandora yanıtı: %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 回复：%@"
+            "value": "Pandora 回复：%@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 回覆：%@"
+            "value": "Pandora 回覆：%@"
           }
         }
       }
@@ -3885,84 +3885,84 @@
         }
       }
     },
-    "Moved to the new relay. Pair each Hermes profile again to keep receiving notifications.": {
+    "Moved to the new relay. Pair each Pandora profile again to keep receiving notifications.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zum neuen Relay gewechselt. Kopple jedes Hermes-Profil erneut, um weiterhin Mitteilungen zu erhalten."
+            "value": "Zum neuen Relay gewechselt. Kopple jedes Pandora-Profil erneut, um weiterhin Mitteilungen zu erhalten."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se movió al nuevo relay. Vuelve a vincular cada perfil de Hermes para seguir recibiendo notificaciones."
+            "value": "Se movió al nuevo relay. Vuelve a vincular cada perfil de Pandora para seguir recibiendo notificaciones."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transféré vers le nouveau relais. Jumelez à nouveau chaque profil Hermes pour continuer à recevoir les notifications."
+            "value": "Transféré vers le nouveau relais. Jumelez à nouveau chaque profil Pandora pour continuer à recevoir les notifications."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dipindahkan ke relai baru. Pasangkan setiap profil Hermes lagi agar tetap menerima pemberitahuan."
+            "value": "Dipindahkan ke relai baru. Pasangkan setiap profil Pandora lagi agar tetap menerima pemberitahuan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spostato sul nuovo relay. Abbina di nuovo ogni profilo Hermes per continuare a ricevere le notifiche."
+            "value": "Spostato sul nuovo relay. Abbina di nuovo ogni profilo Pandora per continuare a ricevere le notifiche."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "新しいリレーに移行しました。通知を引き続き受け取るには、各Hermesプロファイルをもう一度ペアリングしてください。"
+            "value": "新しいリレーに移行しました。通知を引き続き受け取るには、各Pandoraプロファイルをもう一度ペアリングしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "새 릴레이로 옮겼어요. 계속 알림을 받으려면 각 Hermes 프로필을 다시 페어링하세요."
+            "value": "새 릴레이로 옮겼어요. 계속 알림을 받으려면 각 Pandora 프로필을 다시 페어링하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przeniesiono do nowego przekaźnika. Sparuj ponownie każdy profil Hermes, aby nadal otrzymywać powiadomienia."
+            "value": "Przeniesiono do nowego przekaźnika. Sparuj ponownie każdy profil Pandora, aby nadal otrzymywać powiadomienia."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Movido para a nova retransmissão. Emparelhe cada perfil do Hermes de novo para continuar recebendo notificações."
+            "value": "Movido para a nova retransmissão. Emparelhe cada perfil do Pandora de novo para continuar recebendo notificações."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переход на новый ретранслятор выполнен. Выполните сопряжение для каждого профиля Hermes заново, чтобы продолжать получать уведомления."
+            "value": "Переход на новый ретранслятор выполнен. Выполните сопряжение для каждого профиля Pandora заново, чтобы продолжать получать уведомления."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yeni aktarıcıya taşındı. Bildirim almaya devam etmek için her Hermes profilini yeniden eşleyin."
+            "value": "Yeni aktarıcıya taşındı. Bildirim almaya devam etmek için her Pandora profilini yeniden eşleyin."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已切换到新的中继。请重新配对每个 Hermes 配置档，以继续接收通知。"
+            "value": "已切换到新的中继。请重新配对每个 Pandora 配置档，以继续接收通知。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "已改用新的中繼。請重新配對每個 Hermes 設定檔，才能繼續接收通知。"
+            "value": "已改用新的中繼。請重新配對每個 Pandora 設定檔，才能繼續接收通知。"
           }
         }
       }
@@ -4131,166 +4131,166 @@
         }
       }
     },
-    "Notifications name the chat, project, scheduled job or workstream they come from, and the bot, and show what Hermes said. An approval shows its command, so you can approve it from the notification.": {
+    "Notifications name the chat, project, scheduled job or workstream they come from, and the bot, and show what Pandora said. An approval shows its command, so you can approve it from the notification.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mitteilungen nennen den Chat, das Projekt, den geplanten Job oder den Arbeitsstrang, aus dem sie kommen, und den Bot, und zeigen, was Hermes gesagt hat. Eine Freigabe zeigt ihren Befehl, sodass du sie direkt in der Mitteilung genehmigen kannst."
+            "value": "Mitteilungen nennen den Chat, das Projekt, den geplanten Job oder den Arbeitsstrang, aus dem sie kommen, und den Bot, und zeigen, was Pandora gesagt hat. Eine Freigabe zeigt ihren Befehl, sodass du sie direkt in der Mitteilung genehmigen kannst."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las notificaciones indican el chat, proyecto, tarea programada o flujo de trabajo del que vienen, y el bot, y muestran lo que dijo Hermes. Una aprobación muestra su comando, para que puedas aprobarla desde la notificación."
+            "value": "Las notificaciones indican el chat, proyecto, tarea programada o flujo de trabajo del que vienen, y el bot, y muestran lo que dijo Pandora. Una aprobación muestra su comando, para que puedas aprobarla desde la notificación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les notifications indiquent la discussion, le projet, la tâche planifiée ou le chantier d’où elles viennent, et le bot, et montrent ce que Hermes a dit. Une approbation montre sa commande, pour que vous puissiez l’approuver depuis la notification."
+            "value": "Les notifications indiquent la discussion, le projet, la tâche planifiée ou le chantier d’où elles viennent, et le bot, et montrent ce que Pandora a dit. Une approbation montre sa commande, pour que vous puissiez l’approuver depuis la notification."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemberitahuan menyebut obrolan, proyek, tugas terjadwal, atau alur kerja asalnya, serta bot-nya, dan menampilkan ucapan Hermes. Persetujuan menampilkan perintahnya, sehingga Anda dapat menyetujuinya dari pemberitahuan."
+            "value": "Pemberitahuan menyebut obrolan, proyek, tugas terjadwal, atau alur kerja asalnya, serta bot-nya, dan menampilkan ucapan Pandora. Persetujuan menampilkan perintahnya, sehingga Anda dapat menyetujuinya dari pemberitahuan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le notifiche indicano la chat, il progetto, l’attività pianificata o il flusso di lavoro da cui arrivano, e il bot, e mostrano ciò che ha detto Hermes. Un’approvazione mostra il suo comando, così puoi approvarla dalla notifica."
+            "value": "Le notifiche indicano la chat, il progetto, l’attività pianificata o il flusso di lavoro da cui arrivano, e il bot, e mostrano ciò che ha detto Pandora. Un’approvazione mostra il suo comando, così puoi approvarla dalla notifica."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "通知には送信元のチャット、プロジェクト、スケジュールされたジョブ、またはワークストリームとボット、そして Hermes の発言が表示されます。承認の通知にはコマンドが表示され、通知から承認できます。"
+            "value": "通知には送信元のチャット、プロジェクト、スケジュールされたジョブ、またはワークストリームとボット、そして Pandora の発言が表示されます。承認の通知にはコマンドが表示され、通知から承認できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알림에 보낸 곳(채팅, 프로젝트, 예약된 작업 또는 워크스트림)과 봇, 그리고 Hermes가 한 말이 표시됩니다. 승인 알림에는 명령이 표시되어 알림에서 바로 승인할 수 있습니다."
+            "value": "알림에 보낸 곳(채팅, 프로젝트, 예약된 작업 또는 워크스트림)과 봇, 그리고 Pandora가 한 말이 표시됩니다. 승인 알림에는 명령이 표시되어 알림에서 바로 승인할 수 있습니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Powiadomienia podają czat, projekt, zaplanowane zadanie lub wątek pracy, z którego pochodzą, oraz bota i pokazują, co powiedział Hermes. Prośba o zgodę pokazuje polecenie, więc możesz ją zatwierdzić z powiadomienia."
+            "value": "Powiadomienia podają czat, projekt, zaplanowane zadanie lub wątek pracy, z którego pochodzą, oraz bota i pokazują, co powiedział Pandora. Prośba o zgodę pokazuje polecenie, więc możesz ją zatwierdzić z powiadomienia."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As notificações mostram o chat, projeto, tarefa agendada ou fluxo de trabalho de onde vêm, o bot e o que o Hermes disse. Uma aprovação mostra o comando, para você aprovar direto da notificação."
+            "value": "As notificações mostram o chat, projeto, tarefa agendada ou fluxo de trabalho de onde vêm, o bot e o que o Pandora disse. Uma aprovação mostra o comando, para você aprovar direto da notificação."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Уведомления называют чат, проект, задание по расписанию или рабочий поток, откуда они пришли, и бота, и показывают, что сказал Hermes. Запрос на одобрение показывает команду, и его можно одобрить прямо из уведомления."
+            "value": "Уведомления называют чат, проект, задание по расписанию или рабочий поток, откуда они пришли, и бота, и показывают, что сказал Pandora. Запрос на одобрение показывает команду, и его можно одобрить прямо из уведомления."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildirimler geldikleri sohbeti, projeyi, zamanlanmış görevi veya iş akışını ve botu gösterir, Hermes’in söylediklerini de gösterir. Bir onay isteği komutunu gösterir, böylece bildirimden onaylayabilirsiniz."
+            "value": "Bildirimler geldikleri sohbeti, projeyi, zamanlanmış görevi veya iş akışını ve botu gösterir, Pandora’in söylediklerini de gösterir. Bir onay isteği komutunu gösterir, böylece bildirimden onaylayabilirsiniz."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通知会显示来自哪个聊天、项目、定时任务或工作流，以及机器人和 Hermes 说了什么。审批通知会显示命令，你可以直接在通知中批准。"
+            "value": "通知会显示来自哪个聊天、项目、定时任务或工作流，以及机器人和 Pandora 说了什么。审批通知会显示命令，你可以直接在通知中批准。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "通知會顯示來自哪個聊天、專案、排程工作或工作流程，以及機器人和 Hermes 說了什麼。核准通知會顯示指令，你可以直接在通知中核准。"
+            "value": "通知會顯示來自哪個聊天、專案、排程工作或工作流程，以及機器人和 Pandora 說了什麼。核准通知會顯示指令，你可以直接在通知中核准。"
           }
         }
       }
     },
-    "Notifications name the chat, project, scheduled job or workstream they come from, and the bot, without what Hermes said.": {
+    "Notifications name the chat, project, scheduled job or workstream they come from, and the bot, without what Pandora said.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mitteilungen nennen den Chat, das Projekt, den geplanten Job oder den Arbeitsstrang, aus dem sie kommen, und den Bot, ohne das, was Hermes gesagt hat."
+            "value": "Mitteilungen nennen den Chat, das Projekt, den geplanten Job oder den Arbeitsstrang, aus dem sie kommen, und den Bot, ohne das, was Pandora gesagt hat."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las notificaciones indican el chat, proyecto, tarea programada o flujo de trabajo del que vienen, y el bot, sin lo que dijo Hermes."
+            "value": "Las notificaciones indican el chat, proyecto, tarea programada o flujo de trabajo del que vienen, y el bot, sin lo que dijo Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les notifications indiquent la discussion, le projet, la tâche planifiée ou le chantier d’où elles viennent, et le bot, sans ce que Hermes a dit."
+            "value": "Les notifications indiquent la discussion, le projet, la tâche planifiée ou le chantier d’où elles viennent, et le bot, sans ce que Pandora a dit."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemberitahuan menyebut obrolan, proyek, tugas terjadwal, atau alur kerja asalnya, serta bot-nya, tanpa isi ucapan Hermes."
+            "value": "Pemberitahuan menyebut obrolan, proyek, tugas terjadwal, atau alur kerja asalnya, serta bot-nya, tanpa isi ucapan Pandora."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le notifiche indicano la chat, il progetto, l’attività pianificata o il flusso di lavoro da cui arrivano, e il bot, senza ciò che ha detto Hermes."
+            "value": "Le notifiche indicano la chat, il progetto, l’attività pianificata o il flusso di lavoro da cui arrivano, e il bot, senza ciò che ha detto Pandora."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "通知には送信元のチャット、プロジェクト、スケジュールされたジョブ、またはワークストリームとボットが表示されますが、Hermes の発言は表示されません。"
+            "value": "通知には送信元のチャット、プロジェクト、スケジュールされたジョブ、またはワークストリームとボットが表示されますが、Pandora の発言は表示されません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알림에 보낸 곳(채팅, 프로젝트, 예약된 작업 또는 워크스트림)과 봇이 표시되며, Hermes가 한 말은 표시되지 않습니다."
+            "value": "알림에 보낸 곳(채팅, 프로젝트, 예약된 작업 또는 워크스트림)과 봇이 표시되며, Pandora가 한 말은 표시되지 않습니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Powiadomienia podają czat, projekt, zaplanowane zadanie lub wątek pracy, z którego pochodzą, oraz bota, bez tego, co powiedział Hermes."
+            "value": "Powiadomienia podają czat, projekt, zaplanowane zadanie lub wątek pracy, z którego pochodzą, oraz bota, bez tego, co powiedział Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As notificações mostram o chat, projeto, tarefa agendada ou fluxo de trabalho de onde vêm, e o bot, sem o que o Hermes disse."
+            "value": "As notificações mostram o chat, projeto, tarefa agendada ou fluxo de trabalho de onde vêm, e o bot, sem o que o Pandora disse."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Уведомления называют чат, проект, задание по расписанию или рабочий поток, откуда они пришли, и бота, но не показывают, что сказал Hermes."
+            "value": "Уведомления называют чат, проект, задание по расписанию или рабочий поток, откуда они пришли, и бота, но не показывают, что сказал Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildirimler geldikleri sohbeti, projeyi, zamanlanmış görevi veya iş akışını ve botu gösterir, Hermes’in söylediklerini göstermez."
+            "value": "Bildirimler geldikleri sohbeti, projeyi, zamanlanmış görevi veya iş akışını ve botu gösterir, Pandora’in söylediklerini göstermez."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通知会显示来自哪个聊天、项目、定时任务或工作流，以及机器人，但不显示 Hermes 说了什么。"
+            "value": "通知会显示来自哪个聊天、项目、定时任务或工作流，以及机器人，但不显示 Pandora 说了什么。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "通知會顯示來自哪個聊天、專案、排程工作或工作流程，以及機器人，但不顯示 Hermes 說了什麼。"
+            "value": "通知會顯示來自哪個聊天、專案、排程工作或工作流程，以及機器人，但不顯示 Pandora 說了什麼。"
           }
         }
       }
@@ -4377,178 +4377,178 @@
         }
       }
     },
-    "On this dashboard, Hermes' own nightly plugin update brings the newest version.": {
+    "On this dashboard, Pandora' own nightly plugin update brings the newest version.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auf diesem Dashboard bringt Hermes' eigenes nächtliches Plugin-Update die neueste Version."
+            "value": "Auf diesem Dashboard bringt Pandora' eigenes nächtliches Plugin-Update die neueste Version."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On this dashboard, Hermes' own nightly plugin update brings the newest version."
+            "value": "On this dashboard, Pandora' own nightly plugin update brings the newest version."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En este panel, la actualización nocturna de plugins de Hermes instala la versión más reciente."
+            "value": "En este panel, la actualización nocturna de plugins de Pandora instala la versión más reciente."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sur ce tableau de bord, la mise à jour nocturne des plugins par Hermes installe la version la plus récente."
+            "value": "Sur ce tableau de bord, la mise à jour nocturne des plugins par Pandora installe la version la plus récente."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Di dasbor ini, pembaruan plugin malam hari dari Hermes memasang versi terbaru."
+            "value": "Di dasbor ini, pembaruan plugin malam hari dari Pandora memasang versi terbaru."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Su questa dashboard, l'aggiornamento notturno dei plugin di Hermes installa la versione più recente."
+            "value": "Su questa dashboard, l'aggiornamento notturno dei plugin di Pandora installa la versione più recente."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このダッシュボードでは、Hermes 自身の夜間プラグインアップデートが最新バージョンをインストールします。"
+            "value": "このダッシュボードでは、Pandora 自身の夜間プラグインアップデートが最新バージョンをインストールします。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 대시보드에서는 Hermes의 야간 플러그인 업데이트가 최신 버전을 설치합니다."
+            "value": "이 대시보드에서는 Pandora의 야간 플러그인 업데이트가 최신 버전을 설치합니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na tym pulpicie nocna aktualizacja wtyczek w Hermes instaluje najnowszą wersję."
+            "value": "Na tym pulpicie nocna aktualizacja wtyczek w Pandora instaluje najnowszą wersję."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neste painel, a atualização noturna de plugins do Hermes instala a versão mais recente."
+            "value": "Neste painel, a atualização noturna de plugins do Pandora instala a versão mais recente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "На этой панели ночное обновление плагинов Hermes устанавливает новейшую версию."
+            "value": "На этой панели ночное обновление плагинов Pandora устанавливает новейшую версию."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu panoda Hermes'in gecelik eklenti güncellemesi en yeni sürümü yükler."
+            "value": "Bu panoda Pandora'in gecelik eklenti güncellemesi en yeni sürümü yükler."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在此仪表板上，Hermes 自身的夜间插件更新会安装最新版本。"
+            "value": "在此仪表板上，Pandora 自身的夜间插件更新会安装最新版本。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在此儀表板上，Hermes 自身的夜間外掛更新會安裝最新版本。"
+            "value": "在此儀表板上，Pandora 自身的夜間外掛更新會安裝最新版本。"
           }
         }
       }
     },
-    "On this dashboard, Hermes' own nightly plugin update stops at %@ until you update Pandora.": {
+    "On this dashboard, Pandora' own nightly plugin update stops at %@ until you update Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auf diesem Dashboard bleibt Hermes' eigenes nächtliches Plugin-Update bei %@, bis du Pandora aktualisierst."
+            "value": "Auf diesem Dashboard bleibt Pandora' eigenes nächtliches Plugin-Update bei %@, bis du Pandora aktualisierst."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On this dashboard, Hermes' own nightly plugin update stops at %@ until you update Pandora."
+            "value": "On this dashboard, Pandora' own nightly plugin update stops at %@ until you update Pandora."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En este panel, la actualización nocturna de plugins de Hermes se detiene en %@ hasta que actualices Pandora."
+            "value": "En este panel, la actualización nocturna de plugins de Pandora se detiene en %@ hasta que actualices Pandora."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sur ce tableau de bord, la mise à jour nocturne des plugins par Hermes s'arrête à %@ jusqu'à ce que vous mettiez Pandora à jour."
+            "value": "Sur ce tableau de bord, la mise à jour nocturne des plugins par Pandora s'arrête à %@ jusqu'à ce que vous mettiez Pandora à jour."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Di dasbor ini, pembaruan plugin malam hari dari Hermes berhenti di %@ sampai Anda memperbarui Pandora."
+            "value": "Di dasbor ini, pembaruan plugin malam hari dari Pandora berhenti di %@ sampai Anda memperbarui Pandora."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Su questa dashboard, l'aggiornamento notturno dei plugin di Hermes si ferma a %@ finché non aggiorni Pandora."
+            "value": "Su questa dashboard, l'aggiornamento notturno dei plugin di Pandora si ferma a %@ finché non aggiorni Pandora."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このダッシュボードでは、Hermes 自身の夜間プラグインアップデートは、Pandora をアップデートするまで %@ で止まります。"
+            "value": "このダッシュボードでは、Pandora 自身の夜間プラグインアップデートは、Pandora をアップデートするまで %@ で止まります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 대시보드에서는 Conduit을 업데이트할 때까지 Hermes의 야간 플러그인 업데이트가 %@에서 멈춥니다."
+            "value": "이 대시보드에서는 Conduit을 업데이트할 때까지 Pandora의 야간 플러그인 업데이트가 %@에서 멈춥니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na tym pulpicie nocna aktualizacja wtyczek w Hermes zatrzymuje się na %@, dopóki nie zaktualizujesz Pandora."
+            "value": "Na tym pulpicie nocna aktualizacja wtyczek w Pandora zatrzymuje się na %@, dopóki nie zaktualizujesz Pandora."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neste painel, a atualização noturna de plugins do Hermes para em %@ até você atualizar o Pandora."
+            "value": "Neste painel, a atualização noturna de plugins do Pandora para em %@ até você atualizar o Pandora."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "На этой панели ночное обновление плагинов Hermes останавливается на %@, пока вы не обновите Pandora."
+            "value": "На этой панели ночное обновление плагинов Pandora останавливается на %@, пока вы не обновите Pandora."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu panoda Hermes'in gecelik eklenti güncellemesi, siz Pandora'i güncelleyene kadar %@ sürümünde kalır."
+            "value": "Bu panoda Pandora'in gecelik eklenti güncellemesi, siz Pandora'i güncelleyene kadar %@ sürümünde kalır."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在此仪表板上，Hermes 自身的夜间插件更新会停在 %@，直到你更新 Pandora。"
+            "value": "在此仪表板上，Pandora 自身的夜间插件更新会停在 %@，直到你更新 Pandora。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在此儀表板上，Hermes 自身的夜間外掛更新會停在 %@，直到你更新 Pandora。"
+            "value": "在此儀表板上，Pandora 自身的夜間外掛更新會停在 %@，直到你更新 Pandora。"
           }
         }
       }
@@ -5045,84 +5045,84 @@
         }
       }
     },
-    "Restart the Hermes dashboard to finish": {
+    "Restart the Pandora dashboard to finish": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starte das Hermes-Dashboard neu, um abzuschließen"
+            "value": "Starte das Pandora-Dashboard neu, um abzuschließen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reinicia el panel de Hermes para terminar"
+            "value": "Reinicia el panel de Pandora para terminar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Redémarrez le tableau de bord Hermes pour terminer"
+            "value": "Redémarrez le tableau de bord Pandora pour terminer"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mulai ulang dasbor Hermes untuk menyelesaikan"
+            "value": "Mulai ulang dasbor Pandora untuk menyelesaikan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Riavvia la dashboard di Hermes per completare"
+            "value": "Riavvia la dashboard di Pandora per completare"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesのダッシュボードを再起動して完了してください"
+            "value": "Pandoraのダッシュボードを再起動して完了してください"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 대시보드를 다시 시작하여 완료하세요"
+            "value": "Pandora 대시보드를 다시 시작하여 완료하세요"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uruchom ponownie panel Hermesa, aby dokończyć"
+            "value": "Uruchom ponownie panel Pandora, aby dokończyć"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reinicie o painel do Hermes para concluir"
+            "value": "Reinicie o painel do Pandora para concluir"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перезапустите дашборд Hermes, чтобы завершить"
+            "value": "Перезапустите дашборд Pandora, чтобы завершить"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tamamlamak için Hermes panelini yeniden başlatın"
+            "value": "Tamamlamak için Pandora panelini yeniden başlatın"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重启 Hermes 仪表板以完成"
+            "value": "重启 Pandora 仪表板以完成"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "重新啟動 Hermes 儀表板以完成"
+            "value": "重新啟動 Pandora 儀表板以完成"
           }
         }
       }
@@ -5871,84 +5871,84 @@
         }
       }
     },
-    "Taking chats over from Hermes Desktop": {
+    "Taking chats over from Pandora Desktop": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chats von Hermes Desktop übernehmen"
+            "value": "Chats von Pandora Desktop übernehmen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tomar el control de chats de Hermes Desktop"
+            "value": "Tomar el control de chats de Pandora Desktop"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reprendre des discussions depuis Hermes Desktop"
+            "value": "Reprendre des discussions depuis Pandora Desktop"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mengambil alih chat dari Hermes Desktop"
+            "value": "Mengambil alih chat dari Pandora Desktop"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prendere il controllo delle chat da Hermes Desktop"
+            "value": "Prendere il controllo delle chat da Pandora Desktop"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktopからチャットを引き継ぐ"
+            "value": "Pandora Desktopからチャットを引き継ぐ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop에서 채팅 가져오기"
+            "value": "Pandora Desktop에서 채팅 가져오기"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przejmowanie czatów z Hermes Desktop"
+            "value": "Przejmowanie czatów z Pandora Desktop"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assumir chats do Hermes Desktop"
+            "value": "Assumir chats do Pandora Desktop"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перехват чатов из Hermes Desktop"
+            "value": "Перехват чатов из Pandora Desktop"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sohbetleri Hermes Desktop’tan devralma"
+            "value": "Sohbetleri Pandora Desktop’tan devralma"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "从 Hermes Desktop 接管聊天"
+            "value": "从 Pandora Desktop 接管聊天"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "從 Hermes Desktop 接管聊天"
+            "value": "從 Pandora Desktop 接管聊天"
           }
         }
       }
@@ -6035,84 +6035,84 @@
         }
       }
     },
-    "Telegram, Discord, Slack and other platforms Hermes is on": {
+    "Telegram, Discord, Slack and other platforms Pandora is on": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack und andere Plattformen, auf denen Hermes ist"
+            "value": "Telegram, Discord, Slack und andere Plattformen, auf denen Pandora ist"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack y otras plataformas donde está Hermes"
+            "value": "Telegram, Discord, Slack y otras plataformas donde está Pandora"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack et les autres plateformes où se trouve Hermes"
+            "value": "Telegram, Discord, Slack et les autres plateformes où se trouve Pandora"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack, dan platform lain tempat Hermes berada"
+            "value": "Telegram, Discord, Slack, dan platform lain tempat Pandora berada"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack e le altre piattaforme dove si trova Hermes"
+            "value": "Telegram, Discord, Slack e le altre piattaforme dove si trova Pandora"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram、Discord、Slack など Hermes がいるプラットフォーム"
+            "value": "Telegram、Discord、Slack など Pandora がいるプラットフォーム"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack 등 Hermes가 있는 플랫폼"
+            "value": "Telegram, Discord, Slack 등 Pandora가 있는 플랫폼"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack i inne platformy, na których jest Hermes"
+            "value": "Telegram, Discord, Slack i inne platformy, na których jest Pandora"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack e outras plataformas onde o Hermes está"
+            "value": "Telegram, Discord, Slack e outras plataformas onde o Pandora está"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack и другие платформы, где есть Hermes"
+            "value": "Telegram, Discord, Slack и другие платформы, где есть Pandora"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram, Discord, Slack ve Hermes'in bulunduğu diğer platformlar"
+            "value": "Telegram, Discord, Slack ve Pandora'in bulunduğu diğer platformlar"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram、Discord、Slack 以及 Hermes 所在的其他平台"
+            "value": "Telegram、Discord、Slack 以及 Pandora 所在的其他平台"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Telegram、Discord、Slack 以及 Hermes 所在的其他平台"
+            "value": "Telegram、Discord、Slack 以及 Pandora 所在的其他平台"
           }
         }
       }
@@ -6281,166 +6281,166 @@
         }
       }
     },
-    "The Hermes Desktop app and the web dashboard": {
+    "The Pandora Desktop app and the web dashboard": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Hermes-Desktop-App und das Web-Dashboard"
+            "value": "Die Pandora-Desktop-App und das Web-Dashboard"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La app Hermes Desktop y el panel web"
+            "value": "La app Pandora Desktop y el panel web"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'app Hermes Desktop et le tableau de bord web"
+            "value": "L'app Pandora Desktop et le tableau de bord web"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi Hermes Desktop dan dasbor web"
+            "value": "Aplikasi Pandora Desktop dan dasbor web"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'app Hermes Desktop e la dashboard web"
+            "value": "L'app Pandora Desktop e la dashboard web"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop アプリとウェブダッシュボード"
+            "value": "Pandora Desktop アプリとウェブダッシュボード"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop 앱과 웹 대시보드"
+            "value": "Pandora Desktop 앱과 웹 대시보드"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikacja Hermes Desktop i pulpit w przeglądarce"
+            "value": "Aplikacja Pandora Desktop i pulpit w przeglądarce"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O app Hermes Desktop e o painel web"
+            "value": "O app Pandora Desktop e o painel web"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Приложение Hermes Desktop и веб-панель"
+            "value": "Приложение Pandora Desktop и веб-панель"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop uygulaması ve web panosu"
+            "value": "Pandora Desktop uygulaması ve web panosu"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop 应用和网页仪表盘"
+            "value": "Pandora Desktop 应用和网页仪表盘"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes Desktop App 和網頁儀表板"
+            "value": "Pandora Desktop App 和網頁儀表板"
           }
         }
       }
     },
-    "The dashboard hasn't come back yet. Check that Hermes is running on the host.": {
+    "The dashboard hasn't come back yet. Check that Pandora is running on the host.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Dashboard ist noch nicht zurück. Prüfe, ob Hermes auf dem Host läuft."
+            "value": "Das Dashboard ist noch nicht zurück. Prüfe, ob Pandora auf dem Host läuft."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El panel aún no ha vuelto. Comprueba que Hermes se está ejecutando en el host."
+            "value": "El panel aún no ha vuelto. Comprueba que Pandora se está ejecutando en el host."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le tableau de bord n’est pas encore revenu. Vérifiez que Hermes tourne sur l’hôte."
+            "value": "Le tableau de bord n’est pas encore revenu. Vérifiez que Pandora tourne sur l’hôte."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dasbor belum kembali. Periksa apakah Hermes berjalan di host."
+            "value": "Dasbor belum kembali. Periksa apakah Pandora berjalan di host."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La dashboard non è ancora tornata. Verifica che Hermes sia in esecuzione sull’host."
+            "value": "La dashboard non è ancora tornata. Verifica che Pandora sia in esecuzione sull’host."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ダッシュボードがまだ戻っていません。ホストでHermesが動作しているか確認してください。"
+            "value": "ダッシュボードがまだ戻っていません。ホストでPandoraが動作しているか確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "대시보드가 아직 돌아오지 않았습니다. 호스트에서 Hermes가 실행 중인지 확인하세요."
+            "value": "대시보드가 아직 돌아오지 않았습니다. 호스트에서 Pandora가 실행 중인지 확인하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panel jeszcze nie wrócił. Sprawdź, czy Hermes działa na hoście."
+            "value": "Panel jeszcze nie wrócił. Sprawdź, czy Pandora działa na hoście."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O painel ainda não voltou. Verifique se o Hermes está em execução no host."
+            "value": "O painel ainda não voltou. Verifique se o Pandora está em execução no host."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Дашборд ещё не вернулся. Проверьте, что Hermes работает на хосте."
+            "value": "Дашборд ещё не вернулся. Проверьте, что Pandora работает на хосте."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Panel henüz geri gelmedi. Hermes’in ana makinede çalıştığını denetleyin."
+            "value": "Panel henüz geri gelmedi. Pandora’in ana makinede çalıştığını denetleyin."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仪表板尚未恢复。请检查主机上的 Hermes 是否正在运行。"
+            "value": "仪表板尚未恢复。请检查主机上的 Pandora 是否正在运行。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "儀表板尚未恢復。請檢查主機上的 Hermes 是否正在執行。"
+            "value": "儀表板尚未恢復。請檢查主機上的 Pandora 是否正在執行。"
           }
         }
       }
@@ -7347,84 +7347,84 @@
         }
       }
     },
-    "This Hermes can't update plugins from Pandora": {
+    "This Pandora can't update plugins from Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses Hermes kann Plugins nicht aus Pandora aktualisieren"
+            "value": "Dieses Pandora kann Plugins nicht aus Pandora aktualisieren"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este Hermes no puede actualizar plugins desde Pandora"
+            "value": "Este Pandora no puede actualizar plugins desde Pandora"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce Hermes ne peut pas mettre à jour de plugins depuis Pandora"
+            "value": "Ce Pandora ne peut pas mettre à jour de plugins depuis Pandora"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ini tidak dapat memperbarui plugin dari Pandora"
+            "value": "Pandora ini tidak dapat memperbarui plugin dari Pandora"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo Hermes non può aggiornare plugin da Pandora"
+            "value": "Questo Pandora non può aggiornare plugin da Pandora"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このHermesはConduitからプラグインをアップデートできません"
+            "value": "このPandoraはConduitからプラグインをアップデートできません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 Hermes는 Conduit에서 플러그인을 업데이트할 수 없습니다"
+            "value": "이 Pandora는 Conduit에서 플러그인을 업데이트할 수 없습니다"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ten Hermes nie może aktualizować wtyczek z Pandora"
+            "value": "Ten Pandora nie może aktualizować wtyczek z Pandora"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este Hermes não pode atualizar plugins pelo Pandora"
+            "value": "Este Pandora não pode atualizar plugins pelo Pandora"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот Hermes не может обновлять плагины из Pandora"
+            "value": "Этот Pandora не может обновлять плагины из Pandora"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu Hermes eklentileri Pandora’ten güncelleyemiyor"
+            "value": "Bu Pandora eklentileri Pandora’ten güncelleyemiyor"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此 Hermes 无法从 Pandora 更新插件"
+            "value": "此 Pandora 无法从 Pandora 更新插件"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此 Hermes 無法從 Pandora 更新外掛程式"
+            "value": "此 Pandora 無法從 Pandora 更新外掛程式"
           }
         }
       }
@@ -7839,166 +7839,166 @@
         }
       }
     },
-    "Update Hermes, or run the commands under Do it manually.": {
+    "Update Pandora, or run the commands under Do it manually.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualisiere Hermes oder führe die Befehle unter „Manuell erledigen“ aus."
+            "value": "Aktualisiere Pandora oder führe die Befehle unter „Manuell erledigen“ aus."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actualiza Hermes o ejecuta los comandos de «Hazlo manualmente»."
+            "value": "Actualiza Pandora o ejecuta los comandos de «Hazlo manualmente»."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mettez à jour Hermes ou exécutez les commandes de « Le faire manuellement »."
+            "value": "Mettez à jour Pandora ou exécutez les commandes de « Le faire manuellement »."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perbarui Hermes, atau jalankan perintah di bagian Lakukan secara manual."
+            "value": "Perbarui Pandora, atau jalankan perintah di bagian Lakukan secara manual."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiorna Hermes o esegui i comandi in «Fallo manualmente»."
+            "value": "Aggiorna Pandora o esegui i comandi in «Fallo manualmente»."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesをアップデートするか、「手動で行う」のコマンドを実行してください。"
+            "value": "Pandoraをアップデートするか、「手動で行う」のコマンドを実行してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes를 업데이트하거나 ‘직접 하기’의 명령을 실행하세요."
+            "value": "Pandora를 업데이트하거나 ‘직접 하기’의 명령을 실행하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaktualizuj Hermesa albo uruchom polecenia z sekcji „Zrób to ręcznie”."
+            "value": "Zaktualizuj Pandora albo uruchom polecenia z sekcji „Zrób to ręcznie”."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atualize o Hermes ou execute os comandos em “Fazer manualmente”."
+            "value": "Atualize o Pandora ou execute os comandos em “Fazer manualmente”."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обновите Hermes или выполните команды из раздела «Сделать вручную»."
+            "value": "Обновите Pandora или выполните команды из раздела «Сделать вручную»."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes’i güncelleyin veya “Elle yapın” altındaki komutları çalıştırın."
+            "value": "Pandora’i güncelleyin veya “Elle yapın” altındaki komutları çalıştırın."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请更新 Hermes，或运行“手动操作”下的命令。"
+            "value": "请更新 Pandora，或运行“手动操作”下的命令。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請更新 Hermes，或執行「手動操作」下的指令。"
+            "value": "請更新 Pandora，或執行「手動操作」下的指令。"
           }
         }
       }
     },
-    "Update and Restart Hermes": {
+    "Update and Restart Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aktualisieren und Hermes neu starten"
+            "value": "Aktualisieren und Pandora neu starten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actualizar y reiniciar Hermes"
+            "value": "Actualizar y reiniciar Pandora"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mettre à jour et redémarrer Hermes"
+            "value": "Mettre à jour et redémarrer Pandora"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perbarui dan Mulai Ulang Hermes"
+            "value": "Perbarui dan Mulai Ulang Pandora"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiorna e riavvia Hermes"
+            "value": "Aggiorna e riavvia Pandora"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アップデートしてHermesを再起動"
+            "value": "アップデートしてPandoraを再起動"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "업데이트 후 Hermes 다시 시작"
+            "value": "업데이트 후 Pandora 다시 시작"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaktualizuj i uruchom ponownie Hermesa"
+            "value": "Zaktualizuj i uruchom ponownie Pandora"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atualizar e Reiniciar o Hermes"
+            "value": "Atualizar e Reiniciar o Pandora"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обновить и перезапустить Hermes"
+            "value": "Обновить и перезапустить Pandora"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güncelle ve Hermes’i Yeniden Başlat"
+            "value": "Güncelle ve Pandora’i Yeniden Başlat"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "更新并重启 Hermes"
+            "value": "更新并重启 Pandora"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "更新並重新啟動 Hermes"
+            "value": "更新並重新啟動 Pandora"
           }
         }
       }
@@ -9185,84 +9185,84 @@
         }
       }
     },
-    "Your own edits to the plugin conflicted with the update, so Hermes kept them in a git stash on the host.": {
+    "Your own edits to the plugin conflicted with the update, so Pandora kept them in a git stash on the host.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine eigenen Änderungen am Plugin standen im Konflikt mit dem Update, daher hat Hermes sie auf dem Host in einem Git-Stash aufbewahrt."
+            "value": "Deine eigenen Änderungen am Plugin standen im Konflikt mit dem Update, daher hat Pandora sie auf dem Host in einem Git-Stash aufbewahrt."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tus propios cambios en el plugin chocaban con la actualización, así que Hermes los guardó en un git stash en el host."
+            "value": "Tus propios cambios en el plugin chocaban con la actualización, así que Pandora los guardó en un git stash en el host."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos propres modifications du plugin entraient en conflit avec la mise à jour : Hermes les a donc conservées dans un git stash sur l’hôte."
+            "value": "Vos propres modifications du plugin entraient en conflit avec la mise à jour : Pandora les a donc conservées dans un git stash sur l’hôte."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perubahan Anda sendiri pada plugin bertentangan dengan pembaruan, jadi Hermes menyimpannya di git stash pada host."
+            "value": "Perubahan Anda sendiri pada plugin bertentangan dengan pembaruan, jadi Pandora menyimpannya di git stash pada host."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le tue modifiche al plugin erano in conflitto con l’aggiornamento, quindi Hermes le ha conservate in un git stash sull’host."
+            "value": "Le tue modifiche al plugin erano in conflitto con l’aggiornamento, quindi Pandora le ha conservate in un git stash sull’host."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "プラグインへのご自身の変更がアップデートと競合したため、Hermes はホスト上の git stash に保管しました。"
+            "value": "プラグインへのご自身の変更がアップデートと競合したため、Pandora はホスト上の git stash に保管しました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "플러그인에 직접 한 수정이 업데이트와 충돌해서 Hermes가 호스트의 git stash에 보관했습니다."
+            "value": "플러그인에 직접 한 수정이 업데이트와 충돌해서 Pandora가 호스트의 git stash에 보관했습니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twoje własne zmiany we wtyczce kolidowały z aktualizacją, więc Hermes zachował je w git stash na hoście."
+            "value": "Twoje własne zmiany we wtyczce kolidowały z aktualizacją, więc Pandora zachował je w git stash na hoście."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suas próprias alterações no plugin entraram em conflito com a atualização, então o Hermes as guardou em um git stash no host."
+            "value": "Suas próprias alterações no plugin entraram em conflito com a atualização, então o Pandora as guardou em um git stash no host."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваши собственные правки плагина конфликтовали с обновлением, поэтому Hermes сохранил их в git stash на хосте."
+            "value": "Ваши собственные правки плагина конфликтовали с обновлением, поэтому Pandora сохранил их в git stash на хосте."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eklentide yaptığınız kendi değişiklikler güncellemeyle çakıştı, bu yüzden Hermes onları ana makinede bir git stash içinde sakladı."
+            "value": "Eklentide yaptığınız kendi değişiklikler güncellemeyle çakıştı, bu yüzden Pandora onları ana makinede bir git stash içinde sakladı."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你对插件的修改与此次更新冲突，因此 Hermes 已将其保存在主机上的 git stash 中。"
+            "value": "你对插件的修改与此次更新冲突，因此 Pandora 已将其保存在主机上的 git stash 中。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你對外掛的修改與這次更新衝突，因此 Hermes 已將其保存在主機上的 git stash 中。"
+            "value": "你對外掛的修改與這次更新衝突，因此 Pandora 已將其保存在主機上的 git stash 中。"
           }
         }
       }
@@ -9519,166 +9519,166 @@
         }
       }
     },
-    "A workstream that a Hermes restart stops stays interrupted instead of picking up again, because the plugin couldn't find how this Hermes stops its turns.": {
+    "A workstream that a Pandora restart stops stays interrupted instead of picking up again, because the plugin couldn't find how this Pandora stops its turns.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein Workstream, den ein Hermes-Neustart anhält, bleibt unterbrochen und wird nicht fortgesetzt, weil das Plugin nicht finden konnte, wie dieses Hermes seine Durchgänge anhält."
+            "value": "Ein Workstream, den ein Pandora-Neustart anhält, bleibt unterbrochen und wird nicht fortgesetzt, weil das Plugin nicht finden konnte, wie dieses Pandora seine Durchgänge anhält."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un flujo de trabajo que un reinicio de Hermes detiene queda interrumpido en lugar de retomarse, porque el plugin no encontró cómo este Hermes detiene sus turnos."
+            "value": "Un flujo de trabajo que un reinicio de Pandora detiene queda interrumpido en lugar de retomarse, porque el plugin no encontró cómo este Pandora detiene sus turnos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un flux de travail arrêté par un redémarrage de Hermes reste interrompu au lieu de reprendre, car le plugin n'a pas trouvé comment ce Hermes arrête ses tours."
+            "value": "Un flux de travail arrêté par un redémarrage de Pandora reste interrompu au lieu de reprendre, car le plugin n'a pas trouvé comment ce Pandora arrête ses tours."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alur kerja yang dihentikan oleh mulai ulang Hermes tetap terhenti dan tidak dilanjutkan lagi, karena plugin tidak menemukan cara Hermes ini menghentikan gilirannya."
+            "value": "Alur kerja yang dihentikan oleh mulai ulang Pandora tetap terhenti dan tidak dilanjutkan lagi, karena plugin tidak menemukan cara Pandora ini menghentikan gilirannya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un flusso di lavoro fermato da un riavvio di Hermes resta interrotto invece di riprendere, perché il plugin non ha trovato come questo Hermes ferma i suoi turni."
+            "value": "Un flusso di lavoro fermato da un riavvio di Pandora resta interrotto invece di riprendere, perché il plugin non ha trovato come questo Pandora ferma i suoi turni."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes の再起動で止まったワークストリームは、再開されず中断されたままになります。この Hermes がターンを止める仕組みをプラグインが見つけられなかったためです。"
+            "value": "Pandora の再起動で止まったワークストリームは、再開されず中断されたままになります。この Pandora がターンを止める仕組みをプラグインが見つけられなかったためです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 재시작으로 멈춘 작업 스트림은 다시 이어지지 않고 중단된 상태로 남습니다. 이 Hermes가 턴을 멈추는 방식을 플러그인이 찾지 못했기 때문입니다."
+            "value": "Pandora 재시작으로 멈춘 작업 스트림은 다시 이어지지 않고 중단된 상태로 남습니다. 이 Pandora가 턴을 멈추는 방식을 플러그인이 찾지 못했기 때문입니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wątek pracy zatrzymany przez restart Hermesa pozostaje przerwany i nie jest wznawiany, bo wtyczka nie znalazła sposobu, w jaki ten Hermes zatrzymuje swoje tury."
+            "value": "Wątek pracy zatrzymany przez restart Pandora pozostaje przerwany i nie jest wznawiany, bo wtyczka nie znalazła sposobu, w jaki ten Pandora zatrzymuje swoje tury."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Um fluxo de trabalho que uma reinicialização do Hermes interrompe fica interrompido em vez de ser retomado, porque o plugin não encontrou como este Hermes para seus turnos."
+            "value": "Um fluxo de trabalho que uma reinicialização do Pandora interrompe fica interrompido em vez de ser retomado, porque o plugin não encontrou como este Pandora para seus turnos."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Рабочий поток, остановленный перезапуском Hermes, остаётся прерванным и не возобновляется: плагин не нашёл, как этот Hermes останавливает свои ходы."
+            "value": "Рабочий поток, остановленный перезапуском Pandora, остаётся прерванным и не возобновляется: плагин не нашёл, как этот Pandora останавливает свои ходы."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes yeniden başlatıldığında duran bir iş akışı kaldığı yerden devam etmez, yarıda kalır; çünkü eklenti bu Hermes'in turlarını nasıl durdurduğunu bulamadı."
+            "value": "Pandora yeniden başlatıldığında duran bir iş akışı kaldığı yerden devam etmez, yarıda kalır; çünkü eklenti bu Pandora'in turlarını nasıl durdurduğunu bulamadı."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "被 Hermes 重启停下的工作流会保持中断，不会自动接着做，因为插件没找到这个 Hermes 停止回合的方式。"
+            "value": "被 Pandora 重启停下的工作流会保持中断，不会自动接着做，因为插件没找到这个 Pandora 停止回合的方式。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "被 Hermes 重新啟動停下的工作流程會維持中斷，不會自動接著做，因為外掛找不到這個 Hermes 停止回合的方式。"
+            "value": "被 Pandora 重新啟動停下的工作流程會維持中斷，不會自動接著做，因為外掛找不到這個 Pandora 停止回合的方式。"
           }
         }
       }
     },
-    "The Folder is closed: Hermes couldn't say which folder it keeps files in. Check the files settings on the host.": {
+    "The Folder is closed: Pandora couldn't say which folder it keeps files in. Check the files settings on the host.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Ordner ist geschlossen: Hermes konnte nicht sagen, in welchem Ordner es Dateien ablegt. Prüfe die Dateieinstellungen auf dem Host."
+            "value": "Der Ordner ist geschlossen: Pandora konnte nicht sagen, in welchem Ordner es Dateien ablegt. Prüfe die Dateieinstellungen auf dem Host."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La Carpeta está cerrada: Hermes no pudo decir en qué carpeta guarda los archivos. Revisa los ajustes de archivos en el host."
+            "value": "La Carpeta está cerrada: Pandora no pudo decir en qué carpeta guarda los archivos. Revisa los ajustes de archivos en el host."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le Dossier est fermé : Hermes n'a pas pu dire dans quel dossier il garde les fichiers. Vérifiez les réglages des fichiers sur l'hôte."
+            "value": "Le Dossier est fermé : Pandora n'a pas pu dire dans quel dossier il garde les fichiers. Vérifiez les réglages des fichiers sur l'hôte."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder ditutup: Hermes tidak bisa menyebutkan di folder mana ia menyimpan file. Periksa pengaturan file di host."
+            "value": "Folder ditutup: Pandora tidak bisa menyebutkan di folder mana ia menyimpan file. Periksa pengaturan file di host."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La Cartella è chiusa: Hermes non ha saputo dire in quale cartella tiene i file. Controlla le impostazioni dei file sull'host."
+            "value": "La Cartella è chiusa: Pandora non ha saputo dire in quale cartella tiene i file. Controlla le impostazioni dei file sull'host."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "フォルダは閉じています。Hermes がファイルの保存先フォルダを答えられませんでした。ホストのファイル設定を確認してください。"
+            "value": "フォルダは閉じています。Pandora がファイルの保存先フォルダを答えられませんでした。ホストのファイル設定を確認してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "폴더가 닫혀 있습니다. Hermes가 파일을 보관하는 폴더를 알려 주지 못했습니다. 호스트의 파일 설정을 확인하세요."
+            "value": "폴더가 닫혀 있습니다. Pandora가 파일을 보관하는 폴더를 알려 주지 못했습니다. 호스트의 파일 설정을 확인하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder jest zamknięty: Hermes nie potrafił wskazać, w którym folderze trzyma pliki. Sprawdź ustawienia plików na hoście."
+            "value": "Folder jest zamknięty: Pandora nie potrafił wskazać, w którym folderze trzyma pliki. Sprawdź ustawienia plików na hoście."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Pasta está fechada: o Hermes não soube dizer em qual pasta guarda os arquivos. Confira os ajustes de arquivos no host."
+            "value": "A Pasta está fechada: o Pandora não soube dizer em qual pasta guarda os arquivos. Confira os ajustes de arquivos no host."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Папка закрыта: Hermes не смог сказать, в какой папке он хранит файлы. Проверьте настройки файлов на хосте."
+            "value": "Папка закрыта: Pandora не смог сказать, в какой папке он хранит файлы. Проверьте настройки файлов на хосте."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klasör kapalı: Hermes dosyaları hangi klasörde tuttuğunu söyleyemedi. Sunucudaki dosya ayarlarını kontrol edin."
+            "value": "Klasör kapalı: Pandora dosyaları hangi klasörde tuttuğunu söyleyemedi. Sunucudaki dosya ayarlarını kontrol edin."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "文件夹已关闭：Hermes 说不出它把文件放在哪个文件夹。请检查主机上的文件设置。"
+            "value": "文件夹已关闭：Pandora 说不出它把文件放在哪个文件夹。请检查主机上的文件设置。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "檔案夾已關閉：Hermes 說不出它把檔案放在哪個檔案夾。請檢查主機上的檔案設定。"
+            "value": "檔案夾已關閉：Pandora 說不出它把檔案放在哪個檔案夾。請檢查主機上的檔案設定。"
           }
         }
       }
@@ -9765,84 +9765,84 @@
         }
       }
     },
-    "This answer can't be sent privately yet. Reconnect to this Hermes in Pandora, then answer again.": {
+    "This answer can't be sent privately yet. Reconnect to this Pandora in Pandora, then answer again.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Antwort kann noch nicht privat gesendet werden. Verbinde dich in Pandora erneut mit diesem Hermes und antworte dann noch einmal."
+            "value": "Diese Antwort kann noch nicht privat gesendet werden. Verbinde dich in Pandora erneut mit diesem Pandora und antworte dann noch einmal."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta respuesta aún no se puede enviar de forma privada. Vuelve a conectarte a este Hermes en Pandora y responde de nuevo."
+            "value": "Esta respuesta aún no se puede enviar de forma privada. Vuelve a conectarte a este Pandora en Pandora y responde de nuevo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette réponse ne peut pas encore être envoyée de façon privée. Reconnectez-vous à ce Hermes dans Pandora, puis répondez à nouveau."
+            "value": "Cette réponse ne peut pas encore être envoyée de façon privée. Reconnectez-vous à ce Pandora dans Pandora, puis répondez à nouveau."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jawaban ini belum bisa dikirim secara privat. Hubungkan ulang ke Hermes ini di Pandora, lalu jawab lagi."
+            "value": "Jawaban ini belum bisa dikirim secara privat. Hubungkan ulang ke Pandora ini di Pandora, lalu jawab lagi."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa risposta non può ancora essere inviata in modo privato. Riconnettiti a questo Hermes in Pandora, poi rispondi di nuovo."
+            "value": "Questa risposta non può ancora essere inviata in modo privato. Riconnettiti a questo Pandora in Pandora, poi rispondi di nuovo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この回答はまだ非公開で送信できません。ConduitでこのHermesに再接続してから、もう一度回答してください。"
+            "value": "この回答はまだ非公開で送信できません。ConduitでこのPandoraに再接続してから、もう一度回答してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 답변은 아직 비공개로 보낼 수 없어요. Conduit에서 이 Hermes에 다시 연결한 다음 다시 답하세요."
+            "value": "이 답변은 아직 비공개로 보낼 수 없어요. Conduit에서 이 Pandora에 다시 연결한 다음 다시 답하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tej odpowiedzi nie można jeszcze wysłać prywatnie. Połącz się ponownie z tym Hermesem w Pandora, a potem odpowiedz jeszcze raz."
+            "value": "Tej odpowiedzi nie można jeszcze wysłać prywatnie. Połącz się ponownie z tym Pandora w Pandora, a potem odpowiedz jeszcze raz."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta resposta ainda não pode ser enviada de forma privada. Reconecte-se a este Hermes no Pandora e responda de novo."
+            "value": "Esta resposta ainda não pode ser enviada de forma privada. Reconecte-se a este Pandora no Pandora e responda de novo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот ответ пока нельзя отправить приватно. Переподключитесь к этому Hermes в Pandora и ответьте ещё раз."
+            "value": "Этот ответ пока нельзя отправить приватно. Переподключитесь к этому Pandora в Pandora и ответьте ещё раз."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu yanıt henüz gizli olarak gönderilemiyor. Pandora'te bu Hermes'e yeniden bağlanın, ardından tekrar yanıtlayın."
+            "value": "Bu yanıt henüz gizli olarak gönderilemiyor. Pandora'te bu Pandora'e yeniden bağlanın, ardından tekrar yanıtlayın."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此回答暂时无法私密发送。请在 Pandora 中重新连接此 Hermes，然后再回答一次。"
+            "value": "此回答暂时无法私密发送。请在 Pandora 中重新连接此 Pandora，然后再回答一次。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此回答暫時無法私密傳送。請在 Pandora 中重新連線此 Hermes，然後再回答一次。"
+            "value": "此回答暫時無法私密傳送。請在 Pandora 中重新連線此 Pandora，然後再回答一次。"
           }
         }
       }
@@ -9929,248 +9929,248 @@
         }
       }
     },
-    "Hermes held the update for your OK": {
+    "Pandora held the update for your OK": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes wartet vor dem Update auf dein OK"
+            "value": "Pandora wartet vor dem Update auf dein OK"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes retuvo la actualización hasta que la apruebes"
+            "value": "Pandora retuvo la actualización hasta que la apruebes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes attend ton accord pour la mise à jour"
+            "value": "Pandora attend ton accord pour la mise à jour"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes menahan pembaruan sampai kamu setuju"
+            "value": "Pandora menahan pembaruan sampai kamu setuju"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes attende il tuo OK per l’aggiornamento"
+            "value": "Pandora attende il tuo OK per l’aggiornamento"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes は更新の承認を待っています"
+            "value": "Pandora は更新の承認を待っています"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 업데이트 승인을 기다리고 있어요"
+            "value": "Pandora가 업데이트 승인을 기다리고 있어요"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes czeka na Twoją zgodę na aktualizację"
+            "value": "Pandora czeka na Twoją zgodę na aktualizację"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes aguarda sua aprovação para atualizar"
+            "value": "O Pandora aguarda sua aprovação para atualizar"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ждёт вашего согласия на обновление"
+            "value": "Pandora ждёт вашего согласия на обновление"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes güncelleme için onayını bekliyor"
+            "value": "Pandora güncelleme için onayını bekliyor"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 正在等你确认此更新"
+            "value": "Pandora 正在等你确认此更新"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 正在等你確認此更新"
+            "value": "Pandora 正在等你確認此更新"
           }
         }
       }
     },
-    "Hermes' install scan on the host asks you to confirm this update.": {
+    "Pandora' install scan on the host asks you to confirm this update.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Installationsprüfung von Hermes auf dem Host möchte, dass du dieses Update bestätigst."
+            "value": "Die Installationsprüfung von Pandora auf dem Host möchte, dass du dieses Update bestätigst."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El análisis de instalación de Hermes en el host te pide que confirmes esta actualización."
+            "value": "El análisis de instalación de Pandora en el host te pide que confirmes esta actualización."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’analyse d’installation de Hermes sur l’hôte te demande de confirmer cette mise à jour."
+            "value": "L’analyse d’installation de Pandora sur l’hôte te demande de confirmer cette mise à jour."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemindaian instalasi Hermes di host meminta kamu mengonfirmasi pembaruan ini."
+            "value": "Pemindaian instalasi Pandora di host meminta kamu mengonfirmasi pembaruan ini."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La scansione di installazione di Hermes sull’host ti chiede di confermare questo aggiornamento."
+            "value": "La scansione di installazione di Pandora sull’host ti chiede di confermare questo aggiornamento."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ホストの Hermes のインストールスキャンが、この更新の確認を求めています。"
+            "value": "ホストの Pandora のインストールスキャンが、この更新の確認を求めています。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "호스트의 Hermes 설치 검사가 이 업데이트를 확인해 달라고 요청해요."
+            "value": "호스트의 Pandora 설치 검사가 이 업데이트를 확인해 달라고 요청해요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skan instalacji Hermesa na hoście prosi o potwierdzenie tej aktualizacji."
+            "value": "Skan instalacji Pandora na hoście prosi o potwierdzenie tej aktualizacji."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A verificação de instalação do Hermes no host pede que você confirme esta atualização."
+            "value": "A verificação de instalação do Pandora no host pede que você confirme esta atualização."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверка установки Hermes на хосте просит подтвердить это обновление."
+            "value": "Проверка установки Pandora на хосте просит подтвердить это обновление."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ana makinedeki Hermes kurulum taraması bu güncellemeyi onaylamanı istiyor."
+            "value": "Ana makinedeki Pandora kurulum taraması bu güncellemeyi onaylamanı istiyor."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "主机上 Hermes 的安装扫描要求你确认此更新。"
+            "value": "主机上 Pandora 的安装扫描要求你确认此更新。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "主機上 Hermes 的安裝掃描要求你確認此更新。"
+            "value": "主機上 Pandora 的安裝掃描要求你確認此更新。"
           }
         }
       }
     },
-    "Hermes' install scan on the host asks you to confirm this update. Findings: %lld": {
+    "Pandora' install scan on the host asks you to confirm this update. Findings: %lld": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Installationsprüfung von Hermes auf dem Host möchte, dass du dieses Update bestätigst. Funde: %lld"
+            "value": "Die Installationsprüfung von Pandora auf dem Host möchte, dass du dieses Update bestätigst. Funde: %lld"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El análisis de instalación de Hermes en el host te pide que confirmes esta actualización. Hallazgos: %lld"
+            "value": "El análisis de instalación de Pandora en el host te pide que confirmes esta actualización. Hallazgos: %lld"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’analyse d’installation de Hermes sur l’hôte te demande de confirmer cette mise à jour. Signalements : %lld"
+            "value": "L’analyse d’installation de Pandora sur l’hôte te demande de confirmer cette mise à jour. Signalements : %lld"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemindaian instalasi Hermes di host meminta kamu mengonfirmasi pembaruan ini. Temuan: %lld"
+            "value": "Pemindaian instalasi Pandora di host meminta kamu mengonfirmasi pembaruan ini. Temuan: %lld"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La scansione di installazione di Hermes sull’host ti chiede di confermare questo aggiornamento. Rilevamenti: %lld"
+            "value": "La scansione di installazione di Pandora sull’host ti chiede di confermare questo aggiornamento. Rilevamenti: %lld"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ホストの Hermes のインストールスキャンが、この更新の確認を求めています。検出数: %lld"
+            "value": "ホストの Pandora のインストールスキャンが、この更新の確認を求めています。検出数: %lld"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "호스트의 Hermes 설치 검사가 이 업데이트를 확인해 달라고 요청해요. 발견 항목: %lld"
+            "value": "호스트의 Pandora 설치 검사가 이 업데이트를 확인해 달라고 요청해요. 발견 항목: %lld"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skan instalacji Hermesa na hoście prosi o potwierdzenie tej aktualizacji. Wykryte: %lld"
+            "value": "Skan instalacji Pandora na hoście prosi o potwierdzenie tej aktualizacji. Wykryte: %lld"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A verificação de instalação do Hermes no host pede que você confirme esta atualização. Ocorrências: %lld"
+            "value": "A verificação de instalação do Pandora no host pede que você confirme esta atualização. Ocorrências: %lld"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверка установки Hermes на хосте просит подтвердить это обновление. Находок: %lld"
+            "value": "Проверка установки Pandora на хосте просит подтвердить это обновление. Находок: %lld"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ana makinedeki Hermes kurulum taraması bu güncellemeyi onaylamanı istiyor. Bulgular: %lld"
+            "value": "Ana makinedeki Pandora kurulum taraması bu güncellemeyi onaylamanı istiyor. Bulgular: %lld"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "主机上 Hermes 的安装扫描要求你确认此更新。发现项：%lld"
+            "value": "主机上 Pandora 的安装扫描要求你确认此更新。发现项：%lld"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "主機上 Hermes 的安裝掃描要求你確認此更新。發現項目：%lld"
+            "value": "主機上 Pandora 的安裝掃描要求你確認此更新。發現項目：%lld"
           }
         }
       }
@@ -10257,84 +10257,84 @@
         }
       }
     },
-    "An older Hermes' scan often flags the plugin's own tests. Update Anyway accepts the scan for this update only; updating Hermes clears it for good.": {
+    "An older Pandora' scan often flags the plugin's own tests. Update Anyway accepts the scan for this update only; updating Pandora clears it for good.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Prüfung eines älteren Hermes meldet oft die eigenen Tests des Plugins. „Trotzdem aktualisieren“ akzeptiert die Prüfung nur für dieses Update; ein Hermes-Update behebt es dauerhaft."
+            "value": "Die Prüfung eines älteren Pandora meldet oft die eigenen Tests des Plugins. „Trotzdem aktualisieren“ akzeptiert die Prüfung nur für dieses Update; ein Pandora-Update behebt es dauerhaft."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El análisis de un Hermes antiguo suele marcar las pruebas del propio plugin. Actualizar igualmente acepta el análisis solo para esta actualización; actualizar Hermes lo resuelve para siempre."
+            "value": "El análisis de un Pandora antiguo suele marcar las pruebas del propio plugin. Actualizar igualmente acepta el análisis solo para esta actualización; actualizar Pandora lo resuelve para siempre."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’analyse d’un ancien Hermes signale souvent les propres tests du plugin. Mettre à jour quand même accepte l’analyse pour cette mise à jour seulement ; mettre Hermes à jour règle le problème pour de bon."
+            "value": "L’analyse d’un ancien Pandora signale souvent les propres tests du plugin. Mettre à jour quand même accepte l’analyse pour cette mise à jour seulement ; mettre Pandora à jour règle le problème pour de bon."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pemindaian Hermes versi lama sering menandai tes milik plugin itu sendiri. Perbarui Saja menerima pemindaian hanya untuk pembaruan ini; memperbarui Hermes menyelesaikannya untuk seterusnya."
+            "value": "Pemindaian Pandora versi lama sering menandai tes milik plugin itu sendiri. Perbarui Saja menerima pemindaian hanya untuk pembaruan ini; memperbarui Pandora menyelesaikannya untuk seterusnya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La scansione di un Hermes meno recente segnala spesso i test del plugin stesso. Aggiorna comunque accetta la scansione solo per questo aggiornamento; aggiornare Hermes risolve per sempre."
+            "value": "La scansione di un Pandora meno recente segnala spesso i test del plugin stesso. Aggiorna comunque accetta la scansione solo per questo aggiornamento; aggiornare Pandora risolve per sempre."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "古い Hermes のスキャンは、プラグイン自身のテストを検出することがよくあります。「このまま更新」は今回の更新に限りスキャン結果を受け入れます。Hermes を更新すれば今後は出なくなります。"
+            "value": "古い Pandora のスキャンは、プラグイン自身のテストを検出することがよくあります。「このまま更新」は今回の更新に限りスキャン結果を受け入れます。Pandora を更新すれば今後は出なくなります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오래된 Hermes의 검사는 플러그인 자체 테스트를 자주 표시해요. 그래도 업데이트는 이번 업데이트에 한해 검사를 받아들여요. Hermes를 업데이트하면 다시 나타나지 않아요."
+            "value": "오래된 Pandora의 검사는 플러그인 자체 테스트를 자주 표시해요. 그래도 업데이트는 이번 업데이트에 한해 검사를 받아들여요. Pandora를 업데이트하면 다시 나타나지 않아요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skan starszego Hermesa często oznacza własne testy wtyczki. Aktualizuj mimo to akceptuje skan tylko dla tej aktualizacji; aktualizacja Hermesa rozwiązuje to na stałe."
+            "value": "Skan starszego Pandora często oznacza własne testy wtyczki. Aktualizuj mimo to akceptuje skan tylko dla tej aktualizacji; aktualizacja Pandora rozwiązuje to na stałe."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A verificação de um Hermes antigo costuma marcar os próprios testes do plugin. Atualizar Mesmo Assim aceita a verificação só para esta atualização; atualizar o Hermes resolve de vez."
+            "value": "A verificação de um Pandora antigo costuma marcar os próprios testes do plugin. Atualizar Mesmo Assim aceita a verificação só para esta atualização; atualizar o Pandora resolve de vez."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проверка старого Hermes часто помечает собственные тесты плагина. «Всё равно обновить» принимает проверку только для этого обновления; обновление Hermes решает это навсегда."
+            "value": "Проверка старого Pandora часто помечает собственные тесты плагина. «Всё равно обновить» принимает проверку только для этого обновления; обновление Pandora решает это навсегда."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eski bir Hermes'in taraması çoğu zaman eklentinin kendi testlerini işaretler. Yine de Güncelle taramayı yalnızca bu güncelleme için kabul eder; Hermes'i güncellemek sorunu kalıcı olarak çözer."
+            "value": "Eski bir Pandora'in taraması çoğu zaman eklentinin kendi testlerini işaretler. Yine de Güncelle taramayı yalnızca bu güncelleme için kabul eder; Pandora'i güncellemek sorunu kalıcı olarak çözer."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "旧版 Hermes 的扫描常会标出插件自带的测试。“仍然更新”只为这一次更新接受扫描结果；更新 Hermes 可彻底解决。"
+            "value": "旧版 Pandora 的扫描常会标出插件自带的测试。“仍然更新”只为这一次更新接受扫描结果；更新 Pandora 可彻底解决。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "舊版 Hermes 的掃描常會標出外掛自帶的測試。「仍要更新」只為這一次更新接受掃描結果；更新 Hermes 可徹底解決。"
+            "value": "舊版 Pandora 的掃描常會標出外掛自帶的測試。「仍要更新」只為這一次更新接受掃描結果；更新 Pandora 可徹底解決。"
           }
         }
       }
@@ -11323,248 +11323,248 @@
         }
       }
     },
-    "Hermes wasn't waiting on it any more. Tap to open the chat.": {
+    "Pandora wasn't waiting on it any more. Tap to open the chat.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes hat nicht mehr darauf gewartet. Tippe, um den Chat zu öffnen."
+            "value": "Pandora hat nicht mehr darauf gewartet. Tippe, um den Chat zu öffnen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ya no lo estaba esperando. Toca para abrir el chat."
+            "value": "Pandora ya no lo estaba esperando. Toca para abrir el chat."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ne l'attendait plus. Touchez pour ouvrir la discussion."
+            "value": "Pandora ne l'attendait plus. Touchez pour ouvrir la discussion."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes sudah tidak menunggunya. Ketuk untuk membuka obrolan."
+            "value": "Pandora sudah tidak menunggunya. Ketuk untuk membuka obrolan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes non lo stava più aspettando. Tocca per aprire la chat."
+            "value": "Pandora non lo stava più aspettando. Tocca per aprire la chat."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesはもう待っていませんでした。タップしてチャットを開きます。"
+            "value": "Pandoraはもう待っていませんでした。タップしてチャットを開きます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 더 이상 기다리지 않았습니다. 탭하여 채팅을 엽니다."
+            "value": "Pandora가 더 이상 기다리지 않았습니다. 탭하여 채팅을 엽니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes już na to nie czekał. Stuknij, aby otworzyć czat."
+            "value": "Pandora już na to nie czekał. Stuknij, aby otworzyć czat."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes não estava mais esperando por isso. Toque para abrir o chat."
+            "value": "O Pandora não estava mais esperando por isso. Toque para abrir o chat."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes больше этого не ждал. Нажмите, чтобы открыть чат."
+            "value": "Pandora больше этого не ждал. Нажмите, чтобы открыть чат."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes artık bunu beklemiyordu. Sohbeti açmak için dokunun."
+            "value": "Pandora artık bunu beklemiyordu. Sohbeti açmak için dokunun."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 已不再等待它。轻点以打开聊天。"
+            "value": "Pandora 已不再等待它。轻点以打开聊天。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 已不再等待它。點一下以開啟聊天。"
+            "value": "Pandora 已不再等待它。點一下以開啟聊天。"
           }
         }
       }
     },
-    "Hermes is waiting on another command now. Tap to review it.": {
+    "Pandora is waiting on another command now. Tap to review it.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes wartet jetzt auf einen anderen Befehl. Tippe, um ihn zu prüfen."
+            "value": "Pandora wartet jetzt auf einen anderen Befehl. Tippe, um ihn zu prüfen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ahora espera otro comando. Toca para revisarlo."
+            "value": "Pandora ahora espera otro comando. Toca para revisarlo."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes attend maintenant une autre commande. Touchez pour la vérifier."
+            "value": "Pandora attend maintenant une autre commande. Touchez pour la vérifier."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes kini menunggu perintah lain. Ketuk untuk meninjaunya."
+            "value": "Pandora kini menunggu perintah lain. Ketuk untuk meninjaunya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes ora aspetta un altro comando. Tocca per controllarlo."
+            "value": "Pandora ora aspetta un altro comando. Tocca per controllarlo."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermesは今、別のコマンドを待っています。タップして確認します。"
+            "value": "Pandoraは今、別のコマンドを待っています。タップして確認します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes가 이제 다른 명령을 기다리고 있습니다. 탭하여 검토합니다."
+            "value": "Pandora가 이제 다른 명령을 기다리고 있습니다. 탭하여 검토합니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes czeka teraz na inne polecenie. Stuknij, aby je sprawdzić."
+            "value": "Pandora czeka teraz na inne polecenie. Stuknij, aby je sprawdzić."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Hermes agora está esperando outro comando. Toque para revisá-lo."
+            "value": "O Pandora agora está esperando outro comando. Toque para revisá-lo."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes теперь ждёт другую команду. Нажмите, чтобы проверить её."
+            "value": "Pandora теперь ждёт другую команду. Нажмите, чтобы проверить её."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes şimdi başka bir komutu bekliyor. İncelemek için dokunun."
+            "value": "Pandora şimdi başka bir komutu bekliyor. İncelemek için dokunun."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 现在在等待另一条命令。轻点以查看。"
+            "value": "Pandora 现在在等待另一条命令。轻点以查看。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hermes 現在在等待另一個指令。點一下以檢視。"
+            "value": "Pandora 現在在等待另一個指令。點一下以檢視。"
           }
         }
       }
     },
-    "Pandora couldn't reach Hermes in time. Tap to answer it in the chat.": {
+    "Pandora couldn't reach Pandora in time. Tap to answer it in the chat.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora hat Hermes nicht rechtzeitig erreicht. Tippe, um im Chat zu antworten."
+            "value": "Pandora hat Pandora nicht rechtzeitig erreicht. Tippe, um im Chat zu antworten."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora no pudo contactar con Hermes a tiempo. Toca para responder en el chat."
+            "value": "Pandora no pudo contactar con Pandora a tiempo. Toca para responder en el chat."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora n'a pas pu joindre Hermes à temps. Touchez pour répondre dans la discussion."
+            "value": "Pandora n'a pas pu joindre Pandora à temps. Touchez pour répondre dans la discussion."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora tidak dapat menjangkau Hermes tepat waktu. Ketuk untuk menjawabnya di obrolan."
+            "value": "Pandora tidak dapat menjangkau Pandora tepat waktu. Ketuk untuk menjawabnya di obrolan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora non è riuscito a raggiungere Hermes in tempo. Tocca per rispondere nella chat."
+            "value": "Pandora non è riuscito a raggiungere Pandora in tempo. Tocca per rispondere nella chat."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ConduitはHermesに時間内に接続できませんでした。タップしてチャットで回答します。"
+            "value": "ConduitはPandoraに時間内に接続できませんでした。タップしてチャットで回答します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conduit가 제시간에 Hermes에 연결하지 못했습니다. 탭하여 채팅에서 응답합니다."
+            "value": "Conduit가 제시간에 Pandora에 연결하지 못했습니다. 탭하여 채팅에서 응답합니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora nie połączył się z Hermesem na czas. Stuknij, aby odpowiedzieć w czacie."
+            "value": "Pandora nie połączył się z Pandora na czas. Stuknij, aby odpowiedzieć w czacie."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Pandora não conseguiu falar com o Hermes a tempo. Toque para responder no chat."
+            "value": "O Pandora não conseguiu falar com o Pandora a tempo. Toque para responder no chat."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora не смог вовремя связаться с Hermes. Нажмите, чтобы ответить в чате."
+            "value": "Pandora не смог вовремя связаться с Pandora. Нажмите, чтобы ответить в чате."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora, Hermes'e zamanında ulaşamadı. Sohbette yanıtlamak için dokunun."
+            "value": "Pandora, Pandora'e zamanında ulaşamadı. Sohbette yanıtlamak için dokunun."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora 未能及时连接 Hermes。轻点以在聊天中回答。"
+            "value": "Pandora 未能及时连接 Pandora。轻点以在聊天中回答。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pandora 未能及時連上 Hermes。點一下以在聊天中回答。"
+            "value": "Pandora 未能及時連上 Pandora。點一下以在聊天中回答。"
           }
         }
       }
@@ -11733,84 +11733,84 @@
         }
       }
     },
-    "This choice is only about Pandora's notices. Hermes may also update its plugins by itself, to the newest version. To turn that off, run hermes plugins auto-update off on the dashboard's host.": {
+    "This choice is only about Pandora's notices. Pandora may also update its plugins by itself, to the newest version. To turn that off, run hermes plugins auto-update off on the dashboard's host.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Auswahl betrifft nur die Hinweise von Pandora. Hermes aktualisiert seine Plugins eventuell auch selbst auf die neueste Version. Um das auszuschalten, führe hermes plugins auto-update off auf dem Host des Dashboards aus."
+            "value": "Diese Auswahl betrifft nur die Hinweise von Pandora. Pandora aktualisiert seine Plugins eventuell auch selbst auf die neueste Version. Um das auszuschalten, führe hermes plugins auto-update off auf dem Host des Dashboards aus."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta opción solo afecta a los avisos de Pandora. Hermes también puede actualizar sus plugins por su cuenta a la versión más nueva. Para desactivarlo, ejecuta hermes plugins auto-update off en el host del panel."
+            "value": "Esta opción solo afecta a los avisos de Pandora. Pandora también puede actualizar sus plugins por su cuenta a la versión más nueva. Para desactivarlo, ejecuta hermes plugins auto-update off en el host del panel."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce choix ne concerne que les avis de Pandora. Hermes peut aussi mettre à jour ses plugins de lui-même, vers la version la plus récente. Pour désactiver cela, lancez hermes plugins auto-update off sur l’hôte du tableau de bord."
+            "value": "Ce choix ne concerne que les avis de Pandora. Pandora peut aussi mettre à jour ses plugins de lui-même, vers la version la plus récente. Pour désactiver cela, lancez hermes plugins auto-update off sur l’hôte du tableau de bord."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilihan ini hanya untuk pemberitahuan Pandora. Hermes juga dapat memperbarui pluginnya sendiri ke versi terbaru. Untuk mematikannya, jalankan hermes plugins auto-update off di host dasbor."
+            "value": "Pilihan ini hanya untuk pemberitahuan Pandora. Pandora juga dapat memperbarui pluginnya sendiri ke versi terbaru. Untuk mematikannya, jalankan hermes plugins auto-update off di host dasbor."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa scelta riguarda solo gli avvisi di Pandora. Hermes può anche aggiornare i suoi plugin da solo, alla versione più recente. Per disattivarlo, esegui hermes plugins auto-update off sull’host della dashboard."
+            "value": "Questa scelta riguarda solo gli avvisi di Pandora. Pandora può anche aggiornare i suoi plugin da solo, alla versione più recente. Per disattivarlo, esegui hermes plugins auto-update off sull’host della dashboard."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "この選択は Pandora のお知らせだけに関するものです。Hermes が自動でプラグインを最新バージョンにアップデートすることもあります。オフにするには、ダッシュボードのホストで hermes plugins auto-update off を実行してください。"
+            "value": "この選択は Pandora のお知らせだけに関するものです。Pandora が自動でプラグインを最新バージョンにアップデートすることもあります。オフにするには、ダッシュボードのホストで hermes plugins auto-update off を実行してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 선택은 Conduit의 알림에만 적용됩니다. Hermes가 스스로 플러그인을 최신 버전으로 업데이트할 수도 있습니다. 이를 끄려면 대시보드 호스트에서 hermes plugins auto-update off를 실행하세요."
+            "value": "이 선택은 Conduit의 알림에만 적용됩니다. Pandora가 스스로 플러그인을 최신 버전으로 업데이트할 수도 있습니다. 이를 끄려면 대시보드 호스트에서 hermes plugins auto-update off를 실행하세요."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ten wybór dotyczy tylko powiadomień Pandora. Hermes może też sam aktualizować swoje wtyczki do najnowszej wersji. Aby to wyłączyć, uruchom hermes plugins auto-update off na hoście pulpitu."
+            "value": "Ten wybór dotyczy tylko powiadomień Pandora. Pandora może też sam aktualizować swoje wtyczki do najnowszej wersji. Aby to wyłączyć, uruchom hermes plugins auto-update off na hoście pulpitu."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta escolha vale só para os avisos do Pandora. O Hermes também pode atualizar os plugins sozinho, para a versão mais nova. Para desativar isso, execute hermes plugins auto-update off no host do painel."
+            "value": "Esta escolha vale só para os avisos do Pandora. O Pandora também pode atualizar os plugins sozinho, para a versão mais nova. Para desativar isso, execute hermes plugins auto-update off no host do painel."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Этот выбор касается только уведомлений Pandora. Hermes может и сам обновлять свои плагины до новейшей версии. Чтобы отключить это, выполните hermes plugins auto-update off на хосте панели."
+            "value": "Этот выбор касается только уведомлений Pandora. Pandora может и сам обновлять свои плагины до новейшей версии. Чтобы отключить это, выполните hermes plugins auto-update off на хосте панели."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu seçim yalnızca Pandora bildirimleriyle ilgilidir. Hermes, eklentilerini kendiliğinden de en yeni sürüme güncelleyebilir. Bunu kapatmak için panonun ana makinesinde hermes plugins auto-update off komutunu çalıştırın."
+            "value": "Bu seçim yalnızca Pandora bildirimleriyle ilgilidir. Pandora, eklentilerini kendiliğinden de en yeni sürüme güncelleyebilir. Bunu kapatmak için panonun ana makinesinde hermes plugins auto-update off komutunu çalıştırın."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此选项只影响 Pandora 的提醒。Hermes 也可能自行将插件更新到最新版本。要关闭此功能，请在仪表盘所在主机上运行 hermes plugins auto-update off。"
+            "value": "此选项只影响 Pandora 的提醒。Pandora 也可能自行将插件更新到最新版本。要关闭此功能，请在仪表盘所在主机上运行 hermes plugins auto-update off。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "此選項只影響 Pandora 的提醒。Hermes 也可能自行將外掛更新到最新版本。若要關閉此功能，請在儀表板所在主機上執行 hermes plugins auto-update off。"
+            "value": "此選項只影響 Pandora 的提醒。Pandora 也可能自行將外掛更新到最新版本。若要關閉此功能，請在儀表板所在主機上執行 hermes plugins auto-update off。"
           }
         }
       }

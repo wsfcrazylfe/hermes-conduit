@@ -340,7 +340,7 @@ final class PagesListModel: ObservableObject {
             reset()
             // Nothing here says why: the dashboard may be up and only its
             // plugin's status unanswered.
-            phase = .failed(AppLocalization.string("Hermes didn’t answer. Pull down or try again.", table: .chat))
+            phase = .failed(AppLocalization.string("Pandora didn’t answer. Pull down or try again.", table: .chat))
             return
         }
         await reloadPages(stores, in: app)

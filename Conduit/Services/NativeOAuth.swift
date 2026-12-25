@@ -1376,7 +1376,7 @@ final class NativeOAuthLoopbackServer: @unchecked Sendable {
                 expectedState: expectedState,
                 expectedPort: port
             )
-            sendResponse(on: connection, status: "200 OK", message: AppLocalization.string("✓ Signed in to Hermes. You can close this window and return to Pandora.", table: .connection))
+            sendResponse(on: connection, status: "200 OK", message: AppLocalization.string("✓ Signed in to Pandora. You can close this window and return to Pandora.", table: .connection))
             finish(.success(code))
         } catch NativeOAuthError.callbackRejected {
             sendResponse(on: connection, status: "400 Bad Request", message: AppLocalization.string("Sign-in was not completed. You can return to Pandora.", table: .connection))
@@ -1693,7 +1693,7 @@ struct NativeOAuthSignInSheet: View {
                     cloudAgent = .some(await HermesCloudPortal.shared.agentListed(at: baseURL))
                 }
         case .cloud(let agent):
-            progress(AppLocalization.string("Signing in with Hermes Cloud…", table: .connection))
+            progress(AppLocalization.string("Signing in with Pandora Cloud…", table: .connection))
                 .task {
                     do {
                         let result = try await NativeOAuthLoginModel.signIn(
@@ -1815,8 +1815,8 @@ struct SessionTokenSignInForm: View {
     /// same as Hermes' (issue 2481).
     nonisolated static func refusalProblem(behindProxy: Bool) -> String {
         behindProxy
-            ? AppLocalization.string("Hermes, or the proxy in front of it, refused this. Check the token, and the Authorization header in Extra headers.", table: .connection)
-            : AppLocalization.string("Hermes didn’t accept this token. Check it and try again.", table: .connection)
+            ? AppLocalization.string("Pandora, or the proxy in front of it, refused this. Check the token, and the Authorization header in Extra headers.", table: .connection)
+            : AppLocalization.string("Pandora didn’t accept this token. Check it and try again.", table: .connection)
     }
 
     /// A sign-in Hermes answered: the result to connect with, or nil when
@@ -1844,7 +1844,7 @@ struct SessionTokenSignInForm: View {
     /// What can't go in a header value, or nil.
     nonisolated static func problem(with token: String) -> String? {
         guard token.unicodeScalars.allSatisfy({ $0.value > 0x20 && $0.value < 0x7F }) else {
-            return AppLocalization.string("Enter the token exactly as it is set on the Hermes host, with no spaces or line breaks.", table: .connection)
+            return AppLocalization.string("Enter the token exactly as it is set on the Pandora host, with no spaces or line breaks.", table: .connection)
         }
         return nil
     }
@@ -1858,7 +1858,7 @@ struct SessionTokenSignInForm: View {
                         .autocorrectionDisabled()
                         .accessibilityIdentifier("session-token.field")
                 } footer: {
-                    Text(AppLocalization.string("The session token this Hermes was set up with (HERMES_DASHBOARD_SESSION_TOKEN). Pandora keeps it in Keychain and sends it only to this server.", table: .connection))
+                    Text(AppLocalization.string("The session token this Pandora was set up with (HERMES_DASHBOARD_SESSION_TOKEN). Pandora keeps it in Keychain and sends it only to this server.", table: .connection))
                 }
                 if let problem {
                     Section {

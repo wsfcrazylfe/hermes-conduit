@@ -45,15 +45,15 @@ struct LocalLiveSettingsSection: View {
             tint: .conduitAccent
         ) {
             Text(agent
-                ? AppLocalization.string("Talk through a speech server you run, with a fast model of your choosing answering right away. Real work goes to Hermes as jobs, with their cards in the call's chat, like the other live modes.", table: .voice)
-                : AppLocalization.string("A hands-free call through a speech server you run, such as Hugging Face speech-to-speech. Everything you say goes to Hermes as a turn in the call's chat, and Hermes' reply is spoken as it is written.", table: .voice))
+                ? AppLocalization.string("Talk through a speech server you run, with a fast model of your choosing answering right away. Real work goes to Pandora as jobs, with their cards in the call's chat, like the other live modes.", table: .voice)
+                : AppLocalization.string("A hands-free call through a speech server you run, such as Hugging Face speech-to-speech. Everything you say goes to Pandora as a turn in the call's chat, and Pandora' reply is spoken as it is written.", table: .voice))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Text(AppLocalization.string("1. Your speech server", table: .voice))
                 .scaledFont(.subheadline.weight(.semibold))
             SpeechServerSettingsView(service: service)
-            Text(AppLocalization.string("2. Point the server at Hermes", table: .voice))
+            Text(AppLocalization.string("2. Point the server at Pandora", table: .voice))
                 .scaledFont(.subheadline.weight(.semibold))
             SpeechServerVoiceSettingsView(service: service, showsIntro: false)
             if agent {
@@ -71,7 +71,7 @@ struct LocalLiveSettingsSection: View {
 }
 
 /// Agent mode's fast model speaking as the profile's SOUL.md, like the
-/// other live modes' "Use Hermes personality" (issue 583).
+/// other live modes' "Use Pandora personality" (issue 583).
 struct LocalLivePersonalityToggle: View {
     let model: LocalLiveSettingsModel
     @State private var personality: Bool
@@ -82,7 +82,7 @@ struct LocalLivePersonalityToggle: View {
     }
 
     var body: some View {
-        Toggle("Use Hermes personality", isOn: Binding(
+        Toggle("Use Pandora personality", isOn: Binding(
             get: { personality },
             set: { requested in
                 personality = requested
@@ -116,7 +116,7 @@ struct LocalLiveSpeakerBargeInToggle: View {
                 model.setSpeakerBargeIn(requested)
             }
         ))
-        Text(AppLocalization.string("Experimental. Keeps the microphone open while your speech server talks on the phone's speaker or in the car, with iOS echo cancellation, so you can cut in by speaking. Headphones and AirPods always allow this. Turn it off if the call keeps cutting itself off. Shared by Qwen Live, Gemini Live, Grok Live, Local Live and Classic voice. Applies to the next conversation.", table: .voice) + " " + AppLocalization.string("Calls from Hermes don't use it, so their voice starts right away.", table: .voice))
+        Text(AppLocalization.string("Experimental. Keeps the microphone open while your speech server talks on the phone's speaker or in the car, with iOS echo cancellation, so you can cut in by speaking. Headphones and AirPods always allow this. Turn it off if the call keeps cutting itself off. Shared by Qwen Live, Gemini Live, Grok Live, Local Live and Classic voice. Applies to the next conversation.", table: .voice) + " " + AppLocalization.string("Calls from Pandora don't use it, so their voice starts right away.", table: .voice))
             .scaledFont(.caption)
             .foregroundStyle(.secondary)
             .onChange(of: model.speakerBargeIn) { _, newValue in speakerBargeIn = newValue }
@@ -149,7 +149,7 @@ struct LocalLiveOwnModelToggle: View {
                 ))
                 .disabled(isSaving)
                 .accessibilityIdentifier("voice.localLive.ownModel")
-                Text(AppLocalization.string("For a hosted realtime model, such as OpenAI Realtime or Qwen: it holds the call itself with Pandora's instructions and tools, and hands the work to Hermes as jobs. The call's instructions are sent to that server, with this profile's SOUL.md when the personality switch below is on. Classic voice and Apple Watch calls still get Hermes' replies, read aloud by it. Off, your fast model answers.", table: .voice))
+                Text(AppLocalization.string("For a hosted realtime model, such as OpenAI Realtime or Qwen: it holds the call itself with Pandora's instructions and tools, and hands the work to Pandora as jobs. The call's instructions are sent to that server, with this profile's SOUL.md when the personality switch below is on. Classic voice and Apple Watch calls still get Pandora' replies, read aloud by it. Off, your fast model answers.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -242,12 +242,12 @@ struct LocalLiveFrontModelSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(AppLocalization.string("Any OpenAI-compatible server works, on your network (llama.cpp, Ollama, vLLM, LM Studio) or a hosted one. A small, quick model is best: it only talks and hands the work to Hermes.", table: .voice))
+            Text(AppLocalization.string("Any OpenAI-compatible server works, on your network (llama.cpp, Ollama, vLLM, LM Studio) or a hosted one. A small, quick model is best: it only talks and hands the work to Pandora.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if loaded && status == nil {
-                Text(pluginOffReason ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to use a fast model.", table: .voice)))
+                Text(pluginOffReason ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to use a fast model.", table: .voice)))
                     .scaledFont(.footnote)
                     .foregroundStyle(.orange)
             } else {
@@ -329,7 +329,7 @@ struct LocalLiveFrontModelSettingsView: View {
                     .accessibilityIdentifier("voice.localLive.frontModel.status")
             } else {
                 // Without one, the call still works: Hermes answers each turn.
-                Label(status.reason ?? AppLocalization.string("No fast model is set, so Hermes answers each turn itself, which is slower to start talking.", table: .voice),
+                Label(status.reason ?? AppLocalization.string("No fast model is set, so Pandora answers each turn itself, which is slower to start talking.", table: .voice),
                       systemImage: status.configured ? "exclamationmark.triangle.fill" : "info.circle")
                     .scaledFont(.footnote)
                     .foregroundStyle(status.configured ? .orange : .secondary)

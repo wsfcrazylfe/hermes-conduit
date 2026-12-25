@@ -737,12 +737,12 @@ private struct LiveVoiceAskFirstButton: View {
         .conduitGlassControl(cornerRadius: 22, tint: isOn ? .conduitAccent.opacity(0.14) : .clear)
         .accessibilityShowsLargeContentViewer {
             Label {
-                Text("Ask before sending to Hermes")
+                Text("Ask before sending to Pandora")
             } icon: {
                 Image(systemName: isOn ? "hand.raised.fill" : "hand.raised.slash")
             }
         }
-        .accessibilityLabel(Text("Ask before sending to Hermes"))
+        .accessibilityLabel(Text("Ask before sending to Pandora"))
         .accessibilityValue(isOn ? Text("On") : Text("Off"))
         .accessibilityAddTraits(isOn ? .isSelected : [])
         .onChange(of: isOn) { _, on in
@@ -763,8 +763,8 @@ private struct LiveVoiceAskFirstButton: View {
     private func showCaption(for on: Bool) {
         captionTask?.cancel()
         let text = on
-            ? AppLocalization.string("Asking before sending to Hermes", table: .voice)
-            : AppLocalization.string("Sending straight to Hermes", table: .voice)
+            ? AppLocalization.string("Asking before sending to Pandora", table: .voice)
+            : AppLocalization.string("Sending straight to Pandora", table: .voice)
         withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) { caption = text }
         // The caption itself is hidden from VoiceOver: said once instead.
         AccessibilityNotification.Announcement(text).post()

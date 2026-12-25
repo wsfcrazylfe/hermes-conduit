@@ -23,9 +23,9 @@ enum PeopleSettingsText {
         case "linked":
             return AppLocalization.string("Linked", table: .rooms)
         case "waiting":
-            return AppLocalization.string("Waiting for \(link.name)'s Hermes to confirm", table: .rooms)
+            return AppLocalization.string("Waiting for \(link.name)'s Pandora to confirm", table: .rooms)
         case "unanswered":
-            return AppLocalization.string("\(link.name)'s Hermes never confirmed. Ask them for a new invite.", table: .rooms)
+            return AppLocalization.string("\(link.name)'s Pandora never confirmed. Ask them for a new invite.", table: .rooms)
         default:
             return nil
         }
@@ -51,9 +51,9 @@ enum PeopleSettingsText {
         let address = state.apiServer.address
         var lines: [String] = []
         if changes.contains("api_server_key") {
-            lines.append(AppLocalization.string("Turn on Hermes' API server at \(address), with a new key that stays on your Hermes", table: .rooms))
+            lines.append(AppLocalization.string("Turn on Pandora' API server at \(address), with a new key that stays on your Pandora", table: .rooms))
         } else if changes.contains("api_server_enabled") || changes.contains("api_server_port") {
-            lines.append(AppLocalization.string("Turn on Hermes' API server at \(address), with the key it has", table: .rooms))
+            lines.append(AppLocalization.string("Turn on Pandora' API server at \(address), with the key it has", table: .rooms))
         }
         if changes.contains("profile_key") {
             lines.append(AppLocalization.string("Give \(profileName) its own key for the API server, which serves a profile's agent only with that profile's key", table: .rooms))
@@ -62,7 +62,7 @@ enum PeopleSettingsText {
             lines.append(AppLocalization.string("Save the tools rooms may let \(profileName) use", table: .rooms))
         }
         if changes.contains("plugin_tools") {
-            lines.append(AppLocalization.string("Keep tools that plugins and Hermes updates add out of rooms until you add them here", table: .rooms))
+            lines.append(AppLocalization.string("Keep tools that plugins and Pandora updates add out of rooms until you add them here", table: .rooms))
         }
         if changes.contains("approvals") {
             lines.append(AppLocalization.string("Turn \(profileName)'s approvals back on, since rooms refuse an agent that runs tools without asking", table: .rooms))
@@ -170,8 +170,8 @@ struct PeopleSettingsPage: View {
                 if appState.canSetUpRooms {
                     RoomSetupSection(profile: profile, profileName: appState.profileDisplayName(profile))
                 } else {
-                    ConduitSettingsSection(title: AppLocalization.string("This Hermes", table: .rooms), symbol: "server.rack", tint: .conduitAura) {
-                        Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to set it up for rooms from here.", table: .rooms)))
+                    ConduitSettingsSection(title: AppLocalization.string("This Pandora", table: .rooms), symbol: "server.rack", tint: .conduitAura) {
+                        Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Pandora host to set it up for rooms from here.", table: .rooms)))
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -216,7 +216,7 @@ struct PeopleSettingsPage: View {
             Button(AppLocalization.string("Unlink", table: .rooms), role: .destructive) { unlink(link) }
             Button(AppLocalization.string("Cancel"), role: .cancel) {}
         } message: { link in
-            Text(AppLocalization.string("This unlinks \(link.name)'s Hermes from yours, on both sides. Linking again takes a new invite.", table: .rooms))
+            Text(AppLocalization.string("This unlinks \(link.name)'s Pandora from yours, on both sides. Linking again takes a new invite.", table: .rooms))
         }
         .sheet(isPresented: $linking, onDismiss: { Task { await load(key) } }) {
             RoomLinkInviteSheet()
@@ -261,7 +261,7 @@ struct PeopleSettingsPage: View {
                 yourWords(shown.identity)
                 // Nothing waits in the mailbox without a Link or an invite.
                 if !shown.list.mailboxReading, !shown.list.links.isEmpty || !shown.list.invites.isEmpty {
-                    Label(AppLocalization.string("Nothing on your Hermes reads its rooms mailbox right now, so what the other side sends waits there, for up to 7 days.", table: .rooms), systemImage: "tray.and.arrow.down")
+                    Label(AppLocalization.string("Nothing on your Pandora reads its rooms mailbox right now, so what the other side sends waits there, for up to 7 days.", table: .rooms), systemImage: "tray.and.arrow.down")
                         .scaledFont(.footnote)
                         .foregroundStyle(.orange)
                     Button(AppLocalization.string("Check again")) { Task { await load(key) } }
@@ -359,12 +359,12 @@ struct PeopleSettingsPage: View {
     @ViewBuilder
     private func yourWords(_ identity: RoomIdentity) -> some View {
         if !identity.crypto {
-            Label(AppLocalization.string("This Hermes can't make Links: Linked Rooms needs Python's cryptography package, which it doesn't have. Install it where Hermes runs, then restart Hermes' dashboard.", table: .rooms), systemImage: "exclamationmark.triangle.fill")
+            Label(AppLocalization.string("This Pandora can't make Links: Linked Rooms needs Python's cryptography package, which it doesn't have. Install it where Pandora runs, then restart Pandora' dashboard.", table: .rooms), systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.footnote)
                 .foregroundStyle(.orange)
         } else if let words = identity.words {
             VStack(alignment: .leading, spacing: 4) {
-                Text(AppLocalization.string("Your Hermes' words", table: .rooms))
+                Text(AppLocalization.string("Your Pandora' words", table: .rooms))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                 Text(verbatim: PeopleSettingsText.words(words))
@@ -376,7 +376,7 @@ struct PeopleSettingsPage: View {
             }
             .accessibilityElement(children: .combine)
         } else {
-            Text(AppLocalization.string("Your Hermes gets its four words when it first makes or accepts an invite.", table: .rooms))
+            Text(AppLocalization.string("Your Pandora gets its four words when it first makes or accepts an invite.", table: .rooms))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -658,7 +658,7 @@ struct LinkAsksSection: View {
 
     var body: some View {
         ConduitSettingsSection(title: AppLocalization.string("What they can ask", table: .rooms), symbol: "questionmark.bubble", tint: .conduitAccent) {
-            Text(AppLocalization.string("A linked person's Hermes can ask yours whether you're free on a date, or ask you a question. You choose how each is answered. Nothing else they send is answered.", table: .rooms))
+            Text(AppLocalization.string("A linked person's Pandora can ask yours whether you're free on a date, or ask you a question. You choose how each is answered. Nothing else they send is answered.", table: .rooms))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             if loaded?.key == key {
@@ -697,7 +697,7 @@ struct LinkAsksSection: View {
         let profiles = appState.profiles
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(verbatim: AppLocalization.string("What \(link.name)'s Hermes can ask", table: .rooms))
+                Text(verbatim: AppLocalization.string("What \(link.name)'s Pandora can ask", table: .rooms))
                     .scaledFont(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if changingID == link.id {
@@ -767,7 +767,7 @@ struct LinkAsksSection: View {
                 guard !(error is CancellationError), key == self.key else { return }
                 Haptics.error()
                 peopleLogger.notice("Link rules not changed: \(LogRedaction.message(error), privacy: .public)")
-                actionError = AppLocalization.string("Could not change what \(link.name)'s Hermes can ask: \(RoomLinksClient.message(for: error))", table: .rooms)
+                actionError = AppLocalization.string("Could not change what \(link.name)'s Pandora can ask: \(RoomLinksClient.message(for: error))", table: .rooms)
             }
         }
     }
@@ -840,7 +840,7 @@ final class OwnPeersModel: ObservableObject {
             // A read older than a saved mark or a newer read leaves what they show alone.
             guard !(error is CancellationError), !Task.isCancelled, key == dashboardKey(), started == generation else { return }
             peopleLogger.notice("Own peers not read: \(LogRedaction.message(error), privacy: .public)")
-            loadError = AppLocalization.string("Could not read your other Hermes: \(RoomLinksClient.message(for: error))", table: .rooms)
+            loadError = AppLocalization.string("Could not read your other Pandora: \(RoomLinksClient.message(for: error))", table: .rooms)
         }
     }
 
@@ -937,8 +937,8 @@ struct OwnPeersSection: View {
     }
 
     private var section: some View {
-        ConduitSettingsSection(title: AppLocalization.string("Your other Hermes", table: .rooms), symbol: "server.rack", tint: .conduitAccent) {
-            Text(AppLocalization.string("Hermes that joined rooms this Hermes hosts through Hermes' own peering. Mark the ones that are yours: a room with only your own Hermes runs here without your room rules. Each Hermes keeps its own marks.", table: .rooms))
+        ConduitSettingsSection(title: AppLocalization.string("Your other Pandora", table: .rooms), symbol: "server.rack", tint: .conduitAccent) {
+            Text(AppLocalization.string("Pandora that joined rooms this Pandora hosts through Pandora' own peering. Mark the ones that are yours: a room with only your own Pandora runs here without your room rules. Each Pandora keeps its own marks.", table: .rooms))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             if let shown {
@@ -985,7 +985,7 @@ struct OwnPeersSection: View {
         }
         .disabled(model.changingID != nil)
         // VoiceOver reads the switch's state; the hint says what turning it on does.
-        .accessibilityHint(peer.own ? Text(verbatim: "") : Text(AppLocalization.string("Marks this Hermes as yours", table: .rooms)))
+        .accessibilityHint(peer.own ? Text(verbatim: "") : Text(AppLocalization.string("Marks this Pandora as yours", table: .rooms)))
     }
 
     private func change(_ peer: RoomOwnPeer, to own: Bool) {
@@ -1056,7 +1056,7 @@ struct RoomSetupSection: View {
     private var shown: RoomSetupState? { loadedKey == key ? state : nil }
 
     var body: some View {
-        ConduitSettingsSection(title: AppLocalization.string("This Hermes", table: .rooms), symbol: "server.rack", tint: .conduitAura) {
+        ConduitSettingsSection(title: AppLocalization.string("This Pandora", table: .rooms), symbol: "server.rack", tint: .conduitAura) {
             if let state = shown {
                 content(state)
             } else if let loadError {
@@ -1135,7 +1135,7 @@ struct RoomSetupSection: View {
     @ViewBuilder
     private func content(_ state: RoomSetupState) -> some View {
         if !state.blockers.isEmpty {
-            Text(AppLocalization.string("This Hermes can't be set up for rooms yet:", table: .rooms))
+            Text(AppLocalization.string("This Pandora can't be set up for rooms yet:", table: .rooms))
                 .scaledFont(.subheadline.weight(.semibold))
             ForEach(Array(state.blockers.enumerated()), id: \.offset) { _, blocker in
                 Label(blocker.message, systemImage: "exclamationmark.triangle")
@@ -1180,7 +1180,7 @@ struct RoomSetupSection: View {
                     .foregroundStyle(.orange)
                 foldButton(AppLocalization.string("What Set up does", table: .rooms), isOn: $showsSetupSteps)
                 if showsSetupSteps {
-                    Text(AppLocalization.string("Rooms reach your agents through Hermes' API server. For \(profileName), Set up will:", table: .rooms))
+                    Text(AppLocalization.string("Rooms reach your agents through Pandora' API server. For \(profileName), Set up will:", table: .rooms))
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                     ForEach(PeopleSettingsText.setupLines(state, profileName: profileName), id: \.self) { line in
@@ -1197,7 +1197,7 @@ struct RoomSetupSection: View {
             }
             toolChoices(state)
             if state.apiServer.enabled {
-                Text(AppLocalization.string("Hermes' API server is already on, so other apps that use it with \(profileName), such as Open WebUI, get only these tools too.", table: .rooms))
+                Text(AppLocalization.string("Pandora' API server is already on, so other apps that use it with \(profileName), such as Open WebUI, get only these tools too.", table: .rooms))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -1276,7 +1276,7 @@ struct RoomSetupSection: View {
                     }
                 }
             }
-            Text(AppLocalization.string("Each room's choices work within these. Tools added later, by a plugin, an MCP server or a Hermes update, stay out of rooms until you add them here.", table: .rooms))
+            Text(AppLocalization.string("Each room's choices work within these. Tools added later, by a plugin, an MCP server or a Pandora update, stay out of rooms until you add them here.", table: .rooms))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if let servers = state.mcpChoices, !servers.isEmpty {
@@ -1399,7 +1399,7 @@ struct RoomSetupSection: View {
                 guard !(error is CancellationError), key == currentKey else { return }
                 Haptics.error()
                 peopleLogger.notice("Room setup not saved: \(LogRedaction.message(error), privacy: .public)")
-                outcome = Outcome(text: AppLocalization.string("Could not set this Hermes up: \(RoomLinksClient.message(for: error))", table: .rooms), trouble: true)
+                outcome = Outcome(text: AppLocalization.string("Could not set this Pandora up: \(RoomLinksClient.message(for: error))", table: .rooms), trouble: true)
                 // A blocker that came up since shows in place of Set up.
                 await load(key)
             }
@@ -1421,7 +1421,7 @@ struct RoomSetupSection: View {
             errorBeforeRestart = result.state.apiServer.error
             restartWait = UUID()
         } else {
-            let why = restart.error ?? AppLocalization.string("Hermes didn't say why.", table: .rooms)
+            let why = restart.error ?? AppLocalization.string("Pandora didn't say why.", table: .rooms)
             outcome = Outcome(text: AppLocalization.string("Saved, but the gateway didn't restart: \(why)", table: .rooms), trouble: true)
         }
     }

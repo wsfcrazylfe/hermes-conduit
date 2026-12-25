@@ -218,7 +218,7 @@ struct HermesUpdater {
         if started["ok"] as? Bool == false {
             let message = (started["message"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             let command = (started["update_command"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            return .manual(message: message.isEmpty ? AppLocalization.string("Hermes can't update itself here.", table: .connection) : message,
+            return .manual(message: message.isEmpty ? AppLocalization.string("Pandora can't update itself here.", table: .connection) : message,
                            command: command.isEmpty ? nil : command)
         }
         let action = (started["name"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? "hermes-update"

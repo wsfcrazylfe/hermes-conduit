@@ -249,7 +249,7 @@ extension HermesVoiceGatewayTimeoutTests {
         XCTAssertNil(status.url)
         XCTAssertTrue(status.hasKey)
         XCTAssertEqual(status.reason, "voice.example.com is a public address, so the speech server needs wss://.")
-        // A plugin before "Hermes answers" sends no drive_turns: no switch.
+        // A plugin before "Pandora answers" sends no drive_turns: no switch.
         XCTAssertNil(status.driveTurns)
         XCTAssertEqual(SpeechServerStatus(response: ["configured": true, "drive_turns": false]).driveTurns, false)
         XCTAssertEqual(SpeechServerStatus(response: ["configured": true, "drive_turns": true]).driveTurns, true)

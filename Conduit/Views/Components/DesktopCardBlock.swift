@@ -24,8 +24,8 @@ import SwiftUI
 extension DesktopCardDirective {
     /// Said or shown where the card is when the reply is read rather than
     /// drawn (Read Aloud, voice read-backs, a chat's preview line).
-    static var spokenNote: String { AppLocalization.string("(There's a card here for Hermes Desktop.)", table: .chat) }
-    static var previewNote: String { AppLocalization.string("Card for Hermes Desktop") }
+    static var spokenNote: String { AppLocalization.string("(There's a card here for Pandora Desktop.)", table: .chat) }
+    static var previewNote: String { AppLocalization.string("Card for Pandora Desktop") }
 }
 
 extension TranscriptDirectives {
@@ -215,7 +215,7 @@ struct DesktopCardBlock: View {
                     .scaledFont(.caption2.monospaced().weight(.semibold))
                     Spacer(minLength: 8)
                     if content != nil {
-                        Text("Full card in Hermes Desktop")
+                        Text("Full card in Pandora Desktop")
                             .scaledFont(.caption2)
                             .lineLimit(1)
                     }
@@ -225,7 +225,7 @@ struct DesktopCardBlock: View {
                     if let title = content?.title, !title.isEmpty {
                         Text(verbatim: title)
                     } else {
-                        Text("Card for Hermes Desktop")
+                        Text("Card for Pandora Desktop")
                     }
                 }
                 .scaledFont(.subheadline.weight(.semibold))
@@ -235,7 +235,7 @@ struct DesktopCardBlock: View {
                     if let summary = content?.summary, !summary.isEmpty {
                         Text(verbatim: summary)
                     } else {
-                        Text("Open this chat in Hermes Desktop to see it.")
+                        Text("Open this chat in Pandora Desktop to see it.")
                     }
                 }
                 .scaledFont(.footnote)
@@ -250,7 +250,7 @@ struct DesktopCardBlock: View {
             .contentShape(RoundedRectangle(cornerRadius: 13, style: .continuous))
         }
         .buttonStyle(.plain)
-        .accessibilityHint(Text(AppLocalization.string("Shows the card's full summary and the line Hermes wrote.", table: .chat)))
+        .accessibilityHint(Text(AppLocalization.string("Shows the card's full summary and the line Pandora wrote.", table: .chat)))
         .task(id: card) {
             // One that can't be read yet is asked again while it's on
             // screen: soon while Hermes isn't connected or its page is
@@ -296,7 +296,7 @@ struct DesktopCardSheet: View {
                             .scaledFont(.body)
                             .textSelection(.enabled)
                     }
-                    Text("Open this chat in Hermes Desktop to see it.")
+                    Text("Open this chat in Pandora Desktop to see it.")
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                     Text(verbatim: card.source)

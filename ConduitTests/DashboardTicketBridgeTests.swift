@@ -1023,7 +1023,7 @@ extension DashboardTicketBridgeTests {
             XCTAssertEqual(DashboardTicketBridgeError.describe(status: status, detail: angleBracketProse), angleBracketProse, "HTTP \(status)")
         }
 
-        let unsupportedFallback = AppLocalization.string("Your Hermes server doesn't support this yet. Update Hermes, then try again.", table: .connection)
+        let unsupportedFallback = AppLocalization.string("Your Pandora server doesn't support this yet. Update Pandora, then try again.", table: .connection)
         for generic in [
             "",
             "   ",
@@ -1036,7 +1036,7 @@ extension DashboardTicketBridgeTests {
             XCTAssertNil(DashboardTicketBridgeError.meaningfulDetail(generic, status: 501), generic)
         }
 
-        let unreachableFallback = AppLocalization.string("Your dashboard couldn't reach Hermes. Hermes may be restarting, so try again in a moment.", table: .connection)
+        let unreachableFallback = AppLocalization.string("Your dashboard couldn't reach Pandora. Pandora may be restarting, so try again in a moment.", table: .connection)
         for status in [502, 503] {
             for generic in [
                 "",

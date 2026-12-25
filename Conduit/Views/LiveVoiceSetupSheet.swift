@@ -24,7 +24,7 @@ struct LiveVoiceSetupSheet: View {
     var body: some View {
         NavigationStack {
             SettingsDetailContainer {
-                Text(AppLocalization.string("Install the notifier if it is missing, or update your existing installation. Both commands target the Hermes gateway used by this profile.", table: .voice))
+                Text(AppLocalization.string("Install the notifier if it is missing, or update your existing installation. Both commands target the Pandora gateway used by this profile.", table: .voice))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
 
@@ -48,7 +48,7 @@ struct LiveVoiceSetupSheet: View {
                 )
 
                 Link(destination: URL(string: "https://github.com/kaishi00/hermes-conduit-notifier")!) {
-                    Label(AppLocalization.string("Hermes notifier repository", table: .voice), systemImage: "arrow.up.right.square")
+                    Label(AppLocalization.string("Pandora notifier repository", table: .voice), systemImage: "arrow.up.right.square")
                         .scaledFont(.subheadline.weight(.medium))
                 }
                 .accessibilityHint(AppLocalization.string("Opens the notifier project on GitHub", table: .voice))
@@ -89,7 +89,7 @@ struct LiveVoiceSetupSheet: View {
                     Text(AppLocalization.string("Add a Gemini API key", table: .voice))
                         .scaledFont(.subheadline.weight(.semibold))
                 }
-                Text(AppLocalization.string("Add it in Voice settings under API key, or set GEMINI_API_KEY in the active Hermes profile’s .env file. The key stays on your Hermes server.", table: .voice))
+                Text(AppLocalization.string("Add it in Voice settings under API key, or set GEMINI_API_KEY in the active Pandora profile’s .env file. The key stays on your Pandora server.", table: .voice))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -107,7 +107,7 @@ struct LiveVoiceSetupSheet: View {
                     Text(AppLocalization.string("Add a Qwen API key", table: .voice))
                         .scaledFont(.subheadline.weight(.semibold))
                 }
-                Text(AppLocalization.string("Set DASHSCOPE_API_KEY and CONDUIT_QWEN_LIVE_WORKSPACE on your Hermes profile. The permanent key stays on your server.", table: .voice) + " " + AppLocalization.string("On a Bailian (百炼) Token Plan, DASHSCOPE_API_KEY is the plan's sk-sp- key, the one Hermes' Alibaba models use, and no workspace is needed. If the plan can't give a short-lived credential, your iPhone or Watch gets the plan key for the call.", table: .voice))
+                Text(AppLocalization.string("Set DASHSCOPE_API_KEY and CONDUIT_QWEN_LIVE_WORKSPACE on your Pandora profile. The permanent key stays on your server.", table: .voice) + " " + AppLocalization.string("On a Bailian (百炼) Token Plan, DASHSCOPE_API_KEY is the plan's sk-sp- key, the one Pandora' Alibaba models use, and no workspace is needed. If the plan can't give a short-lived credential, your iPhone or Watch gets the plan key for the call.", table: .voice))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -119,7 +119,7 @@ struct LiveVoiceSetupSheet: View {
                     title: AppLocalization.string("Sign in to OpenAI Codex", table: .voice),
                     command: "hermes auth"
                 )
-                Text(AppLocalization.string("Choose OpenAI Codex when prompted. The sign-in stays on your Hermes server.", table: .voice))
+                Text(AppLocalization.string("Choose OpenAI Codex when prompted. The sign-in stays on your Pandora server.", table: .voice))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -131,7 +131,7 @@ struct LiveVoiceSetupSheet: View {
                     title: AppLocalization.string("Sign in to SuperGrok", table: .voice),
                     command: "hermes auth add xai-oauth"
                 )
-                Text(AppLocalization.string("Sign in with your SuperGrok or X Premium+ account, or add an xAI key in Voice settings under API key instead. The sign-in and the key stay on your Hermes server.", table: .voice))
+                Text(AppLocalization.string("Sign in with your SuperGrok or X Premium+ account, or add an xAI key in Voice settings under API key instead. The sign-in and the key stay on your Pandora server.", table: .voice))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -157,7 +157,7 @@ struct LiveVoiceSetupLink: View {
     var body: some View {
         Button { showingSetup = true } label: {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(AppLocalization.string("Requires Hermes notifier ·", table: .voice))
+                Text(AppLocalization.string("Requires Pandora notifier ·", table: .voice))
                     .foregroundStyle(.secondary)
                 Text(AppLocalization.string("Setup"))
                     .fontWeight(.semibold)

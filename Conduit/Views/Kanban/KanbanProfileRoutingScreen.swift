@@ -12,7 +12,7 @@ struct KanbanProfileRoutingScreen: View {
             SettingsDetailContainer {
                 SettingsCard {
                     if store.profiles.isEmpty {
-                        Text("No profiles on this Hermes server yet.")
+                        Text("No profiles on this Pandora server yet.")
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     } else {
@@ -31,7 +31,7 @@ struct KanbanProfileRoutingScreen: View {
                             .buttonStyle(.plain)
                         }
                     }
-                    Text("Hermes routes triage decomposition across these profiles by their routing description. A clear description helps the decomposer pick the right specialist.")
+                    Text("Pandora routes triage decomposition across these profiles by their routing description. A clear description helps the decomposer pick the right specialist.")
                         .settingsCaption()
                 }
             }
@@ -147,7 +147,7 @@ struct KanbanProfileDescriptionEditorView: View {
                         .scaledFont(.caption)
                         .foregroundStyle(.orange)
                 }
-                Text("The decomposer reads these descriptions to route child tasks to the best specialist profile. Saving an empty description clears it (Hermes then falls back to name matching).")
+                Text("The decomposer reads these descriptions to route child tasks to the best specialist profile. Saving an empty description clears it (Pandora then falls back to name matching).")
                     .settingsCaption()
             }
 
@@ -366,7 +366,7 @@ struct KanbanProfileDescriptionEditorView: View {
             } else {
                 // Semantic refusal (e.g. "no auxiliary client configured"):
                 // the backend reason IS the product semantics.
-                errorMessage = outcome.reason ?? AppLocalization.string("Hermes could not generate a description.", table: .tasks)
+                errorMessage = outcome.reason ?? AppLocalization.string("Pandora could not generate a description.", table: .tasks)
             }
         } catch {
             if liveness.owns(operationID) { isGenerating = false }

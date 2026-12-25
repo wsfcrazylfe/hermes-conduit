@@ -24,7 +24,7 @@ import UIKit
 /// on a single caller context (AppState).
 @MainActor
 final class ProfileAppearanceStore {
-    static let defaultName = "Hermes"
+    static let defaultName = "Pandora"
     /// Pre-scoping keys. Their values belonged to the only dashboard that
     /// existed then, so they are adopted by the registry's first dashboard.
     static let legacyDefaultNameKey = "conduit.defaultProfileName.v1"

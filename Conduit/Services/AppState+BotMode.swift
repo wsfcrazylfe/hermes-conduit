@@ -537,7 +537,7 @@ extension AppState {
         case .synchronizing, .reconnecting:
             return AppLocalization.string("Checking agent activity…")
         case .unsupportedGateway:
-            return AppLocalization.string("Update Hermes to use chat controls")
+            return AppLocalization.string("Update Pandora to use chat controls")
         case .idle:
             return namingAgent
                 ? AppLocalization.string("Message \(conversationAgentIdentity.name)…")
@@ -599,7 +599,7 @@ extension AppState {
             // Bots on screen, Hermes' or the kept ones, stay without a word.
             if shownBotRoster.isEmpty, botModePhase != .gatewayUnsupported {
                 botModePhase = .failed(
-                    message: AppLocalization.string("Connect to Hermes to see your bots.")
+                    message: AppLocalization.string("Connect to Pandora to see your bots.")
                 )
             }
             return
@@ -1110,7 +1110,7 @@ extension AppState {
         guard let client, isConnected else { throw CapabilitiesStoreError.notConnected }
         // The sheet was opened on another Hermes: nothing goes to this one.
         if let opened, !ownsDashboardRuntime(opened) {
-            throw CapabilitiesStoreError.declined(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
+            throw CapabilitiesStoreError.declined(AppLocalization.string("Pandora switched to another Pandora, so the setup stopped."))
         }
         let owner = currentDashboardRuntimeOwner()
         let added = try await client.addMcpServer(profile: profile, name: name, config: entry, bearerToken: bearerToken)
@@ -1120,7 +1120,7 @@ extension AppState {
         // Hermes already wrote it on the one the sheet opened on: say so, so
         // nobody adds it again there.
         guard client === self.client, let owner, ownsDashboardRuntime(owner) else {
-            throw CapabilitiesStoreError.declined(AppLocalization.string("Added \(name) on the Hermes this opened on, but Pandora switched to another, so it wasn't tested."))
+            throw CapabilitiesStoreError.declined(AppLocalization.string("Added \(name) on the Pandora this opened on, but Pandora switched to another, so it wasn't tested."))
         }
         keepBotMcpServerAdded(name: name, description: "", enabled: enabled, oauth: oauth, profile: profile, on: owner)
         return (enabled, oauth)
@@ -1130,20 +1130,20 @@ extension AppState {
     /// tools, disconnect.
     func testAddedBotMcpServer(profile: String, name: String) async -> BotMcpInstallOutcome {
         guard let client, isConnected else {
-            return .failed(AppLocalization.string("Connect to Hermes to manage bots."))
+            return .failed(AppLocalization.string("Connect to Pandora to manage bots."))
         }
         let epoch = botRosterEpoch
         do {
             let tested = BotMcpSetup.testResult(try await client.testBotMcpServer(profile: profile, name: name))
             guard botOpenFenceIsCurrent(epoch: epoch, client: client) else {
-                return .failed(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
+                return .failed(AppLocalization.string("Pandora switched to another Pandora, so the setup stopped."))
             }
             return tested.ok
                 ? .ready
                 : .addedWithProblem(tested.error ?? AppLocalization.string("It did not connect."))
         } catch {
             guard botOpenFenceIsCurrent(epoch: epoch, client: client) else {
-                return .failed(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
+                return .failed(AppLocalization.string("Pandora switched to another Pandora, so the setup stopped."))
             }
             return .addedWithProblem(UserFacingError.message(for: error))
         }
@@ -1158,13 +1158,13 @@ extension AppState {
         keys: [String: String]
     ) async -> BotMcpInstallOutcome {
         guard let client, isConnected else {
-            return .failed(AppLocalization.string("Connect to Hermes to manage bots."))
+            return .failed(AppLocalization.string("Connect to Pandora to manage bots."))
         }
         // Every step is checked against the Hermes it started on: after a
         // switch, keys and tests must not go to the other one.
         let epoch = botRosterEpoch
         let owner = currentDashboardRuntimeOwner()
-        let moved = BotMcpInstallOutcome.failed(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
+        let moved = BotMcpInstallOutcome.failed(AppLocalization.string("Pandora switched to another Pandora, so the setup stopped."))
         var oauth = false
         if !entry.installed {
             do {
@@ -1209,7 +1209,7 @@ extension AppState {
         open: @MainActor (URL) -> Void
     ) async -> BotMcpSignInOutcome {
         guard let client, isConnected else {
-            return .failed(AppLocalization.string("Connect to Hermes to manage bots."))
+            return .failed(AppLocalization.string("Connect to Pandora to manage bots."))
         }
         let epoch = botRosterEpoch
         let owner = currentDashboardRuntimeOwner()
@@ -1220,7 +1220,7 @@ extension AppState {
             open: open
         )
         guard botOpenFenceIsCurrent(epoch: epoch, client: client) else {
-            return .failed(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
+            return .failed(AppLocalization.string("Pandora switched to another Pandora, so the setup stopped."))
         }
         if outcome == .signedIn { keepMcpSignedIn(profile: profile, name: name, on: owner) }
         return outcome
@@ -1267,7 +1267,7 @@ extension AppState {
     /// Returns a message when it was not saved.
     func saveProfileSoul(_ soul: String, profile: String) async -> String? {
         guard let client, isConnected else {
-            return AppLocalization.string("Connect to Hermes to change the personality.")
+            return AppLocalization.string("Connect to Pandora to change the personality.")
         }
         let owner = currentDashboardRuntimeOwner()
         let result: AnyCodable
@@ -1330,7 +1330,7 @@ extension AppState {
     /// fit to show.
     func generatePicture(prompt: String) async throws -> UIImage {
         guard let client, isConnected else {
-            throw PictureGenerationError(message: AppLocalization.string("Connect to Hermes to generate pictures."))
+            throw PictureGenerationError(message: AppLocalization.string("Connect to Pandora to generate pictures."))
         }
         let result: AnyCodable
         do {
@@ -1352,7 +1352,7 @@ extension AppState {
             }
             // The server may have changed during the download.
             guard !Task.isCancelled, self.client === client, isConnected else {
-                throw PictureGenerationError(message: AppLocalization.string("Connect to Hermes to generate pictures."))
+                throw PictureGenerationError(message: AppLocalization.string("Connect to Pandora to generate pictures."))
             }
             data = bytes
         case .failed(let reason):
@@ -1400,7 +1400,7 @@ extension AppState {
     /// so their failures come back as a warning, not a failure.
     func createBot(_ draft: BotEditorDraft) async -> BotSaveResult {
         guard let client, isConnected else {
-            return .failed(AppLocalization.string("Connect to Hermes to manage bots."))
+            return .failed(AppLocalization.string("Connect to Pandora to manage bots."))
         }
         let identity = newBotSlug(for: draft.name)
         guard identity.isValid else {
@@ -1573,7 +1573,7 @@ extension AppState {
         refreshesRoster: Bool = true
     ) async -> BotSaveResult {
         guard let client, isConnected else {
-            return .failed(AppLocalization.string("Connect to Hermes to manage bots."))
+            return .failed(AppLocalization.string("Connect to Pandora to manage bots."))
         }
         let owner = currentDashboardRuntimeOwner()
         do {
@@ -1609,7 +1609,7 @@ extension AppState {
         loadedDetails: BotProfileDetails?
     ) async -> BotSaveResult {
         guard let client, isConnected, !bot.isKeptCopy else {
-            return .failed(AppLocalization.string("Connect to Hermes to manage bots."))
+            return .failed(AppLocalization.string("Connect to Pandora to manage bots."))
         }
         let epoch = botRosterEpoch
         var problems: [String] = []
@@ -1853,7 +1853,7 @@ extension AppState {
     /// Pins or unpins a bot (ui_meta `pinned`, shared with Desktop).
     func setBotPinned(_ bot: BotProfile, pinned: Bool) async -> String? {
         guard let client, isConnected, !bot.isKeptCopy else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         let epoch = botRosterEpoch
         let patch: [String: Any?] = ["pinned": pinned]
@@ -1882,7 +1882,7 @@ extension AppState {
     /// lists visible bots only.
     func setBotHidden(_ bot: BotProfile, hidden: Bool) async -> String? {
         guard let client, isConnected, !bot.isKeptCopy else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         let epoch = botRosterEpoch
         let patch: [String: Any?] = ["hidden": hidden]
@@ -1912,7 +1912,7 @@ extension AppState {
     /// with another client reads again once. Nil when it's gone.
     func removeDesktopGroupChat(_ group: DesktopGroupChat) async -> String? {
         guard let client, isConnected else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         let failure = AppLocalization.string("Could not remove \(group.name).")
         // The list may hold another Hermes' groups once the write returns.
@@ -1950,7 +1950,7 @@ extension AppState {
     /// to show: what was made, or why not.
     func duplicateBot(_ bot: BotProfile) async -> String {
         guard let client, isConnected, !bot.isKeptCopy else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         guard let name = BotDuplicate.name(for: bot.name, taken: botRoster.map(\.name) + profiles) else {
             return AppLocalization.string("No free name for the copy of \(bot.displayLabel).")
@@ -2005,7 +2005,7 @@ extension AppState {
             return AppLocalization.string("This profile can't be deleted from here.")
         }
         guard let bridge = dashboardTicketBridge, isConnected else {
-            return AppLocalization.string("Connect to Hermes to manage bots.")
+            return AppLocalization.string("Connect to Pandora to manage bots.")
         }
         var allowed = CharacterSet.alphanumerics
         allowed.insert(charactersIn: "-_.~")
