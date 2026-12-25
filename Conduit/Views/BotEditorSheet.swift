@@ -530,7 +530,7 @@ struct BotEditorSheet: View {
                     faceButton(index, name: faceName(StarterFaces.set[index]))
                 }
             }
-            Text(AppLocalization.string("Shown until the bot has a picture. Its color is the bot's color in Conduit.", table: .bots))
+            Text(AppLocalization.string("Shown until the bot has a picture. Its color is the bot's color in Pandora.", table: .bots))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -543,7 +543,7 @@ struct BotEditorSheet: View {
         if let bot = editedBot {
             ConduitSettingsSection(title: AppLocalization.string("Pet", table: .bots), symbol: "pawprint", tint: .orange) {
                 BotPetPicker(profile: bot.name)
-                Text(AppLocalization.string("Shown beside the bot while it works, here and in Conduit for desktop. Saved on its Hermes at once.", table: .bots))
+                Text(AppLocalization.string("Shown beside the bot while it works, here and in Pandora for desktop. Saved on its Hermes at once.", table: .bots))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -783,7 +783,7 @@ struct BotEditorSheet: View {
     private var pluginSection: some View {
         if let bot = editedBot, let state = pluginState, state.offersTurnOn {
             SettingsCard {
-                Text(AppLocalization.string("The Conduit plugin is off for \(bot.displayLabel), so its notifications, group rooms, Folder and cards don't work.", table: .bots))
+                Text(AppLocalization.string("The Pandora plugin is off for \(bot.displayLabel), so its notifications, group rooms, Folder and cards don't work.", table: .bots))
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 if let pluginError {

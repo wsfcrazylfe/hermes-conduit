@@ -6524,7 +6524,7 @@ struct EmptyChatState: View {
             VStack(spacing: 6) {
                 Text("Start a conversation")
                     .scaledFont(.title3.weight(.semibold))
-                Text("Conduit is ready when you are.")
+                Text("Pandora is ready when you are.")
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
             }

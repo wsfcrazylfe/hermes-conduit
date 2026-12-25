@@ -356,7 +356,7 @@ struct RootView: View {
                 Text("Not Now")
             }
         } message: { _ in
-            Text("Conduit didn't have your chats yet when you shared this. It opens in a new chat, and nothing is sent until you send it.")
+            Text("Pandora didn't have your chats yet when you shared this. It opens in a new chat, and nothing is sent until you send it.")
         }
         // A `conduit://new` link with send=1 (issue 3389): its text is
         // shown and sent only on Send, since any app or web page can open a

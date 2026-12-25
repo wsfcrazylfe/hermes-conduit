@@ -63,7 +63,7 @@ enum GuestJoin {
             ownerInbox: invite.inbox, ownerName: invite.owner, mailbox: invite.mailbox, ownerSign: invite.sign, ownerSeal: invite.seal,
             keys: .generate(), deviceID: "d" + randomID(21), laneToken: randomID(43),
             pendingJoin: .init(req: req, envelopeID: "j.\(req)", invite: invite.invite, secret: invite.secret,
-                               inviteToken: invite.token, deviceName: name.isEmpty ? "Conduit" : name, exp: invite.exp),
+                               inviteToken: invite.token, deviceName: name.isEmpty ? "Pandora" : name, exp: invite.exp),
             sendToken: nil, guestID: nil, guestName: nil, bots: invite.bots, cursor: 0, openTurns: [])
         guard store.save(access) else { throw GuestJoinError.unavailable }
         return try await finish(access, store: store, mailbox: mailbox, now: now)

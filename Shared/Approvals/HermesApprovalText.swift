@@ -52,11 +52,11 @@ enum HermesApprovalText {
         if let directory = between(trimmed, "Codex requests exec in ", ""), isName(directory) {
             return AppLocalization.string("Codex requests exec in \(directory)")
         }
-        if trimmed == "Hermes needs your approval. Open Conduit for details." {
+        if trimmed == "Hermes needs your approval. Open Pandora for details." {
             // The plugin's own line when Show in notifications hides the
             // request (events.py REDACTED_APPROVAL_TEXT), on the card a
             // push makes before the chat loads.
-            return AppLocalization.string("Hermes needs your approval. Open Conduit for details.")
+            return AppLocalization.string("Hermes needs your approval. Open Pandora for details.")
         }
         if let flag = between(trimmed, "arbitrary program execution via ", ""),
            case let words = flag.split(separator: " ", omittingEmptySubsequences: false),

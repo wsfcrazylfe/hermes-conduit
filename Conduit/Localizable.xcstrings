@@ -8671,7 +8671,7 @@
         }
       }
     },
-    "A position is sent when you send a message or start a voice call in Conduit, and as you move during a call while Conduit is open. Needs location access While Using the App.": {
+    "A position is sent when you send a message or start a voice call in Pandora, and as you move during a call while Pandora is open. Needs location access While Using the App.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -9081,7 +9081,7 @@
         }
       }
     },
-    "A reply running there always finishes first. If you go back to that app, reopen the chat there to see what you sent from Conduit.": {
+    "A reply running there always finishes first. If you go back to that app, reopen the chat there to see what you sent from Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -9491,7 +9491,7 @@
         }
       }
     },
-    "A voice conversation that is already listening keeps going when you lock the phone or switch apps, so you can talk hands-free. While locked, Conduit always listens again after each response and keeps listening through silence. End it by saying a goodbye phrase or from the app. Uses more battery.": {
+    "A voice conversation that is already listening keeps going when you lock the phone or switch apps, so you can talk hands-free. While locked, Pandora always listens again after each response and keeps listening through silence. End it by saying a goodbye phrase or from the app. Uses more battery.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -10065,7 +10065,7 @@
         }
       }
     },
-    "Add Conduit to a Focus in Settings > Focus > Focus Filters, give it a name for Hermes such as Work, and choose whether Hermes holds its calls while it's on.": {
+    "Add Pandora to a Focus in Settings > Focus > Focus Filters, give it a name for Hermes such as Work, and choose whether Hermes holds its calls while it's on.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -10891,7 +10891,7 @@
         }
       }
     },
-    "Add shortcuts from the Shortcuts app by name, with a note on what each does. Hermes can ask to run one, with some text as its input, and gets back the text it ends with. A run opens the Shortcuts app, so it happens with Conduit open: Hermes' request waits on a card until you tap Run. With Run without asking on, it runs straight away when Conduit is open.": {
+    "Add shortcuts from the Shortcuts app by name, with a note on what each does. Hermes can ask to run one, with some text as its input, and gets back the text it ends with. A run opens the Shortcuts app, so it happens with Pandora open: Hermes' request waits on a card until you tap Run. With Run without asking on, it runs straight away when Pandora is open.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -11055,7 +11055,7 @@
         }
       }
     },
-    "Added %@ on the Hermes this opened on, but Conduit switched to another, so it wasn't tested.": {
+    "Added %@ on the Hermes this opened on, but Pandora switched to another, so it wasn't tested.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -11137,7 +11137,7 @@
         }
       }
     },
-    "Added to every live call after Conduit's own instructions: its personality, how it words things, or anything it should know about you. Conduit's instructions can't be shortened or replaced, because jobs, approvals and the call's tools depend on them, so where yours disagree, Conduit's come first. Applies to the next call.": {
+    "Added to every live call after Pandora's own instructions: its personality, how it words things, or anything it should know about you. Pandora's instructions can't be shortened or replaced, because jobs, approvals and the call's tools depend on them, so where yours disagree, Pandora's come first. Applies to the next call.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -11559,7 +11559,7 @@
         }
       }
     },
-    "After a crash or freeze, Conduit asks once whether to send that report to its developer.": {
+    "After a crash or freeze, Pandora asks once whether to send that report to its developer.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -12379,7 +12379,7 @@
         }
       }
     },
-    "Allow Microphone and Speech Recognition for Conduit in Settings to use a wake phrase.": {
+    "Allow Microphone and Speech Recognition for Pandora in Settings to use a wake phrase.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -17011,7 +17011,7 @@
         }
       }
     },
-    "Attach it from Conduit instead.": {
+    "Attach it from Pandora instead.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -22491,7 +22491,7 @@
         }
       }
     },
-    "Open Conduit to see your feeds.": {
+    "Open Pandora to see your feeds.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -24553,7 +24553,7 @@
         }
       }
     },
-    "Check the address before you sign in. Conduit connects only when you tap Sign in.": {
+    "Check the address before you sign in. Pandora connects only when you tap Sign in.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -26111,7 +26111,7 @@
         }
       }
     },
-    "Choose how Conduit appears across the app.": {
+    "Choose how Pandora appears across the app.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -26193,7 +26193,7 @@
         }
       }
     },
-    "Choose how Conduit appears across this device.": {
+    "Choose how Pandora appears across this device.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -26363,7 +26363,7 @@
         }
       }
     },
-    "Choose the color of your own messages and Conduit’s highlights.": {
+    "Choose the color of your own messages and Pandora’s highlights.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -26527,7 +26527,7 @@
         }
       }
     },
-    "Choose the language Conduit’s interface uses. Speech, transcription, and provider language settings are unaffected.": {
+    "Choose the language Pandora’s interface uses. Speech, transcription, and provider language settings are unaffected.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -28748,7 +28748,7 @@
         }
       }
     },
-    "Combined dashboards connect when Conduit opens, up to four at a time, and stay connected while you use another one, so switching between them is quick. One that needs you to sign in waits until you open it. Switch on two or more.": {
+    "Combined dashboards connect when Pandora opens, up to four at a time, and stay connected while you use another one, so switching between them is quick. One that needs you to sign in waits until you open it. Switch on two or more.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30158,7 +30158,7 @@
         }
       }
     },
-    "Conduit": {
+    "Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30240,7 +30240,7 @@
         }
       }
     },
-    "Conduit Mark": {
+    "Pandora Mark": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30322,7 +30322,7 @@
         }
       }
     },
-    "Conduit Widget": {
+    "Pandora Widget": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30404,7 +30404,7 @@
         }
       }
     },
-    "Conduit can't keep shared drafts on this device.": {
+    "Pandora can't keep shared drafts on this device.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30492,7 +30492,7 @@
         }
       }
     },
-    "Conduit can't read its location settings right now. Unlock your iPhone and open this page again. If this keeps happening, start over: your saved places and choices are reset.": {
+    "Pandora can't read its location settings right now. Unlock your iPhone and open this page again. If this keeps happening, start over: your saved places and choices are reset.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30574,7 +30574,7 @@
         }
       }
     },
-    "Conduit can't see this contact, so edits to it don't reach Hermes. Hermes keeps what Conduit last read.": {
+    "Pandora can't see this contact, so edits to it don't reach Hermes. Hermes keeps what Pandora last read.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30656,7 +30656,7 @@
         }
       }
     },
-    "Conduit connects to the dashboard and gateway you configure. Conversations and attachments are handled by that Hermes installation.": {
+    "Pandora connects to the dashboard and gateway you configure. Conversations and attachments are handled by that Hermes installation.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30738,7 +30738,7 @@
         }
       }
     },
-    "Conduit could not connect this test to the selected profile.": {
+    "Pandora could not connect this test to the selected profile.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30820,7 +30820,7 @@
         }
       }
     },
-    "Conduit could not open the requested voice profile.": {
+    "Pandora could not open the requested voice profile.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30902,7 +30902,7 @@
         }
       }
     },
-    "Conduit couldn't open the chat you picked, so the shared draft is in this one.": {
+    "Pandora couldn't open the chat you picked, so the shared draft is in this one.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -30990,7 +30990,7 @@
         }
       }
     },
-    "Conduit couldn't reach Hermes. Open Conduit and check the connection.": {
+    "Pandora couldn't reach Hermes. Open Pandora and check the connection.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31072,7 +31072,7 @@
         }
       }
     },
-    "Conduit couldn't reach your Hermes server.": {
+    "Pandora couldn't reach your Hermes server.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31154,7 +31154,7 @@
         }
       }
     },
-    "Conduit couldn't save the draft. Share it again.": {
+    "Pandora couldn't save the draft. Share it again.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31242,7 +31242,7 @@
         }
       }
     },
-    "Conduit describes each photo on this iPhone, a few at a time while it's open: what's in it (Apple's on-device labels), words in the picture, the town or area, and when it was taken. Only that description goes to your Hermes host, for your newest 5,000 photos, never the photo itself.": {
+    "Pandora describes each photo on this iPhone, a few at a time while it's open: what's in it (Apple's on-device labels), words in the picture, the town or area, and when it was taken. Only that description goes to your Hermes host, for your newest 5,000 photos, never the photo itself.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31324,7 +31324,7 @@
         }
       }
     },
-    "Conduit didn't have your chats yet when you shared this. It opens in a new chat, and nothing is sent until you send it.": {
+    "Pandora didn't have your chats yet when you shared this. It opens in a new chat, and nothing is sent until you send it.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31412,7 +31412,7 @@
         }
       }
     },
-    "Conduit gives this dashboard's hosts new keys by itself every 7 days. The old keys still open notifications already on their way for 7 days.": {
+    "Pandora gives this dashboard's hosts new keys by itself every 7 days. The old keys still open notifications already on their way for 7 days.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31494,7 +31494,7 @@
         }
       }
     },
-    "Conduit has what each card said when you picked them. To bring in edits you make in Contacts, let Conduit read the people you pick.": {
+    "Pandora has what each card said when you picked them. To bring in edits you make in Contacts, let Pandora read the people you pick.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31576,7 +31576,7 @@
         }
       }
     },
-    "Conduit is ready when you are.": {
+    "Pandora is ready when you are.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31658,7 +31658,7 @@
         }
       }
     },
-    "Conduit is still connecting to your dashboard. Try again in a moment.": {
+    "Pandora is still connecting to your dashboard. Try again in a moment.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31740,7 +31740,7 @@
         }
       }
     },
-    "Conduit isn't connected to Hermes right now. It reconnects on its own, so try again in a moment.": {
+    "Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31822,7 +31822,7 @@
         }
       }
     },
-    "Conduit keeps your Chats lists, recent conversations and what each screen last showed on this device, so it opens straight to them while it connects. Each dashboard keeps its own until you sign out of it or remove it.": {
+    "Pandora keeps your Chats lists, recent conversations and what each screen last showed on this device, so it opens straight to them while it connects. Each dashboard keeps its own until you sign out of it or remove it.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31904,7 +31904,7 @@
         }
       }
     },
-    "Conduit notes how the open chat scrolls and lays out: row counts, sizes and timings, never what the messages say. When a chat jumps, freezes, stops scrolling or shows none of its messages, it saves the last few minutes on this device.": {
+    "Pandora notes how the open chat scrolls and lays out: row counts, sizes and timings, never what the messages say. When a chat jumps, freezes, stops scrolling or shows none of its messages, it saves the last few minutes on this device.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -31986,7 +31986,7 @@
         }
       }
     },
-    "Conduit pairs this dashboard's profile by itself. If it says another iPhone is paired, pairing here moves its notifications to this one.": {
+    "Pandora pairs this dashboard's profile by itself. If it says another iPhone is paired, pairing here moves its notifications to this one.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32068,7 +32068,7 @@
         }
       }
     },
-    "Conduit plugin": {
+    "Pandora plugin": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32150,7 +32150,7 @@
         }
       }
     },
-    "Conduit profile": {
+    "Pandora profile": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32232,7 +32232,7 @@
         }
       }
     },
-    "Conduit sees only the photos you chose for it. To let Hermes search them all, allow full access for Conduit in Settings.": {
+    "Pandora sees only the photos you chose for it. To let Hermes search them all, allow full access for Pandora in Settings.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32314,7 +32314,7 @@
         }
       }
     },
-    "Conduit sends it to Hermes when it opens.": {
+    "Pandora sends it to Hermes when it opens.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32396,7 +32396,7 @@
         }
       }
     },
-    "Conduit shows this draft in the chat for you to review. Nothing is sent until you send it.": {
+    "Pandora shows this draft in the chat for you to review. Nothing is sent until you send it.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32484,7 +32484,7 @@
         }
       }
     },
-    "Conduit stopped while opening what you shared from another app, so it let that go. Share it again if you still need it.": {
+    "Pandora stopped while opening what you shared from another app, so it let that go. Share it again if you still need it.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32572,7 +32572,7 @@
         }
       }
     },
-    "Conduit stops sending health data. Deleting removes what this iPhone sent from the host; Hermes can no longer read it.": {
+    "Pandora stops sending health data. Deleting removes what this iPhone sent from the host; Hermes can no longer read it.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32654,7 +32654,7 @@
         }
       }
     },
-    "Conduit stops sending your calendar, reminders, Focus and phone status, and Hermes can't ask for calendar changes. Deleting removes what this iPhone sent from the host.": {
+    "Pandora stops sending your calendar, reminders, Focus and phone status, and Hermes can't ask for calendar changes. Deleting removes what this iPhone sent from the host.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32736,7 +32736,7 @@
         }
       }
     },
-    "Conduit switched to another Hermes, so the setup stopped.": {
+    "Pandora switched to another Hermes, so the setup stopped.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32818,7 +32818,7 @@
         }
       }
     },
-    "Conduit voice is ready for this profile.": {
+    "Pandora voice is ready for this profile.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -32900,7 +32900,7 @@
         }
       }
     },
-    "Conduit-generated vibration feedback for actions and response progress. iOS system controls can still provide their own feedback.": {
+    "Pandora-generated vibration feedback for actions and response progress. iOS system controls can still provide their own feedback.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -35044,7 +35044,7 @@
         }
       }
     },
-    "Contacts couldn't be read just now. Hermes keeps what Conduit last read.": {
+    "Contacts couldn't be read just now. Hermes keeps what Pandora last read.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -38526,7 +38526,7 @@
         }
       }
     },
-    "Could not delete %@: Conduit is not connected to Hermes.": {
+    "Could not delete %@: Pandora is not connected to Hermes.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -40822,7 +40822,7 @@
         }
       }
     },
-    "Could not rename %@: Conduit is not connected to Hermes.": {
+    "Could not rename %@: Pandora is not connected to Hermes.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -44764,7 +44764,7 @@
         }
       }
     },
-    "Couldn't save your location settings on this iPhone. Your changes apply while Conduit is open, and Conduit tries saving them again when you next change something or open the app.": {
+    "Couldn't save your location settings on this iPhone. Your changes apply while Pandora is open, and Pandora tries saving them again when you next change something or open the app.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -52174,7 +52174,7 @@
         }
       }
     },
-    "Don't call me when Conduit can't say where I am": {
+    "Don't call me when Pandora can't say where I am": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -52596,7 +52596,7 @@
         }
       }
     },
-    "Draft ready in Conduit": {
+    "Draft ready in Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -54980,7 +54980,7 @@
         }
       }
     },
-    "Edits you make in Contacts reach Hermes only when you pick the person again. To bring them in at each sync, allow Contacts for Conduit in Settings.": {
+    "Edits you make in Contacts reach Hermes only when you pick the person again. To bring them in at each sync, allow Contacts for Pandora in Settings.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -64663,7 +64663,7 @@
         }
       }
     },
-    "Health data is never used for advertising and is not stored in iCloud by Conduit.": {
+    "Health data is never used for advertising and is not stored in iCloud by Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -64909,7 +64909,7 @@
         }
       }
     },
-    "Hermes Conduit is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Hermes Conduit.": {
+    "Hermes Pandora is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Hermes Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -65155,7 +65155,7 @@
         }
       }
     },
-    "Hermes always asks before it changes or deletes anything. Without asking, new items go in when Conduit next runs, with Undo. In a voice call, Hermes asks you out loud.": {
+    "Hermes always asks before it changes or deletes anything. Without asking, new items go in when Pandora next runs, with Undo. In a voice call, Hermes asks you out loud.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -66139,7 +66139,7 @@
         }
       }
     },
-    "Hermes can't ask this iPhone for a fresh position: the notification relay doesn't have its location token yet. Keep notifications on and open Conduit again in a moment.": {
+    "Hermes can't ask this iPhone for a fresh position: the notification relay doesn't have its location token yet. Keep notifications on and open Pandora again in a moment.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -68025,7 +68025,7 @@
         }
       }
     },
-    "Hermes doesn't run /%@ for Conduit chats.": {
+    "Hermes doesn't run /%@ for Pandora chats.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -69829,7 +69829,7 @@
         }
       }
     },
-    "Hermes keeps what's worth knowing in its memory, not word for word. What you shared stays in the chat. It's sent in a new chat when Conduit opens.": {
+    "Hermes keeps what's worth knowing in its memory, not word for word. What you shared stays in the chat. It's sent in a new chat when Pandora opens.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -69911,7 +69911,7 @@
         }
       }
     },
-    "Hermes lets one app use a chat at a time. When a chat is open in Hermes Desktop or a terminal, Conduit takes it over when you send. Calls always take it over; turn this off to be asked first when you type.": {
+    "Hermes lets one app use a chat at a time. When a chat is open in Hermes Desktop or a terminal, Pandora takes it over when you send. Calls always take it over; turn this off to be asked first when you type.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -70321,7 +70321,7 @@
         }
       }
     },
-    "Hermes needs your approval. Open Conduit for details.": {
+    "Hermes needs your approval. Open Pandora for details.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -71879,7 +71879,7 @@
         }
       }
     },
-    "Hermes turns anything with a date into events and reminders, as your calendar sharing in Conduit allows. It's sent in a new chat when Conduit opens.": {
+    "Hermes turns anything with a date into events and reminders, as your calendar sharing in Pandora allows. It's sent in a new chat when Pandora opens.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -71961,7 +71961,7 @@
         }
       }
     },
-    "Hermes updates the plugin on the host, then restarts its gateway and dashboard once running chats finish. You can close Conduit: you'll get a notification when it's done.": {
+    "Hermes updates the plugin on the host, then restarts its gateway and dashboard once running chats finish. You can close Pandora: you'll get a notification when it's done.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -75986,7 +75986,7 @@
         }
       }
     },
-    "If your dashboard uses its own certificate authority or a self-signed certificate, Conduit can save it as a profile for you to install and trust in Settings.": {
+    "If your dashboard uses its own certificate authority or a self-signed certificate, Pandora can save it as a profile for you to install and trust in Settings.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -78036,7 +78036,7 @@
         }
       }
     },
-    "Install the Conduit plugin on each dashboard's host, then create a short-lived pairing code here for each Hermes dashboard you want to reach.": {
+    "Install the Pandora plugin on each dashboard's host, then create a short-lived pairing code here for each Hermes dashboard you want to reach.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -81334,7 +81334,7 @@
         }
       }
     },
-    "Large files are held in memory while they upload. A high limit may make Conduit freeze or crash.": {
+    "Large files are held in memory while they upload. A high limit may make Pandora freeze or crash.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -81826,7 +81826,7 @@
         }
       }
     },
-    "Leave blank to use the default relay. A relay you run yourself only works with a Conduit build signed with your own Apple developer account, because Apple only delivers this app's notifications through its developer's key.": {
+    "Leave blank to use the default relay. A relay you run yourself only works with a Pandora build signed with your own Apple developer account, because Apple only delivers this app's notifications through its developer's key.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -82166,7 +82166,7 @@
         }
       }
     },
-    "Let Conduit see them": {
+    "Let Pandora see them": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -82494,7 +82494,7 @@
         }
       }
     },
-    "Let Hermes know where you are, so it can answer “what's near me”, work out travel times and remind you at places. Your location goes straight from this iPhone to your Hermes host, sealed end to end, and never through Conduit's notification relay.": {
+    "Let Hermes know where you are, so it can answer “what's near me”, work out travel times and remind you at places. Your location goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -83068,7 +83068,7 @@
         }
       }
     },
-    "Conduit on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.": {
+    "Pandora on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -86764,7 +86764,7 @@
         }
       }
     },
-    "Location access is off for Conduit. Allow it in the Settings app.": {
+    "Location access is off for Pandora. Allow it in the Settings app.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -88486,7 +88486,7 @@
         }
       }
     },
-    "Makes Conduit the app for this chat, then sends your message": {
+    "Makes Pandora the app for this chat, then sends your message": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -93191,7 +93191,7 @@
         }
       }
     },
-    "Needs Conduit plugin %@ or later.": {
+    "Needs Pandora plugin %@ or later.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -93273,7 +93273,7 @@
         }
       }
     },
-    "Needs Conduit plugin 0.54 or later on this host.": {
+    "Needs Pandora plugin 0.54 or later on this host.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -96495,7 +96495,7 @@
         }
       }
     },
-    "No connection has been timed since Conduit opened.": {
+    "No connection has been timed since Pandora opened.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -99787,7 +99787,7 @@
         }
       }
     },
-    "Not connected. The gateway's status, connectors and logs show once Conduit reconnects.": {
+    "Not connected. The gateway's status, connectors and logs show once Pandora reconnects.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -104835,7 +104835,7 @@
         }
       }
     },
-    "Open Conduit": {
+    "Open Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -104917,7 +104917,7 @@
         }
       }
     },
-    "Open Conduit and it sends this to Hermes in a new chat. It waits there for a day.": {
+    "Open Pandora and it sends this to Hermes in a new chat. It waits there for a day.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -104999,7 +104999,7 @@
         }
       }
     },
-    "Open Conduit on your Watch to talk to Hermes: the call starts right away, or with a tap if you turn off Call on open in the Watch's settings. Pick the voice on the Watch's home screen: Gemini Live and Qwen Live run on the Watch; GPT-Live, Grok and Local Live, your own speech server, run on your Hermes host. Calls keep going with your wrist down and your iPhone locked, and are saved to voice history.": {
+    "Open Pandora on your Watch to talk to Hermes: the call starts right away, or with a tap if you turn off Call on open in the Watch's settings. Pick the voice on the Watch's home screen: Gemini Live and Qwen Live run on the Watch; GPT-Live, Grok and Local Live, your own speech server, run on your Hermes host. Calls keep going with your wrist down and your iPhone locked, and are saved to voice history.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -105081,7 +105081,7 @@
         }
       }
     },
-    "Open Conduit once to see your recent chats here.": {
+    "Open Pandora once to see your recent chats here.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -105169,7 +105169,7 @@
         }
       }
     },
-    "Open Conduit to refresh": {
+    "Open Pandora to refresh": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -105251,7 +105251,7 @@
         }
       }
     },
-    "Open Conduit to review it and send it. It waits there for a day.": {
+    "Open Pandora to review it and send it. It waits there for a day.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -105339,7 +105339,7 @@
         }
       }
     },
-    "Open Conduit with this screenshot attached to a chat, ready for your question.": {
+    "Open Pandora with this screenshot attached to a chat, ready for your question.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -105421,7 +105421,7 @@
         }
       }
     },
-    "Open Needs you in Conduit. Optionally show the last checked waiting counts.": {
+    "Open Needs you in Pandora. Optionally show the last checked waiting counts.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -105673,7 +105673,7 @@
         }
       }
     },
-    "Open a Hermes chat in Conduit.": {
+    "Open a Hermes chat in Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -106663,7 +106663,7 @@
         }
       }
     },
-    "Open your workspace, start a new chat, or talk with Conduit-chan.": {
+    "Open your workspace, start a new chat, or talk with Pandora-chan.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -106745,7 +106745,7 @@
         }
       }
     },
-    "Open your workspace, start a new chat, or talk with Conduit.": {
+    "Open your workspace, start a new chat, or talk with Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -110775,7 +110775,7 @@
         }
       }
     },
-    "Pick the people Hermes should know, and say who they are to you, such as wife or boss, so \"text my wife\" or \"Mum's birthday\" just works. Hermes gets their name, phone numbers, email addresses and birthday. Conduit reads only the people you pick here, nothing else in your contacts.": {
+    "Pick the people Hermes should know, and say who they are to you, such as wife or boss, so \"text my wife\" or \"Mum's birthday\" just works. Hermes gets their name, phone numbers, email addresses and birthday. Pandora reads only the people you pick here, nothing else in your contacts.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -112169,7 +112169,7 @@
         }
       }
     },
-    "Precise Location is off for Conduit, so saved places and Precise aren't available. Area still works.": {
+    "Precise Location is off for Pandora, so saved places and Precise aren't available. Area still works.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -112579,7 +112579,7 @@
         }
       }
     },
-    "Press the Action Button in any app and Conduit opens with a screenshot of it, ready for your question.": {
+    "Press the Action Button in any app and Pandora opens with a screenshot of it, ready for your question.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -114383,7 +114383,7 @@
         }
       }
     },
-    "Pulse can ask Conduit to watch for a few kinds of shop near you, like a florist before an anniversary or a shop you said you'd stop at. Conduit searches Apple Maps on this iPhone and tells your gateway the shop's name, when you came near it, how close, how accurate that was and how fast you were moving, never where the shop is. Only while Conduit shares your precise location in the background. Turning this off deletes the shops your gateway kept.": {
+    "Pulse can ask Pandora to watch for a few kinds of shop near you, like a florist before an anniversary or a shop you said you'd stop at. Pandora searches Apple Maps on this iPhone and tells your gateway the shop's name, when you came near it, how close, how accurate that was and how fast you were moving, never where the shop is. Only while Pandora shares your precise location in the background. Turning this off deletes the shops your gateway kept.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -114465,7 +114465,7 @@
         }
       }
     },
-    "Pulse can remind you of what you said you'd do at one of your saved places as you get there or leave, bring up something it saved for that moment, and use where you are when it looks things up. It reads your location only while this is on and Conduit shares it in the background. Each read is listed under When Hermes read your location.": {
+    "Pulse can remind you of what you said you'd do at one of your saved places as you get there or leave, bring up something it saved for that moment, and use where you are when it looks things up. It reads your location only while this is on and Pandora shares it in the background. Each read is listed under When Hermes read your location.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -118681,7 +118681,7 @@
         }
       }
     },
-    "Read aloud needs a connection to Hermes. Wait for Conduit to reconnect, then try again.": {
+    "Read aloud needs a connection to Hermes. Wait for Pandora to reconnect, then try again.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -119507,7 +119507,7 @@
         }
       }
     },
-    "Reads each reply in the open chat as it arrives, whether you typed or dictated the message, and each new message from the bots of the group room you have open. Stop it from the player or the speaker button. A reading starts only while Conduit is on screen, then carries on with the phone locked.": {
+    "Reads each reply in the open chat as it arrives, whether you typed or dictated the message, and each new message from the bots of the group room you have open. Stop it from the player or the speaker button. A reading starts only while Pandora is on screen, then carries on with the phone locked.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -119835,7 +119835,7 @@
         }
       }
     },
-    "Ready to send in Conduit": {
+    "Ready to send in Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -120819,7 +120819,7 @@
         }
       }
     },
-    "Reconnect only reconnects Conduit. Restart Gateway restarts Hermes' gateway on your host.": {
+    "Reconnect only reconnects Pandora. Restart Gateway restarts Hermes' gateway on your host.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -127427,7 +127427,7 @@
         }
       }
     },
-    "Run these on the dashboard's host when Conduit can't update it, such as on an older Hermes.": {
+    "Run these on the dashboard's host when Pandora can't update it, such as on an older Hermes.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -129969,7 +129969,7 @@
         }
       }
     },
-    "Saved to this profile on your host. Conduit never reads them back.": {
+    "Saved to this profile on your host. Pandora never reads them back.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -130139,7 +130139,7 @@
         }
       }
     },
-    "Saves the draft for Conduit. Nothing is sent.": {
+    "Saves the draft for Pandora. Nothing is sent.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -130473,7 +130473,7 @@
         }
       }
     },
-    "Say the phrase while Conduit is open to start voice on this profile, in whichever voice mode it uses. Listening runs on this iPhone, stops during calls and in the background, and the microphone indicator stays on while it listens.": {
+    "Say the phrase while Pandora is open to start voice on this profile, in whichever voice mode it uses. Listening runs on this iPhone, stops during calls and in the background, and the microphone indicator stays on while it listens.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -132195,7 +132195,7 @@
         }
       }
     },
-    "See what Pulse brought up, and handle it without opening Conduit.": {
+    "See what Pulse brought up, and handle it without opening Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -133097,7 +133097,7 @@
         }
       }
     },
-    "Send to Conduit's developer": {
+    "Send to Pandora's developer": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -133343,7 +133343,7 @@
         }
       }
     },
-    "Sending in a chat open in Hermes Desktop or a terminal takes it over without asking. Needs the Conduit notifier plugin on your Hermes host.": {
+    "Sending in a chat open in Hermes Desktop or a terminal takes it over without asking. Needs the Pandora notifier plugin on your Hermes host.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -135721,7 +135721,7 @@
         }
       }
     },
-    "Share Apple Health data with Hermes so your agent can answer questions about your health, from activity, sleep and workouts to symptoms and nutrition. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Conduit's notification relay.": {
+    "Share Apple Health data with Hermes so your agent can answer questions about your health, from activity, sleep and workouts to symptoms and nutrition. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -136623,7 +136623,7 @@
         }
       }
     },
-    "Share your calendar, reminders, Focus and phone status with Hermes so your agent can plan around your day, keep your reminders and pick good moments to reach you. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Conduit's notification relay.": {
+    "Share your calendar, reminders, Focus and phone status with Hermes so your agent can plan around your day, keep your reminders and pick good moments to reach you. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -143522,7 +143522,7 @@
         }
       }
     },
-    "Some folders here hold more than Conduit lists. Search finds the rest.": {
+    "Some folders here hold more than Pandora lists. Search finds the rest.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -144676,7 +144676,7 @@
         }
       }
     },
-    "Speech Recognition permission was denied. Please enable it in Settings > Conduit > Speech Recognition.": {
+    "Speech Recognition permission was denied. Please enable it in Settings > Pandora > Speech Recognition.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -151002,7 +151002,7 @@
         }
       }
     },
-    "Talk to Conduit": {
+    "Talk to Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -151418,7 +151418,7 @@
         }
       }
     },
-    "Tap to open Conduit, which sends it to Hermes.": {
+    "Tap to open Pandora, which sends it to Hermes.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -151588,7 +151588,7 @@
         }
       }
     },
-    "Tap to review it in Conduit.": {
+    "Tap to review it in Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -154306,7 +154306,7 @@
         }
       }
     },
-    "The Conduit notifier plugin gave an unexpected answer. Try again in a moment.": {
+    "The Pandora notifier plugin gave an unexpected answer. Try again in a moment.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -154388,7 +154388,7 @@
         }
       }
     },
-    "The Conduit notifier plugin gave an unexpected answer. Update it on your Hermes host and try again.": {
+    "The Pandora notifier plugin gave an unexpected answer. Update it on your Hermes host and try again.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -156034,7 +156034,7 @@
         }
       }
     },
-    "The host's answer couldn't be read. Update the Conduit plugin and try again.": {
+    "The host's answer couldn't be read. Update the Pandora plugin and try again.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -157698,7 +157698,7 @@
         }
       }
     },
-    "The plugin on your Hermes host serves Conduit's notifications, live voice, calls from Hermes and more. Each dashboard's host has its own copy.": {
+    "The plugin on your Hermes host serves Pandora's notifications, live voice, calls from Hermes and more. Each dashboard's host has its own copy.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -160924,7 +160924,7 @@
         }
       }
     },
-    "There's nothing here Conduit can add to a chat.": {
+    "There's nothing here Pandora can add to a chat.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -161926,7 +161926,7 @@
         }
       }
     },
-    "This Hermes can't pause delegation, or Conduit isn't connected.": {
+    "This Hermes can't pause delegation, or Pandora isn't connected.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -162172,7 +162172,7 @@
         }
       }
     },
-    "This Hermes runs on Hermes Cloud, so Nous Research hosts what Conduit sends.": {
+    "This Hermes runs on Hermes Cloud, so Nous Research hosts what Pandora sends.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -163408,7 +163408,7 @@
         }
       }
     },
-    "This contact isn't in Contacts any more. Hermes keeps what Conduit last read.": {
+    "This contact isn't in Contacts any more. Hermes keeps what Pandora last read.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -163818,7 +163818,7 @@
         }
       }
     },
-    "This deletes the saved Chats lists, conversation copies, pictures, command notes and what each screen last showed, for every dashboard. Nothing changes on Hermes, and Conduit saves them again as you use it, except the command notes, which Hermes doesn't keep.": {
+    "This deletes the saved Chats lists, conversation copies, pictures, command notes and what each screen last showed, for every dashboard. Nothing changes on Hermes, and Pandora saves them again as you use it, except the command notes, which Hermes doesn't keep.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -164310,7 +164310,7 @@
         }
       }
     },
-    "This iPhone isn't watching shops: in Settings > Location, share in the background at Precise, and allow Conduit's location Always, with Precise Location on.": {
+    "This iPhone isn't watching shops: in Settings > Location, share in the background at Precise, and allow Pandora's location Always, with Precise Location on.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -164392,7 +164392,7 @@
         }
       }
     },
-    "This iPhone isn't watching shops: in the iOS Settings app, allow Conduit's location Always, with Precise Location on.": {
+    "This iPhone isn't watching shops: in the iOS Settings app, allow Pandora's location Always, with Precise Location on.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -164474,7 +164474,7 @@
         }
       }
     },
-    "This iPhone isn't watching shops: your saved places use all the places iOS lets Conduit watch. Remove one in Settings > Location to make room.": {
+    "This iPhone isn't watching shops: your saved places use all the places iOS lets Pandora watch. Remove one in Settings > Location to make room.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -166776,7 +166776,7 @@
         }
       }
     },
-    "This version of Conduit can't draw these cards, so they're shown as text.": {
+    "This version of Pandora can't draw these cards, so they're shown as text.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -167930,7 +167930,7 @@
         }
       }
     },
-    "To name the town or area, Conduit looks up the photo's location with Apple's map service. The description also says whether it's a favorite or a screenshot, and its size.": {
+    "To name the town or area, Pandora looks up the photo's location with Apple's map service. The description also says whether it's a favorite or a screenshot, and its size.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -170390,7 +170390,7 @@
         }
       }
     },
-    "Turn on a live voice mode to see what Conduit sends.": {
+    "Turn on a live voice mode to see what Pandora sends.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -171948,7 +171948,7 @@
         }
       }
     },
-    "Unlock Conduit": {
+    "Unlock Pandora": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -173512,7 +173512,7 @@
         }
       }
     },
-    "Update Hermes to send, stop, and steer messages from Conduit. This version can't report whether a reply is still running.": {
+    "Update Hermes to send, stop, and steer messages from Pandora. This version can't report whether a reply is still running.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -173922,7 +173922,7 @@
         }
       }
     },
-    "Update the Conduit notifier plugin on your Hermes host to take chats over.": {
+    "Update the Pandora notifier plugin on your Hermes host to take chats over.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -174004,7 +174004,7 @@
         }
       }
     },
-    "Update the Conduit plugin": {
+    "Update the Pandora plugin": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -174086,7 +174086,7 @@
         }
       }
     },
-    "Update the Conduit plugin on this host to see this chat's tokens and cost.": {
+    "Update the Pandora plugin on this host to see this chat's tokens and cost.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -174168,7 +174168,7 @@
         }
       }
     },
-    "Update the Conduit plugin on your Hermes host to use Local Live.": {
+    "Update the Pandora plugin on your Hermes host to use Local Live.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -181916,7 +181916,7 @@
         }
       }
     },
-    "When Conduit is open, a shortcut Hermes asks for runs straight away. When it isn't, it waits on its card.": {
+    "When Pandora is open, a shortcut Hermes asks for runs straight away. When it isn't, it waits on its card.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -181998,7 +181998,7 @@
         }
       }
     },
-    "When Conduit opens, your dashboards stay listed until you tap one, instead of signing in to the last one you used. A notification, a link, Siri, CarPlay, the Apple Watch or a call from Hermes still signs in on its own.": {
+    "When Pandora opens, your dashboards stay listed until you tap one, instead of signing in to the last one you used. A notification, a link, Siri, CarPlay, the Apple Watch or a call from Hermes still signs in on its own.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -182654,7 +182654,7 @@
         }
       }
     },
-    "When this is on, Hermes waits longer before calling, up to 10 minutes, while you're talking to it in Hermes Desktop, the dashboard or a terminal, or have the chat open in Conduit, and a failed request there only sends a notification.": {
+    "When this is on, Hermes waits longer before calling, up to 10 minutes, while you're talking to it in Hermes Desktop, the dashboard or a terminal, or have the chat open in Pandora, and a failed request there only sends a notification.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -186638,7 +186638,7 @@
         }
       }
     },
-    "You can raise the limit in Conduit's Settings › Chat.": {
+    "You can raise the limit in Pandora's Settings › Chat.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -188044,7 +188044,7 @@
         }
       }
     },
-    "Your host has no fast model set, so the chat's own model answers. Pick one in Models & providers under Helper models, as Conduit predictions.": {
+    "Your host has no fast model set, so the chat's own model answers. Pick one in Models & providers under Helper models, as Pandora predictions.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -188126,7 +188126,7 @@
         }
       }
     },
-    "Your iPhone and iPad share Conduit's preferences through the Conduit plugin on your Hermes host: appearance, chat and voice settings, the order of your pinned chats, bots and group chats, CarPlay, and your other saved dashboards (their addresses only). Composer drafts and starred chats sync too; files attached to a draft stay on the device that added them, and a draft on a New Chat stays on the device that typed it until the chat starts.": {
+    "Your iPhone and iPad share Pandora's preferences through the Pandora plugin on your Hermes host: appearance, chat and voice settings, the order of your pinned chats, bots and group chats, CarPlay, and your other saved dashboards (their addresses only). Composer drafts and starred chats sync too; files attached to a draft stay on the device that added them, and a draft on a New Chat stays on the device that typed it until the chat starts.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -188706,7 +188706,7 @@
         }
       }
     },
-    "Your location is never used for advertising and isn't stored in iCloud by Conduit.": {
+    "Your location is never used for advertising and isn't stored in iCloud by Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -189872,7 +189872,7 @@
         }
       }
     },
-    "Your voice is recognized by a server you run, such as Hugging Face speech-to-speech or the one Hermes Live Voice starts. Hermes connects to it for Conduit, so it can run on another machine on your network.": {
+    "Your voice is recognized by a server you run, such as Hugging Face speech-to-speech or the one Hermes Live Voice starts. Hermes connects to it for Pandora, so it can run on another machine on your network.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -201206,7 +201206,7 @@
         }
       }
     },
-    "✓ Signed in. You can return to Conduit.": {
+    "✓ Signed in. You can return to Pandora.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -201370,7 +201370,7 @@
         }
       }
     },
-    "Open Conduit on a new chat, ready to type.": {
+    "Open Pandora on a new chat, ready to type.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -202934,7 +202934,7 @@
         }
       }
     },
-    "It goes from Conduit and from Hermes Desktop, for everyone using this Hermes. This cannot be undone.": {
+    "It goes from Pandora and from Hermes Desktop, for everyone using this Hermes. This cannot be undone.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -203836,7 +203836,7 @@
         }
       }
     },
-    "Which bot should Conduit call?": {
+    "Which bot should Pandora call?": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -204580,7 +204580,7 @@
         }
       }
     },
-    "When Conduit opens again after you quit it, chats that had a window of their own open in it again.": {
+    "When Pandora opens again after you quit it, chats that had a window of their own open in it again.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -205243,7 +205243,7 @@
         }
       }
     },
-    "Open Conduit to see your bots.": {
+    "Open Pandora to see your bots.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -209285,7 +209285,7 @@
         }
       }
     },
-    "Kept in Conduit’s own storage on this device.": {
+    "Kept in Pandora’s own storage on this device.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -212289,7 +212289,7 @@
         }
       }
     },
-    "Open Conduit and start a voice conversation.": {
+    "Open Pandora and start a voice conversation.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -212371,7 +212371,7 @@
         }
       }
     },
-    "Open Conduit on a new chat, recording a voice message.": {
+    "Open Pandora on a new chat, recording a voice message.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -212454,7 +212454,7 @@
       }
     },
     "Started from your computer": {
-      "comment": "Title of the alert iOS shows when the relay starts a turn's Live Activity for a message sent from Conduit for desktop (issue 3605). The relay sends this key as title-loc-key; keep it in step with hermes-conduit-notifier relay/src/live-activities.mjs START_ALERT_TITLE_KEY.",
+      "comment": "Title of the alert iOS shows when the relay starts a turn's Live Activity for a message sent from Pandora for desktop (issue 3605). The relay sends this key as title-loc-key; keep it in step with hermes-conduit-notifier relay/src/live-activities.mjs START_ALERT_TITLE_KEY.",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -212536,8 +212536,8 @@
         }
       }
     },
-    "Hermes is working on the message you sent from Conduit for desktop.": {
-      "comment": "Body of the alert iOS shows when the relay starts a turn's Live Activity for a message sent from Conduit for desktop (issue 3605). The relay sends this key as body-loc-key; keep it in step with hermes-conduit-notifier relay/src/live-activities.mjs START_ALERT_BODY_KEY.",
+    "Hermes is working on the message you sent from Pandora for desktop.": {
+      "comment": "Body of the alert iOS shows when the relay starts a turn's Live Activity for a message sent from Pandora for desktop (issue 3605). The relay sends this key as body-loc-key; keep it in step with hermes-conduit-notifier relay/src/live-activities.mjs START_ALERT_BODY_KEY.",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -225884,7 +225884,7 @@
         }
       }
     },
-    "Films you open in Conduit Studio on your computer, and the ones your bots make on your Hermes host, show up here.": {
+    "Films you open in Pandora Studio on your computer, and the ones your bots make on your Hermes host, show up here.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -227478,7 +227478,7 @@
         }
       }
     },
-    "For a proxy that asks for a client certificate (mTLS). Conduit presents it only to this address, over HTTPS, and keeps it in Keychain.": {
+    "For a proxy that asks for a client certificate (mTLS). Pandora presents it only to this address, over HTTPS, and keeps it in Keychain.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -227824,7 +227824,7 @@
         }
       }
     },
-    "What dictation keeps getting wrong, and what you meant. Whatever engine heard it, the words are fixed before they reach the message, and calls are told too. When you fix dictated words before sending, Conduit offers to remember the fix.": {
+    "What dictation keeps getting wrong, and what you meant. Whatever engine heard it, the words are fixed before they reach the message, and calls are told too. When you fix dictated words before sending, Pandora offers to remember the fix.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -232340,7 +232340,7 @@
         }
       }
     },
-    "Stored only on this device, not in your Hermes profile. If iOS closes Conduit while you're away, it reopens a chat when you come back. If you swipe Conduit away, it opens on Chats. Choose whether that chat is the one you left, at your exact reading position, the newest conversation, or a new chat.": {
+    "Stored only on this device, not in your Hermes profile. If iOS closes Pandora while you're away, it reopens a chat when you come back. If you swipe Pandora away, it opens on Chats. Choose whether that chat is the one you left, at your exact reading position, the newest conversation, or a new chat.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -232422,7 +232422,7 @@
         }
       }
     },
-    "Stored only on this device, not in your Hermes profile. Choose which surface Conduit opens to and whether it preserves your exact reading position, follows the newest conversation, or starts a new chat.": {
+    "Stored only on this device, not in your Hermes profile. Choose which surface Pandora opens to and whether it preserves your exact reading position, follows the newest conversation, or starts a new chat.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -232504,7 +232504,7 @@
         }
       }
     },
-    "Choose whether Conduit preserves your exact reading position, follows the newest conversation, or starts a new chat.": {
+    "Choose whether Pandora preserves your exact reading position, follows the newest conversation, or starts a new chat.": {
       "localizations": {
         "de": {
           "stringUnit": {

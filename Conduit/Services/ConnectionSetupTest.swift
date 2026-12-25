@@ -167,7 +167,7 @@ struct ConnectionSetupTestState: Equatable {
     /// instead of claiming success. Never may this state render "Login
     /// successful".
     static var interactiveReadyMessage: String {
-        AppLocalization.string("This dashboard uses browser-based sign-in. Conduit will open the sign-in page after you return to the login screen.", table: .connection)
+        AppLocalization.string("This dashboard uses browser-based sign-in. Pandora will open the sign-in page after you return to the login screen.", table: .connection)
     }
 
     /// The credentials-required partial outcome's copy: server and dashboard

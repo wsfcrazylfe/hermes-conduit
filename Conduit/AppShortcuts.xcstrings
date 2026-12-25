@@ -1,2854 +1,2854 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "${applicationName} voice" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} Sprachmodus"
+  "sourceLanguage": "en",
+  "strings": {
+    "${applicationName} voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} Sprachmodus"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} voice"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} voice"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voz de ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voz de ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voix ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voix ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suara ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suara ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voce di ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voce di ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}の音声"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}の音声"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} 음성"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 음성"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Głos w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Głos w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voz do ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voz do ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Голосовой режим ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Голосовой режим ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} sesli konuşma"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} sesli konuşma"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}语音"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}语音"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} 語音"
-          }
-        }
-      }
-    },
-    "${applicationName} voice with ${profile}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} Sprachmodus mit ${profile}"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} voice with ${profile}"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voz de ${applicationName} con ${profile}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voix ${applicationName} avec ${profile}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suara ${applicationName} dengan ${profile}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voce di ${applicationName} con ${profile}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${profile}の音声"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${profile} 음성"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rozmowa głosowa w ${applicationName} z ${profile}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voz do ${applicationName} com ${profile}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Голосовой режим ${applicationName} с профилем ${profile}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${profile} ile ${applicationName} sesli konuşma"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用${profile}开始${applicationName}语音"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用 ${profile} 開始 ${applicationName} 語音"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 語音"
           }
         }
       }
     },
-    "Start ${applicationName} voice" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starte den Sprachmodus von ${applicationName}"
+    "${applicationName} voice with ${profile}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} Sprachmodus mit ${profile}"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start ${applicationName} voice"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} voice with ${profile}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar la voz de ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voz de ${applicationName} con ${profile}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lancer la voix ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voix ${applicationName} avec ${profile}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai suara ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suara ${applicationName} dengan ${profile}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avvia la voce di ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voce di ${applicationName} con ${profile}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}の音声を開始"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${profile}の音声"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} 음성 시작"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${profile} 음성"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Włącz głos w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozmowa głosowa w ${applicationName} z ${profile}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar voz do ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voz do ${applicationName} com ${profile}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запусти голосовой режим ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Голосовой режим ${applicationName} с профилем ${profile}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} sesli konuşmayı başlat"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${profile} ile ${applicationName} sesli konuşma"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "启动${applicationName}语音"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用${profile}开始${applicationName}语音"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開始 ${applicationName} 語音"
-          }
-        }
-      }
-    },
-    "Start ${profile} voice in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starte den Sprachmodus mit ${profile} in ${applicationName}"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start ${profile} voice in ${applicationName}"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar la voz de ${profile} en ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lancer la voix ${profile} dans ${applicationName}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai suara ${profile} di ${applicationName}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avvia la voce di ${profile} in ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${profile}の音声を開始"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${profile} 음성 시작"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Włącz głos ${profile} w ${applicationName}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar voz de ${profile} no ${applicationName}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начни разговор с ${profile} в ${applicationName}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında ${profile} ile sesli konuşma başlat"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中启动${profile}语音"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中開始 ${profile} 語音"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${profile} 開始 ${applicationName} 語音"
           }
         }
       }
     },
-    "Start a voice conversation in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starte eine Sprachunterhaltung in ${applicationName}"
+    "Start ${applicationName} voice": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte den Sprachmodus von ${applicationName}"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start a voice conversation in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start ${applicationName} voice"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar una conversación de voz en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar la voz de ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lancer une conversation vocale dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer la voix ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai percakapan suara di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai suara ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avvia una conversazione vocale in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia la voce di ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で音声会話を開始"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}の音声を開始"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 음성 대화 시작"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} 음성 시작"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rozpocznij rozmowę głosową w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz głos w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar uma conversa por voz no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar voz do ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начни голосовой разговор в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запусти голосовой режим ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında sesli konuşma başlat"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} sesli konuşmayı başlat"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中开始语音对话"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动${applicationName}语音"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中開始語音對話"
-          }
-        }
-      }
-    },
-    "Start voice in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Starte den Sprachmodus in ${applicationName}"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start voice in ${applicationName}"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar la voz en ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lancer la voix dans ${applicationName}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai suara di ${applicationName}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avvia la voce in ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で音声を開始"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 음성 시작"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uruchom głos w ${applicationName}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar voz no ${applicationName}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Включи голос в ${applicationName}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında sesi başlat"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中开始语音"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中開始語音"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始 ${applicationName} 語音"
           }
         }
       }
     },
-    "Talk to ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sprich mit ${applicationName}"
+    "Start ${profile} voice in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte den Sprachmodus mit ${profile} in ${applicationName}"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talk to ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start ${profile} voice in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hablar con ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar la voz de ${profile} en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parler à ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer la voix ${profile} dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bicara dengan ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai suara ${profile} di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parla con ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia la voce di ${profile} in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}と話す"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${profile}の音声を開始"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}과 대화하기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${profile} 음성 시작"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porozmawiaj z ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz głos ${profile} w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falar com o ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar voz de ${profile} no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Хочу поговорить с ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начни разговор с ${profile} в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} ile konuş"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında ${profile} ile sesli konuşma başlat"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "与${applicationName}对话"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中启动${profile}语音"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "和 ${applicationName} 對話"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中開始 ${profile} 語音"
           }
         }
       }
     },
-    "Talk to Conduit" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit Conduit sprechen"
+    "Start a voice conversation in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte eine Sprachunterhaltung in ${applicationName}"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Talk to Conduit"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a voice conversation in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hablar con Conduit"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar una conversación de voz en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parler à Conduit"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer une conversation vocale dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bicara dengan Conduit"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai percakapan suara di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parla con Conduit"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia una conversazione vocale in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduitと話す"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で音声会話を開始"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit과 대화하기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 음성 대화 시작"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porozmawiaj z Conduit"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpocznij rozmowę głosową w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Falar com o Conduit"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar uma conversa por voz no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поговорить с Conduit"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начни голосовой разговор в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conduit ile Konuş"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında sesli konuşma başlat"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "与 Conduit 对话"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中开始语音对话"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "與 Conduit 對話"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中開始語音對話"
           }
         }
       }
     },
-    "Voice chat in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sprachchat in ${applicationName}"
+    "Start voice in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte den Sprachmodus in ${applicationName}"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voice chat in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start voice in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chat de voz en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar la voz en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discussion vocale dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer la voix dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obrolan suara di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai suara di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chat vocale in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvia la voce in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}でボイスチャット"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で音声を開始"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 음성 채팅"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 음성 시작"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Czat głosowy w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uruchom głos w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chat de voz no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar voz no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Голосовой чат в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включи голос в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında sesli sohbet"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında sesi başlat"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中语音聊天"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中开始语音"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中語音聊天"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中開始語音"
           }
         }
       }
     },
-    "Ask Hermes" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes fragen"
+    "Talk to ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprich mit ${applicationName}"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask Hermes"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk to ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preguntar a Hermes"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hablar con ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Demander à Hermes"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parler à ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tanya Hermes"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicara dengan ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiedi a Hermes"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parla con ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermesに聞く"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}と話す"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes에게 묻기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}과 대화하기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapytaj Hermesa"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porozmawiaj z ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perguntar ao Hermes"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falar com o ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Спросить Hermes"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хочу поговорить с ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes'e sor"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile konuş"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "问 Hermes"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与${applicationName}对话"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "問 Hermes"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和 ${applicationName} 對話"
+          }
+        }
+      }
+    },
+    "Talk to Pandora": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Pandora sprechen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talk to Pandora"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hablar con Pandora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parler à Pandora"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicara dengan Pandora"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parla con Pandora"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduitと話す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conduit과 대화하기"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porozmawiaj z Pandora"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falar com o Pandora"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поговорить с Pandora"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandora ile Konuş"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与 Pandora 对话"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與 Pandora 對話"
+          }
+        }
+      }
+    },
+    "Voice chat in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachchat in ${applicationName}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice chat in ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat de voz en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discussion vocale dans ${applicationName}"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrolan suara di ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat vocale in ${applicationName}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}でボイスチャット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 음성 채팅"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czat głosowy w ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat de voz no ${applicationName}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Голосовой чат в ${applicationName}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında sesli sohbet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中语音聊天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中語音聊天"
+          }
+        }
+      }
+    },
+    "Ask Hermes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermes fragen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Hermes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar a Hermes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander à Hermes"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanya Hermes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiedi a Hermes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermesに聞く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermes에게 묻기"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapytaj Hermesa"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perguntar ao Hermes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спросить Hermes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermes'e sor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "问 Hermes"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "問 Hermes"
           }
         }
       },
-      "extractionState" : "manual"
+      "extractionState": "manual"
     },
-    "Ask Hermes in ${applicationName}" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hermes in ${applicationName} fragen"
+    "Ask Hermes in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hermes in ${applicationName} fragen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask Hermes in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask Hermes in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preguntar a Hermes en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar a Hermes en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Demander à Hermes dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander à Hermes dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tanya Hermes di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanya Hermes di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiedi a Hermes in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiedi a Hermes in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}でHermesに聞く"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}でHermesに聞く"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 Hermes에게 묻기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 Hermes에게 묻기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapytaj Hermesa w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapytaj Hermesa w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perguntar ao Hermes no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perguntar ao Hermes no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Спросить Hermes в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спросить Hermes в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} ile Hermes'e sor"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile Hermes'e sor"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中问 Hermes"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中问 Hermes"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中問 Hermes"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中問 Hermes"
           }
         }
       },
-      "extractionState" : "manual"
+      "extractionState": "manual"
     },
-    "Send to Hermes in ${applicationName}" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In ${applicationName} an Hermes senden"
+    "Send to Hermes in ${applicationName}": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In ${applicationName} an Hermes senden"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send to Hermes in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to Hermes in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviar a Hermes en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar a Hermes en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envoyer à Hermes dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer à Hermes dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kirim ke Hermes di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirim ke Hermes di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invia a Hermes in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia a Hermes in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}でHermesに送信"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}でHermesに送信"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 Hermes에 보내기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 Hermes에 보내기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wyślij do Hermesa w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij do Hermesa w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviar ao Hermes no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar ao Hermes no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправить Hermes в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить Hermes в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} ile Hermes'e gönder"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile Hermes'e gönder"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中发送给 Hermes"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中发送给 Hermes"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中傳送給 Hermes"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中傳送給 Hermes"
           }
         }
       },
-      "extractionState" : "manual"
+      "extractionState": "manual"
     },
-    "Ask ${chat} in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${chat} in ${applicationName} fragen"
+    "Ask ${chat} in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${chat} in ${applicationName} fragen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ask ${chat} in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask ${chat} in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preguntar a ${chat} en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar a ${chat} en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Demander à ${chat} dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander à ${chat} dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tanya ${chat} di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanya ${chat} di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiedi a ${chat} in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiedi a ${chat} in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${chat}に聞く"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${chat}に聞く"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${chat}에게 묻기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${chat}에게 묻기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zapytaj ${chat} w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapytaj ${chat} w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perguntar a ${chat} no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perguntar a ${chat} no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Спросить ${chat} в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спросить ${chat} в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında ${chat} sohbetine sor"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında ${chat} sohbetine sor"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中问${chat}"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中问${chat}"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中問 ${chat}"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中問 ${chat}"
           }
         }
       }
     },
-    "Message ${chat} in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${chat} in ${applicationName} schreiben"
+    "Message ${chat} in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${chat} in ${applicationName} schreiben"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Message ${chat} in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message ${chat} in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Escribir a ${chat} en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribir a ${chat} en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Écrire à ${chat} dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrire à ${chat} dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kirim pesan ke ${chat} di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirim pesan ke ${chat} di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scrivi a ${chat} in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrivi a ${chat} in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${chat}にメッセージ"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${chat}にメッセージ"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${chat}에게 메시지"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${chat}에게 메시지"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Napisz do ${chat} w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Napisz do ${chat} w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mandar mensagem para ${chat} no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mandar mensagem para ${chat} no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Написать ${chat} в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Написать ${chat} в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında ${chat} sohbetine yaz"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında ${chat} sohbetine yaz"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中给${chat}发消息"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中给${chat}发消息"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中傳訊息給 ${chat}"
-          }
-        }
-      }
-    },
-    "Open ${target} in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${target} in ${applicationName} öffnen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open ${target} in ${applicationName}"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir ${target} en ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir ${target} dans ${applicationName}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka ${target} di ${applicationName}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri ${target} in ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${target}を開く"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${target} 열기"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otwórz ${target} w ${applicationName}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir ${target} no ${applicationName}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Открыть ${target} в ${applicationName}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında ${target} sohbetini aç"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中打开${target}"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中打開 ${target}"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中傳訊息給 ${chat}"
           }
         }
       }
     },
-    "Show ${target} in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${target} in ${applicationName} zeigen"
+    "Open ${target} in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${target} in ${applicationName} öffnen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show ${target} in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open ${target} in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar ${target} en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ${target} en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher ${target} dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir ${target} dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tampilkan ${target} di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka ${target} di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra ${target} in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri ${target} in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${target}を表示"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${target}を開く"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${target} 보기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${target} 열기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokaż ${target} w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz ${target} w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar ${target} no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ${target} no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показать ${target} в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть ${target} в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında ${target} sohbetini göster"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında ${target} sohbetini aç"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中显示${target}"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中打开${target}"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中顯示 ${target}"
-          }
-        }
-      }
-    },
-    "Open a chat in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einen Chat in ${applicationName} öffnen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open a chat in ${applicationName}"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir un chat en ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir une discussion dans ${applicationName}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka obrolan di ${applicationName}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri una chat in ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}でチャットを開く"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 채팅 열기"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otwórz czat w ${applicationName}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir um chat no ${applicationName}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Открыть чат в ${applicationName}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında bir sohbet aç"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中打开聊天"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中打開聊天"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中打開 ${target}"
           }
         }
       }
     },
-    "Open Chat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chat öffnen"
+    "Show ${target} in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${target} in ${applicationName} zeigen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Chat"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show ${target} in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir chat"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar ${target} en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir la discussion"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher ${target} dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buka Obrolan"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan ${target} di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri chat"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra ${target} in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "チャットを開く"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${target}を表示"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "채팅 열기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${target} 보기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otwórz czat"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż ${target} w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir chat"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar ${target} no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Открыть чат"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать ${target} в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sohbeti Aç"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında ${target} sohbetini göster"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开聊天"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中显示${target}"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "打開聊天"
-          }
-        }
-      }
-    },
-    "New chat in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuer Chat in ${applicationName}"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New chat in ${applicationName}"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuevo chat en ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelle discussion dans ${applicationName}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obrolan baru di ${applicationName}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuova chat in ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で新規チャット"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 새 채팅"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nowy czat w ${applicationName}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novo chat no ${applicationName}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новый чат в ${applicationName}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında yeni sohbet"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中新建聊天"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中新增聊天"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中顯示 ${target}"
           }
         }
       }
     },
-    "Start a new chat in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einen neuen Chat in ${applicationName} starten"
+    "Open a chat in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einen Chat in ${applicationName} öffnen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start a new chat in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a chat in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empezar un chat nuevo en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir un chat en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencer une nouvelle discussion dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir une discussion dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mulai obrolan baru di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka obrolan di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inizia una nuova chat in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri una chat in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で新しいチャットを始める"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}でチャットを開く"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 새 채팅 시작"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 채팅 열기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zacznij nowy czat w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz czat w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Começar um novo chat no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir um chat no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начать новый чат в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть чат в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında yeni bir sohbet başlat"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında bir sohbet aç"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中开始新聊天"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中打开聊天"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中開始新聊天"
-          }
-        }
-      }
-    },
-    "New ${applicationName} chat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuer ${applicationName}-Chat"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New ${applicationName} chat"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuevo chat de ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelle discussion ${applicationName}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obrolan ${applicationName} baru"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuova chat di ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新しい${applicationName}チャット"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "새 ${applicationName} 채팅"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nowy czat ${applicationName}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novo chat do ${applicationName}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новый чат ${applicationName}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yeni ${applicationName} sohbeti"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新建${applicationName}聊天"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新增${applicationName}聊天"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中打開聊天"
           }
         }
       }
     },
-    "New ${profile} chat in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuer ${profile}-Chat in ${applicationName}"
+    "Open Chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat öffnen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New ${profile} chat in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Chat"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuevo chat de ${profile} en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir chat"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelle discussion ${profile} dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la discussion"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obrolan ${profile} baru di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Obrolan"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuova chat di ${profile} in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri chat"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${profile}の新規チャット"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャットを開く"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 새 ${profile} 채팅"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "채팅 열기"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nowy czat ${profile} w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz czat"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novo chat de ${profile} no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir chat"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новый чат ${profile} в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть чат"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında yeni ${profile} sohbeti"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbeti Aç"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中新建${profile}聊天"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开聊天"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中新增${profile}聊天"
-          }
-        }
-      }
-    },
-    "New Chat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neuer Chat"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Chat"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuevo chat"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouvelle discussion"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obrolan Baru"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuova chat"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新規チャット"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "새 채팅"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nowy czat"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Novo Chat"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новый чат"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yeni Sohbet"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新聊天"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新聊天"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開聊天"
           }
         }
       }
     },
-    "Call ${profile} in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${profile} in ${applicationName} anrufen"
+    "New chat in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Chat in ${applicationName}"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Call ${profile} in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New chat in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Llamar a ${profile} en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo chat en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appeler ${profile} dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle discussion dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Panggil ${profile} di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrolan baru di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiama ${profile} in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova chat in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${profile}に電話"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で新規チャット"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${profile}에게 전화"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 새 채팅"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zadzwoń do ${profile} w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy czat w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ligar para ${profile} no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novo chat no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Позвони ${profile} в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый чат в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında ${profile} ara"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında yeni sohbet"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中呼叫${profile}"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中新建聊天"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中撥打給 ${profile}"
-          }
-        }
-      }
-    },
-    "Call ${profile} on ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${profile} über ${applicationName} anrufen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Call ${profile} on ${applicationName}"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Llamar a ${profile} con ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appeler ${profile} avec ${applicationName}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Panggil ${profile} lewat ${applicationName}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiama ${profile} con ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${profile}に発信"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}으로 ${profile}에게 전화"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zadzwoń do ${profile} przez ${applicationName}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ligar para ${profile} pelo ${applicationName}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Позвони ${profile} через ${applicationName}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} ile ${profile} ara"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用${applicationName}呼叫${profile}"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用 ${applicationName} 撥打給 ${profile}"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中新增聊天"
           }
         }
       }
     },
-    "Call a bot in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einen Bot in ${applicationName} anrufen"
+    "Start a new chat in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einen neuen Chat in ${applicationName} starten"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Call a bot in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a new chat in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Llamar a un bot en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar un chat nuevo en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appeler un bot dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer une nouvelle discussion dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Panggil bot di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai obrolan baru di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiama un bot in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia una nuova chat in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}でボットに電話"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で新しいチャットを始める"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 봇에게 전화"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 새 채팅 시작"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zadzwoń do bota w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacznij nowy czat w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ligar para um bot no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começar um novo chat no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Позвони боту в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать новый чат в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında bir bot ara"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında yeni bir sohbet başlat"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中呼叫机器人"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中开始新聊天"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在 ${applicationName} 中撥打給機器人"
-          }
-        }
-      }
-    },
-    "Call a Bot" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bot anrufen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Call a Bot"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Llamar a un bot"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appeler un bot"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Panggil Bot"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiama un bot"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ボットに電話"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "봇에게 전화하기"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zadzwoń do bota"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ligar para um bot"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Позвонить боту"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bir Botu Ara"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "呼叫机器人"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "撥打給機器人"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中開始新聊天"
           }
         }
       }
     },
-    "Voice Message" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sprachnachricht"
+    "New ${applicationName} chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer ${applicationName}-Chat"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voice Message"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New ${applicationName} chat"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensaje de voz"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo chat de ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Message vocal"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle discussion ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pesan Suara"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrolan ${applicationName} baru"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Messaggio vocale"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova chat di ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ボイスメッセージ"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい${applicationName}チャット"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음성 메시지"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 ${applicationName} 채팅"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiadomość głosowa"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy czat ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensagem de voz"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novo chat do ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Голосовое сообщение"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый чат ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sesli Mesaj"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni ${applicationName} sohbeti"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "语音消息"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建${applicationName}聊天"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "語音訊息"
-          }
-        }
-      }
-    },
-    "Record a voice message in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nimm eine Sprachnachricht in ${applicationName} auf"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Record a voice message in ${applicationName}"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grabar un mensaje de voz en ${applicationName}"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer un message vocal dans ${applicationName}"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rekam pesan suara di ${applicationName}"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registra un messaggio vocale in ${applicationName}"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}でボイスメッセージを録音"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 음성 메시지 녹음"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nagraj wiadomość głosową w ${applicationName}"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gravar uma mensagem de voz no ${applicationName}"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запиши голосовое сообщение в ${applicationName}"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında sesli mesaj kaydet"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中录制语音消息"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中錄製語音訊息"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增${applicationName}聊天"
           }
         }
       }
     },
-    "Voice message in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sprachnachricht in ${applicationName}"
+    "New ${profile} chat in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer ${profile}-Chat in ${applicationName}"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voice message in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New ${profile} chat in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensaje de voz en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo chat de ${profile} en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Message vocal dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle discussion ${profile} dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pesan suara di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrolan ${profile} baru di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Messaggio vocale in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova chat di ${profile} in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}でボイスメッセージ"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${profile}の新規チャット"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 음성 메시지"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 새 ${profile} 채팅"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiadomość głosowa w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy czat ${profile} w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mensagem de voz no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novo chat de ${profile} no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Голосовое сообщение в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый чат ${profile} в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında sesli mesaj"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında yeni ${profile} sohbeti"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中发语音消息"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中新建${profile}聊天"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中傳語音訊息"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中新增${profile}聊天"
           }
         }
       }
     },
-    "New ${applicationName} voice message" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neue ${applicationName}-Sprachnachricht"
+    "New Chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Chat"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New ${applicationName} voice message"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Chat"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuevo mensaje de voz de ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo chat"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouveau message vocal ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle discussion"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pesan suara ${applicationName} baru"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrolan Baru"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuovo messaggio vocale di ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova chat"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新しい${applicationName}ボイスメッセージ"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新規チャット"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "새 ${applicationName} 음성 메시지"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 채팅"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nowa wiadomość głosowa ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy czat"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nova mensagem de voz do ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novo Chat"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новое голосовое сообщение ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новый чат"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yeni ${applicationName} sesli mesajı"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Sohbet"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新建${applicationName}语音消息"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新聊天"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "新增${applicationName}語音訊息"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新聊天"
           }
         }
       }
     },
-    "Send ${profile} a voice message in ${applicationName}" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sende ${profile} eine Sprachnachricht in ${applicationName}"
+    "Call ${profile} in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${profile} in ${applicationName} anrufen"
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send ${profile} a voice message in ${applicationName}"
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call ${profile} in ${applicationName}"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviar a ${profile} un mensaje de voz en ${applicationName}"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar a ${profile} en ${applicationName}"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envoyer un message vocal à ${profile} dans ${applicationName}"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appeler ${profile} dans ${applicationName}"
           }
         },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kirim pesan suara ke ${profile} di ${applicationName}"
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panggil ${profile} di ${applicationName}"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invia a ${profile} un messaggio vocale in ${applicationName}"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiama ${profile} in ${applicationName}"
           }
         },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}で${profile}にボイスメッセージを送る"
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${profile}に電話"
           }
         },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${profile}에게 음성 메시지 보내기"
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${profile}에게 전화"
           }
         },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wyślij ${profile} wiadomość głosową w ${applicationName}"
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadzwoń do ${profile} w ${applicationName}"
           }
         },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviar uma mensagem de voz para ${profile} no ${applicationName}"
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar para ${profile} no ${applicationName}"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправь ${profile} голосовое сообщение в ${applicationName}"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позвони ${profile} в ${applicationName}"
           }
         },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} uygulamasında ${profile} için sesli mesaj gönder"
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında ${profile} ara"
           }
         },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中给${profile}发语音消息"
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中呼叫${profile}"
           }
         },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在${applicationName}中傳語音訊息給${profile}"
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中撥打給 ${profile}"
+          }
+        }
+      }
+    },
+    "Call ${profile} on ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${profile} über ${applicationName} anrufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call ${profile} on ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar a ${profile} con ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appeler ${profile} avec ${applicationName}"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panggil ${profile} lewat ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiama ${profile} con ${applicationName}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${profile}に発信"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}으로 ${profile}에게 전화"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadzwoń do ${profile} przez ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar para ${profile} pelo ${applicationName}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позвони ${profile} через ${applicationName}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} ile ${profile} ara"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用${applicationName}呼叫${profile}"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 ${applicationName} 撥打給 ${profile}"
+          }
+        }
+      }
+    },
+    "Call a bot in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einen Bot in ${applicationName} anrufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call a bot in ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar a un bot en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appeler un bot dans ${applicationName}"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panggil bot di ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiama un bot in ${applicationName}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}でボットに電話"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 봇에게 전화"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadzwoń do bota w ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar para um bot no ${applicationName}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позвони боту в ${applicationName}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında bir bot ara"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中呼叫机器人"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 ${applicationName} 中撥打給機器人"
+          }
+        }
+      }
+    },
+    "Call a Bot": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bot anrufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call a Bot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamar a un bot"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appeler un bot"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panggil Bot"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiama un bot"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボットに電話"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "봇에게 전화하기"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadzwoń do bota"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligar para um bot"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позвонить боту"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Botu Ara"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "呼叫机器人"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撥打給機器人"
+          }
+        }
+      }
+    },
+    "Voice Message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachnachricht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice Message"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensaje de voz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message vocal"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesan Suara"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messaggio vocale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ボイスメッセージ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음성 메시지"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość głosowa"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensagem de voz"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Голосовое сообщение"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli Mesaj"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音消息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "語音訊息"
+          }
+        }
+      }
+    },
+    "Record a voice message in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm eine Sprachnachricht in ${applicationName} auf"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record a voice message in ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabar un mensaje de voz en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer un message vocal dans ${applicationName}"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekam pesan suara di ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra un messaggio vocale in ${applicationName}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}でボイスメッセージを録音"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 음성 메시지 녹음"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagraj wiadomość głosową w ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravar uma mensagem de voz no ${applicationName}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запиши голосовое сообщение в ${applicationName}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında sesli mesaj kaydet"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中录制语音消息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中錄製語音訊息"
+          }
+        }
+      }
+    },
+    "Voice message in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachnachricht in ${applicationName}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice message in ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensaje de voz en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message vocal dans ${applicationName}"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesan suara di ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messaggio vocale in ${applicationName}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}でボイスメッセージ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 음성 메시지"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość głosowa w ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensagem de voz no ${applicationName}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Голосовое сообщение в ${applicationName}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında sesli mesaj"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中发语音消息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中傳語音訊息"
+          }
+        }
+      }
+    },
+    "New ${applicationName} voice message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue ${applicationName}-Sprachnachricht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New ${applicationName} voice message"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuevo mensaje de voz de ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau message vocal ${applicationName}"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesan suara ${applicationName} baru"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuovo messaggio vocale di ${applicationName}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい${applicationName}ボイスメッセージ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 ${applicationName} 음성 메시지"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa wiadomość głosowa ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nova mensagem de voz do ${applicationName}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новое голосовое сообщение ${applicationName}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni ${applicationName} sesli mesajı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建${applicationName}语音消息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增${applicationName}語音訊息"
+          }
+        }
+      }
+    },
+    "Send ${profile} a voice message in ${applicationName}": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sende ${profile} eine Sprachnachricht in ${applicationName}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send ${profile} a voice message in ${applicationName}"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar a ${profile} un mensaje de voz en ${applicationName}"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer un message vocal à ${profile} dans ${applicationName}"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirim pesan suara ke ${profile} di ${applicationName}"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia a ${profile} un messaggio vocale in ${applicationName}"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}で${profile}にボイスメッセージを送る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName}에서 ${profile}에게 음성 메시지 보내기"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij ${profile} wiadomość głosową w ${applicationName}"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar uma mensagem de voz para ${profile} no ${applicationName}"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправь ${profile} голосовое сообщение в ${applicationName}"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "${applicationName} uygulamasında ${profile} için sesli mesaj gönder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中给${profile}发语音消息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在${applicationName}中傳語音訊息給${profile}"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

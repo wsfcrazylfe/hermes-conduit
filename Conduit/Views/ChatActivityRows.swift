@@ -731,7 +731,7 @@ struct ChatStepGroup: Equatable {
     /// A worked section's key when it has no call of its own to be found by:
     /// its turn's prompt, its place among the turn's sections and its first
     /// settled words, the same live and in history (a hash for this run of
-    /// Conduit, as a thought's).
+    /// Pandora, as a thought's).
     var sectionKey: String? {
         guard let worked, let first = members.first(where: { !$0.words.isEmpty }) else { return nil }
         let kind = first.isThinking ? "thought" : "note"
@@ -904,7 +904,7 @@ struct ChatReviewPlacement: Equatable {
     }
 }
 
-/// How long steps took. Live steps are timed by Conduit (start stamped on
+/// How long steps took. Live steps are timed by Pandora (start stamped on
 /// the row, end when it settles); history steps by Hermes' own duration
 /// when it sends one, else its row times.
 enum ChatStepTiming {
@@ -1445,7 +1445,7 @@ struct ChatStepLookingBack: View {
 
 /// Show thinking in a run's menu and its reply's ⋯ while Settings > Chat's
 /// Thinking is On request: that run's thoughts, open, kept with the
-/// conversation's other picks while Conduit runs (ChatRowDisclosure), so
+/// conversation's other picks while Pandora runs (ChatRowDisclosure), so
 /// going back to the list and opening the chat again keeps them; Hide
 /// thinking puts the run back as it was. Nothing is saved to disk and
 /// nothing is asked of Hermes: the rows are already loaded.

@@ -217,24 +217,24 @@ struct LocationSettingsPage: View {
 
     private var introSection: some View {
         ConduitSettingsSection(title: AppLocalization.string("Location for Hermes", table: .phone), symbol: "location", tint: .blue) {
-            Text("Let Hermes know where you are, so it can answer “what's near me”, work out travel times and remind you at places. Your location goes straight from this iPhone to your Hermes host, sealed end to end, and never through Conduit's notification relay.")
+            Text("Let Hermes know where you are, so it can answer “what's near me”, work out travel times and remind you at places. Your location goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text("Maps lookups use Apple Maps on this iPhone, so Apple sees the start and destination.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if !pluginServesLocation, !settings.isOn {
-                Text(PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to share your location.", table: .phone)))
+                Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to share your location.", table: .phone)))
                     .scaledFont(.caption)
                     .foregroundStyle(.orange)
             }
             if controller.configSaveFailed {
-                Text("Couldn't save your location settings on this iPhone. Your changes apply while Conduit is open, and Conduit tries saving them again when you next change something or open the app.")
+                Text("Couldn't save your location settings on this iPhone. Your changes apply while Pandora is open, and Pandora tries saving them again when you next change something or open the app.")
                     .scaledFont(.caption)
                     .foregroundStyle(.red)
             }
             if controller.configUnreadable {
-                Text("Conduit can't read its location settings right now. Unlock your iPhone and open this page again. If this keeps happening, start over: your saved places and choices are reset.")
+                Text("Pandora can't read its location settings right now. Unlock your iPhone and open this page again. If this keeps happening, start over: your saved places and choices are reset.")
                     .scaledFont(.caption)
                     .foregroundStyle(.orange)
                 Button(AppLocalization.string("Start over"), role: .destructive) {
@@ -284,7 +284,7 @@ struct LocationSettingsPage: View {
     private var permissionRow: some View {
         switch controller.authorization {
         case .denied, .restricted:
-            Text("Location access is off for Conduit. Allow it in the Settings app.")
+            Text("Location access is off for Pandora. Allow it in the Settings app.")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
             openSettingsButton
@@ -297,7 +297,7 @@ struct LocationSettingsPage: View {
             EmptyView()
         }
         if controller.approximate {
-            Text("Precise Location is off for Conduit, so saved places and Precise aren't available. Area still works.")
+            Text("Precise Location is off for Pandora, so saved places and Precise aren't available. Area still works.")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
         }
@@ -320,7 +320,7 @@ struct LocationSettingsPage: View {
             // Movement during a call is followed only while Conduit is open:
             // Conduit doesn't declare the `location` background mode (see
             // LocationSharingController.voiceCallStarted), so say so.
-            Text("A position is sent when you send a message or start a voice call in Conduit, and as you move during a call while Conduit is open. Needs location access While Using the App.")
+            Text("A position is sent when you send a message or start a voice call in Pandora, and as you move during a call while Pandora is open. Needs location access While Using the App.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             precisionPicker(.talking, value: settings.talkingPrecision)
@@ -346,7 +346,7 @@ struct LocationSettingsPage: View {
                       notifications.relayMeta?.supportsLocationPush == true, !notifications.relayHasLocationToken {
                 // The token goes with the next registration update; until
                 // the relay has it, a locate finds nothing to wake (#287).
-                Text("Hermes can't ask this iPhone for a fresh position: the notification relay doesn't have its location token yet. Keep notifications on and open Conduit again in a moment.")
+                Text("Hermes can't ask this iPhone for a fresh position: the notification relay doesn't have its location token yet. Keep notifications on and open Pandora again in a moment.")
                     .scaledFont(.caption)
                     .foregroundStyle(.orange)
             }
@@ -545,7 +545,7 @@ struct LocationSettingsPage: View {
             Text("A call starts knowing the saved place you're at or your area, from the last 6 hours, so it doesn't have to ask.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("Conduit on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
+            Text("Pandora on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -823,20 +823,20 @@ struct LocationSharingConsentSheet: View {
                         .accessibilityHidden(true)
                     Text("Share your location with Hermes?")
                         .scaledFont(.title2.weight(.semibold))
-                    Label(AppLocalization.string("Conduit sends your location, at the detail you choose, to the \(profile) profile on \(host), sealed end to end. It never goes through Conduit's notification relay, and Conduit's developer can't see it.", table: .phone), systemImage: "lock.shield")
+                    Label(AppLocalization.string("Pandora sends your location, at the detail you choose, to the \(profile) profile on \(host), sealed end to end. It never goes through Pandora's notification relay, and Pandora's developer can't see it.", table: .phone), systemImage: "lock.shield")
                     if otherProfiles {
                         Label(AppLocalization.string("Other Hermes profiles on \(host) that are paired with this iPhone can read it too. You can turn this off in Settings > Location.", table: .phone), systemImage: "person.2")
                     }
                     Label("Your iPhone's time zone is always sent too, at every level of detail, so Hermes knows your local time. At Area and Precise, so are distances to your saved places, except private ones.", systemImage: "clock")
                     Label("Your agent reads it when you ask, or when a task or place rule needs it. Whatever it reads goes to the AI model provider your Hermes uses, under that provider's terms.", systemImage: "sparkles")
                     if isHermesCloud {
-                        Label("This Hermes runs on Hermes Cloud, so Nous Research hosts what Conduit sends.", systemImage: "cloud")
+                        Label("This Hermes runs on Hermes Cloud, so Nous Research hosts what Pandora sends.", systemImage: "cloud")
                             .foregroundStyle(.orange)
                     } else {
                         Label("If your Hermes is hosted by someone else, such as Hermes Cloud, they can read it too.", systemImage: "cloud")
                     }
                     Label("Every read is listed in Settings > Location. You can pause sharing, turn it off and delete what was sent at any time.", systemImage: "eye")
-                    Label("Your location is never used for advertising and isn't stored in iCloud by Conduit.", systemImage: "hand.raised")
+                    Label("Your location is never used for advertising and isn't stored in iCloud by Pandora.", systemImage: "hand.raised")
                 }
                 .scaledFont(.subheadline)
                 .padding(20)

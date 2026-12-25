@@ -16,7 +16,7 @@ import Foundation
 
 struct NewChatIntent: AppIntent {
     static let title: LocalizedStringResource = "New Chat"
-    static let description = IntentDescription("Open Conduit on a new chat, ready to type.")
+    static let description = IntentDescription("Open Pandora on a new chat, ready to type.")
 
     /// iOS 18–25 declaration; see `StartVoiceConversationIntent`. Must stay
     /// a boolean literal for the App Intents metadata processor.

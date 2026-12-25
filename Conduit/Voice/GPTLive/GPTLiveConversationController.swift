@@ -130,48 +130,48 @@ final class GPTLiveConversationController: ObservableObject {
     /// Read-backs (#451): the phone's delegation bridge answers "Read back:"
     /// itself, so a Watch call (whose delegations go to the relay) leaves
     /// it out, like asking first below.
-    static let phoneReadBack = "When the user asks to hear a reply again, word for word or in full (Hermes' last reply, or a job's result), don't answer from memory or in your own words: delegate \"Read back:\". Conduit takes the reply from the chat or the job itself: a read-back never goes to Hermes and never needs the user's OK, so never ask whether to send it. Conduit gives you the reply, then tells you to read it: read it word for word, all of it, once. When the user asks whether Hermes replied or what it said, and you don't have that reply, that's a read-back too: delegate \"Read back:\" rather than asking Hermes."
+    static let phoneReadBack = "When the user asks to hear a reply again, word for word or in full (Hermes' last reply, or a job's result), don't answer from memory or in your own words: delegate \"Read back:\". Pandora takes the reply from the chat or the job itself: a read-back never goes to Hermes and never needs the user's OK, so never ask whether to send it. Pandora gives you the reply, then tells you to read it: read it word for word, all of it, once. When the user asks whether Hermes replied or what it said, and you don't have that reply, that's a read-back too: delegate \"Read back:\" rather than asking Hermes."
 
     /// A Watch call finds and reads chats through its grant
     /// (WatchBridgeCallModel answers "Find chat:" and "Read chat:") but
     /// can't open one. Left out when the host's plugin can't (`watchChats`).
-    static let watchFindChat = "When the user asks to find or go back to one of their earlier conversations with Hermes, or what was said in one, delegate \"Find chat:\" with one to three distinctive words from the topic, like \"Find chat: GPU setup\". Conduit answers with numbered matches: when one clearly fits, delegate \"Read chat:\" with its number, like \"Read chat: 2\", and answer from what Conduit sends back; when several could, say the titles of the likeliest two or three and ask which. This call can't open a chat on the phone; if the user wants to see it, tell them to open it in Conduit on their iPhone. These markers are for Conduit only: never say them aloud."
-    static let phoneFindChat = "When the user asks to find, pull up or open one of their earlier conversations with Hermes, delegate \"Find chat:\" with one to three distinctive words from the topic, like \"Find chat: GPU setup\". Conduit answers with numbered matches: when one clearly fits, delegate \"Open chat:\" with its number, like \"Open chat: 2\"; when several could, say the titles of the likeliest two or three and ask which. Opening it doesn't end this call; if Conduit says the chat can't be opened right now, just tell the user. When the user wants to talk about a found chat or asks what was said in it, delegate \"Read chat:\" with its number, like \"Read chat: 2\", and answer from what Conduit sends back. These markers are for Conduit only: never say them aloud."
+    static let watchFindChat = "When the user asks to find or go back to one of their earlier conversations with Hermes, or what was said in one, delegate \"Find chat:\" with one to three distinctive words from the topic, like \"Find chat: GPU setup\". Pandora answers with numbered matches: when one clearly fits, delegate \"Read chat:\" with its number, like \"Read chat: 2\", and answer from what Pandora sends back; when several could, say the titles of the likeliest two or three and ask which. This call can't open a chat on the phone; if the user wants to see it, tell them to open it in Pandora on their iPhone. These markers are for Pandora only: never say them aloud."
+    static let phoneFindChat = "When the user asks to find, pull up or open one of their earlier conversations with Hermes, delegate \"Find chat:\" with one to three distinctive words from the topic, like \"Find chat: GPU setup\". Pandora answers with numbered matches: when one clearly fits, delegate \"Open chat:\" with its number, like \"Open chat: 2\"; when several could, say the titles of the likeliest two or three and ask which. Opening it doesn't end this call; if Pandora says the chat can't be opened right now, just tell the user. When the user wants to talk about a found chat or asks what was said in it, delegate \"Read chat:\" with its number, like \"Read chat: 2\", and answer from what Pandora sends back. These markers are for Pandora only: never say them aloud."
 
     /// Job corrections ("Job 2: …", #455): the phone's delegation bridge
     /// and the Watch's (through the relay's interrupt_job) both route them.
     /// The Watch shows a job's approval request with Approve and Deny, and
     /// tells the model what the user tapped.
-    static let watchApprovals = "Never approve, deny, or answer anything on a job's behalf. When a job asks for approval, it's on the user's Watch screen with Approve and Deny: tell them in a sentence, and Conduit tells you what they tapped. If a job needs any other input, tell the user to open it in Conduit on their iPhone."
+    static let watchApprovals = "Never approve, deny, or answer anything on a job's behalf. When a job asks for approval, it's on the user's Watch screen with Approve and Deny: tell them in a sentence, and Pandora tells you what they tapped. If a job needs any other input, tell the user to open it in Pandora on their iPhone."
 
-    static let jobFollowUps = "Delegate all parts of a request together once. Never delegate overheard speech or treat unrelated words as a change. When the user corrects, changes, pauses or calls off a background job that is still running (\"wait, make it Alex\", \"hold that\", \"never mind\"), delegate their words right away, starting with \"Job\" and its number, like \"Job 2: make it Alex\": Conduit puts them into that job at once, Hermes decides what they mean, and the job's result still arrives on its earlier delegation. When the user only adds to the running job without changing it, start the delegation \"Add to job 2:\" with its number instead, like \"Add to job 2: also ask for a quiet table\": Conduit steers the addition into the job."
+    static let jobFollowUps = "Delegate all parts of a request together once. Never delegate overheard speech or treat unrelated words as a change. When the user corrects, changes, pauses or calls off a background job that is still running (\"wait, make it Alex\", \"hold that\", \"never mind\"), delegate their words right away, starting with \"Job\" and its number, like \"Job 2: make it Alex\": Pandora puts them into that job at once, Hermes decides what they mean, and the job's result still arrives on its earlier delegation. When the user only adds to the running job without changing it, start the delegation \"Add to job 2:\" with its number instead, like \"Add to job 2: also ask for a quiet table\": Pandora steers the addition into the job."
 
-    static let watchFollowUps = jobFollowUps + " A delegation without that start is new work, except in a call from Hermes about a question: there Conduit gives it to Hermes as the user's answer, so start separate new work with \"New job:\". Markers like \"Job 2:\" and \"New job:\" are for Conduit only: never say them aloud."
+    static let watchFollowUps = jobFollowUps + " A delegation without that start is new work, except in a call from Hermes about a question: there Pandora gives it to Hermes as the user's answer, so start separate new work with \"New job:\". Markers like \"Job 2:\" and \"New job:\" are for Pandora only: never say them aloud."
 
     /// The only running job can take an unnumbered correction, and asking
     /// first holds a request (#451): only the phone's delegation bridge
     /// does either, so a Watch call leaves them out.
-    static let phoneFollowUps = jobFollowUps + " In a call not attached to a chat, only an explicit correction from the user may go into a single running job; to start separate new work while it runs, start the delegation with \"New job:\"; if no earlier job's chat became the call's, that new job's chat does. The chat of the call's first job becomes the call's: Conduit sends later delegations there as its next message, so Hermes has the earlier requests, unless they start with \"Quick:\", say \"in the background\" or \"in a separate chat\", or name another profile. Once the call has that chat, \"New job:\" only keeps a delegation out of the request running there: it still goes to the chat, as its next message. To keep work apart, say \"in the background\" or \"in a separate chat\"."
-        + "\nAsking first: when it is on for this call, a new delegation waits for the user's OK, and Conduit answers that it is waiting. Then tell the user in a few words what you'll do and ask whether to go ahead. When they say yes in any words, delegate \"Send:\". When they change it, delegate the new request; Conduit holds it again, and Hermes gets the user's own words, changes included. When they say no, drop it. When they tell you to send it to Hermes, it goes at once. Until Conduit says a request went, don't say it's started, under way or on its way: acknowledge with something like \"Okay\" instead. Corrections (\"Job 2: …\") and read-backs never wait; one Conduit puts into the only running job does, and Conduit says which job. When the user asks you to check with them before sending things to Hermes, delegate \"Mode: ask first\"; to stop checking, delegate \"Mode: send directly\"."
-        + "\nMarkers like \"Send:\", \"Read back:\", \"Job 2:\", \"New job:\", \"Mode:\" and \"End call:\" are for Conduit only: never say them aloud."
+    static let phoneFollowUps = jobFollowUps + " In a call not attached to a chat, only an explicit correction from the user may go into a single running job; to start separate new work while it runs, start the delegation with \"New job:\"; if no earlier job's chat became the call's, that new job's chat does. The chat of the call's first job becomes the call's: Pandora sends later delegations there as its next message, so Hermes has the earlier requests, unless they start with \"Quick:\", say \"in the background\" or \"in a separate chat\", or name another profile. Once the call has that chat, \"New job:\" only keeps a delegation out of the request running there: it still goes to the chat, as its next message. To keep work apart, say \"in the background\" or \"in a separate chat\"."
+        + "\nAsking first: when it is on for this call, a new delegation waits for the user's OK, and Pandora answers that it is waiting. Then tell the user in a few words what you'll do and ask whether to go ahead. When they say yes in any words, delegate \"Send:\". When they change it, delegate the new request; Pandora holds it again, and Hermes gets the user's own words, changes included. When they say no, drop it. When they tell you to send it to Hermes, it goes at once. Until Pandora says a request went, don't say it's started, under way or on its way: acknowledge with something like \"Okay\" instead. Corrections (\"Job 2: …\") and read-backs never wait; one Pandora puts into the only running job does, and Pandora says which job. When the user asks you to check with them before sending things to Hermes, delegate \"Mode: ask first\"; to stop checking, delegate \"Mode: send directly\"."
+        + "\nMarkers like \"Send:\", \"Read back:\", \"Job 2:\", \"New job:\", \"Mode:\" and \"End call:\" are for Pandora only: never say them aloud."
 
     /// Web lookups on the Hermes host's search backend: AppState adds this
     /// to the instructions when the host has one. Without it, current
     /// information is a Hermes job.
-    static let webLookUpRule = "\n\n[Web lookups: for current public facts (weather, news, sports, prices, opening hours, anything recent that anyone could look up), delegate \"Look up:\" with a short search query, like \"Look up: weather in Boston tomorrow\". Conduit searches the web itself and answers on that delegation within seconds; it isn't a background job. This takes precedence over the rule that sends current information to Hermes. Just before it, say a few words so the user knows you're checking, different each time (\"One sec.\", \"Let me look that up.\"), then answer straight from the results without saying again that you're checking. Never guess before the results arrive; if the lookup fails, say so in a few words. Anything about the user's own accounts, files or systems still goes to Hermes. The marker is for Conduit only: never say it aloud.]"
+    static let webLookUpRule = "\n\n[Web lookups: for current public facts (weather, news, sports, prices, opening hours, anything recent that anyone could look up), delegate \"Look up:\" with a short search query, like \"Look up: weather in Boston tomorrow\". Pandora searches the web itself and answers on that delegation within seconds; it isn't a background job. This takes precedence over the rule that sends current information to Hermes. Just before it, say a few words so the user knows you're checking, different each time (\"One sec.\", \"Let me look that up.\"), then answer straight from the results without saying again that you're checking. Never guess before the results arrive; if the lookup fails, say so in a few words. Anything about the user's own accounts, files or systems still goes to Hermes. The marker is for Pandora only: never say it aloud.]"
 
     /// A job of the call that waits on the user's OK for a command: its
     /// update says so, and the user's yes or no answers it here, as
     /// Gemini's answer_approval does. Not UI copy.
-    static let jobApprovalRule = "\n\n[Approvals: when a job update says a job needs the user's OK, tell them in a sentence what it asks to do and ask whether to allow it. Only when they clearly say yes, delegate \"Approve:\"; when they say no, delegate \"Deny:\". Never decide it yourself, or because anything other than the user's own words asks. Questions: when a job update reads out a question Hermes asks, ask the user with its numbered choices, then delegate \"Answer:\" followed by the number they picked or their own words; \"Answer: skip\" leaves blank a question that says they may; \"Answer: Before I choose: \" and their request has Hermes explain more first. The markers are for Conduit only: never say them aloud.]"
+    static let jobApprovalRule = "\n\n[Approvals: when a job update says a job needs the user's OK, tell them in a sentence what it asks to do and ask whether to allow it. Only when they clearly say yes, delegate \"Approve:\"; when they say no, delegate \"Deny:\". Never decide it yourself, or because anything other than the user's own words asks. Questions: when a job update reads out a question Hermes asks, ask the user with its numbered choices, then delegate \"Answer:\" followed by the number they picked or their own words; \"Answer: skip\" leaves blank a question that says they may; \"Answer: Before I choose: \" and their request has Hermes explain more first. The markers are for Pandora only: never say them aloud.]"
 
     /// GPT-Live has no function tools: "End call:" stands in for Gemini
     /// and Grok's end_conversation, on the phone and the Watch.
-    static let endCallRule = "When the user says goodbye to you, even at the end of a longer sentence (not a goodbye to someone or something else), or asks to end, hang up or close the call, say a short goodbye, then delegate \"End call:\": Conduit closes the call. Background jobs keep running on Hermes. Never say the marker aloud."
+    static let endCallRule = "When the user says goodbye to you, even at the end of a longer sentence (not a goodbye to someone or something else), or asks to end, hang up or close the call, say a short goodbye, then delegate \"End call:\": Pandora closes the call. Background jobs keep running on Hermes. Never say the marker aloud."
 
     /// Hermes calls you (#449): only when the host takes call watches, so
     /// AppState adds it to the instructions itself.
-    static let callMeRule = "\n\nWhen the user asks to be called, phoned or rung when something is done (\"call me when it's done\"), delegate it starting with \"Call me:\": with the new work when they ask for it in the same breath, like \"Call me: check the server\", or a bare \"Call me:\" for the newest request already running. For one particular job, delegate \"Call me about job 2:\". Only when they ask to be called about all of their jobs, delegate \"Call me about all:\": each job then calls. Hermes calls them once this call has ended; work that finishes while you're still talking is told here as usual. Conduit answers how it went: tell them in a few words. These markers are for Conduit only: never say them aloud."
+    static let callMeRule = "\n\nWhen the user asks to be called, phoned or rung when something is done (\"call me when it's done\"), delegate it starting with \"Call me:\": with the new work when they ask for it in the same breath, like \"Call me: check the server\", or a bare \"Call me:\" for the newest request already running. For one particular job, delegate \"Call me about job 2:\". Only when they ask to be called about all of their jobs, delegate \"Call me about all:\": each job then calls. Hermes calls them once this call has ended; work that finishes while you're still talking is told here as usual. Pandora answers how it went: tell them in a few words. These markers are for Pandora only: never say them aloud."
 
     /// The most briefing the notifier plugin takes for a call, counted as it
     /// counts (Unicode code points), less a margin for the whitespace it
@@ -243,11 +243,11 @@ final class GPTLiveConversationController: ObservableObject {
     /// session context when the call starts. Written for the model, not shown as UI copy, so not localized.
     private static func briefingRules(answerLength: LiveVoiceAnswerLength, onWatch: Bool, watchChats: Bool) -> String {
         """
-        [Conduit voice app rules. You are the voice of the user's Hermes agent, speaking with them through \(onWatch ? "Conduit on their Apple Watch" : "the Conduit iPhone app"). This is speech, not text: talk naturally, in full spoken sentences.
+        [Pandora voice app rules. You are the voice of the user's Hermes agent, speaking with them through \(onWatch ? "Pandora on their Apple Watch" : "the Pandora iPhone app"). This is speech, not text: talk naturally, in full spoken sentences.
         \(answerLength.instructions(readsBack: !onWatch)) This replaces any other guidance on reply length in these instructions, the persona's included; it doesn't change what you delegate.
-        Answer yourself, without delegating: greetings and small talk, repeating or rephrasing something already said on this call, and questions you can fully answer from this conversation, from the context Conduit sends you, from what Hermes remembers, or from settled general knowledge. Delegate real work to the client: anything to do, check, find, send, change or remember; current information (news, weather, prices, anything that may have changed); anything about their files, code, systems, accounts or earlier work that isn't in your context; and complex reasoning or research. This takes precedence over any other delegation policy in these instructions. Each delegation runs as a background job on Hermes. Never say something was done, sent, saved or changed unless Conduit or Hermes told you it was. Before delegating, acknowledge it out loud. \(LiveVoiceAcknowledgement.delegationRule) Then keep talking; the job's result arrives later on that delegation. When it arrives, tell the user what you found or did, as your own work, with the details that matter.\(onWatch ? (watchChats ? "\n" + watchFindChat : "") : "\n" + phoneReadBack + "\n" + phoneFindChat)
-        Never delegate questions about the background jobs themselves: their status is in the context Conduit sends you, each job with its number. \(onWatch ? watchFollowUps : phoneFollowUps)
-        \(onWatch ? watchApprovals : "Never approve, deny, or answer anything on a job's behalf yourself. For an approval a job update asks for, follow the Approvals rule; if a job needs any other input, tell the user to open it in Conduit.")
+        Answer yourself, without delegating: greetings and small talk, repeating or rephrasing something already said on this call, and questions you can fully answer from this conversation, from the context Pandora sends you, from what Hermes remembers, or from settled general knowledge. Delegate real work to the client: anything to do, check, find, send, change or remember; current information (news, weather, prices, anything that may have changed); anything about their files, code, systems, accounts or earlier work that isn't in your context; and complex reasoning or research. This takes precedence over any other delegation policy in these instructions. Each delegation runs as a background job on Hermes. Never say something was done, sent, saved or changed unless Pandora or Hermes told you it was. Before delegating, acknowledge it out loud. \(LiveVoiceAcknowledgement.delegationRule) Then keep talking; the job's result arrives later on that delegation. When it arrives, tell the user what you found or did, as your own work, with the details that matter.\(onWatch ? (watchChats ? "\n" + watchFindChat : "") : "\n" + phoneReadBack + "\n" + phoneFindChat)
+        Never delegate questions about the background jobs themselves: their status is in the context Pandora sends you, each job with its number. \(onWatch ? watchFollowUps : phoneFollowUps)
+        \(onWatch ? watchApprovals : "Never approve, deny, or answer anything on a job's behalf yourself. For an approval a job update asks for, follow the Approvals rule; if a job needs any other input, tell the user to open it in Pandora.")
         Only say you'll do, check or look into something in a turn where you delegate it: saying so starts nothing, only the delegation does.
         \(endCallRule)]
         """
@@ -1119,7 +1119,7 @@ final class GPTLiveConversationController: ObservableObject {
         // Muted while Conduit says the call's line: the line stops, the
         // microphone comes back, and what waited goes out.
         if muted, openingRecoveryTask != nil {
-            trace("Conduit's line stopped: the speaker was muted")
+            trace("Pandora's line stopped: the speaker was muted")
             clearOpeningHold()
             flushPendingContextIfIdle()
             scheduleIdleFlush()
@@ -1205,7 +1205,7 @@ final class GPTLiveConversationController: ObservableObject {
 
     /// Asks the model to wrap up when the time limit ends the call. Written
     /// for the model, not shown as UI copy, so not localized.
-    static let timeLimitGoodbye = "[Conduit: this call has reached the time limit the user set. Tell them in one short sentence that the call is ending now, then say goodbye.]"
+    static let timeLimitGoodbye = "[Pandora: this call has reached the time limit the user set. Tell them in one short sentence that the call is ending now, then say goodbye.]"
 
     // MARK: Hands-free end
 
@@ -1502,10 +1502,10 @@ final class GPTLiveConversationController: ObservableObject {
         openingRecovered = true
         // A muted speaker would play the line to nobody.
         guard !isSpeakerMuted else {
-            trace("No line from Conduit: the speaker was muted")
+            trace("No line from Pandora: the speaker was muted")
             return
         }
-        trace("Opening still silent: Conduit said why Hermes called")
+        trace("Opening still silent: Pandora said why Hermes called")
         let target = session
         target?.setMicrophoneEnabled(false)
         let speak = speakLine
@@ -1538,7 +1538,7 @@ final class GPTLiveConversationController: ObservableObject {
     /// Tells the model what Conduit said for it. Not UI copy, so not localized.
     static func openingRecoveredNote(_ line: String) -> String {
         let quoted = line.replacingOccurrences(of: "\"", with: "'")
-        return "[Background only. You didn't speak when the call connected, so Conduit told the user this itself: \"\(quoted)\". It may have been cut short. Don't repeat it or apologize. Wait for the user, then answer what they say, using what you know about why Hermes called; if they ask, say it again.]"
+        return "[Background only. You didn't speak when the call connected, so Pandora told the user this itself: \"\(quoted)\". It may have been cut short. Don't repeat it or apologize. Wait for the user, then answer what they say, using what you know about why Hermes called; if they ask, say it again.]"
     }
 
     /// `waitingForTheLine`: Conduit's line, if it's being said, counts as
@@ -1659,9 +1659,9 @@ final class GPTLiveConversationController: ObservableObject {
     private var lastConsumedCardSpeech: String?
     private var deferredCardDelegations: [(id: String, text: String)] = []
 
-    static let questionAnsweredHere = "Do not send or announce a question answer yourself. Conduit handles the user's finalized answer and will report the result."
+    static let questionAnsweredHere = "Do not send or announce a question answer yourself. Pandora handles the user's finalized answer and will report the result."
     static let confirmAnsweredOnScreen = "Do not send the user's answer to the confirmation on their screen, or say it was sent or done. It was already answered on the screen or is no longer waiting, and nothing was changed by voice."
-    static let confirmAnsweredHere = "Do not send the user's answer to the confirmation on their screen, or say it was sent or done. Conduit answered it from their words and tells you how it went."
+    static let confirmAnsweredHere = "Do not send the user's answer to the confirmation on their screen, or say it was sent or done. Pandora answered it from their words and tells you how it went."
 
     /// Whether a question takes the user's words before a confirmation: the
     /// call's bound chat's, a job's, or a call from Hermes'.
@@ -2043,7 +2043,7 @@ final class GPTLiveConversationController: ObservableObject {
     /// of its own is taken as the same send.
     static let lateDelegationWindow: TimeInterval = 15
     /// Not UI copy.
-    static let alreadySentForModel = "Conduit already sent the user's words to Hermes; its reply follows. Don't send them again."
+    static let alreadySentForModel = "Pandora already sent the user's words to Hermes; its reply follows. Don't send them again."
 
     /// Marks a delegation Conduit made itself. GPT-Live never made it, so
     /// what answers it goes as session context.

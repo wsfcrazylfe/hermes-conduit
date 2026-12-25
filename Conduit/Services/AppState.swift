@@ -5435,7 +5435,7 @@ final class AppState: ObservableObject {
     /// Face ID or Touch ID for a saved password. Test seam.
     var unlockWithFaceID: @MainActor () async -> Bool = {
         guard BiometricAuth.isAvailable else { return false }
-        return await BiometricAuth.authenticate(reason: AppLocalization.string("Unlock Conduit"))
+        return await BiometricAuth.authenticate(reason: AppLocalization.string("Unlock Pandora"))
     }
 
     // MARK: - Session management (AppState+Session.swift)

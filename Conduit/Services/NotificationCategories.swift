@@ -44,7 +44,7 @@ extension PulseNotifications {
     static func retryRequest(target: PulseQuietTarget?) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
         content.title = AppLocalization.string("Pulse isn't quiet yet", table: .notifications)
-        content.body = AppLocalization.string("Tap to try again in Conduit.", table: .notifications)
+        content.body = AppLocalization.string("Tap to try again in Pandora.", table: .notifications)
         content.threadIdentifier = "pulse"
         var userInfo: [String: String] = [:]
         if let dashboard = target?.dashboardID { userInfo[retryDashboardKey] = dashboard }

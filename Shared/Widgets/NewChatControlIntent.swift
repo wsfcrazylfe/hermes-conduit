@@ -17,7 +17,7 @@ import Foundation
 
 struct OpenNewChatIntent: OpenIntent {
     static let title: LocalizedStringResource = "New Chat"
-    static let description = IntentDescription("Open Conduit on a new chat, ready to type.")
+    static let description = IntentDescription("Open Pandora on a new chat, ready to type.")
     /// The New Chat shortcut is the one Shortcuts and Siri list.
     static let isDiscoverable: Bool = false
 

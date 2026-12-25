@@ -792,9 +792,9 @@ struct PulseLostAccess: Equatable, Identifiable {
         let day = since.formatted(.dateTime.weekday(.abbreviated).day().month().locale(AppLocalization.formattingLocale))
         switch source {
         case .phone:
-            return AppLocalization.string("Pulse hasn't had an update from \(device) since \(day), so it may have missed changes to your calendar or reminders. Opening Conduit there catches it up.", table: .pulse)
+            return AppLocalization.string("Pulse hasn't had an update from \(device) since \(day), so it may have missed changes to your calendar or reminders. Opening Pandora there catches it up.", table: .pulse)
         case .location:
-            return AppLocalization.string("Pulse hasn't heard where you are from \(device) since \(day). Opening Conduit there catches it up.", table: .pulse)
+            return AppLocalization.string("Pulse hasn't heard where you are from \(device) since \(day). Opening Pandora there catches it up.", table: .pulse)
         }
     }
 }
@@ -1804,7 +1804,7 @@ extension AppState {
         }
         // Connecting, synchronizing, an offline copy on screen, or no client yet.
         if !canStartNewChatNow {
-            return AppLocalization.string("Conduit is still connecting to your dashboard. Try again in a moment.")
+            return AppLocalization.string("Pandora is still connecting to your dashboard. Try again in a moment.")
         }
         if isStartingNewChat || showsPendingNewChat {
             return AppLocalization.string("Another new chat is starting. Try again in a moment.", table: .pulse)

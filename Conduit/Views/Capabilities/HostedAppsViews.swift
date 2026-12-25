@@ -203,7 +203,7 @@ struct HostedAppsDirectoryPage: View {
 
     var body: some View {
         CapabilityTabScroll(refresh: { await model.reload(appState) }) {
-            Text(AppLocalization.string("Connect an app once and Hermes can read and act in it for you, in any chat. You sign in on the app's own page; Hermes and Nous Portal keep the sign-in, never Conduit.", table: .bots))
+            Text(AppLocalization.string("Connect an app once and Hermes can read and act in it for you, in any chat. You sign in on the app's own page; Hermes and Nous Portal keep the sign-in, never Pandora.", table: .bots))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 16)

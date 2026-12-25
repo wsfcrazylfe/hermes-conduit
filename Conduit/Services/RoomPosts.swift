@@ -145,7 +145,7 @@ enum RoomPostText {
             // A refusal's reason stands, whatever the plugin says now.
             if case .refused(let error)? = post?.status { return .closed(refusal(error)) }
             guard canAsk else {
-                return .closed(PluginUpdateAsk.text(AppLocalization.string("Can't check this post: update the Conduit plugin on your Hermes.", table: .rooms),
+                return .closed(PluginUpdateAsk.text(AppLocalization.string("Can't check this post: update the Pandora plugin on your Hermes.", table: .rooms),
                                                     lead: AppLocalization.string("Can't check this post.", table: .rooms)))
             }
             if settling { return .sending }

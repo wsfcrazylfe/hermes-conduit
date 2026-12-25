@@ -324,7 +324,7 @@ struct CapabilityToolsetDetailPage: View {
             Button(AppLocalization.string("Save")) { save(keyValue, for: env) }
             Button(AppLocalization.string("Cancel"), role: .cancel) { keyValue = "" }
         } message: { env in
-            Text(verbatim: env.prompt == env.key ? AppLocalization.string("Saved to this profile on your host. Conduit never reads it back.", table: .bots) : env.prompt)
+            Text(verbatim: env.prompt == env.key ? AppLocalization.string("Saved to this profile on your host. Pandora never reads it back.", table: .bots) : env.prompt)
         }
         .confirmationDialog(
             Text("Use \(backendToConfirm?.label ?? "") anyway?"),

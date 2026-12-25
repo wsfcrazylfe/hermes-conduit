@@ -485,7 +485,7 @@ struct WorkspaceFolderView: View {
             // Not while the plugin hasn't said (offline, just connected).
             } else if !explorer.canChange, !appState.workspacePlugin(far).mayServe(WorkspaceFilesClient.capability) {
                 Label {
-                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to search this folder and make, move or delete files here. Settings › Conduit plugin can update it.", table: .chat)))
+                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to search this folder and make, move or delete files here. Settings › Pandora plugin can update it.", table: .chat)))
                 } icon: {
                     Image(systemName: "arrow.down.circle")
                 }
@@ -513,7 +513,7 @@ struct WorkspaceFolderView: View {
                     }
                 }
                 if !explorer.truncated.isEmpty {
-                    Text("Some folders here hold more than Conduit lists. Search finds the rest.")
+                    Text("Some folders here hold more than Pandora lists. Search finds the rest.")
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                         .padding(.top, 12)

@@ -615,7 +615,7 @@ extension AppState {
     /// alternative Hermes names (`data.detail`) when it has one.
     static func slashFailureNote(command: String, error: Error) -> String {
         if let rejection = error as? RpcError, rejection.reason == "unsupported_command" || rejection.message == "unsupported_command" {
-            let refusal = AppLocalization.string("Hermes doesn't run /\(command) for Conduit chats.")
+            let refusal = AppLocalization.string("Hermes doesn't run /\(command) for Pandora chats.")
             guard let detail = rejection.detail?.trimmingCharacters(in: .whitespacesAndNewlines), !detail.isEmpty else {
                 return refusal
             }

@@ -70,11 +70,11 @@ enum NotifierPluginFeature: CaseIterable {
         case .gptLive: return AppLocalization.string("GPT-Live")
         case .grokLive: return AppLocalization.string("Grok Live")
         case .encryptedNotifications: return AppLocalization.string("Encrypted notifications", table: .notifications)
-        case .pairing: return AppLocalization.string("Pairing from Conduit", table: .notifications)
+        case .pairing: return AppLocalization.string("Pairing from Pandora", table: .notifications)
         case .hermesCalls: return AppLocalization.string("Calls from Hermes")
         case .agentSettings: return AppLocalization.string("Let Hermes change settings")
         case .healthSync: return AppLocalization.string("Health data", table: .notifications)
-        case .updates: return AppLocalization.string("Updates from Conduit", table: .notifications)
+        case .updates: return AppLocalization.string("Updates from Pandora", table: .notifications)
         }
     }
 
@@ -96,8 +96,8 @@ struct ConduitPluginSettingsDetail: View {
         let status = appState.notifierPlugin
         let update = appState.activeNotifierPluginUpdate
         SettingsDetailContainer {
-            ConduitSettingsSection(title: AppLocalization.string("Conduit plugin"), symbol: "puzzlepiece.extension", tint: .conduitAura) {
-                Text("The plugin on your Hermes host serves Conduit's notifications, live voice, calls from Hermes and more. Each dashboard's host has its own copy.")
+            ConduitSettingsSection(title: AppLocalization.string("Pandora plugin"), symbol: "puzzlepiece.extension", tint: .conduitAura) {
+                Text("The plugin on your Hermes host serves Pandora's notifications, live voice, calls from Hermes and more. Each dashboard's host has its own copy.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 if appState.savedDashboardRegistry.dashboards.count > 1, let label = appState.savedDashboardRegistry.activeDashboardLabel {
@@ -188,7 +188,7 @@ struct ConduitPluginSettingsDetail: View {
                     // A plugin that doesn't keep the choice: Hermes' own daily
                     // plugin update installs the newest version whichever one
                     // is made here (issue 5289).
-                    Text(AppLocalization.string("This choice is only about Conduit's notices. Hermes may also update its plugins by itself, to the newest version. To turn that off, run hermes plugins auto-update off on the dashboard's host.", table: .notifications))
+                    Text(AppLocalization.string("This choice is only about Pandora's notices. Hermes may also update its plugins by itself, to the newest version. To turn that off, run hermes plugins auto-update off on the dashboard's host.", table: .notifications))
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -235,14 +235,14 @@ struct ConduitPluginSettingsDetail: View {
                         }
                         .padding(.top, 8)
                     } label: {
-                        Text("Run these on the dashboard's host when Conduit can't update it, such as on an older Hermes.")
+                        Text("Run these on the dashboard's host when Pandora can't update it, such as on an older Hermes.")
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     }
                 }
             }
         }
-        .navigationTitle(Text(AppLocalization.string("Conduit plugin")))
+        .navigationTitle(Text(AppLocalization.string("Pandora plugin")))
         .notifierPluginUpdateConfirmation(isPresented: $confirming, install: isInstall(status))
         // The one-time manual update, and turning on an unserved copy: their
         // steps open by themselves.
@@ -276,7 +276,7 @@ struct ConduitPluginSettingsDetail: View {
     private var hostChannelDetail: String? {
         switch appState.notifierPlugin.hostChannel {
         case .stable(let version):
-            return AppLocalization.string("On this dashboard, Hermes' own nightly plugin update stops at \(version) until you update Conduit.", table: .notifications)
+            return AppLocalization.string("On this dashboard, Hermes' own nightly plugin update stops at \(version) until you update Pandora.", table: .notifications)
         case .latest:
             return AppLocalization.string("On this dashboard, Hermes' own nightly plugin update brings the newest version.", table: .notifications)
         case .unset, nil:
@@ -286,17 +286,17 @@ struct ConduitPluginSettingsDetail: View {
 
     private var noticeChannelDetail: String {
         if appState.notifierPlugin.isManaged {
-            return AppLocalization.string("This dashboard's host keeps the plugin up to date, so Conduit doesn't ask to update it here. This choice is for your other dashboards.", table: .notifications)
+            return AppLocalization.string("This dashboard's host keeps the plugin up to date, so Pandora doesn't ask to update it here. This choice is for your other dashboards.", table: .notifications)
         }
         guard noticeChannel.asksToUpdate else {
-            return AppLocalization.string("Conduit doesn't ask you to update, even for security fixes. An update you start still asks for its restart.", table: .notifications)
+            return AppLocalization.string("Pandora doesn't ask you to update, even for security fixes. An update you start still asks for its restart.", table: .notifications)
         }
         if appState.notifierPlugin.heldVersion != nil {
-            return AppLocalization.string("Conduit asks you to update only to the stable plugin version.", table: .notifications)
+            return AppLocalization.string("Pandora asks you to update only to the stable plugin version.", table: .notifications)
         }
         return noticeChannel.followsMain
-            ? AppLocalization.string("Conduit asks you to update whenever a new plugin version is out.", table: .notifications)
-            : AppLocalization.string("Conduit asks you to update only when a plugin version is marked stable, or this app needs a newer one. You can still update here any time.", table: .notifications)
+            ? AppLocalization.string("Pandora asks you to update whenever a new plugin version is out.", table: .notifications)
+            : AppLocalization.string("Pandora asks you to update only when a plugin version is marked stable, or this app needs a newer one. You can still update here any time.", table: .notifications)
     }
 
     private func isInstall(_ status: NotifierPluginStatus) -> Bool {
@@ -459,7 +459,7 @@ private struct OtherDashboardPluginRow: View {
                 .disabled(!appState.canUpdateOtherDashboardPlugin(id))
                 .accessibilityIdentifier("settings.plugin.other.update")
                 .confirmationDialog(
-                    Text(restartOnly ? AppLocalization.string("Finish the update?", table: .notifications) : AppLocalization.string("Update the Conduit plugin?", table: .notifications)),
+                    Text(restartOnly ? AppLocalization.string("Finish the update?", table: .notifications) : AppLocalization.string("Update the Pandora plugin?", table: .notifications)),
                     isPresented: $confirming,
                     titleVisibility: .visible
                 ) {
@@ -471,7 +471,7 @@ private struct OtherDashboardPluginRow: View {
                     if restartOnly {
                         Text("The new plugin is already on the host. Hermes restarts its gateway and dashboard to run it, once running chats finish.")
                     } else if status.reports(NotifierPluginUpdater.selfUpdateCapability) {
-                        Text("Hermes updates the plugin on the host, then restarts its gateway and dashboard once running chats finish. You can close Conduit: you'll get a notification when it's done.")
+                        Text("Hermes updates the plugin on the host, then restarts its gateway and dashboard once running chats finish. You can close Pandora: you'll get a notification when it's done.")
                     } else {
                         Text("Hermes updates the plugin, then restarts its gateway and dashboard once running chats finish. Chats and messaging channels reconnect by themselves.")
                     }
@@ -593,7 +593,7 @@ private struct NotifierPluginUpdateConfirmation: ViewModifier {
 
     func body(content: Content) -> some View {
         content.confirmationDialog(
-            Text(restartOnly ? AppLocalization.string("Finish the update?", table: .notifications) : AppLocalization.string("Update the Conduit plugin?", table: .notifications)),
+            Text(restartOnly ? AppLocalization.string("Finish the update?", table: .notifications) : AppLocalization.string("Update the Pandora plugin?", table: .notifications)),
             isPresented: $isPresented,
             titleVisibility: .visible
         ) {
@@ -605,7 +605,7 @@ private struct NotifierPluginUpdateConfirmation: ViewModifier {
             if restartOnly {
                 Text("The new plugin is already on the host. Hermes restarts its gateway and dashboard to run it, once running chats finish.")
             } else if !install && appState.notifierPlugin.reports(NotifierPluginUpdater.selfUpdateCapability) {
-                Text("Hermes updates the plugin on the host, then restarts its gateway and dashboard once running chats finish. You can close Conduit: you'll get a notification when it's done.")
+                Text("Hermes updates the plugin on the host, then restarts its gateway and dashboard once running chats finish. You can close Pandora: you'll get a notification when it's done.")
             } else {
                 Text("Hermes updates the plugin, then restarts its gateway and dashboard once running chats finish. Chats and messaging channels reconnect by themselves.")
             }
@@ -745,8 +745,8 @@ struct NotifierPluginUpdateStatusView: View {
             return Row(title: title(for: step))
         case .updated(let version, let stashedEdits):
             return Row(
-                title: version.map { AppLocalization.string("Conduit plugin \($0) is ready", table: .notifications) }
-                    ?? AppLocalization.string("The Conduit plugin is up to date", table: .notifications),
+                title: version.map { AppLocalization.string("Pandora plugin \($0) is ready", table: .notifications) }
+                    ?? AppLocalization.string("The Pandora plugin is up to date", table: .notifications),
                 detail: stashedEdits ? NotifierPluginUpdater.stashedEditsNote : nil,
                 symbol: "checkmark.circle.fill",
                 tint: .green
@@ -774,7 +774,7 @@ struct NotifierPluginUpdateStatusView: View {
             )
         case .failed(let detail):
             return Row(
-                title: AppLocalization.string("Couldn't update the Conduit plugin", table: .notifications),
+                title: AppLocalization.string("Couldn't update the Pandora plugin", table: .notifications),
                 detail: detail,
                 symbol: "exclamationmark.triangle.fill",
                 tint: .red
@@ -790,7 +790,7 @@ struct NotifierPluginUpdateStatusView: View {
             )
         case .unsupported:
             return Row(
-                title: AppLocalization.string("This Hermes can't update plugins from Conduit", table: .notifications),
+                title: AppLocalization.string("This Hermes can't update plugins from Pandora", table: .notifications),
                 detail: AppLocalization.string("Update Hermes, or run the commands under Do it manually.", table: .notifications),
                 symbol: "exclamationmark.circle.fill",
                 tint: .orange
@@ -821,8 +821,8 @@ struct NotifierPluginUpdateStatusView: View {
     @MainActor
     private static func firstManualUpdateRow(plugin: NotifierPluginStatus, hermesDetail: String?) -> Row {
         let why = plugin.version.map {
-            AppLocalization.string("This dashboard's plugin (version \($0)) is older than one-tap updates. Run the steps under Do it manually on the host once. After that, Conduit updates it for you.", table: .notifications)
-        } ?? AppLocalization.string("This dashboard's plugin is missing or older than one-tap updates. Run the steps under Do it manually on the host once. After that, Conduit updates it for you.", table: .notifications)
+            AppLocalization.string("This dashboard's plugin (version \($0)) is older than one-tap updates. Run the steps under Do it manually on the host once. After that, Pandora updates it for you.", table: .notifications)
+        } ?? AppLocalization.string("This dashboard's plugin is missing or older than one-tap updates. Run the steps under Do it manually on the host once. After that, Pandora updates it for you.", table: .notifications)
         let detail = hermesDetail.flatMap { $0.isEmpty ? nil : AppLocalization.string("Hermes said: \($0)", table: .notifications) }
         return Row(
             title: AppLocalization.string("Update the plugin on the host this once", table: .notifications),
@@ -899,12 +899,12 @@ struct NotifierPluginUpdateBanner: View {
         // Updated on the host already: only the restart is left.
         let restartOnly = offer == .restart
         let offerText = switch offer {
-        case .restart: AppLocalization.string("\(AppLocalization.string("Conduit plugin")) · Restart to finish updating", table: .notifications)
+        case .restart: AppLocalization.string("\(AppLocalization.string("Pandora plugin")) · Restart to finish updating", table: .notifications)
         // Out of date too, when the host couldn't list its plugins.
         case .install: status.hostCopy == .missing
-            ? AppLocalization.string("\(AppLocalization.string("Conduit plugin")) · Not installed", table: .notifications)
-            : AppLocalization.string("\(AppLocalization.string("Conduit plugin")) · Not installed or out of date", table: .notifications)
-        case .update, .none: AppLocalization.string("Conduit plugin \(status.offeredVersion) is available", table: .notifications)
+            ? AppLocalization.string("\(AppLocalization.string("Pandora plugin")) · Not installed", table: .notifications)
+            : AppLocalization.string("\(AppLocalization.string("Pandora plugin")) · Not installed or out of date", table: .notifications)
+        case .update, .none: AppLocalization.string("Pandora plugin \(status.offeredVersion) is available", table: .notifications)
         }
         let text = row?.title ?? offerText
         return HStack(spacing: 10) {

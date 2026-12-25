@@ -63,7 +63,7 @@ struct SessionUsageSection: View {
             case .nothingYet:
                 caption(AppLocalization.string("Nothing has run in this chat yet."))
             case .needsPluginUpdate:
-                caption(AppLocalization.string("Update the Conduit plugin on this host to see this chat's tokens and cost."))
+                caption(AppLocalization.string("Update the Pandora plugin on this host to see this chat's tokens and cost."))
             case .unavailable(let reason):
                 caption(reason)
             case .failed:

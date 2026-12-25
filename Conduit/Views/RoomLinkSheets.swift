@@ -180,7 +180,7 @@ struct RoomLinkInviteSheet: View {
 
     private var ask: some View {
         ConduitSettingsSection(title: AppLocalization.string("Invite", table: .rooms), symbol: "link.badge.plus", tint: .conduitAccent) {
-            Text(AppLocalization.string("Make an invite for the person you're linking with. They open it in Conduit to link your Hermes with theirs.", table: .rooms))
+            Text(AppLocalization.string("Make an invite for the person you're linking with. They open it in Pandora to link your Hermes with theirs.", table: .rooms))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -212,15 +212,15 @@ struct RoomLinkInviteSheet: View {
         }
         ConduitSettingsSection(title: AppLocalization.string("Invite", table: .rooms), symbol: "qrcode", tint: .conduitAccent) {
             RoomLinkQRCodeView(text: made.url.text)
-            Text(AppLocalization.string("Ask them to scan this with their iPhone's camera, or send them the invite. It opens in Conduit.", table: .rooms))
+            Text(AppLocalization.string("Ask them to scan this with their iPhone's camera, or send them the invite. It opens in Pandora.", table: .rooms))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let url = URL(string: made.url.text) {
                 ShareLink(
                     item: url,
-                    subject: Text(AppLocalization.string("Link with me in Conduit", table: .rooms)),
-                    message: Text(AppLocalization.string("Open this in Conduit to link your Hermes with mine.", table: .rooms))
+                    subject: Text(AppLocalization.string("Link with me in Pandora", table: .rooms)),
+                    message: Text(AppLocalization.string("Open this in Pandora to link your Hermes with mine.", table: .rooms))
                 ) {
                     Label(AppLocalization.string("Send the invite", table: .rooms), systemImage: "square.and.arrow.up")
                 }
@@ -234,7 +234,7 @@ struct RoomLinkInviteSheet: View {
             RoomLinkWordsCard(
                 title: AppLocalization.string("Your Hermes' words", table: .rooms),
                 words: made.words,
-                caption: AppLocalization.string("When they open the invite, their Conduit shows these four words. Check together that the words match before they link.", table: .rooms)
+                caption: AppLocalization.string("When they open the invite, their Pandora shows these four words. Check together that the words match before they link.", table: .rooms)
             )
         }
     }
@@ -367,12 +367,12 @@ struct RoomLinkOpenedSheet: View {
             if waitsForHermes {
                 HStack(spacing: 10) {
                     ProgressView()
-                    Text(AppLocalization.string("Conduit opens this invite once it's connected to your Hermes.", table: .rooms))
+                    Text(AppLocalization.string("Pandora opens this invite once it's connected to your Hermes.", table: .rooms))
                         .scaledFont(.subheadline)
                         .foregroundStyle(.secondary)
                 }
             } else {
-                Label(PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to link with someone.", table: .rooms)), systemImage: "exclamationmark.triangle.fill")
+                Label(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to link with someone.", table: .rooms)), systemImage: "exclamationmark.triangle.fill")
                     .scaledFont(.subheadline)
                     .foregroundStyle(.orange)
             }
@@ -382,7 +382,7 @@ struct RoomLinkOpenedSheet: View {
                 RoomLinkWordsCard(
                     title: AppLocalization.string("\(shown.preview.name)'s Hermes"),
                     words: shown.preview.words,
-                    caption: AppLocalization.string("Check that these are the four words \(shown.preview.name)'s Conduit shows for their Hermes. If they don't match, the invite isn't from them: don't link.", table: .rooms)
+                    caption: AppLocalization.string("Check that these are the four words \(shown.preview.name)'s Pandora shows for their Hermes. If they don't match, the invite isn't from them: don't link.", table: .rooms)
                 )
             }
             details(shown.preview)

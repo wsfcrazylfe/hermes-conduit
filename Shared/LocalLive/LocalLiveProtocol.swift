@@ -37,7 +37,7 @@ enum LocalLiveProtocol {
     static let readinessTimeout: Duration = .seconds(90)
 
     static var pluginMissingReason: String {
-        AppLocalization.string("Update the Conduit plugin on your Hermes host to use Local Live.")
+        AppLocalization.string("Update the Pandora plugin on your Hermes host to use Local Live.")
     }
 
     static var answeredWithoutHermesReason: String {

@@ -131,8 +131,8 @@ struct ProviderEntry: Identifiable, Equatable {
     struct PoolRow: Equatable {
         /// Rows Conduit adds for all profiles, and for one, are labelled so
         /// a copy of a replaced shared key can be told from a profile's own.
-        static let sharedLabel = "Conduit (all profiles)"
-        static let profileLabel = "Conduit (this profile)"
+        static let sharedLabel = "Pandora (all profiles)"
+        static let profileLabel = "Pandora (this profile)"
 
         let id: String
         /// Its 1-based place in the pool, which removal names.
@@ -1080,6 +1080,6 @@ enum ProviderSettingsError: LocalizedError {
     case unexpectedAnswer
 
     var errorDescription: String? {
-        AppLocalization.string("Hermes gave an answer Conduit didn’t expect. Update Hermes and try again.", table: .settings)
+        AppLocalization.string("Hermes gave an answer Pandora didn’t expect. Update Hermes and try again.", table: .settings)
     }
 }

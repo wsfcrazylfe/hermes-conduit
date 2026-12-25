@@ -276,7 +276,7 @@ struct V2TabsOrderSheet: View {
                         move(from: source, to: destination)
                     }
                 } footer: {
-                    Text(AppLocalization.string("Drag tabs into the order you want, and turn off the ones you don't use. Conduit opens on the first tab. Sessions, Places and Settings always stay in the bar, which holds up to five tabs.", table: .settings))
+                    Text(AppLocalization.string("Drag tabs into the order you want, and turn off the ones you don't use. Pandora opens on the first tab. Sessions, Places and Settings always stay in the bar, which holds up to five tabs.", table: .settings))
                 }
                 if !layout.isStandard {
                     Section {

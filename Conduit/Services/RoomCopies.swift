@@ -167,9 +167,9 @@ enum RoomCopyText {
                 : AppLocalization.string("Hosted by \(host). You can read it here.", table: .rooms)
         }
         return host.isEmpty
-            ? PluginUpdateAsk.text(AppLocalization.string("Hosted elsewhere. Update the Conduit plugin on your Hermes to post in it.", table: .rooms),
+            ? PluginUpdateAsk.text(AppLocalization.string("Hosted elsewhere. Update the Pandora plugin on your Hermes to post in it.", table: .rooms),
                                    lead: AppLocalization.string("Hosted elsewhere.", table: .rooms))
-            : PluginUpdateAsk.text(AppLocalization.string("Hosted by \(host). Update the Conduit plugin on your Hermes to post in it.", table: .rooms),
+            : PluginUpdateAsk.text(AppLocalization.string("Hosted by \(host). Update the Pandora plugin on your Hermes to post in it.", table: .rooms),
                                    lead: AppLocalization.string("Hosted by \(host).", table: .rooms))
     }
 

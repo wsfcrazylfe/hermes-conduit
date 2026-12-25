@@ -216,7 +216,7 @@ struct GatewayDiagnosticsSheet: View {
                 Spacer()
             }
         } else {
-            Text("No connection has been timed since Conduit opened.")
+            Text("No connection has been timed since Pandora opened.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -890,7 +890,7 @@ private struct DeviceReportsSection: View {
                 Text("Usage, network and hang reports iOS makes about once a day. They stay on this device until you share them.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
-                Text("After a crash or freeze, Conduit asks once whether to send that report to its developer.")
+                Text("After a crash or freeze, Pandora asks once whether to send that report to its developer.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 if let summary = loaded?.summary, !summary.isEmpty {
@@ -949,7 +949,7 @@ private struct ChatTracesSection: View {
     var body: some View {
         ConduitSettingsSection(title: AppLocalization.string("Chat traces", table: .chat), symbol: "waveform.path.ecg", tint: .conduitAccent) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Conduit notes how the open chat scrolls and lays out: row counts, sizes and timings, never what the messages say. When a chat jumps, freezes, stops scrolling or shows none of its messages, it saves the last few minutes on this device.")
+                Text("Pandora notes how the open chat scrolls and lays out: row counts, sizes and timings, never what the messages say. When a chat jumps, freezes, stops scrolling or shows none of its messages, it saves the last few minutes on this device.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 Text("If a chat jumped or got stuck, send its traces right after, while they still hold that moment.")
@@ -964,11 +964,11 @@ private struct ChatTracesSection: View {
                         .foregroundStyle(result == .sent ? Color.secondary : Color.red)
                 }
                 Button { Task { await send() } } label: {
-                    Label("Send to Conduit's developer", systemImage: "paperplane")
+                    Label("Send to Pandora's developer", systemImage: "paperplane")
                 }
                 .buttonStyle(.settings)
                 .disabled(!canSend || sending)
-                .accessibilityLabel(AppLocalization.string("Send to Conduit's developer"))
+                .accessibilityLabel(AppLocalization.string("Send to Pandora's developer"))
                 .accessibilityIdentifier("diagnostics.sendChatTraces")
                 if let exportURL {
                     ShareLink(item: exportURL) {

@@ -554,7 +554,7 @@ final class VoiceMessageRecorder: ObservableObject {
 
     /// A kept message whose send started: it may have landed.
     nonisolated static var mayAlreadyBeInTheChatNote: String {
-        AppLocalization.string("This voice message may already be in the chat: Conduit couldn't confirm it went. Check before you send it again.", table: .voice)
+        AppLocalization.string("This voice message may already be in the chat: Pandora couldn't confirm it went. Check before you send it again.", table: .voice)
     }
 
     private func fail(_ message: String) {

@@ -113,8 +113,8 @@ enum WatchCallAnswer {
         }
     }
 
-    static let timedOutReply = "Hermes didn't confirm the answer in time. Tell the user to check the chat in Conduit on their iPhone."
-    static let unavailableReply = "The answer didn't reach Hermes. Tell the user to answer in Conduit on their iPhone."
+    static let timedOutReply = "Hermes didn't confirm the answer in time. Tell the user to check the chat in Pandora on their iPhone."
+    static let unavailableReply = "The answer didn't reach Hermes. Tell the user to answer in Pandora on their iPhone."
 
     /// Whether the host took a question's answer: false when nothing
     /// waited on one (an approval, or every question answered already).
@@ -126,7 +126,7 @@ enum WatchCallAnswer {
     static func result(body: [String: Any]) -> [String: String] {
         guard body["ok"] as? Bool == true else {
             let detail = (body["detail"] as? String).flatMap { $0.isEmpty ? nil : $0 }
-            return ["error": detail ?? "The answer didn't reach Hermes. Tell the user to answer in Conduit on their iPhone."]
+            return ["error": detail ?? "The answer didn't reach Hermes. Tell the user to answer in Pandora on their iPhone."]
         }
         let status = body["status"] as? String ?? ""
         let message = body["message"] as? String
@@ -152,13 +152,13 @@ enum WatchCallAnswer {
             }
             return result
         case "refused":
-            return ["error": message ?? "That can't be answered on the Watch. The user can answer it in Conduit on their iPhone."]
+            return ["error": message ?? "That can't be answered on the Watch. The user can answer it in Pandora on their iPhone."]
         case "failed", "unconfirmed":
             // An approval Hermes didn't take, or hasn't confirmed yet (plugin
             // 0.70.1): never "approved" then.
             let fallback = status == "failed"
-                ? "It didn't go through. The user can answer it in Conduit on their iPhone."
-                : "Hermes hasn't confirmed it took the answer. The user can check the chat in Conduit."
+                ? "It didn't go through. The user can answer it in Pandora on their iPhone."
+                : "Hermes hasn't confirmed it took the answer. The user can check the chat in Pandora."
             return ["status": status, "message": (message ?? fallback) + " Tell the user in a few words."]
         default:
             return ["status": "not_pending", "message": message ?? "Hermes isn't waiting on the user any more."]

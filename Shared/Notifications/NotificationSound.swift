@@ -2,7 +2,7 @@ import Foundation
 import UserNotifications
 
 /// The sound Conduit's notifications play (an App Store review,
-/// 2026-12-12: "so we can acoustically distinguish Conduit's notifications
+/// 2026-12-12: "so we can acoustically distinguish Pandora's notifications
 /// from others"): iOS's own, as before and until one is picked, or one of
 /// the tones Conduit ships. They are the ringtones' tones (HermesRingtone,
 /// the same names), each phrase played once, so a notification from Conduit

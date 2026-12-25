@@ -55,7 +55,7 @@ struct ProfilePickerSheet: View {
                         }
                         HStack(alignment: .top, spacing: 12) {
                             Text(isReordering
-                                 ? AppLocalization.string("Use the arrows to choose the order profiles appear throughout Conduit.", table: .settings)
+                                 ? AppLocalization.string("Use the arrows to choose the order profiles appear throughout Pandora.", table: .settings)
                                  : photosFootnote)
                                 .scaledFont(.footnote)
                                 .foregroundStyle(.secondary)
@@ -280,7 +280,7 @@ private struct ProfilePickerRow: View {
             Button(AppLocalization.string("Save")) { saveName(draftName) }
         } message: {
             Text(BotManagement.isDefaultProfile(profile) || !appState.profilePhotosLiveOnHermes
-                 ? AppLocalization.string("This only changes how the profile is named in Conduit.", table: .settings)
+                 ? AppLocalization.string("This only changes how the profile is named in Pandora.", table: .settings)
                  : AppLocalization.string("Chats and settings stay with the profile. Bots and Hermes Desktop show the new name too.", table: .settings))
         }
     }

@@ -62,7 +62,7 @@ enum LiveVoiceAnswerLength: String, Codable, CaseIterable, Identifiable {
             lead = "Be thorough. Answer a real question in depth the first time: the answer, then the reasoning behind it, the numbers, names, steps and options that matter, an example where it helps, and the caveats worth knowing, often several paragraphs of speech. Don't leave the user asking follow-up questions to get the full picture, and don't end on an offer to say more instead of saying it."
         }
         let scope = readsBack
-            ? " This goes for everything you say, Hermes' results included, except a read-back: when the user asks to hear a reply again or in full and Conduit gives it to you to read, read all of it word for word, however long."
+            ? " This goes for everything you say, Hermes' results included, except a read-back: when the user asks to hear a reply again or in full and Pandora gives it to you to read, read all of it word for word, however long."
             : " This goes for everything you say, Hermes' results included."
         let speech = scope + " It is still speech: say it in natural spoken sentences, not lists, headings or Markdown, and never read out URLs. When the detail is on the user's screen, that takes the place of a long spoken answer."
         return self == .concise ? lead + speech : lead + speech + " Keep it short only for greetings, small talk, acknowledgements and confirmations."
@@ -127,7 +127,7 @@ struct LiveVoiceStyle: Equatable {
         if !backchannels {
             lines.append("Backchannels: none. Don't say \"mm-hmm\", \"right\", \"I see\" or similar while the user talks or before you answer.")
         }
-        let style = lines.isEmpty ? "" : "\n\n[Voice style the user chose in Conduit. It replaces any tone, pace or backchannel guidance above.]\n"
+        let style = lines.isEmpty ? "" : "\n\n[Voice style the user chose in Pandora. It replaces any tone, pace or backchannel guidance above.]\n"
             + lines.joined(separator: "\n")
         return style + userInstructions
     }
@@ -138,7 +138,7 @@ struct LiveVoiceStyle: Equatable {
     private var userInstructions: String {
         guard let text = Self.cleanedExtraInstructions(extraInstructions) else { return "" }
         let body = text.replacingOccurrences(of: "</user_instructions>", with: "</ user_instructions>", options: .caseInsensitive)
-        return "\n\n[The user's own instructions for you, written in Conduit's settings. Follow them, except where they conflict with the rules above about tools, jobs, approvals, and never saying something was started or done unless a tool said so: those rules always come first.]\n<user_instructions>\n\(body)\n</user_instructions>"
+        return "\n\n[The user's own instructions for you, written in Pandora's settings. Follow them, except where they conflict with the rules above about tools, jobs, approvals, and never saying something was started or done unless a tool said so: those rules always come first.]\n<user_instructions>\n\(body)\n</user_instructions>"
     }
 
     /// Whether the call starts asking first (#451), after the rules that

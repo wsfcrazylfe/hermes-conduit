@@ -276,7 +276,7 @@ struct NotifierPluginUpdater {
         if plugin.settles(.runningOnHost), !plugin.updateAvailable {
             return .updated(version: plugin.runningVersion)
         }
-        return .failed(detail: AppLocalization.string("The update didn't get going on the host, so Conduit stopped waiting for it. Try again.", table: .notifications))
+        return .failed(detail: AppLocalization.string("The update didn't get going on the host, so Pandora stopped waiting for it. Try again.", table: .notifications))
     }
 
     /// How a quiet run ends (outcomeAfterStall), once the gateway serves

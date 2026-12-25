@@ -10,7 +10,7 @@
 
 import SwiftUI
 
-/// What "What Conduit sends" shows: the text added to the live model's
+/// What "What Pandora sends" shows: the text added to the live model's
 /// instructions, and the opening: the greeting turn sent when a call
 /// connects, or for Local Live the greeting its speech server says.
 struct LiveVoiceInstructionsPreviewContent: Equatable {
@@ -203,7 +203,7 @@ struct LiveVoiceStyleSettingsSection: View {
                     scheduleTypedSave()
                 }
                 .onDisappear { flushPendingSave() }
-            Text("Added to every live call after Conduit's own instructions: its personality, how it words things, or anything it should know about you. Conduit's instructions can't be shortened or replaced, because jobs, approvals and the call's tools depend on them, so where yours disagree, Conduit's come first. Applies to the next call.")
+            Text("Added to every live call after Pandora's own instructions: its personality, how it words things, or anything it should know about you. Pandora's instructions can't be shortened or replaced, because jobs, approvals and the call's tools depend on them, so where yours disagree, Pandora's come first. Applies to the next call.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Button {
@@ -212,7 +212,7 @@ struct LiveVoiceStyleSettingsSection: View {
                 flushPendingSave()
                 showsPreview = true
             } label: {
-                Label(AppLocalization.string("What Conduit sends", table: .voice), systemImage: "doc.text.magnifyingglass")
+                Label(AppLocalization.string("What Pandora sends", table: .voice), systemImage: "doc.text.magnifyingglass")
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 44)
             }
@@ -287,8 +287,8 @@ struct LiveVoiceInstructionsPreview: View {
                         // Local Live's fast model gets this as all its instructions:
                         // no server adds a persona of its own.
                         Text(preview.isLocalLive
-                            ? AppLocalization.string("Conduit sends this to your fast model as its instructions for every call; nothing else is added before it. Personality is read when a call starts.", table: .voice)
-                            : AppLocalization.string("Conduit adds this to \(preview.mode)'s instructions for every call. Your Hermes server adds its own voice persona before it. Memory and personality are read when a call starts.", table: .voice))
+                            ? AppLocalization.string("Pandora sends this to your fast model as its instructions for every call; nothing else is added before it. Personality is read when a call starts.", table: .voice)
+                            : AppLocalization.string("Pandora adds this to \(preview.mode)'s instructions for every call. Your Hermes server adds its own voice persona before it. Memory and personality are read when a call starts.", table: .voice))
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                         Text(verbatim: preview.instructions)
@@ -309,14 +309,14 @@ struct LiveVoiceInstructionsPreview: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                     } else {
-                        Text("Turn on a live voice mode to see what Conduit sends.")
+                        Text("Turn on a live voice mode to see what Pandora sends.")
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     }
                 }
                 .padding(16)
             }
-            .navigationTitle(AppLocalization.string("What Conduit sends", table: .voice))
+            .navigationTitle(AppLocalization.string("What Pandora sends", table: .voice))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

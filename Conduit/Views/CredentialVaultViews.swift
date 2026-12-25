@@ -34,7 +34,7 @@ struct CredentialVaultSettingsPage: View {
 
     var body: some View {
         SettingsDetailContainer(compact: true) {
-            Text(AppLocalization.string("For the \(appState.profileDisplayName(appState.activeProfile)) profile. Ask Hermes to sign in to a site and it asks you for the login once, on the spot, then signs in by itself. Passwords stay encrypted on the Hermes computer and go straight into the page: the model never sees them, and Conduit never shows them.", table: .connection))
+            Text(AppLocalization.string("For the \(appState.profileDisplayName(appState.activeProfile)) profile. Ask Hermes to sign in to a site and it asks you for the login once, on the spot, then signs in by itself. Passwords stay encrypted on the Hermes computer and go straight into the page: the model never sees them, and Pandora never shows them.", table: .connection))
                 .scaledFont(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let problem, snapshot == nil {
@@ -433,7 +433,7 @@ private struct VaultItemSheet: View {
                 ConduitSettingsSection(title: AppLocalization.string("Name and site", table: .connection), symbol: "globe", tint: .conduitAccent) {
                     plainField(AppLocalization.string("Label, like GitHub work account", table: .connection), text: $draft.label)
                     plainField(draft.kind == .login ? AppLocalization.string("Site, like github.com", table: .connection) : AppLocalization.string("Site (optional)", table: .connection), text: $draft.origin, keyboard: .URL)
-                    Text(AppLocalization.string("Saved encrypted on the Hermes computer. Conduit keeps none of it and never shows it again.", table: .connection))
+                    Text(AppLocalization.string("Saved encrypted on the Hermes computer. Pandora keeps none of it and never shows it again.", table: .connection))
                         .scaledFont(.caption).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if item != nil {

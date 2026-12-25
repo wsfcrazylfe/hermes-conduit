@@ -2019,7 +2019,7 @@ final class HermesClient: ObservableObject {
         var request = URLRequest(url: url)
         request = request.applyingProxyHeaders(cloudflare: cloudflareAccess)
         // Lets the notifier plugin tell Conduit's opens from Desktop's (#454).
-        request.setValue("conduit", forHTTPHeaderField: "X-Conduit-Client")
+        request.setValue("conduit", forHTTPHeaderField: "X-Pandora-Client")
         // Which Conduit: the plugin notes the apps that reach a host (OtherAppOffer).
         request.setValue(OtherAppOffer.platform, forHTTPHeaderField: OtherAppOffer.platformHeader)
         guard let requestAuthorizer else { return request }
@@ -2494,7 +2494,7 @@ final class HermesClient: ObservableObject {
             self.deferredWindowOwnedDeclines = []
             if self.backendCountsDeclines {
                 for id in deferred {
-                    self.writeServerRequestReply(id: .string(id), error: (Self.notShownCode, "no Conduit window shows this session"))
+                    self.writeServerRequestReply(id: .string(id), error: (Self.notShownCode, "no Pandora window shows this session"))
                 }
             }
         }
@@ -2595,7 +2595,7 @@ final class HermesClient: ObservableObject {
                 }
                 return
             }
-            writeServerRequestReply(id: id, error: (Self.notShownCode, "no Conduit window shows this session"))
+            writeServerRequestReply(id: id, error: (Self.notShownCode, "no Pandora window shows this session"))
         } else {
             writeServerRequestReply(id: id, error: (Self.methodNotFoundCode, "no handler for server request: \(method)"))
         }
@@ -3455,7 +3455,7 @@ final class HermesClient: ObservableObject {
         }
         var request = URLRequest(url: url)
         request = request.applyingProxyHeaders(cloudflare: cloudflareAccess)
-        request.setValue("conduit", forHTTPHeaderField: "X-Conduit-Client")
+        request.setValue("conduit", forHTTPHeaderField: "X-Pandora-Client")
         // Which Conduit: the plugin notes the apps that reach a host (OtherAppOffer).
         request.setValue(OtherAppOffer.platform, forHTTPHeaderField: OtherAppOffer.platformHeader)
         guard let requestAuthorizer else { return request }
@@ -6882,11 +6882,11 @@ enum HermesError: Error, LocalizedError {
         case .invalidUrl:
             return AppLocalization.string("The dashboard address isn't valid. Check it in Settings > Connection.", table: .connection)
         case .invalidResponse:
-            return AppLocalization.string("Hermes sent a reply Conduit didn't understand. Updating Hermes and Conduit usually fixes this.", table: .connection)
+            return AppLocalization.string("Hermes sent a reply Pandora didn't understand. Updating Hermes and Pandora usually fixes this.", table: .connection)
         case .notConnected:
-            return AppLocalization.string("Conduit isn't connected to Hermes right now. It reconnects on its own, so try again in a moment.")
+            return AppLocalization.string("Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment.")
         case .connectionClosed:
-            return AppLocalization.string("The connection to Hermes dropped. Conduit reconnects on its own, so try again in a moment.", table: .connection)
+            return AppLocalization.string("The connection to Hermes dropped. Pandora reconnects on its own, so try again in a moment.", table: .connection)
         case .timeout:
             return Self.timeoutMessage
         case .steerRejected: return AppLocalization.string("Hermes could not steer the active response.", table: .connection)
@@ -8651,7 +8651,7 @@ enum MessageNormalizer {
     /// Desktop persists uploaded images as `@image:/gateway/path/file.ext`
     /// tokens in the user prompt, and the gateway notes a picture that came
     /// in through a chat platform as `[Image attached at: /path]`. Both
-    /// become Conduit's regular attachments so resumed cross-client sessions
+    /// become Pandora's regular attachments so resumed cross-client sessions
     /// keep their previews.
     ///
     /// A persisted row (`rowId`) also ends with one `[image]` stand-in per
@@ -9054,7 +9054,7 @@ extension Notification.Name {
     static let hermesDisplaySudoCancelled = Notification.Name("ConduitHermesDisplaySudoCancelled")
 }
 
-/// Where a chat's events stood when Conduit last saw them on a dashboard:
+/// Where a chat's events stood when Pandora last saw them on a dashboard:
 /// Hermes' event epoch (one per gateway process) and the newest `seq`.
 struct ReplayCursor: Equatable {
     var epoch: String

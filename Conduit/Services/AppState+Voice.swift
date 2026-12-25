@@ -936,7 +936,7 @@ extension AppState {
             return AppLocalization.string("Calls save once the live call ends.")
         }
         let reason = drain.failure.map(voiceCallSaveFailureReason)
-            ?? AppLocalization.string("Conduit couldn't reach your Hermes server.")
+            ?? AppLocalization.string("Pandora couldn't reach your Hermes server.")
         if drain.saved > 0 {
             return AppLocalization.string("Saved \(String(drain.saved)). Still waiting: \(String(stillWaiting)). \(reason)")
         }
@@ -1370,7 +1370,7 @@ extension AppState {
         guard callIsConnected, callBridge != nil else { throw HermesError.notConnected }
         guard let context = await voiceResumeContext(sessionID: sessionID, profile: callProfile ?? activeProfile) else {
             // Said to the model, not shown: not localized.
-            throw VoiceAudioError.unavailable("Conduit couldn't read that chat.")
+            throw VoiceAudioError.unavailable("Pandora couldn't read that chat.")
         }
         return context
     }
@@ -2167,9 +2167,9 @@ extension AppState {
             .prefix(80)
         var block = "\n\nThis call is attached to the user's Hermes chat \"\(title)\". "
         if delegation {
-            block += "Delegate work that needs Hermes: it is sent to that chat as its next message and Hermes' reply comes back on the delegation. When the user asks for work to run in the background or in a separate chat, say \"in the background\" in the delegation. When the user starts a request with \"quick\", start the delegation with \"Quick:\": it runs as a fast separate job instead of in the chat. When the user asks to hear Hermes' last reply or to hear it again (\"repeat that\", \"say that again\", \"read the last message\"), don't answer from memory: delegate \"Read back:\". Conduit takes the reply from the chat itself: it never goes to Hermes and needs no OK, so never ask whether to send it. Read what comes back word for word, all of it, once. When the user corrects, changes, pauses or calls off something Hermes is still working on in the chat (\"wait, make it Alex\", \"hold that\", \"never mind\"), delegate their words right away: Conduit puts them into Hermes' running reply at once, and that reply still comes back on the earlier delegation."
+            block += "Delegate work that needs Hermes: it is sent to that chat as its next message and Hermes' reply comes back on the delegation. When the user asks for work to run in the background or in a separate chat, say \"in the background\" in the delegation. When the user starts a request with \"quick\", start the delegation with \"Quick:\": it runs as a fast separate job instead of in the chat. When the user asks to hear Hermes' last reply or to hear it again (\"repeat that\", \"say that again\", \"read the last message\"), don't answer from memory: delegate \"Read back:\". Pandora takes the reply from the chat itself: it never goes to Hermes and needs no OK, so never ask whether to send it. Read what comes back word for word, all of it, once. When the user corrects, changes, pauses or calls off something Hermes is still working on in the chat (\"wait, make it Alex\", \"hold that\", \"never mind\"), delegate their words right away: Pandora puts them into Hermes' running reply at once, and that reply still comes back on the earlier delegation."
         } else {
-            block += "Quick facts from the web (weather, news, prices) are not work for the chat: answer them as your instructions above say. Send other work that needs Hermes to that chat with ask_thread: it becomes the chat's next message and Hermes' reply comes back to you. Use start_job instead when the user asks for work to run in the background or in a separate chat, or starts a request with \"quick\": answer a quick fact with a lookup, and send quick work that needs Hermes' tools to start_job, which runs it fast in its own chat. When the user asks to hear Hermes' last reply, call read_last_reply and read it word for word, all of it. When the user corrects, changes, pauses or calls off something Hermes is still working on in the chat (\"wait, make it Alex\", \"hold that\", \"never mind\"), send their words with ask_thread right away: Conduit puts them into Hermes' running reply at once, and that reply still comes back on the earlier call."
+            block += "Quick facts from the web (weather, news, prices) are not work for the chat: answer them as your instructions above say. Send other work that needs Hermes to that chat with ask_thread: it becomes the chat's next message and Hermes' reply comes back to you. Use start_job instead when the user asks for work to run in the background or in a separate chat, or starts a request with \"quick\": answer a quick fact with a lookup, and send quick work that needs Hermes' tools to start_job, which runs it fast in its own chat. When the user asks to hear Hermes' last reply, call read_last_reply and read it word for word, all of it. When the user corrects, changes, pauses or calls off something Hermes is still working on in the chat (\"wait, make it Alex\", \"hold that\", \"never mind\"), send their words with ask_thread right away: Pandora puts them into Hermes' running reply at once, and that reply still comes back on the earlier call."
         }
         block += " Otherwise don't read Hermes' replies word for word: tell the user what they say, with the details that matter, and skip what doesn't work by ear, like code, long tables or links; the full replies stay in the chat."
         // #363: typed turns in the chat reach the call as quiet notes.

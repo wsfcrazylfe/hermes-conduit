@@ -572,7 +572,7 @@ final class VoiceConversationController: ObservableObject {
 
     func requestOnDeviceTranscriptionPermissions() async -> VoiceProviderTestResult {
         guard isApplicationForegroundActive else {
-            return .failure(AppLocalization.string("Voice permissions can only be requested while Conduit is in the foreground.", table: .voice))
+            return .failure(AppLocalization.string("Voice permissions can only be requested while Pandora is in the foreground.", table: .voice))
         }
         guard await capture.requestPermission() else {
             return .failure(VoiceAudioError.microphonePermissionDenied.localizedDescription)
@@ -963,10 +963,10 @@ final class VoiceConversationController: ObservableObject {
     func runTranscriptionTest(duration: TimeInterval = 4) async -> VoiceProviderTestResult {
         stop()
         guard isApplicationForegroundActive else {
-            return .failure(AppLocalization.string("Voice tests only run while Conduit is in the foreground.", table: .voice))
+            return .failure(AppLocalization.string("Voice tests only run while Pandora is in the foreground.", table: .voice))
         }
         guard let gateway else {
-            return .failure(AppLocalization.string("Conduit could not connect this test to the selected profile."))
+            return .failure(AppLocalization.string("Pandora could not connect this test to the selected profile."))
         }
         isVoiceSessionActive = true
         isProviderTestRunning = true
@@ -1019,10 +1019,10 @@ final class VoiceConversationController: ObservableObject {
     func runSpeechTest(text: String) async -> VoiceProviderTestResult {
         stop()
         guard isApplicationForegroundActive else {
-            return .failure(AppLocalization.string("Voice tests only run while Conduit is in the foreground.", table: .voice))
+            return .failure(AppLocalization.string("Voice tests only run while Pandora is in the foreground.", table: .voice))
         }
         guard let gateway else {
-            return .failure(AppLocalization.string("Conduit could not connect this test to the selected profile."))
+            return .failure(AppLocalization.string("Pandora could not connect this test to the selected profile."))
         }
         isVoiceSessionActive = true
         isProviderTestRunning = true

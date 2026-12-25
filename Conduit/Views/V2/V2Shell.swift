@@ -2882,7 +2882,7 @@ private struct V2StripTabBar: View {
 /// and drops when the user swiped Conduit away: so a return after iOS
 /// closed Conduit comes back to the chat, and a launch the user chose
 /// still opens on Chats (Eric, 2026-10-15 and 2026-10-31). The chat is the
-/// one Conduit resumes, by "When returning to Conduit"; a room opens again
+/// one Conduit resumes, by "When returning to Pandora"; a room opens again
 /// once Hermes is connected.
 struct V2ReopenedConversation: Codable, Equatable {
     static let sceneStorageKey = "conduit.v2.conversationOnLeave"

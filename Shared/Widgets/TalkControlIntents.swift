@@ -19,7 +19,7 @@ import Foundation
 
 struct OpenTalkIntent: OpenIntent {
     static let title: LocalizedStringResource = "Talk"
-    static let description = IntentDescription("Open Conduit and start a voice conversation.")
+    static let description = IntentDescription("Open Pandora and start a voice conversation.")
     /// Talk to Conduit is the one Shortcuts and Siri list.
     static let isDiscoverable: Bool = false
 
@@ -37,7 +37,7 @@ struct OpenTalkIntent: OpenIntent {
 
 struct OpenVoiceMessageIntent: OpenIntent {
     static let title: LocalizedStringResource = "Voice Message"
-    static let description = IntentDescription("Open Conduit on a new chat, recording a voice message.")
+    static let description = IntentDescription("Open Pandora on a new chat, recording a voice message.")
     /// Start Voice Message is the one Shortcuts and Siri list.
     static let isDiscoverable: Bool = false
 

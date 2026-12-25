@@ -892,7 +892,7 @@ final class FeedsListModel: ObservableObject {
 
     static func describe(_ error: Error) -> String {
         switch error as? FeedsClient.Failure {
-        case .malformed: return AppLocalization.string("Update the Conduit plugin")
+        case .malformed: return AppLocalization.string("Update the Pandora plugin")
         case .refused(let reason) where !reason.isEmpty: return reason
         case .gone: return AppLocalization.string("This feed is gone from its host.")
         default: return error.localizedDescription

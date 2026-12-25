@@ -608,7 +608,7 @@ struct RoomAgentChoicesView: View {
         case "helps":
             return AppLocalization.string("What helps the room, but nothing sensitive: no health, money, passwords, or what others told you in private.", table: .rooms)
         case "ask":
-            return AppLocalization.string("Before it shares anything personal, it asks you in Conduit.", table: .rooms)
+            return AppLocalization.string("Before it shares anything personal, it asks you in Pandora.", table: .rooms)
         case "nothing":
             return AppLocalization.string("It shares nothing personal about you, even when asked.", table: .rooms)
         default:

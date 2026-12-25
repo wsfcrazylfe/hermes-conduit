@@ -269,10 +269,10 @@ struct HelperModelSlot: Identifiable, Equatable {
         groupRouter: Words(title: { AppLocalization.string("Group router", table: .bots) },
                            caption: { AppLocalization.string("Picks who answers a message that names nobody, in group chats set to pick automatically. Hermes uses this profile’s choice for every group chat on this Hermes.", table: .bots) },
                            symbol: "arrow.triangle.branch"),
-        predictions: Words(title: { AppLocalization.string("Conduit predictions", table: .bots) },
-                                 caption: { AppLocalization.string("Suggested replies and draft guesses in Conduit, when Predictive uses the fast model.", table: .bots) },
+        predictions: Words(title: { AppLocalization.string("Pandora predictions", table: .bots) },
+                                 caption: { AppLocalization.string("Suggested replies and draft guesses in Pandora, when Predictive uses the fast model.", table: .bots) },
                                  symbol: "wand.and.stars"),
-        workWatch: Words(title: { AppLocalization.string("Conduit work watch", table: .bots) },
+        workWatch: Words(title: { AppLocalization.string("Pandora work watch", table: .bots) },
                          caption: { AppLocalization.string("Reads what a bot’s workstreams report while they work and tells its Bot Chat when one may affect another.", table: .bots) },
                          symbol: "binoculars"),
     ]

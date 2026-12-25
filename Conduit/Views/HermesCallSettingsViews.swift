@@ -376,7 +376,7 @@ struct HermesCallSettingsSection: View {
             }
             .accessibilityIdentifier("hermesCalls.ringtoneOwn")
         }
-        Text(AppLocalization.string("Each bot can ring with its own tone. iOS shares only its default ringtone with apps, so the others are Conduit's own.", table: .voice))
+        Text(AppLocalization.string("Each bot can ring with its own tone. iOS shares only its default ringtone with apps, so the others are Pandora's own.", table: .voice))
             .scaledFont(.caption)
             .foregroundStyle(.secondary)
     }
@@ -414,7 +414,7 @@ struct HermesCallSettingsSection: View {
                 }
             ))
             .accessibilityIdentifier("hermesCalls.startsOnSpeaker")
-            Text(AppLocalization.string("A call you answer starts on the speaker instead of the earpiece, unless headphones or a car are connected. Calls you start in Conduit already use the speaker. For every bot, on this iPhone.", table: .voice))
+            Text(AppLocalization.string("A call you answer starts on the speaker instead of the earpiece, unless headphones or a car are connected. Calls you start in Pandora already use the speaker. For every bot, on this iPhone.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -449,8 +449,8 @@ struct HermesCallSettingsSection: View {
                             // With a pairing per device (issue 2758) pairing adds this
                             // iPhone; removing the other one moves the Watch's ring.
                             Label(pluginPairsEveryDevice
-                                  ? AppLocalization.string("Your Apple Watch rings for Conduit on another iPhone, so a call you answer on the Watch goes there. If the Watch is with this iPhone now, remove the other iPhone from each of your profiles in Settings > Notifications to move it here.", table: .voice)
-                                  : AppLocalization.string("Your Apple Watch rings for Conduit on another iPhone, so a call you answer on the Watch goes there. If the Watch is with this iPhone now, pair each of your profiles with this iPhone in Settings > Notifications to move it here.", table: .voice),
+                                  ? AppLocalization.string("Your Apple Watch rings for Pandora on another iPhone, so a call you answer on the Watch goes there. If the Watch is with this iPhone now, remove the other iPhone from each of your profiles in Settings > Notifications to move it here.", table: .voice)
+                                  : AppLocalization.string("Your Apple Watch rings for Pandora on another iPhone, so a call you answer on the Watch goes there. If the Watch is with this iPhone now, pair each of your profiles with this iPhone in Settings > Notifications to move it here.", table: .voice),
                                   systemImage: "applewatch.slash")
                                 .scaledFont(.caption)
                                 .foregroundStyle(.orange)
@@ -500,7 +500,7 @@ struct HermesCallSettingsSection: View {
                     }
                     if draft.alerts == true, draft.quietAtScreen != nil {
                         Toggle("Wait while I'm at a screen", isOn: optionalBinding(\.quietAtScreen))
-                        Text("When this is on, Hermes waits longer before calling, up to 10 minutes, while you're talking to it in Hermes Desktop, the dashboard or a terminal, or have the chat open in Conduit, and a failed request there only sends a notification.")
+                        Text("When this is on, Hermes waits longer before calling, up to 10 minutes, while you're talking to it in Hermes Desktop, the dashboard or a terminal, or have the chat open in Pandora, and a failed request there only sends a notification.")
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -577,7 +577,7 @@ struct HermesCallSettingsSection: View {
 
     /// "Don't call me while I'm at": the saved places where a call becomes
     /// the usual notification instead; and, on its own, "don't call me when
-    /// Conduit can't say where I am" (no recent location, or sharing paused
+    /// Pandora can't say where I am" (no recent location, or sharing paused
     /// or off). Each shows only when the host has the setting.
     @ViewBuilder
     private var avoidPlacesRows: some View {
@@ -605,7 +605,7 @@ struct HermesCallSettingsSection: View {
                     .foregroundStyle(.secondary)
             }
             if draft.avoidUnknownPlace != nil {
-                Toggle("Don't call me when Conduit can't say where I am", isOn: optionalBinding(\.avoidUnknownPlace))
+                Toggle("Don't call me when Pandora can't say where I am", isOn: optionalBinding(\.avoidUnknownPlace))
                 Text("That's when location sharing is off or paused, or no recent location has been sent. The call comes as the usual notification instead.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)

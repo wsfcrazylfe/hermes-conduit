@@ -37,9 +37,9 @@ enum PeopleSettingsText {
         guard link.status == "linked" else { return nil }
         switch link.behind {
         case "theirs":
-            return AppLocalization.string("\(link.name)'s Conduit plugin is older than yours, so some of what your rooms share won't reach them. Ask them to update it.", table: .rooms)
+            return AppLocalization.string("\(link.name)'s Pandora plugin is older than yours, so some of what your rooms share won't reach them. Ask them to update it.", table: .rooms)
         case "yours":
-            return AppLocalization.string("\(link.name)'s Conduit plugin is newer than yours, so some of what they share isn't reaching you. Update your Conduit plugin.", table: .rooms)
+            return AppLocalization.string("\(link.name)'s Pandora plugin is newer than yours, so some of what they share isn't reaching you. Update your Pandora plugin.", table: .rooms)
         default:
             return nil
         }
@@ -171,7 +171,7 @@ struct PeopleSettingsPage: View {
                     RoomSetupSection(profile: profile, profileName: appState.profileDisplayName(profile))
                 } else {
                     ConduitSettingsSection(title: AppLocalization.string("This Hermes", table: .rooms), symbol: "server.rack", tint: .conduitAura) {
-                        Text(PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to set it up for rooms from here.", table: .rooms)))
+                        Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to set it up for rooms from here.", table: .rooms)))
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     }

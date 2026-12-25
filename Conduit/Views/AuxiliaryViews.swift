@@ -1410,7 +1410,7 @@ private struct SettingsHome: View {
             ),
             SettingsHomeRow(.open(.savedDashboards), icon: "server.rack", title: AppLocalization.string("Saved Dashboards"), detail: savedDashboardsDetail, identifier: "settings.saved-dashboards"),
             SettingsHomeRow(.connectionSetup, icon: "checkmark.circle", title: AppLocalization.string("Connection Setup"), detail: AppLocalization.string("Test, troubleshoot, or change your connection", table: .settings), identifier: "settings.connection-setup"),
-            SettingsHomeRow(.open(.conduitPlugin), icon: "puzzlepiece.extension", title: AppLocalization.string("Conduit plugin"), detail: NotifierPluginSummary.detail(appState.notifierPlugin, update: appState.activeNotifierPluginUpdate), identifier: "settings.conduit-plugin"),
+            SettingsHomeRow(.open(.conduitPlugin), icon: "puzzlepiece.extension", title: AppLocalization.string("Pandora plugin"), detail: NotifierPluginSummary.detail(appState.notifierPlugin, update: appState.activeNotifierPluginUpdate), identifier: "settings.conduit-plugin"),
             SettingsHomeRow(.open(.usage), icon: "chart.bar", title: AppLocalization.string("Usage", table: .settings), detail: AppLocalization.string("Tokens, cost, and provider quota", table: .settings), identifier: "settings.usage"),
             SettingsHomeRow(.open(.about), icon: "shield", title: AppLocalization.string("Help & privacy"), detail: AppLocalization.string("App information and data handling", table: .settings)),
             SettingsHomeRow(.open(.conduitDesktop), icon: "desktopcomputer", title: ConduitDesktopText.title, detail: ConduitDesktopText.platforms, identifier: "settings.conduit-desktop"),
@@ -1679,9 +1679,9 @@ private struct ProfileSettingsDetail: View {
                     .padding(10)
                     .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 Text(BotManagement.isDefaultProfile(profile)
-                     ? AppLocalization.string("This only changes how the default profile is named in Conduit. Hermes itself still uses the default profile.", table: .settings)
+                     ? AppLocalization.string("This only changes how the default profile is named in Pandora. Hermes itself still uses the default profile.", table: .settings)
                      : namedOnDevice
-                        ? AppLocalization.string("This only changes how the profile is named in Conduit.", table: .settings)
+                        ? AppLocalization.string("This only changes how the profile is named in Pandora.", table: .settings)
                         : AppLocalization.string("Chats and settings stay with the profile. Bots and Hermes Desktop show the new name too.", table: .settings))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 if let saveError {
@@ -1811,8 +1811,8 @@ struct ChatSettingsDetail: View {
         .init(key: "display.tool_progress", label: AppLocalization.string("Tool cards", table: .settings), help: AppLocalization.string("Show tool calls and expandable details in conversations.", table: .settings), control: .textToggle(onValue: "all", offValue: "off", defaultValue: true)),
         .init(key: ToolCardsOpenMode.settingKey, label: AppLocalization.string("Open tool cards", table: .settings), help: AppLocalization.string("Always keeps steps and tool details open. While running opens the steps Hermes is working on, then folds them when the reply is done. When I open them keeps steps folded until you open them.", table: .settings), control: .labeledOptions([(value: ToolCardsOpenMode.always.rawValue, label: AppLocalization.string("Always")), (value: ToolCardsOpenMode.running.rawValue, label: AppLocalization.string("While running", table: .settings)), (value: ToolCardsOpenMode.never.rawValue, label: AppLocalization.string("When I open them", table: .settings))], defaultValue: ToolCardsOpenMode.running.rawValue)),
         .init(key: ProfileDisplayPreferences.foldNotesConfigKey, label: AppLocalization.string("Fold progress notes", table: .settings), help: AppLocalization.string("Folds what Hermes says while it works, with its steps, into one row that shows how long it worked. The reply stays out. Open tool cards decides when the row opens.", table: .settings), control: .toggle(defaultValue: false)),
-        .init(key: ProfileDisplayPreferences.proactiveBoardsConfigKey, label: AppLocalization.string("Proactive boards", table: .settings), help: AppLocalization.string("Hermes draws a board or a diagram without being asked when a picture makes an answer easier to understand, like how a system fits together or the steps of a process. The explanation stays in its reply. Off, it draws only when you ask or an answer would be hard to read without one. Needs a Conduit plugin update.", table: .settings), control: .toggle(defaultValue: false)),
-        .init(key: "display.memory_notifications", label: AppLocalization.string("Self-improvement updates", table: .settings), help: AppLocalization.string("Choose whether Conduit follows Hermes, always shows, or never shows maintenance updates.", table: .settings), control: .labeledOptions([(value: "default", label: AppLocalization.string("Use Hermes default", table: .settings)), (value: "on", label: AppLocalization.string("Always show", table: .settings)), (value: "off", label: AppLocalization.string("Never show", table: .settings))], defaultValue: "default")),
+        .init(key: ProfileDisplayPreferences.proactiveBoardsConfigKey, label: AppLocalization.string("Proactive boards", table: .settings), help: AppLocalization.string("Hermes draws a board or a diagram without being asked when a picture makes an answer easier to understand, like how a system fits together or the steps of a process. The explanation stays in its reply. Off, it draws only when you ask or an answer would be hard to read without one. Needs a Pandora plugin update.", table: .settings), control: .toggle(defaultValue: false)),
+        .init(key: "display.memory_notifications", label: AppLocalization.string("Self-improvement updates", table: .settings), help: AppLocalization.string("Choose whether Pandora follows Hermes, always shows, or never shows maintenance updates.", table: .settings), control: .labeledOptions([(value: "default", label: AppLocalization.string("Use Hermes default", table: .settings)), (value: "on", label: AppLocalization.string("Always show", table: .settings)), (value: "off", label: AppLocalization.string("Never show", table: .settings))], defaultValue: "default")),
         .init(key: "agent.image_input_mode", label: AppLocalization.string("Image attachments", table: .settings), help: AppLocalization.string("How Hermes supplies images to a model.", table: .settings), control: .options(["auto", "native", "text"], defaultValue: "auto")),
         .init(key: "sessions.auto_archive", label: AppLocalization.string("Auto-archive stale chats", table: .settings), help: AppLocalization.string("Archive chats nobody has touched for a while. Pinned chats stay, and nothing is deleted.", table: .settings), control: .toggle(defaultValue: false), requiresSchema: true),
         .init(key: "sessions.auto_archive_days", label: AppLocalization.string("Archive after (days)", table: .settings), help: AppLocalization.string("Days without activity before a chat is archived.", table: .settings), control: .number(defaultValue: 3), requiresSchema: true),
@@ -2013,7 +2013,7 @@ private struct AttachmentLimitSettings: View {
             }
             if AttachmentSizeLimit.isRisky(megabytes: megabytes) {
                 Label {
-                    Text("Large files are held in memory while they upload. A high limit may make Conduit freeze or crash.")
+                    Text("Large files are held in memory while they upload. A high limit may make Pandora freeze or crash.")
                 } icon: {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
@@ -2038,15 +2038,15 @@ private struct ChatTakeoverSettings: View {
             symbol: "desktopcomputer",
             tint: .conduitAura
         ) {
-            Text("Hermes lets one app use a chat at a time. When a chat is open in Hermes Desktop or a terminal, Conduit takes it over when you send. Calls always take it over; turn this off to be asked first when you type.")
+            Text("Hermes lets one app use a chat at a time. When a chat is open in Hermes Desktop or a terminal, Pandora takes it over when you send. Calls always take it over; turn this off to be asked first when you type.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
-            Text("A reply running there always finishes first. If you go back to that app, reopen the chat there to see what you sent from Conduit.")
+            Text("A reply running there always finishes first. If you go back to that app, reopen the chat there to see what you sent from Pandora.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Toggle("Take over automatically", isOn: $automatic)
                 .tint(.conduitAccent)
-                .accessibilityHint("Sending in a chat open in Hermes Desktop or a terminal takes it over without asking. Needs the Conduit notifier plugin on your Hermes host.")
+                .accessibilityHint("Sending in a chat open in Hermes Desktop or a terminal takes it over without asking. Needs the Pandora notifier plugin on your Hermes host.")
         }
     }
 }
@@ -2101,12 +2101,12 @@ private struct ReplySpeedSettings: View {
             symbol: "gauge.with.dots.needle.67percent",
             tint: .conduitAura
         ) {
-            Text(AppLocalization.string("Shows how fast each reply was written, in tokens per second, at the start of its row. The Conduit plugin measures it from your provider's token counts and the time the model spent writing, so replies from before plugin 0.204.0 show none.", table: .settings))
+            Text(AppLocalization.string("Shows how fast each reply was written, in tokens per second, at the start of its row. The Pandora plugin measures it from your provider's token counts and the time the model spent writing, so replies from before plugin 0.204.0 show none.", table: .settings))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Toggle(AppLocalization.string("Show reply speed", table: .settings), isOn: $enabled)
                 .tint(.conduitAccent)
-            Text(AppLocalization.string("When OpenRouter or another service that routes requests picks the provider, names the one that answered each reply, after its speed. Needs a Conduit plugin update; replies from before it show none.", table: .settings))
+            Text(AppLocalization.string("When OpenRouter or another service that routes requests picks the provider, names the one that answered each reply, after its speed. Needs a Pandora plugin update; replies from before it show none.", table: .settings))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Toggle(AppLocalization.string("Show provider", table: .settings), isOn: $providerShown)
@@ -2154,8 +2154,8 @@ private struct NotifierPluginUpdateNotice: View {
             // Missing, on the host but not running, or managed by the host:
             // there's nothing to update.
             title: status.offersInstall || status.isNotServed || status.isManaged
-                ? AppLocalization.string("Conduit plugin")
-                : AppLocalization.string("Update the Conduit plugin"),
+                ? AppLocalization.string("Pandora plugin")
+                : AppLocalization.string("Update the Pandora plugin"),
             symbol: "arrow.down.circle",
             tint: .orange
         ) {
@@ -2163,7 +2163,7 @@ private struct NotifierPluginUpdateNotice: View {
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Button(action: open) {
-                Label(AppLocalization.string("Open Conduit plugin", table: .settings), systemImage: "puzzlepiece.extension")
+                Label(AppLocalization.string("Open Pandora plugin", table: .settings), systemImage: "puzzlepiece.extension")
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
                     .frame(minHeight: 44)
@@ -2182,19 +2182,19 @@ private struct NotifierPluginUpdateNotice: View {
         }
         if onlyDashboardLeft && !status.updateRecommended {
             if let label = dashboardLabel {
-                return AppLocalization.string("The Conduit plugin on \(label) was updated, and only its dashboard needs a restart to use it.", table: .settings)
+                return AppLocalization.string("The Pandora plugin on \(label) was updated, and only its dashboard needs a restart to use it.", table: .settings)
             }
-            return AppLocalization.string("The Conduit plugin on your Hermes host was updated, and only the Hermes dashboard needs a restart to use it.", table: .settings)
+            return AppLocalization.string("The Pandora plugin on your Hermes host was updated, and only the Hermes dashboard needs a restart to use it.", table: .settings)
         }
         switch (dashboardLabel, status.restartPending && !status.updateRecommended) {
         case (let label?, true):
-            return AppLocalization.string("The Conduit plugin on \(label) was updated, and Hermes needs a restart to use it.", table: .settings)
+            return AppLocalization.string("The Pandora plugin on \(label) was updated, and Hermes needs a restart to use it.", table: .settings)
         case (.none, true):
-            return AppLocalization.string("The Conduit plugin on your Hermes host was updated, and Hermes needs a restart to use it.", table: .settings)
+            return AppLocalization.string("The Pandora plugin on your Hermes host was updated, and Hermes needs a restart to use it.", table: .settings)
         case (let label?, false):
-            return AppLocalization.string("A newer Conduit plugin is available for \(label). Conduit can update it for you.", table: .settings)
+            return AppLocalization.string("A newer Pandora plugin is available for \(label). Pandora can update it for you.", table: .settings)
         case (.none, false):
-            return AppLocalization.string("A newer Conduit plugin is available for your Hermes host. Conduit can update it for you.", table: .settings)
+            return AppLocalization.string("A newer Pandora plugin is available for your Hermes host. Pandora can update it for you.", table: .settings)
         }
     }
 }
@@ -2209,7 +2209,7 @@ private struct DeviceHapticsSettings: View {
             symbol: "waveform",
             tint: .conduitAura
         ) {
-            Text("Conduit-generated vibration feedback for actions and response progress. iOS system controls can still provide their own feedback.")
+            Text("Pandora-generated vibration feedback for actions and response progress. iOS system controls can still provide their own feedback.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
             Toggle("Haptic feedback", isOn: $enabled)
@@ -2246,15 +2246,15 @@ private struct ChatReturnBehaviorSettings: View {
 
     var body: some View {
         ConduitSettingsSection(
-            title: AppLocalization.string("When returning to Conduit", table: .settings),
+            title: AppLocalization.string("When returning to Pandora", table: .settings),
             symbol: "arrow.uturn.backward.circle",
             tint: .conduitAccent
         ) {
             Group {
                 if usesV2 {
-                    Text("Stored only on this device, not in your Hermes profile. If iOS closes Conduit while you're away, it reopens a chat when you come back. If you swipe Conduit away, it opens on Chats. Choose whether that chat is the one you left, at your exact reading position, the newest conversation, or a new chat.")
+                    Text("Stored only on this device, not in your Hermes profile. If iOS closes Pandora while you're away, it reopens a chat when you come back. If you swipe Pandora away, it opens on Chats. Choose whether that chat is the one you left, at your exact reading position, the newest conversation, or a new chat.")
                 } else {
-                    Text("Stored only on this device, not in your Hermes profile. Choose which surface Conduit opens to and whether it preserves your exact reading position, follows the newest conversation, or starts a new chat.")
+                    Text("Stored only on this device, not in your Hermes profile. Choose which surface Pandora opens to and whether it preserves your exact reading position, follows the newest conversation, or starts a new chat.")
                 }
             }
             .scaledFont(.footnote)
@@ -2271,8 +2271,8 @@ private struct ChatReturnBehaviorSettings: View {
                     .pickerStyle(.segmented)
                     .accessibilityHint(
                         surface == .sessions
-                            ? AppLocalization.string("Conduit opens to the session list. Used if you dismiss it without choosing another conversation.", table: .settings)
-                            : AppLocalization.string("Conduit opens to your conversation.", table: .settings)
+                            ? AppLocalization.string("Pandora opens to the session list. Used if you dismiss it without choosing another conversation.", table: .settings)
+                            : AppLocalization.string("Pandora opens to your conversation.", table: .settings)
                     )
                     if surface == .sessions {
                         Text("Used if you dismiss the session list without choosing another conversation.")
@@ -2290,7 +2290,7 @@ private struct ChatReturnBehaviorSettings: View {
                     Text("New chat").tag(ChatResumeBehavior.newChat)
                 }
                 .pickerStyle(.segmented)
-                .accessibilityHint("Choose whether Conduit preserves your exact reading position, follows the newest conversation, or starts a new chat.")
+                .accessibilityHint("Choose whether Pandora preserves your exact reading position, follows the newest conversation, or starts a new chat.")
             }
         }
     }
@@ -2912,7 +2912,7 @@ private struct DelegationPauseSettings: View {
                 .padding(.vertical, 2)
                 .accessibilityIdentifier("settings.delegationPause")
             } else if loaded {
-                Text("This Hermes can't pause delegation, or Conduit isn't connected.")
+                Text("This Hermes can't pause delegation, or Pandora isn't connected.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 Button { Task { await reload() } } label: {
                     Label("Try again", systemImage: "arrow.clockwise")
@@ -3873,7 +3873,7 @@ private struct GatewaySettingsDetail: View {
                     .conduitGlassControl(cornerRadius: 16, tint: .orange.opacity(0.12))
                     .accessibilityIdentifier("settings.gateway.restart")
                 GatewayRestartStatusView()
-                Text("Reconnect only reconnects Conduit. Restart Gateway restarts Hermes' gateway on your host.")
+                Text("Reconnect only reconnects Pandora. Restart Gateway restarts Hermes' gateway on your host.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 // The gateway's state, connectors, last connection and logs,
                 // which the chat header used to open.
@@ -3903,7 +3903,7 @@ private struct GatewaySettingsDetail: View {
                     .accessibilityIdentifier("settings.gateway.pairComputer")
                 Link(destination: OtherAppOffer.desktopURL) {
                     HStack {
-                        Text(AppLocalization.string("Get Conduit for desktop", table: .settings))
+                        Text(AppLocalization.string("Get Pandora for desktop", table: .settings))
                         Spacer()
                         Image(systemName: "arrow.up.right.square").scaledFont(.caption).foregroundStyle(.conduitTertiary)
                     }
@@ -3939,7 +3939,7 @@ private struct GatewaySettingsDetail: View {
                     .scaledFont(.footnote).foregroundStyle(.secondary)
             }
             ConduitSettingsSection(title: AppLocalization.string("Client certificate"), symbol: "person.badge.key", tint: .conduitAccent) {
-                Text(AppLocalization.string("For a proxy that asks for a client certificate (mTLS). Conduit presents it only to this address, over HTTPS, and keeps it in Keychain."))
+                Text(AppLocalization.string("For a proxy that asks for a client certificate (mTLS). Pandora presents it only to this address, over HTTPS, and keeps it in Keychain."))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 if let clientCertificate {
                     ClientCertificateSummaryView(summary: clientCertificate)
@@ -3998,7 +3998,7 @@ private struct AppearanceSettingsDetail: View {
     var body: some View {
         SettingsDetailContainer {
             ConduitSettingsSection(title: AppLocalization.string("Theme"), symbol: "circle.lefthalf.filled", tint: .conduitAccent) {
-                Text("Choose how Conduit appears across this device.").scaledFont(.footnote).foregroundStyle(.secondary)
+                Text("Choose how Pandora appears across this device.").scaledFont(.footnote).foregroundStyle(.secondary)
                 Picker("Theme", selection: Binding(get: { selected }, set: {
                     selected = $0
                     Haptics.selection()
@@ -4008,7 +4008,7 @@ private struct AppearanceSettingsDetail: View {
                 }.pickerStyle(.segmented)
             }
             ConduitSettingsSection(title: AppLocalization.string("Accent color", table: .settings), symbol: "paintpalette", tint: .conduitAccent) {
-                Text("Choose the color of your own messages and Conduit’s highlights.")
+                Text("Choose the color of your own messages and Pandora’s highlights.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 AccentColorPicker(selection: $accentChoice)
@@ -4040,7 +4040,7 @@ private struct AppearanceSettingsDetail: View {
                     .foregroundStyle(.secondary)
             }
             ConduitSettingsSection(title: AppLocalization.string("App language"), symbol: "globe", tint: .conduitAccent) {
-                Text("Choose the language Conduit’s interface uses. Speech, transcription, and provider language settings are unaffected.")
+                Text("Choose the language Pandora’s interface uses. Speech, transcription, and provider language settings are unaffected.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 // System Default plus two languages fit a segmented control;
@@ -4125,7 +4125,7 @@ private struct AppearanceSettingsDetail: View {
                 // The bar's order, the tabs it leaves out, the pages added
                 // as tabs and so the tab Conduit opens on (issue 2084).
                 ConduitSettingsSection(title: AppLocalization.string("Tabs", table: .settings), symbol: "dock.rectangle", tint: .conduitAccent) {
-                    Text(AppLocalization.string("Choose the order of the tabs, hide the ones you don't use, and add Pulse, Artifacts, Live Pages or Code as tabs. Conduit opens on the first tab. Applies on iPhone, iPad and Mac.", table: .settings))
+                    Text(AppLocalization.string("Choose the order of the tabs, hide the ones you don't use, and add Pulse, Artifacts, Live Pages or Code as tabs. Pandora opens on the first tab. Applies on iPhone, iPad and Mac.", table: .settings))
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                     Button {
@@ -4262,7 +4262,7 @@ private struct AppearanceSettingsDetail: View {
                             appState.setReopenChatWindows($0)
                         }))
                         .tint(.conduitAccent)
-                        Text("When Conduit opens again after you quit it, chats that had a window of their own open in it again.")
+                        Text("When Pandora opens again after you quit it, chats that had a window of their own open in it again.")
                             .scaledFont(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -4599,7 +4599,7 @@ private struct NotificationsSettingsDetail: View {
                     )) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(AppLocalization.string("Messages from your computer", table: .settings))
-                            Text(AppLocalization.string("Also shows a message you sent from Conduit for desktop, and lights the screen once when it starts. Needs notifications on.", table: .settings))
+                            Text(AppLocalization.string("Also shows a message you sent from Pandora for desktop, and lights the screen once when it starts. Needs notifications on.", table: .settings))
                                 .scaledFont(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -4686,8 +4686,8 @@ private struct NotificationsSettingsDetail: View {
                         // A managed host's only offer is its restart: nothing to update.
                         pluginPageLink(appState.notifierPlugin.offersInstall || appState.notifierPlugin.isNotServed
                             || appState.notifierPlugin.isManaged
-                            ? AppLocalization.string("Open Conduit plugin", table: .settings)
-                            : AppLocalization.string("Update the Conduit plugin"))
+                            ? AppLocalization.string("Open Pandora plugin", table: .settings)
+                            : AppLocalization.string("Update the Pandora plugin"))
                     }
                     if notifications.isFetchingMeta {
                         Text("Checking compatibility…")
@@ -4744,7 +4744,7 @@ private struct NotificationsSettingsDetail: View {
                                 // A tap while keys are being set up would only
                                 // wait for the next connect.
                                 .disabled(notifications.isProvisioningEncryption)
-                                Text("Conduit gives this dashboard's hosts new keys by itself every 7 days. The old keys still open notifications already on their way for 7 days.")
+                                Text("Pandora gives this dashboard's hosts new keys by itself every 7 days. The old keys still open notifications already on their way for 7 days.")
                                     .scaledFont(.footnote)
                                     .foregroundStyle(.secondary)
                             }
@@ -4756,14 +4756,14 @@ private struct NotificationsSettingsDetail: View {
                             // Conduit's to update there.
                             if !appState.notifierPlugin.needsAttention,
                                pairings.thisDashboard.contains(where: { Self.isOutdated($0) && !managesPairing($0) }) {
-                                pluginPageLink(AppLocalization.string("Update the Conduit plugin"))
+                                pluginPageLink(AppLocalization.string("Update the Pandora plugin"))
                             }
                             ForEach(pairings.unscoped) { gateway in
                                 compatibilityRow(
                                     title: gateway.name,
                                     version: gateway.pluginVersion,
                                     mark: .actionNeeded,
-                                    detail: AppLocalization.string("Paired before Conduit supported several dashboards, so its notifications can't be opened. Pair it again from the dashboard it belongs to.", table: .settings)
+                                    detail: AppLocalization.string("Paired before Pandora supported several dashboards, so its notifications can't be opened. Pair it again from the dashboard it belongs to.", table: .settings)
                                 )
                             }
                             if pairings.otherDashboardsCount > 0 {
@@ -4812,12 +4812,12 @@ private struct NotificationsSettingsDetail: View {
                             Text("Installed on this dashboard's host, but the dashboard doesn't run it. Turn it on in Hermes, then restart the gateway and the dashboard.")
                                 .scaledFont(.footnote)
                                 .foregroundStyle(.secondary)
-                            pluginPageLink(AppLocalization.string("Open Conduit plugin", table: .settings))
+                            pluginPageLink(AppLocalization.string("Open Pandora plugin", table: .settings))
                         } else {
-                            Text("Install the Conduit plugin on each dashboard's host, then create a short-lived pairing code here for each Hermes dashboard you want to reach.")
+                            Text("Install the Pandora plugin on each dashboard's host, then create a short-lived pairing code here for each Hermes dashboard you want to reach.")
                                 .scaledFont(.footnote)
                                 .foregroundStyle(.secondary)
-                            pluginPageLink(AppLocalization.string("Install or update the Conduit plugin", table: .settings))
+                            pluginPageLink(AppLocalization.string("Install or update the Pandora plugin", table: .settings))
                         }
                         Button {
                             Task {
@@ -4891,7 +4891,7 @@ private struct NotificationsSettingsDetail: View {
                         .scaledFont(.footnote)
                         .foregroundStyle(.red)
                 }
-                Text("Leave blank to use the default relay. A relay you run yourself only works with a Conduit build signed with your own Apple developer account, because Apple only delivers this app's notifications through its developer's key.")
+                Text("Leave blank to use the default relay. A relay you run yourself only works with a Pandora build signed with your own Apple developer account, because Apple only delivers this app's notifications through its developer's key.")
                     .scaledFont(.footnote)
                     .foregroundStyle(.secondary)
                 if notifications.isEnabled && relayDraftIsUnsaved {
@@ -4973,11 +4973,11 @@ private struct NotificationsSettingsDetail: View {
         // A plugin that keeps a pairing per device notifies them all (issue 2758).
         let everyDevice = appState.notifierPlugin.reports("pairing-devices")
         if everyDevice {
-            Text(AppLocalization.string("Conduit pairs every profile on this dashboard with this device by itself, besides your other devices. Each one gets the notifications, and calls ring the one marked below.", table: .settings))
+            Text(AppLocalization.string("Pandora pairs every profile on this dashboard with this device by itself, besides your other devices. Each one gets the notifications, and calls ring the one marked below.", table: .settings))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         } else {
-            Text("Conduit pairs this dashboard's profile by itself. If it says another iPhone is paired, pairing here moves its notifications to this one.")
+            Text("Pandora pairs this dashboard's profile by itself. If it says another iPhone is paired, pairing here moves its notifications to this one.")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -5088,7 +5088,7 @@ private struct NotificationsSettingsDetail: View {
         if notifications.unsavedRotationGatewayIDs.contains(gateway.id) {
             // A rotation the host took whose new key the Keychain refused:
             // said as it is, not as a generic mismatch.
-            Label(AppLocalization.string("This host has a new encryption key that Conduit couldn't save on this iPhone, so its notifications show only generic text. Conduit asks for it again the next time it connects to this dashboard.", table: .settings), systemImage: "exclamationmark.triangle.fill")
+            Label(AppLocalization.string("This host has a new encryption key that Pandora couldn't save on this iPhone, so its notifications show only generic text. Pandora asks for it again the next time it connects to this dashboard.", table: .settings), systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.footnote)
                 .foregroundStyle(.orange)
         } else if case .ensured(let createdAt, let rotates, let quantumSafe) = assurance {
@@ -5108,15 +5108,15 @@ private struct NotificationsSettingsDetail: View {
             .scaledFont(.footnote)
             .foregroundStyle(.secondary)
         } else if case .overdue = assurance {
-            Label(AppLocalization.string("End-to-end encrypted, but the key is overdue for rotation. Open this host's dashboard in Conduit so it can hand over a new one.", table: .settings), systemImage: "lock.open")
+            Label(AppLocalization.string("End-to-end encrypted, but the key is overdue for rotation. Open this host's dashboard in Pandora so it can hand over a new one.", table: .settings), systemImage: "lock.open")
                 .scaledFont(.footnote)
                 .foregroundStyle(.orange)
         } else if case .mismatched = assurance {
-            Label(AppLocalization.string("This host's encryption key doesn't match this iPhone's, so its notifications show only generic text. Conduit sets up a new key the next time it connects to this dashboard.", table: .settings), systemImage: "lock.open")
+            Label(AppLocalization.string("This host's encryption key doesn't match this iPhone's, so its notifications show only generic text. Pandora sets up a new key the next time it connects to this dashboard.", table: .settings), systemImage: "lock.open")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         } else if case .unconfirmed = assurance {
-            Label(AppLocalization.string("End-to-end encryption is set up on this iPhone. Conduit checks it with the host the next time it connects to this dashboard.", table: .settings), systemImage: "lock.open")
+            Label(AppLocalization.string("End-to-end encryption is set up on this iPhone. Pandora checks it with the host the next time it connects to this dashboard.", table: .settings), systemImage: "lock.open")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         } else if NotificationSharedSettings.keysProvisioned, notifications.encryptedGatewayIDs.isEmpty {
@@ -5136,7 +5136,7 @@ private struct NotificationsSettingsDetail: View {
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         } else {
-            Label(AppLocalization.string("Not end-to-end encrypted yet, so the relay can read these notifications. Conduit turns encryption on by itself once notifications are on and this host's notifier supports it.", table: .settings), systemImage: "lock.open")
+            Label(AppLocalization.string("Not end-to-end encrypted yet, so the relay can read these notifications. Pandora turns encryption on by itself once notifications are on and this host's notifier supports it.", table: .settings), systemImage: "lock.open")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -5221,7 +5221,7 @@ private struct NotificationsSettingsDetail: View {
                 Text(AppLocalization.string("Notification sound", table: .settings))
             }
             .accessibilityIdentifier("notifications.sound")
-            Text(AppLocalization.string("Conduit's notifications play it, so you can tell them from other apps' by ear. Calls from Hermes ring with their own ringtone.", table: .settings))
+            Text(AppLocalization.string("Pandora's notifications play it, so you can tell them from other apps' by ear. Calls from Hermes ring with their own ringtone.", table: .settings))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -5247,9 +5247,9 @@ private struct NotificationsSettingsDetail: View {
                 .foregroundStyle(.secondary)
             if detail != .generic {
                 Text(verbatim: SystemSettings.worded(
-                    iPhone: AppLocalization.string("To keep them off the Lock Screen, set Show Previews to When Unlocked in iOS Settings > Notifications > Conduit.", table: .settings),
-                    iPad: AppLocalization.string("To keep them off the Lock Screen, set Show Previews to When Unlocked in iPad Settings > Notifications > Conduit.", table: .settings),
-                    mac: AppLocalization.string("To keep them off the Lock Screen, set Show Previews to When Unlocked in System Settings → Notifications → Conduit.", table: .settings)
+                    iPhone: AppLocalization.string("To keep them off the Lock Screen, set Show Previews to When Unlocked in iOS Settings > Notifications > Pandora.", table: .settings),
+                    iPad: AppLocalization.string("To keep them off the Lock Screen, set Show Previews to When Unlocked in iPad Settings > Notifications > Pandora.", table: .settings),
+                    mac: AppLocalization.string("To keep them off the Lock Screen, set Show Previews to When Unlocked in System Settings → Notifications → Pandora.", table: .settings)
                 ))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
@@ -5332,7 +5332,7 @@ private struct AboutSettingsDetail: View {
 
     var body: some View {
         SettingsDetailContainer {
-            ConduitSettingsSection(title: "Hermes Conduit", symbol: "info.circle", tint: .conduitAccent) {
+            ConduitSettingsSection(title: "Hermes Pandora", symbol: "info.circle", tint: .conduitAccent) {
                 HStack(spacing: 12) {
                     ConduitAppIconArtwork(
                         assetName: appState.appIconChoice.previewAssetName,
@@ -5346,9 +5346,9 @@ private struct AboutSettingsDetail: View {
                 SettingsMetricRow(label: AppLocalization.string("Version"), value: ConduitAppVersion.display)
             }
             ConduitSettingsSection(title: AppLocalization.string("Data handling", table: .settings), symbol: "hand.raised", tint: .conduitAura) {
-                Text("Conduit connects to the dashboard and gateway you configure. Conversations and attachments are handled by that Hermes installation.")
+                Text("Pandora connects to the dashboard and gateway you configure. Conversations and attachments are handled by that Hermes installation.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
-                Text("Conduit keeps your Chats lists, recent conversations and what each screen last showed on this device, so it opens straight to them while it connects. Each dashboard keeps its own until you sign out of it or remove it.")
+                Text("Pandora keeps your Chats lists, recent conversations and what each screen last showed on this device, so it opens straight to them while it connects. Each dashboard keeps its own until you sign out of it or remove it.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
                 deleteSavedChatsButton
             }
@@ -5379,7 +5379,7 @@ private struct AboutSettingsDetail: View {
                 }
             }
             ConduitSettingsSection(title: AppLocalization.string("Disclaimer", table: .settings), symbol: "info.circle", tint: .conduitAura) {
-                Text("Hermes Conduit is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Hermes Conduit.")
+                Text("Hermes Pandora is an independent client and is not affiliated with or endorsed by Nous Research. © 2026 Hermes Pandora.")
                     .scaledFont(.footnote).foregroundStyle(.secondary)
             }
         }.navigationTitle("Help & privacy")
@@ -5406,7 +5406,7 @@ private struct AboutSettingsDetail: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This deletes the saved Chats lists, conversation copies, pictures, command notes and what each screen last showed, for every dashboard. Nothing changes on Hermes, and Conduit saves them again as you use it, except the command notes, which Hermes doesn't keep.")
+            Text("This deletes the saved Chats lists, conversation copies, pictures, command notes and what each screen last showed, for every dashboard. Nothing changes on Hermes, and Pandora saves them again as you use it, except the command notes, which Hermes doesn't keep.")
         }
     }
 }

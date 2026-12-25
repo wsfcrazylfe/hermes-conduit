@@ -126,11 +126,11 @@ enum GPTLiveClientError: LocalizedError, Equatable {
         case .malformedResponse:
             return AppLocalization.string("Hermes returned an invalid GPT-Live answer.", table: .voice)
         case .notSubscription:
-            return AppLocalization.string("Hermes did not start GPT-Live on the ChatGPT subscription, so Conduit did not connect.", table: .voice)
+            return AppLocalization.string("Hermes did not start GPT-Live on the ChatGPT subscription, so Pandora did not connect.", table: .voice)
         case .notAPIKey:
             return PluginUpdateAsk.text(
-                AppLocalization.string("Hermes did not start GPT-Live on the API key, so Conduit did not connect. Update the Hermes notifier plugin.", table: .voice),
-                lead: AppLocalization.string("Hermes did not start GPT-Live on the API key, so Conduit did not connect.", table: .voice)
+                AppLocalization.string("Hermes did not start GPT-Live on the API key, so Pandora did not connect. Update the Hermes notifier plugin.", table: .voice),
+                lead: AppLocalization.string("Hermes did not start GPT-Live on the API key, so Pandora did not connect.", table: .voice)
             )
         }
     }
@@ -285,7 +285,7 @@ final class GPTLiveClient: GPTLiveSessionProviding {
         guard let api = response["api"] as? [String: Any] else {
             return .unavailable(reason: PluginUpdateAsk.text(
                 AppLocalization.string("GPT-Live on an API key needs the Hermes notifier plugin 0.22 or newer.", table: .voice),
-                lead: AppLocalization.string("Needs Conduit plugin \("0.22") or later.")
+                lead: AppLocalization.string("Needs Pandora plugin \("0.22") or later.")
             ))
         }
         guard api["available"] as? Bool == true, api["auth"] as? String == GPTLiveBilling.api.rawValue else {

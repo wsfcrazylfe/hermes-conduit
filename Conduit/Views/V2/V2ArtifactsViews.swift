@@ -630,8 +630,8 @@ private struct ArtifactsList: View {
             savedContent
         } else if !hostPlugin.mayServe(ArtifactsClient.capability) {
             unavailable(
-                title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Conduit plugin"))),
-                detail: Text(PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to see artifacts here. Settings › Conduit plugin can update it.", table: .chat))),
+                title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Pandora plugin"))),
+                detail: Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to see artifacts here. Settings › Pandora plugin can update it.", table: .chat))),
                 symbol: "arrow.down.circle"
             )
         } else if items.isEmpty, loadedKey != currentKey, !hostServes, !hostIsConnected,
@@ -639,7 +639,7 @@ private struct ArtifactsList: View {
             // Nothing kept or loaded: a list kept empty says so below.
             unavailable(
                 title: Text("Artifacts couldn't load"),
-                detail: Text("Conduit isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."),
+                detail: Text("Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."),
                 symbol: "wifi.slash"
             )
         } else if items.isEmpty, loadedKey != currentKey || (isLoading && failure != nil) {
@@ -716,8 +716,8 @@ private struct ArtifactsList: View {
             // Kept by a plugin from before saved artifacts: nothing to
             // read, so the update notice, as the list gives its own.
             unavailable(
-                title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Conduit plugin"))),
-                detail: Text(PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to see artifacts here. Settings › Conduit plugin can update it.", table: .chat))),
+                title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Pandora plugin"))),
+                detail: Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to see artifacts here. Settings › Pandora plugin can update it.", table: .chat))),
                 symbol: "arrow.down.circle"
             )
         } else if items.isEmpty, let savedFailure {
@@ -734,7 +734,7 @@ private struct ArtifactsList: View {
             // Nothing kept, and nothing can be read until Conduit connects.
             unavailable(
                 title: Text("Saved artifacts couldn't load"),
-                detail: Text("Conduit isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."),
+                detail: Text("Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."),
                 symbol: "wifi.slash"
             )
         } else if items.isEmpty, savedKey?.sameStores(as: currentSavedKey) != true {

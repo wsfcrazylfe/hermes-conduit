@@ -238,7 +238,7 @@ struct HermesCallOpening: Equatable {
         }
     }
 
-    private static let markersUnsaid = " These markers are for Conduit only: never say them aloud."
+    private static let markersUnsaid = " These markers are for Pandora only: never say them aloud."
     private static let resultSaid = " Say it went through only once the result comes back, and say what it says."
 
     /// Whether the call is about something Hermes waits on the user for.
@@ -268,7 +268,7 @@ struct HermesCallOpening: Equatable {
                 : "Hermes asked the user a question in a chat and is waiting for the answer"
             block += fencedReason.map { ": \($0). " } ?? ". "
             block += details
-            block += "Your first words tell the user in a sentence what Hermes is waiting on. This call can't give Hermes their answer: tell them to answer in that chat in Conduit on their iPhone, and never answer it yourself. Never open with a greeting question or by asking how you can help. After that, carry on as usual."
+            block += "Your first words tell the user in a sentence what Hermes is waiting on. This call can't give Hermes their answer: tell them to answer in that chat in Pandora on their iPhone, and never answer it yourself. Never open with a greeting question or by asking how you can help. After that, carry on as usual."
             return block
         }
         switch kind {
@@ -444,8 +444,8 @@ enum VoiceCallDecisionOutcome: Equatable {
         case .userHasNotSpoken: return "Not answered: the user hasn't said anything yet. Ask them, and answer only with their own words."
         case .notAYes: return "Not approved: the user's last words weren't a clear yes. Ask them again for a plain yes or no, or tell them they can approve it in the chat."
         case .failed: return "Hermes didn't take the answer. They can answer in the chat." + tell
-        case .severalWaiting: return "Not answered: more than one job is waiting on the user's OK, so a yes can't say which. They can answer each in its chat in Conduit." + tell
-        case .severalAsking: return "Not answered: more than one job is waiting on an answer, so it can't say which. They can answer each in its chat in Conduit." + tell
+        case .severalWaiting: return "Not answered: more than one job is waiting on the user's OK, so a yes can't say which. They can answer each in its chat in Pandora." + tell
+        case .severalAsking: return "Not answered: more than one job is waiting on an answer, so it can't say which. They can answer each in its chat in Pandora." + tell
         case .unclearQuestionAnswer: return "Not answered: I couldn't identify one choice clearly. Ask the user to say one choice, its number, or the recommended choice." + tell
         }
     }
@@ -575,18 +575,18 @@ extension VoiceCallbackAvailability {
     var refusal: String {
         switch self {
         case .available, .callsOff:
-            return "Hermes can't call the user: calls are off for this Hermes profile. They can turn on Hermes can call me in Conduit's Settings, under Calls from Hermes."
+            return "Hermes can't call the user: calls are off for this Hermes profile. They can turn on Hermes can call me in Pandora's Settings, under Calls from Hermes."
         case .whenAskedOff:
-            return "Hermes can't call the user: Call when I ask is off in Conduit's Settings, under Calls from Hermes."
+            return "Hermes can't call the user: Call when I ask is off in Pandora's Settings, under Calls from Hermes."
         case .notPaired:
-            return "Hermes can't call the user: this Hermes profile isn't set up for Conduit notifications. They can turn them on in Conduit's Settings, under Notifications."
+            return "Hermes can't call the user: this Hermes profile isn't set up for Pandora notifications. They can turn them on in Pandora's Settings, under Notifications."
         case .unsupported:
             // A host that manages the plugin updates it; the user can't.
             if let managedBy = PluginUpdateAsk.managedBy {
                 let keeper = managedBy.isEmpty ? "the host" : managedBy
-                return "Hermes can't call the user yet: the Conduit plugin on their Hermes host doesn't have this, and \(keeper) keeps the plugin up to date, so there's nothing for them to update."
+                return "Hermes can't call the user yet: the Pandora plugin on their Hermes host doesn't have this, and \(keeper) keeps the plugin up to date, so there's nothing for them to update."
             }
-            return "Hermes can't call the user yet: the Conduit plugin on their Hermes host needs an update."
+            return "Hermes can't call the user yet: the Pandora plugin on their Hermes host needs an update."
         case .pluginOff(let remedy):
             return "Hermes can't call the user: " + remedy
         }

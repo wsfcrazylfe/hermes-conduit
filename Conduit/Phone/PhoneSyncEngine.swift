@@ -1376,7 +1376,7 @@ final class PhoneSyncEngine: ObservableObject {
         case .failed(let message)?: return message.map { "The shortcut stopped with an error: \($0)" } ?? "The shortcut stopped with an error"
         case .noAnswer?: return "The Shortcuts app didn't say how the shortcut went"
         case .cancelled?: return "The user cancelled the shortcut"
-        case .notOnScreen?: return "Conduit wasn't open, so iOS wouldn't start the shortcut"
+        case .notOnScreen?: return "Pandora wasn't open, so iOS wouldn't start the shortcut"
         case nil: return describe(error)
         }
     }
@@ -1565,7 +1565,7 @@ final class PhoneSyncEngine: ObservableObject {
     /// Photos turned on without access to the library.
     struct PhotosNotAllowed: LocalizedError {
         var errorDescription: String? {
-            AppLocalization.string("Conduit can't see your photos. Allow Photos for Conduit in Settings to share them with Hermes.", table: .phone)
+            AppLocalization.string("Pandora can't see your photos. Allow Photos for Pandora in Settings to share them with Hermes.", table: .phone)
         }
     }
 

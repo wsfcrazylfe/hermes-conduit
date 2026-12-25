@@ -170,9 +170,9 @@ enum VoiceSetupIssue: Equatable {
             return VoiceAudioError.microphonePermissionDenied.localizedDescription
         case .speechRecognitionDenied:
             return SystemSettings.worded(
-                iPhone: AppLocalization.string("Allow Speech Recognition for Conduit in iPhone Settings > Conduit, or choose another speech-to-text option in Settings > Voice.", table: .voice),
-                iPad: AppLocalization.string("Allow Speech Recognition for Conduit in iPad Settings > Conduit, or choose another speech-to-text option in Settings > Voice.", table: .voice),
-                mac: AppLocalization.string("Allow Speech Recognition for Conduit in System Settings → Privacy & Security → Speech Recognition, or choose another speech-to-text option in Settings > Voice.", table: .voice)
+                iPhone: AppLocalization.string("Allow Speech Recognition for Pandora in iPhone Settings > Pandora, or choose another speech-to-text option in Settings > Voice.", table: .voice),
+                iPad: AppLocalization.string("Allow Speech Recognition for Pandora in iPad Settings > Pandora, or choose another speech-to-text option in Settings > Voice.", table: .voice),
+                mac: AppLocalization.string("Allow Speech Recognition for Pandora in System Settings → Privacy & Security → Speech Recognition, or choose another speech-to-text option in Settings > Voice.", table: .voice)
             )
         case .speechRecognitionUnsupported(let locale):
             return AppLocalization.string("On-device Apple speech recognition doesn't support \(locale). Choose another speech-to-text option in Settings > Voice.", table: .voice)
@@ -187,9 +187,9 @@ enum VoiceSetupIssue: Equatable {
             return PluginUpdateAsk.text(AppLocalization.string("Install or update the Hermes notifier plugin on your Hermes server."))
         case .notifierPluginOff(let detail):
             if let detail, !detail.isEmpty { return detail }
-            return AppLocalization.string("Turn on the Conduit plugin on your Hermes host.", table: .voice)
+            return AppLocalization.string("Turn on the Pandora plugin on your Hermes host.", table: .voice)
         case .providerConsentNeeded(let mode):
-            return AppLocalization.string("\(mode.displayName) sends your voice to \(mode.company). Allow it in Conduit on your iPhone to start the call.", table: .voice)
+            return AppLocalization.string("\(mode.displayName) sends your voice to \(mode.company). Allow it in Pandora on your iPhone to start the call.", table: .voice)
         }
     }
 
@@ -200,7 +200,7 @@ enum VoiceSetupIssue: Equatable {
         switch self {
         case .notSignedIn:
             return [
-                AppLocalization.string("Sign in to Conduit on your iPhone", table: .voice),
+                AppLocalization.string("Sign in to Pandora on your iPhone", table: .voice),
                 AppLocalization.string("Sign in on iPhone", table: .voice),
             ]
         case .notConnected:
@@ -210,8 +210,8 @@ enum VoiceSetupIssue: Equatable {
             ]
         case .voiceOff:
             return [
-                AppLocalization.string("Voice is off: Conduit Settings > Voice", table: .voice),
-                AppLocalization.string("Turn on Voice in Conduit", table: .voice),
+                AppLocalization.string("Voice is off: Pandora Settings > Voice", table: .voice),
+                AppLocalization.string("Turn on Voice in Pandora", table: .voice),
                 AppLocalization.string("Voice is off", table: .voice),
             ]
         case .microphoneDenied:
@@ -221,22 +221,22 @@ enum VoiceSetupIssue: Equatable {
             ]
         case .speechRecognitionDenied:
             return [
-                AppLocalization.string("Allow Speech Recognition for Conduit", table: .voice),
+                AppLocalization.string("Allow Speech Recognition for Pandora", table: .voice),
                 AppLocalization.string("Speech Recognition is off", table: .voice),
             ]
         case .speechRecognitionUnsupported:
             return [
-                AppLocalization.string("Change speech to text in Conduit", table: .voice),
+                AppLocalization.string("Change speech to text in Pandora", table: .voice),
                 AppLocalization.string("Speech to text unavailable", table: .voice),
             ]
         case .noSpeechToText:
             return [
-                AppLocalization.string("Set up speech to text in Conduit", table: .voice),
+                AppLocalization.string("Set up speech to text in Pandora", table: .voice),
                 AppLocalization.string("No speech to text", table: .voice),
             ]
         case .noTextToSpeech:
             return [
-                AppLocalization.string("Set up assistant voice in Conduit", table: .voice),
+                AppLocalization.string("Set up assistant voice in Pandora", table: .voice),
                 AppLocalization.string("No assistant voice", table: .voice),
             ]
         case .liveModeNotSetUp(let mode):
@@ -251,8 +251,8 @@ enum VoiceSetupIssue: Equatable {
             ]
         case .notifierPluginOff:
             return [
-                AppLocalization.string("Enable Conduit plugin on Hermes", table: .voice),
-                AppLocalization.string("Conduit plugin is off", table: .voice),
+                AppLocalization.string("Enable Pandora plugin on Hermes", table: .voice),
+                AppLocalization.string("Pandora plugin is off", table: .voice),
             ]
         case .providerConsentNeeded(let mode):
             return [

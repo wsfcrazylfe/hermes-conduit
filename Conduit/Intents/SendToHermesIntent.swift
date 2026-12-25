@@ -69,8 +69,8 @@ enum ShortcutSendOutcome: Equatable {
         switch self {
         case .answered(let reply): return reply
         case .sent: return AppLocalization.string("Sent to Hermes.")
-        case .stillWorking: return AppLocalization.string("Hermes is still working on it. The answer will be in the chat in Conduit.", table: .phone)
-        case .needsInput: return AppLocalization.string("Hermes needs your answer. Open the chat in Conduit.", table: .phone)
+        case .stillWorking: return AppLocalization.string("Hermes is still working on it. The answer will be in the chat in Pandora.", table: .phone)
+        case .needsInput: return AppLocalization.string("Hermes needs your answer. Open the chat in Pandora.", table: .phone)
         case .queued: return AppLocalization.string("Hermes is busy in that chat, so it will read this when its current reply finishes.", table: .phone)
         case .joinedRunningReply: return AppLocalization.string("Hermes added this to the reply already running in that chat.", table: .phone)
         }
@@ -86,42 +86,42 @@ struct ShortcutSendError: LocalizedError, Equatable {
     }
 
     static var outOfTime: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Conduit ran out of time before it could send this. Nothing was sent; try again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Pandora ran out of time before it could send this. Nothing was sent; try again.", table: .phone))
     }
 
     static var notConnected: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Conduit couldn't reach Hermes. Open Conduit and check the connection."))
+        ShortcutSendError(message: AppLocalization.string("Pandora couldn't reach Hermes. Open Pandora and check the connection."))
     }
 
     /// Conduit has no signed-in dashboard to connect to in the background.
     static var signInRequired: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Sign in to Hermes in Conduit first, then try again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Sign in to Hermes in Pandora first, then try again.", table: .phone))
     }
 
     /// The picked chat isn't on Hermes any more (deleted, or a bot removed).
     static var chatUnavailable: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Conduit couldn't find that chat on Hermes, so nothing was sent. Pick another chat.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Pandora couldn't find that chat on Hermes, so nothing was sent. Pick another chat.", table: .phone))
     }
 
     /// Hermes didn't confirm the picked bot's chat either way: worth a retry.
     static var chatUnconfirmed: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Conduit couldn't confirm that chat on Hermes, so nothing was sent. Try again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Pandora couldn't confirm that chat on Hermes, so nothing was sent. Try again.", table: .phone))
     }
 
     /// The picked chat is on a dashboard Conduit isn't connected to.
     static var chatOnAnotherDashboard: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("That chat is on another Hermes dashboard. Switch to it in Conduit first, then run this again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("That chat is on another Hermes dashboard. Switch to it in Pandora first, then run this again.", table: .phone))
     }
 
     /// The Profile set is another combined dashboard's.
     static var profileOnAnotherDashboard: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("That profile is on another Hermes dashboard. Switch to it in Conduit first, then run this again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("That profile is on another Hermes dashboard. Switch to it in Pandora first, then run this again.", table: .phone))
     }
 
     /// The chat's runtime was gone and reopening it failed too: Hermes's
     /// own error ("session not found") would mean nothing to the listener.
     static var reopenFailed: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Conduit couldn't reopen that chat, so nothing was sent. Open it in Conduit and try again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Pandora couldn't reopen that chat, so nothing was sent. Open it in Pandora and try again.", table: .phone))
     }
 }
 

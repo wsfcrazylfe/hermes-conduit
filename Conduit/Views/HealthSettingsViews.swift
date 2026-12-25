@@ -37,7 +37,7 @@ struct HealthSettingsPage: View {
     var body: some View {
         SettingsDetailContainer {
             ConduitSettingsSection(title: AppLocalization.string("Health data for Hermes", table: .phone), symbol: "heart.text.square", tint: .pink) {
-                Text("Share Apple Health data with Hermes so your agent can answer questions about your health, from activity, sleep and workouts to symptoms and nutrition. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Conduit's notification relay.")
+                Text("Share Apple Health data with Hermes so your agent can answer questions about your health, from activity, sleep and workouts to symptoms and nutrition. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if !engine.source.isAvailable {
@@ -47,7 +47,7 @@ struct HealthSettingsPage: View {
                 } else if preferences.isOn {
                     statusRows
                 } else if !pluginServesHealth {
-                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to share health data.", table: .phone)))
+                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to share health data.", table: .phone)))
                         .scaledFont(.caption)
                         .foregroundStyle(.orange)
                 }
@@ -105,7 +105,7 @@ struct HealthSettingsPage: View {
             Button("Turn off, keep data on the host") { turnOff(delete: false) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Conduit stops sending health data. Deleting removes what this iPhone sent from the host; Hermes can no longer read it.")
+            Text("Pandora stops sending health data. Deleting removes what this iPhone sent from the host; Hermes can no longer read it.")
         }
     }
 
@@ -185,7 +185,7 @@ struct HealthSettingsPage: View {
             Text("Let a live voice call read your health data when you ask about it, straight from your Hermes host. What it reads goes to the company that runs that voice mode, under its terms. Classic voice is Hermes itself and needs nothing here.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("Conduit on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
+            Text("Pandora on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if !voiceReads.entries.isEmpty {
@@ -244,7 +244,7 @@ struct HealthSettingsPage: View {
                     if preferences.isOn, categories.contains(category), engine.state.hostMetrics != nil,
                        !engine.state.hostKeepsAll(of: category) {
                         Text(PluginUpdateAsk.text(
-                            AppLocalization.string("Update the Conduit plugin on this host to share all of these.", table: .phone),
+                            AppLocalization.string("Update the Pandora plugin on this host to share all of these.", table: .phone),
                             lead: AppLocalization.string("This host doesn't take all of these yet.", table: .phone),
                             managedBy: appState.pluginManagedBy(forDashboard: preferences.destination?.dashboardID)))
                             .scaledFont(.caption)
@@ -431,8 +431,8 @@ struct HealthSettingsPage: View {
                 // A profile that turned the plugin off was reached and refused:
                 // say how to turn it on (issue 1671).
                 errorMessage = appState.healthSync.deleteRefusedPluginOff.map {
-                    AppLocalization.string("Sharing is off. \($0) Conduit deletes the data there once it's on.", table: .phone)
-                } ?? AppLocalization.string("Sharing is off. The host couldn't be reached, so Conduit deletes the data there the next time it connects.", table: .phone)
+                    AppLocalization.string("Sharing is off. \($0) Pandora deletes the data there once it's on.", table: .phone)
+                } ?? AppLocalization.string("Sharing is off. The host couldn't be reached, so Pandora deletes the data there the next time it connects.", table: .phone)
             }
             isWorking = false
         }
@@ -457,9 +457,9 @@ struct HealthSharingConsentSheet: View {
                         .accessibilityHidden(true)
                     Text("Share health data with Hermes?")
                         .scaledFont(.title2.weight(.semibold))
-                    Label(AppLocalization.string("Conduit sends the health data you chose to the \(profile) profile on \(host), sealed end to end. It never goes through Conduit's notification relay, and Conduit's developer can't see it.", table: .phone), systemImage: "lock.shield")
+                    Label(AppLocalization.string("Pandora sends the health data you chose to the \(profile) profile on \(host), sealed end to end. It never goes through Pandora's notification relay, and Pandora's developer can't see it.", table: .phone), systemImage: "lock.shield")
                     Label("Your agent reads it when you ask, or when a task needs it. Whatever it reads goes to the AI model provider your Hermes uses, under that provider's terms. If your Hermes is hosted by someone else, such as Hermes Cloud, they can read it too.", systemImage: "sparkles")
-                    Label("Health data is never used for advertising and is not stored in iCloud by Conduit.", systemImage: "hand.raised")
+                    Label("Health data is never used for advertising and is not stored in iCloud by Pandora.", systemImage: "hand.raised")
                     Label("You can turn sharing off at any time in Settings > Health and delete what was sent from the host.", systemImage: "heart.slash")
                 }
                 .scaledFont(.subheadline)

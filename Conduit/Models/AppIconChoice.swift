@@ -22,7 +22,7 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
         switch self {
         case .dark: return AppLocalization.string("Dark")
         case .light: return AppLocalization.string("Light")
-        case .mark: return AppLocalization.string("Conduit Mark")
+        case .mark: return AppLocalization.string("Pandora Mark")
         }
     }
 

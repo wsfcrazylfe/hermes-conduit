@@ -212,7 +212,7 @@ final class ShareWithGuestModel: ObservableObject {
                    bot, guest, bot)
         case .privateChats:
             String(format: AppLocalization.string(
-                "%1$@ starts fresh with their own chats. Your chats with %2$@ stay yours, and you don't see theirs in Conduit.", table: .rooms),
+                "%1$@ starts fresh with their own chats. Your chats with %2$@ stay yours, and you don't see theirs in Pandora.", table: .rooms),
                    guest, bot)
         }
     }
@@ -413,7 +413,7 @@ struct GuestInviteCodeSection: View {
 
     var body: some View {
         ConduitSettingsSection(title: AppLocalization.string("Invite code", table: .rooms), symbol: "qrcode", tint: .conduitAccent) {
-            Text(verbatim: String(format: AppLocalization.string("Have %@ open Conduit, tap Join as guest, and scan this code.", table: .rooms),
+            Text(verbatim: String(format: AppLocalization.string("Have %@ open Pandora, tap Join as guest, and scan this code.", table: .rooms),
                                   made.name))
                 .scaledFont(.footnote)
                 .fixedSize(horizontal: false, vertical: true)

@@ -28,7 +28,7 @@ enum PhoneAlarmError: LocalizedError {
         switch self {
         case .unsupported: return AppLocalization.string("Alarms from Hermes need iOS 26 or later.", table: .phone)
         case .unavailable: return AppLocalization.string("Alarms couldn't be reached just now. Try again.", table: .phone)
-        case .denied: return AppLocalization.string("Conduit isn't allowed to set alarms. Allow it in the Settings app.", table: .phone)
+        case .denied: return AppLocalization.string("Pandora isn't allowed to set alarms. Allow it in the Settings app.", table: .phone)
         case .past: return AppLocalization.string("That alarm time has already passed.", table: .phone)
         case .notFound: return AppLocalization.string("That alarm isn't on this iPhone any more.", table: .phone)
         }

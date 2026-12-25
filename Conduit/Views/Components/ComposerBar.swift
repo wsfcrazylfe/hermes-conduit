@@ -1681,7 +1681,7 @@ struct ComposerBar: View {
                 .buttonStyle(.bordered)
                 .tint(.conduitAccent)
                 .accessibilityIdentifier("composer.take-over-chat")
-                .accessibilityHint("Makes Conduit the app for this chat, then sends your message")
+                .accessibilityHint("Makes Pandora the app for this chat, then sends your message")
             case .waiting, .ready, .heldHere, .unavailable:
                 EmptyView()
             }

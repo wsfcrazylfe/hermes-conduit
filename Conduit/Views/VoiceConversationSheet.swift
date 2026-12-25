@@ -129,7 +129,7 @@ struct VoiceConversationSheet: View {
                 }
                     .frame(height: 20)
                     .accessibilityHint(Text(isInputMeterActive
-                        ? AppLocalization.string("Shows audio reaching Conduit while the microphone is live.", table: .voice)
+                        ? AppLocalization.string("Shows audio reaching Pandora while the microphone is live.", table: .voice)
                         : AppLocalization.string("The microphone is not capturing right now.", table: .voice)))
                 Spacer(minLength: 0)
             }

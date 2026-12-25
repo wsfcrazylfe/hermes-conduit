@@ -1603,7 +1603,7 @@ final class CarPlayVoiceCoordinator {
             return nil
         }
         if Self.isSignedOut(in: appState) {
-            return AppLocalization.string("Sign in to Conduit on your iPhone", table: .voice)
+            return AppLocalization.string("Sign in to Pandora on your iPhone", table: .voice)
         }
         if !appState.isConnected { return AppLocalization.string("Connecting…") }
         if chatCatalogLoad != nil || !didRequestChatCatalog { return AppLocalization.string("Loading chats…") }

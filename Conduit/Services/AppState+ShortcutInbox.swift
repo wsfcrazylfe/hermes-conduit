@@ -25,7 +25,7 @@ struct ShortcutLogError: LocalizedError, Equatable {
     /// without its inbox.
     static var pluginTooOld: ShortcutLogError {
         ShortcutLogError(message: PluginUpdateAsk.text(
-            AppLocalization.string("Update the Conduit plugin on your Hermes host to log events. This one was kept on the phone and goes after the update.", table: .phone),
+            AppLocalization.string("Update the Pandora plugin on your Hermes host to log events. This one was kept on the phone and goes after the update.", table: .phone),
             then: AppLocalization.string("This one was kept on the phone and goes once the host's plugin keeps events.", table: .phone)))
     }
 
@@ -39,20 +39,20 @@ struct ShortcutLogError: LocalizedError, Equatable {
     /// would show or delete it.
     static var pluginMissing: ShortcutLogError {
         ShortcutLogError(message: PluginUpdateAsk.text(
-            AppLocalization.string("Update the Conduit plugin on your Hermes host to log events. This one wasn't kept.", table: .phone),
+            AppLocalization.string("Update the Pandora plugin on your Hermes host to log events. This one wasn't kept.", table: .phone),
             then: AppLocalization.string("This one wasn't kept.", table: .phone)))
     }
 
     /// Kept on the phone: it goes with the next event, or when Conduit
     /// next connects (AppState.drainShortcutInbox).
     static var notConnected: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("Conduit couldn't reach Hermes, so this was kept on the phone. It goes with the next event, or open Conduit.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("Pandora couldn't reach Hermes, so this was kept on the phone. It goes with the next event, or open Pandora.", table: .phone))
     }
 
     /// Not kept: no connection, and this profile's host isn't known to keep
     /// events yet.
     static var notReachable: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("Conduit couldn't reach Hermes, so this wasn't kept. Open Conduit once, then try again.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("Pandora couldn't reach Hermes, so this wasn't kept. Open Pandora once, then try again.", table: .phone))
     }
 
     /// Not kept: dated before the days the host keeps.
@@ -62,12 +62,12 @@ struct ShortcutLogError: LocalizedError, Equatable {
 
     /// Not kept: the phone couldn't store it (not unlocked since restart).
     static var notStored: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("Conduit couldn't keep this on the phone. Unlock your iPhone, then try again.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("Pandora couldn't keep this on the phone. Unlock your iPhone, then try again.", table: .phone))
     }
 
     /// Not kept: Conduit has no signed-in dashboard to connect to in the background.
     static var signInRequired: ShortcutLogError {
-        ShortcutLogError(message: AppLocalization.string("Sign in to Hermes in Conduit first, then try again.", table: .phone))
+        ShortcutLogError(message: AppLocalization.string("Sign in to Hermes in Pandora first, then try again.", table: .phone))
     }
 }
 

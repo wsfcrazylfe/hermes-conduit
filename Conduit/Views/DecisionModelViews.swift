@@ -68,7 +68,7 @@ struct DecisionModelTest: Equatable {
         case "key-not-readable": AppLocalization.string("The saved key can’t be read. Enter it again.", table: .bots)
         case "plan-used-up": AppLocalization.string("The OpenCode Go plan has almost nothing left for now.", table: .bots)
         case "model-not-resolved": AppLocalization.string("Hermes couldn’t set this model up.", table: .bots)
-        case "answer-not-understood": AppLocalization.string("It answered, but not in a way Conduit understands. Check that the endpoint fits the model.", table: .bots)
+        case "answer-not-understood": AppLocalization.string("It answered, but not in a way Pandora understands. Check that the endpoint fits the model.", table: .bots)
         case "timed-out": AppLocalization.string("It took too long to answer.", table: .bots)
         case "http-401", "http-403": AppLocalization.string("The provider refused the key.", table: .bots)
         case "http-404": AppLocalization.string("Nothing at that endpoint, or no model by that name.", table: .bots)

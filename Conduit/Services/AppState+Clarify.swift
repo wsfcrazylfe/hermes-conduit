@@ -1643,7 +1643,7 @@ extension AppState {
     /// (conduit-push-notifier `events.py`, `REDACTED_APPROVAL_TEXT`, used by
     /// `redact_event` for profiles with `hermes conduit-push redact on`).
     /// Keep it in step with the notifier.
-    static let redactedApprovalPushDescription = "Hermes needs your approval. Open Conduit for details."
+    static let redactedApprovalPushDescription = "Hermes needs your approval. Open Pandora for details."
 
     /// How long a push's explanation can be: the notifier collapses its
     /// whitespace and cuts it at 500 code points, with no ellipsis

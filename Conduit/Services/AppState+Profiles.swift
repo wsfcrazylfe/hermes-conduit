@@ -622,7 +622,7 @@ extension AppState {
     }
 
     /// Caches the profile list and, when it changed, tells Siri so the
-    /// "Start <profile> voice in Conduit" phrases can match the new names.
+    /// "Start <profile> voice in Pandora" phrases can match the new names.
     private func persistKnownProfiles(_ names: [String]) {
         // Read on another combined dashboard in place (a bot made there):
         // Siri, the Watch and the saved list follow the one on screen.

@@ -16,8 +16,8 @@ extension CodeScanPurpose {
     static var pairComputer: CodeScanPurpose {
         CodeScanPurpose(
             title: AppLocalization.string("Pair a Computer", table: .connection),
-            hint: AppLocalization.string("Point the camera at the code Conduit shows on your computer.", table: .connection),
-            unreadable: AppLocalization.string("That code isn't a Conduit pairing code.", table: .connection),
+            hint: AppLocalization.string("Point the camera at the code Pandora shows on your computer.", table: .connection),
+            unreadable: AppLocalization.string("That code isn't a Pandora pairing code.", table: .connection),
             unsupported: AppLocalization.string("This device can't scan codes.", table: .connection),
             asksHermesForCode: false
         )
@@ -28,7 +28,7 @@ enum PairComputerText {
     static var title: String { AppLocalization.string("Pair a Computer", table: .connection) }
 
     static var intro: String {
-        AppLocalization.string("Sign in to Conduit on your Windows PC or Mac without typing anything. Open Conduit there, choose Pair with your iPhone, and scan the code it shows.", table: .connection)
+        AppLocalization.string("Sign in to Pandora on your Windows PC or Mac without typing anything. Open Pandora there, choose Pair with your iPhone, and scan the code it shows.", table: .connection)
     }
 
     static func failure(_ error: Error) -> String {

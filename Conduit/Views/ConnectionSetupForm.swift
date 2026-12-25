@@ -203,7 +203,7 @@ struct ConnectionSetupForm: View {
             ConnectionSetupHeader(
                 symbol: "stethoscope",
                 title: AppLocalization.string("Test connection"),
-                detail: AppLocalization.string("Conduit will check the dashboard address and how it signs in, and try a username and password only if you entered them. Nothing is saved, and Conduit won’t connect yet — you’ll confirm everything on the Review screen.", table: .connection)
+                detail: AppLocalization.string("Pandora will check the dashboard address and how it signs in, and try a username and password only if you entered them. Nothing is saved, and Pandora won’t connect yet — you’ll confirm everything on the Review screen.", table: .connection)
             )
             // Entries that skipped the details form (the Settings
             // current-connection and Repair entries) still show what is

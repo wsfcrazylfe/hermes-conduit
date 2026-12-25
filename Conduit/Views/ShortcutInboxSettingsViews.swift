@@ -249,9 +249,9 @@ struct ShortcutInboxSettingsPage: View {
         // A profile that turned the plugin off says how to turn it on.
         if let remedy = DashboardTicketBridgeError.pluginOffDetail(of: error) { return remedy }
         if isPluginTooOld(error) {
-            return PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to see and delete what was logged.", table: .phone))
+            return PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to see and delete what was logged.", table: .phone))
         }
-        return AppLocalization.string("Conduit couldn't reach the inbox on your Hermes host. Try again in a moment.", table: .phone)
+        return AppLocalization.string("Pandora couldn't reach the inbox on your Hermes host. Try again in a moment.", table: .phone)
     }
 
     /// A delete that didn't reach the host says so: nothing there changed.
@@ -260,6 +260,6 @@ struct ShortcutInboxSettingsPage: View {
     }
 
     private static var unreachableDeleteMessage: String {
-        AppLocalization.string("Conduit couldn't reach Hermes, so what it keeps wasn't deleted. Try again once you're connected.", table: .phone)
+        AppLocalization.string("Pandora couldn't reach Hermes, so what it keeps wasn't deleted. Try again once you're connected.", table: .phone)
     }
 }

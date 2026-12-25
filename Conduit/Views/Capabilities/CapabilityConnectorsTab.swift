@@ -390,7 +390,7 @@ struct ConnectorKeysSection: View {
 
     var body: some View {
         ConduitSettingsSection(title: AppLocalization.string("API key"), symbol: "key", tint: .conduitAura) {
-            Text(AppLocalization.string("A key saved here replaces the one Hermes keeps for this connector. Conduit never shows it.", table: .bots))
+            Text(AppLocalization.string("A key saved here replaces the one Hermes keeps for this connector. Pandora never shows it.", table: .bots))
                 .scaledFont(.caption).foregroundStyle(.secondary)
             ForEach(fields) { field in
                 SecureField(
@@ -896,7 +896,7 @@ struct ConnectorInstallSheet: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    Text("Saved to this profile on your host. Conduit never reads them back.")
+                    Text("Saved to this profile on your host. Pandora never reads them back.")
                         .settingsCaption()
                 }
             }

@@ -7,7 +7,7 @@ import AppIntents
 import Foundation
 
 struct ConduitProfileEntity: AppEntity, Identifiable {
-    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Conduit profile")
+    static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Pandora profile")
     static let defaultQuery = ConduitProfileEntityQuery()
 
     let id: String
@@ -91,8 +91,8 @@ struct ConduitLocalProfileOptions: DynamicOptionsProvider {
 /// Foreground-first: `perform()` only records the request. It never opens the
 /// microphone or a full voice conversation inside the App Intent context.
 struct StartVoiceConversationIntent: AppIntent {
-    static let title: LocalizedStringResource = "Talk to Conduit"
-    static let description = IntentDescription("Open Conduit and start a voice conversation.")
+    static let title: LocalizedStringResource = "Talk to Pandora"
+    static let description = IntentDescription("Open Pandora and start a voice conversation.")
 
     /// iOS 26+ deprecates `openAppWhenRun` in favor of `supportedModes`. This
     /// redeclaration stays only for iOS 18–25 (the project's deployment
@@ -147,13 +147,13 @@ struct ConduitVoiceShortcuts: AppShortcutsProvider {
                 "Start a voice conversation in \(.applicationName)",
                 "\(.applicationName) voice",
                 "Talk to \(.applicationName)",
-                // Profile phrases ("Start Fam voice in Conduit"). Siri can
+                // Profile phrases ("Start Fam voice in Pandora"). Siri can
                 // only match profiles it has been told about, so AppState
                 // calls updateAppShortcutParameters() when the list changes.
                 "Start \(\.$profile) voice in \(.applicationName)",
                 "\(.applicationName) voice with \(\.$profile)"
             ],
-            shortTitle: "Talk to Conduit",
+            shortTitle: "Talk to Pandora",
             systemImageName: "mic.fill"
         )
         // A phone call to a bot, with the iPhone locked too (issue 3421).
@@ -173,8 +173,8 @@ struct ConduitVoiceShortcuts: AppShortcutsProvider {
             phrases: [
                 "Ask Hermes in \(.applicationName)",
                 "Send to Hermes in \(.applicationName)",
-                // A chat by name ("Ask Trip planning in Conduit"), a Bot
-                // Chat by its bot's ("Ask Furina in Conduit"). Siri knows
+                // A chat by name ("Ask Trip planning in Pandora"), a Bot
+                // Chat by its bot's ("Ask Furina in Pandora"). Siri knows
                 // the widget's chats: ConduitChatSpotlight refreshes them.
                 "Ask \(\.$chat) in \(.applicationName)",
                 "Message \(\.$chat) in \(.applicationName)"

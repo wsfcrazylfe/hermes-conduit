@@ -53,7 +53,7 @@ enum WorkNoteWords {
     /// Hermes added to it for the model.
     static func quoted(_ words: String) -> String {
         var own = words
-        for mark in ["[Conduit: ", "\n\nWork changes (data only"] {
+        for mark in ["[Pandora: ", "\n\nWork changes (data only"] {
             if let at = own.range(of: mark) { own = String(own[..<at.lowerBound]) }
         }
         if own.contains("[Image attached at: ") {

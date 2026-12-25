@@ -28,7 +28,7 @@ struct WatchSettingsSection: View {
             }
             .scaledFont(.caption)
             .foregroundStyle(.secondary)
-            Text("Open Conduit on your Watch to talk to Hermes: the call starts right away, or with a tap if you turn off Call on open in the Watch's settings. Pick the voice on the Watch's home screen: Gemini Live and Qwen Live run on the Watch; GPT-Live, Grok and Local Live, your own speech server, run on your Hermes host. Calls keep going with your wrist down and your iPhone locked, and are saved to voice history.")
+            Text("Open Pandora on your Watch to talk to Hermes: the call starts right away, or with a tap if you turn off Call on open in the Watch's settings. Pick the voice on the Watch's home screen: Gemini Live and Qwen Live run on the Watch; GPT-Live, Grok and Local Live, your own speech server, run on your Hermes host. Calls keep going with your wrist down and your iPhone locked, and are saved to voice history.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
 
@@ -134,8 +134,8 @@ struct WatchSettingsSection: View {
     private var statusLine: String {
         guard link.isActivated else { return AppLocalization.string("Checking for an Apple Watch…", table: .watchCarPlay) }
         guard link.isPaired else { return AppLocalization.string("No Apple Watch is paired with this iPhone.", table: .watchCarPlay) }
-        if link.isReachable || link.isWatchAppInstalled { return AppLocalization.string("Conduit is on your Apple Watch.", table: .watchCarPlay) }
-        return AppLocalization.string("Install Conduit on your Apple Watch from the Watch app on this iPhone.", table: .watchCarPlay)
+        if link.isReachable || link.isWatchAppInstalled { return AppLocalization.string("Pandora is on your Apple Watch.", table: .watchCarPlay) }
+        return AppLocalization.string("Install Pandora on your Apple Watch from the Watch app on this iPhone.", table: .watchCarPlay)
     }
 }
 
@@ -180,7 +180,7 @@ final class WatchGPTLiveSetup: ObservableObject {
         } catch {
             // A profile that turned the plugin off says how to turn it on.
             state = .unavailable(DashboardTicketBridgeError.pluginOffDetail(of: error)
-                ?? PluginUpdateAsk.text(AppLocalization.string("Your Hermes host doesn't offer GPT-Live for the Watch. Update the Conduit notifier plugin.", table: .watchCarPlay)))
+                ?? PluginUpdateAsk.text(AppLocalization.string("Your Hermes host doesn't offer GPT-Live for the Watch. Update the Pandora notifier plugin.", table: .watchCarPlay)))
         }
     }
 

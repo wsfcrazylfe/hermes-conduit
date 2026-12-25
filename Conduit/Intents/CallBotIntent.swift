@@ -2,7 +2,7 @@
 //  CallBotIntent.swift
 //  Conduit
 //
-//  "Hey Siri, call <bot> in Conduit" (issue 3421): a phone call to a bot,
+//  "Hey Siri, call <bot> in Pandora" (issue 3421): a phone call to a bot,
 //  through CallKit, so it runs like a call from Hermes does: the call
 //  screen, the Dynamic Island, hang up from the lock screen. It runs in
 //  the background: nothing opens, the call connects to Hermes and a fresh
@@ -37,7 +37,7 @@ struct CallBotIntent: AppIntent {
     }
 
     /// The dashboard in use's bots: the call connects to it.
-    @Parameter(title: "Profile", requestValueDialog: "Which bot should Conduit call?", optionsProvider: ConduitLocalProfileOptions())
+    @Parameter(title: "Profile", requestValueDialog: "Which bot should Pandora call?", optionsProvider: ConduitLocalProfileOptions())
     var profile: ConduitProfileEntity
 
     static var parameterSummary: some ParameterSummary {
@@ -87,7 +87,7 @@ struct CallBotIntent: AppIntent {
 extension ShortcutSendError {
     /// CallKit isn't offered here (a storefront that doesn't allow it).
     static var callsUnavailable: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Conduit can't make phone calls here. Say \"Talk to Conduit\" to talk to a bot instead.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Pandora can't make phone calls here. Say \"Talk to Pandora\" to talk to a bot instead.", table: .phone))
     }
 
     static var callAlreadyOn: ShortcutSendError {
@@ -95,6 +95,6 @@ extension ShortcutSendError {
     }
 
     static var callNotStarted: ShortcutSendError {
-        ShortcutSendError(message: AppLocalization.string("Conduit couldn't start the call. Try again.", table: .phone))
+        ShortcutSendError(message: AppLocalization.string("Pandora couldn't start the call. Try again.", table: .phone))
     }
 }

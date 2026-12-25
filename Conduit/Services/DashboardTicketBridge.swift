@@ -444,7 +444,7 @@ enum DashboardTicketBridgeError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notReady, .answeredAfterSwitch:
-            return AppLocalization.string("Conduit is still connecting to your dashboard. Try again in a moment.")
+            return AppLocalization.string("Pandora is still connecting to your dashboard. Try again in a moment.")
         case .signInRequired:
             return AppLocalization.string("Dashboard sign-in has expired. Sign in again to continue.", table: .connection)
         case .requestFailed(let message):
@@ -501,7 +501,7 @@ enum DashboardTicketBridgeError: LocalizedError {
         }
         if plugin == "conduit_push" {
             // Conduit can turn its own plugin on for a bot (issue 2803).
-            return AppLocalization.string("Hermes has the Conduit plugin turned off for the “\(profile)” profile. Turn it on in that bot's Edit Bot, or on the Hermes host add conduit_push to plugins.enabled in that profile's config.yaml (and take it out of plugins.disabled), then restart Hermes.", table: .connection)
+            return AppLocalization.string("Hermes has the Pandora plugin turned off for the “\(profile)” profile. Turn it on in that bot's Edit Bot, or on the Hermes host add conduit_push to plugins.enabled in that profile's config.yaml (and take it out of plugins.disabled), then restart Hermes.", table: .connection)
         }
         return pluginOffOnHost(plugin: plugin, profile: profile)
     }
@@ -550,7 +550,7 @@ enum DashboardTicketBridgeError: LocalizedError {
 
     /// The dashboard answered but handed back no session ticket.
     static var noSessionTicketDetail: String {
-        AppLocalization.string("The dashboard didn't let Conduit start a session. Try again.", table: .connection)
+        AppLocalization.string("The dashboard didn't let Pandora start a session. Try again.", table: .connection)
     }
 
     /// Conduit's own 401 after it refreshed the sign-in for a request it
@@ -577,7 +577,7 @@ enum DashboardTicketBridgeError: LocalizedError {
             if slowAnswerWords.contains(where: lowered.contains) {
                 return HermesError.timeoutMessage
             }
-            return AppLocalization.string("Conduit couldn't reach your Hermes dashboard. Check this device's network connection and that the dashboard is running.", table: .connection)
+            return AppLocalization.string("Pandora couldn't reach your Hermes dashboard. Check this device's network connection and that the dashboard is running.", table: .connection)
         case 403 where trimmed.range(of: "profile_mismatch", options: .caseInsensitive) != nil:
             return AppLocalization.string("Hermes says this chat belongs to another profile. Switch to that profile, then try again.", table: .connection)
         case 403 where SessionMutationIdentity.isRefusalDetail(trimmed):
@@ -610,7 +610,7 @@ enum DashboardTicketBridgeError: LocalizedError {
             return AppLocalization.string("Hermes ran into a problem on the server. Check the Hermes logs, then try again.", table: .connection)
         default:
             if isMeaningful { return trimmed }
-            return AppLocalization.string("Hermes didn't accept this request. Updating Hermes and Conduit usually fixes this.", table: .connection)
+            return AppLocalization.string("Hermes didn't accept this request. Updating Hermes and Pandora usually fixes this.", table: .connection)
         }
     }
 

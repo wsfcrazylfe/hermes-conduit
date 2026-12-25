@@ -35,7 +35,7 @@ enum NotificationCopy {
                     named ? AppLocalization.string("Tap to talk to \(name).") : AppLocalization.string("Tap to talk to Hermes."))
         case "phone.changes":
             return (named ? AppLocalization.string("\(name) has a change for you") : AppLocalization.string("Hermes has a change for you"),
-                    AppLocalization.string("Tap to review it in Conduit."))
+                    AppLocalization.string("Tap to review it in Pandora."))
         case "room.invite":
             return (AppLocalization.string("Room invite"), AppLocalization.string("Someone you've linked with invited you to a room."))
         case "feed.report":
@@ -158,7 +158,7 @@ enum NotificationCopy {
     /// The chat's title with where the chat lives (`place`: its scheduled
     /// job, the work a Bot Chat's answer is about, its project; the plugin's
     /// push_place), so a push says at a glance where it came from (Fabrice,
-    /// 2026-11-29): "Conduit · Fix the login bug". The place alone for a
+    /// 2026-11-29): "Pandora · Fix the login bug". The place alone for a
     /// chat with no title yet (a scheduled job's run, titled once it ends)
     /// or one titled only by its bot (a Bot Chat: "W3 · Fix the export",
     /// with the bot named under it), and the chat's title alone when it

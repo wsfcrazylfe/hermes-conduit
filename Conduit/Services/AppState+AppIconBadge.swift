@@ -332,7 +332,7 @@ extension AppIconBadge.Mode {
         case .needsYou:
             return AppLocalization.string("Counts the chats with an approval or question waiting on you.", table: .settings)
         case .off:
-            return AppLocalization.string("Conduit's icon shows no number.", table: .settings)
+            return AppLocalization.string("Pandora's icon shows no number.", table: .settings)
         }
     }
 }

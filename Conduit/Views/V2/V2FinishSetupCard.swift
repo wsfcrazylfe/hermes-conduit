@@ -90,7 +90,7 @@ struct V2FinishSetupCard: View {
 
     @ViewBuilder
     private func pluginRow(_ plugin: FinishSetupStatus.Plugin) -> some View {
-        let title = AppLocalization.string("Conduit plugin")
+        let title = AppLocalization.string("Pandora plugin")
         let icon = "puzzlepiece.extension"
         switch plugin {
         case .unknown:

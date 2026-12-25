@@ -2408,7 +2408,7 @@ struct GroupCreateSheet: View {
                             .settingsCaption()
                     }
                     Text(AppLocalization.string(
-                        "Group chats run on this gateway. The gateway drives each member's turn — closing Conduit never stops a room.", table: .rooms
+                        "Group chats run on this gateway. The gateway drives each member's turn — closing Pandora never stops a room.", table: .rooms
                     ))
                     .settingsCaption()
                 }
@@ -3216,7 +3216,7 @@ struct DesktopGroupChatView: View {
     /// What Remove asks under its title, here and in the Bots list.
     static var removalWarning: String {
         AppLocalization.string(
-            "It goes from Conduit and from Hermes Desktop, for everyone using this Hermes. This cannot be undone."
+            "It goes from Pandora and from Hermes Desktop, for everyone using this Hermes. This cannot be undone."
         )
     }
     @ObservedObject private var appLanguage = AppLanguageStore.shared

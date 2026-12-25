@@ -129,7 +129,7 @@ enum PhoneVoiceTools {
         return "\n\nThe user shares \(list) with Hermes, but hasn't let this call use \(them) directly. "
             + "When they ask about \(those), you can still ask Hermes. The first time in this call, also tell them in "
             + "a sentence that they can let \(mode.displayName) use \(them) directly, which is faster, under Live "
-            + "voice calls in Conduit's Settings, Calendar & phone."
+            + "voice calls in Pandora's Settings, Calendar & phone."
     }
 
     private static func addable(_ preferences: PhoneSyncPreferences, access: PhoneCalendarAccess,
@@ -148,7 +148,7 @@ enum PhoneVoiceTools {
         name: changesTool,
         description: "Calendar and reminder changes Hermes asked for that wait on the user's answer on this iPhone. "
             + "list: what's waiting. approve or dismiss: answer one by its id from list, only after the user said "
-            + "so out loud in this call; Conduit checks their words and refuses otherwise. Approving applies it "
+            + "so out loud in this call; Pandora checks their words and refuses otherwise. Approving applies it "
             + "on the phone at once. Tell the user what it is in a sentence (what, when, which calendar, and why "
             + "if Hermes said) before asking. List once early in the call: some may be waiting from before it. "
             + "A shortcut run can be dismissed here but only approved on its card on the iPhone's screen.",
@@ -169,7 +169,7 @@ enum PhoneVoiceTools {
         // learns up front not to name one. Set at call start; `runAdd`
         // checks the live access on each add.
         let addOnly = events && !calendarsVisible
-            ? " This iPhone lets Conduit add events but not see its calendars: leave the calendar out for events."
+            ? " This iPhone lets Pandora add events but not see its calendars: leave the calendar out for events."
             : ""
         return VoiceHostTool(
             name: addTool,
@@ -264,7 +264,7 @@ enum PhoneVoiceTools {
     private static let alarm = VoiceHostTool(
         name: alarmTool,
         description: "Sets an alarm or starts a timer on the user's iPhone at once (it rings even in Silent mode), "
-            + "lists the ones Conduit set, or cancels one. Use this, not Hermes, for alarms and timers. To set one, only "
+            + "lists the ones Pandora set, or cancels one. Use this, not Hermes, for alarms and timers. To set one, only "
             + "when the user asked for it in this call: say back what you'll set (the time and days, or how long, "
             + "and its name if any) and set it once they agree, then confirm in a few words. To cancel one: list them, "
             + "say back which one you'll cancel and cancel it by its id once they say yes.",
@@ -272,7 +272,7 @@ enum PhoneVoiceTools {
             "type": "object",
             "properties": [
                 "kind": ["type": "string", "enum": ["alarm", "timer", "list", "cancel"],
-                         "description": "alarm or timer: set one. list: the alarms and timers Conduit set. cancel: cancel one by its id."],
+                         "description": "alarm or timer: set one. list: the alarms and timers Pandora set. cancel: cancel one by its id."],
                 "id": ["type": "string", "description": "cancel: the alarm's or timer's id from list (or from setting it in this call)."],
                 "time": ["type": "string", "description": "alarm: the local time on a 24-hour clock, like 06:30."],
                 "date": ["type": "string", "description": "alarm: the day for a one-off alarm, like 2026-10-16; the next 'time' when left out."],
@@ -386,7 +386,7 @@ enum PhoneVoiceTools {
         switch arguments["kind"] as? String ?? "" {
         case "event" where allowed.events: isEvent = true
         case "reminder" where allowed.reminders: isEvent = false
-        case "event", "reminder": return ["error": "The user doesn't let Hermes add those. They can turn it on in Conduit's Settings."]
+        case "event", "reminder": return ["error": "The user doesn't let Hermes add those. They can turn it on in Pandora's Settings."]
         default: return ["error": "kind is event or reminder."]
         }
         var fields: [String: Any] = ["title": title]
@@ -394,7 +394,7 @@ enum PhoneVoiceTools {
         let calendarName = (arguments["calendar"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
         // Add-only access can't see the calendars, so none can be named.
         if isEvent, calendarName?.isEmpty == false, engine.calendarSource.eventAccess != .full {
-            return ["error": "This iPhone lets Conduit add events but not see its calendars. Leave the calendar out to use the default."]
+            return ["error": "This iPhone lets Pandora add events but not see its calendars. Leave the calendar out to use the default."]
         }
         let calendarID = calendarName.flatMap { name in
             engine.calendarSource.calendars(eventsReadable: engine.calendarSource.eventAccess == .full,
@@ -450,7 +450,7 @@ enum PhoneVoiceTools {
         switch arguments["kind"] as? String ?? "" {
         case "event" where allowed.events: isEvent = true
         case "reminder" where allowed.reminders: isEvent = false
-        case "event", "reminder": return ["error": "The user doesn't let Hermes change those. They can turn it on in Conduit's Settings."]
+        case "event", "reminder": return ["error": "The user doesn't let Hermes change those. They can turn it on in Pandora's Settings."]
         default: return ["error": "kind is event or reminder."]
         }
         var fields: [String: Any] = [:]
@@ -529,7 +529,7 @@ enum PhoneVoiceTools {
         switch arguments["kind"] as? String ?? "" {
         case "event" where allowed.events: isEvent = true
         case "reminder" where allowed.reminders: isEvent = false
-        case "event", "reminder": return ["error": "The user doesn't let Hermes delete those. They can turn it on in Conduit's Settings."]
+        case "event", "reminder": return ["error": "The user doesn't let Hermes delete those. They can turn it on in Pandora's Settings."]
         default: return ["error": "kind is event or reminder."]
         }
         var fields: [String: Any] = [:]
@@ -561,7 +561,7 @@ enum PhoneVoiceTools {
     private static func runAlarm(_ arguments: [String: Any], engine: PhoneSyncEngine,
                                  confirmed: (_ cancelsAlarm: Bool, _ excluding: UUID?) async -> Bool) async -> [String: String] {
         guard engine.preferences.alarms, engine.alarmSource.authorized else {
-            return ["error": "The user doesn't let Hermes set alarms. They can turn it on in Conduit's Settings."]
+            return ["error": "The user doesn't let Hermes set alarms. They can turn it on in Pandora's Settings."]
         }
         switch arguments["kind"] as? String ?? "" {
         case "list":
@@ -569,7 +569,7 @@ enum PhoneVoiceTools {
                 return ["error": "The alarms couldn't be read just now."]
             }
             return VoiceHostTool.modelResult(alarms.isEmpty
-                ? ["alarms": [Any](), "note": "Conduit has no alarms or timers set."] as [String: Any]
+                ? ["alarms": [Any](), "note": "Pandora has no alarms or timers set."] as [String: Any]
                 : ["alarms": alarms] as [String: Any])
         case "cancel":
             guard let alarmID = (arguments["id"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),

@@ -135,7 +135,7 @@ enum PhoneContactChangeError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .noAccess: return AppLocalization.string("Conduit needs Contacts access to change contacts. Allow it in the Settings app.", table: .phone)
+        case .noAccess: return AppLocalization.string("Pandora needs Contacts access to change contacts. Allow it in the Settings app.", table: .phone)
         case .notFound: return AppLocalization.string("That contact isn't on this iPhone any more.", table: .phone)
         }
     }

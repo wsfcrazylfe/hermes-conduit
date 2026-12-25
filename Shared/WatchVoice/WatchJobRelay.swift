@@ -91,7 +91,7 @@ enum WatchJobAnswer {
     }
 
     /// A grant from a plugin before 0.10 runs jobs but can't change one.
-    static let followUpsNeedNewerPlugin = "the Conduit plugin on the user's Hermes host is too old to change a running job from the Watch; updating it fixes that"
+    static let followUpsNeedNewerPlugin = "the Pandora plugin on the user's Hermes host is too old to change a running job from the Watch; updating it fixes that"
 
     static let unknownJob: [String: String] = ["error": "Unknown job_id. Call list_jobs for the jobs' ids."]
 
@@ -369,7 +369,7 @@ enum WatchJobAnswer {
         case "finished":
             let result = item.result?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             guard !result.isEmpty else {
-                return updatePrompt("\(item.title) has finished. Open it in Conduit on your iPhone to read the result.")
+                return updatePrompt("\(item.title) has finished. Open it in Pandora on your iPhone to read the result.")
             }
             return completionPrompt(title: item.title, result: result)
         case "failed":
@@ -386,7 +386,7 @@ enum WatchJobAnswer {
     /// VoiceBackgroundJobSupervisor.failedNotice: Hermes' reason, its first
     /// line kept short, since a provider's raw error can run on.
     static func failedNotice(_ title: String, reason: String) -> String {
-        let notice = "\(title) failed. Open it in Conduit on your iPhone for details."
+        let notice = "\(title) failed. Open it in Pandora on your iPhone for details."
         let line = reason.split(whereSeparator: \.isNewline).lazy
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .first { !$0.isEmpty } ?? ""

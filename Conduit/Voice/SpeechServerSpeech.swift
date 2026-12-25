@@ -250,7 +250,7 @@ final class SpeechServerSpeechStream: VoiceSpeechStream {
 
     private func failNotReadingBack() {
         send(["type": "response.cancel"], afterEnd: true)
-        complete(.failure(VoiceAudioError.unavailable(AppLocalization.string("Your speech server answered instead of reading the reply. Set its model address to the one in Conduit's voice settings.", table: .voice))))
+        complete(.failure(VoiceAudioError.unavailable(AppLocalization.string("Your speech server answered instead of reading the reply. Set its model address to the one in Pandora's voice settings.", table: .voice))))
         closeAfterSending()
     }
 
@@ -494,7 +494,7 @@ struct SpeechServerVoiceStatus: Equatable {
     var readFailed = false
 
     static var pluginMissingReason: String {
-        PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to have your speech server speak the replies.", table: .voice))
+        PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to have your speech server speak the replies.", table: .voice))
     }
 
     static var pluginMissing: SpeechServerVoiceStatus {
@@ -562,14 +562,14 @@ struct SpeechServerVoiceStatus: Equatable {
     var agentSetupText: String? {
         guard let modelAddress, let apiKey, let serverFlags else { return nil }
         var lines = [
-            "Please point my Hugging Face speech-to-speech server at Conduit, so Hermes writes every reply it speaks.",
+            "Please point my Hugging Face speech-to-speech server at Pandora, so Hermes writes every reply it speaks.",
             "",
         ]
         if let speechServerURL {
             lines += ["Speech server: \(speechServerURL) (the address my Hermes host connects to).", ""]
         }
         lines += [
-            "Set its language model to Conduit's model address (OpenAI-compatible chat completions, streamed):",
+            "Set its language model to Pandora's model address (OpenAI-compatible chat completions, streamed):",
             "- base URL: \(modelAddress)",
             "- API key: \(apiKey)",
             "- model name: \(modelName)",
@@ -578,11 +578,11 @@ struct SpeechServerVoiceStatus: Equatable {
             serverFlags,
             "",
             "Notes:",
-            "- --num_pipelines 2 lets Conduit listen and speak over two connections at once.",
+            "- --num_pipelines 2 lets Pandora listen and speak over two connections at once.",
             "- --stream_batch_sentences 1 speaks each sentence as soon as Hermes writes it.",
             "- The server's machine must reach the base URL. Check from there: curl -sS -H \(Self.shellQuoted("Authorization: Bearer " + apiKey)) \(Self.shellQuoted(modelAddress + "/models")) should list the model \"\(modelName)\".",
             "- Restart the server after changing its flags (for example its systemd service), and check its log for the language model warming up without errors.",
-            "- Keep the key private. Conduit can make a new one in Settings > Voice.",
+            "- Keep the key private. Pandora can make a new one in Settings > Voice.",
         ]
         return lines.joined(separator: "\n")
     }

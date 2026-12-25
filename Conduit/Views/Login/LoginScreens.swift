@@ -146,7 +146,7 @@ struct LoginAddressStep: View {
             }
             .loginFieldChrome(isFocused: focusedField == .server)
             .id(LoginField.server)
-            Text(AppLocalization.string("No need to type https://. Conduit checks how this dashboard signs in next.", table: .connection))
+            Text(AppLocalization.string("No need to type https://. Pandora checks how this dashboard signs in next.", table: .connection))
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -579,8 +579,8 @@ struct LoginSignInOptionsCard: View {
                         ? AppLocalization.string("Use Touch ID", table: .connection)
                         : AppLocalization.string("Use Face ID", table: .connection),
                     detail: flow.biometrics.kind == .touchID
-                        ? AppLocalization.string("Touch ID unlocks the saved sign-in when Conduit opens.", table: .connection)
-                        : AppLocalization.string("Face ID unlocks the saved sign-in when Conduit opens.", table: .connection),
+                        ? AppLocalization.string("Touch ID unlocks the saved sign-in when Pandora opens.", table: .connection)
+                        : AppLocalization.string("Face ID unlocks the saved sign-in when Pandora opens.", table: .connection),
                     isOn: $flow.useBiometrics,
                     identifier: "login.biometric-toggle"
                 )
@@ -730,7 +730,7 @@ struct LoginDashboardsScreen: View {
                 .settingsCard()
                 if appState.savedDashboardsUnsaved {
                     // A removal the store refused keeps the row (issue 4710).
-                    Label(AppLocalization.string("Conduit couldn't save this list on this iPhone just now. It tries again with your next change and when you come back to Conduit.", table: .connection),
+                    Label(AppLocalization.string("Pandora couldn't save this list on this iPhone just now. It tries again with your next change and when you come back to Pandora.", table: .connection),
                           systemImage: "exclamationmark.triangle.fill")
                         .scaledFont(.footnote)
                         .foregroundStyle(.orange)
@@ -933,7 +933,7 @@ struct LoginHeader: View {
             VStack(spacing: 4) {
                 switch style {
                 case .firstLaunch:
-                    Text("Conduit")
+                    Text("Pandora")
                         .scaledFont(.system(.largeTitle, design: .rounded, weight: .bold))
                     Text("A focused home for your Hermes work")
                         .scaledFont(.subheadline)
@@ -1268,7 +1268,7 @@ struct LoginFailureCard: View {
                     Button(AppLocalization.string("Cancel"), role: .cancel) {}
                 } message: {
                     Text(verbatim: AppLocalization.string(
-                        "Conduit will reach \(LoginAddress.warningHost(offer)) without encryption. Anyone on a network between this device and Hermes could read your password and chats, or change what Hermes sends. Use it only on a network you trust. Conduit asks once for this address.",
+                        "Pandora will reach \(LoginAddress.warningHost(offer)) without encryption. Anyone on a network between this device and Hermes could read your password and chats, or change what Hermes sends. Use it only on a network you trust. Pandora asks once for this address.",
                         table: .connection
                     ))
                 }

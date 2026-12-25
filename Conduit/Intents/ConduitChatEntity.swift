@@ -3,7 +3,7 @@
 //  Conduit
 //
 //  Hermes chats as things iOS knows about: Spotlight finds them by title,
-//  Siri opens one by name ("Open Trip planning in Conduit"), and Send to
+//  Siri opens one by name ("Open Trip planning in Pandora"), and Send to
 //  Hermes offers a chat picker instead of a name to type.
 //
 //  The chats are the launcher widget's: the snapshot the app writes for
@@ -110,7 +110,7 @@ struct ConduitChatEntityQuery: EntityStringQuery {
 /// Opens a chat in Conduit: from Spotlight, Siri, or a shortcut.
 struct OpenConduitChatIntent: OpenIntent {
     static let title: LocalizedStringResource = "Open Chat"
-    static let description = IntentDescription("Open a Hermes chat in Conduit.")
+    static let description = IntentDescription("Open a Hermes chat in Pandora.")
 
     /// iOS 18–25 declaration; see `StartVoiceConversationIntent`. Must stay
     /// a boolean literal for the App Intents metadata processor.

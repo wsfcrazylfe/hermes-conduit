@@ -413,7 +413,7 @@ struct ConnectionFailurePresentation: Equatable {
     static var signInExpired: ConnectionFailurePresentation {
         ConnectionFailurePresentation(
             title: AppLocalization.string("Your dashboard sign-in expired", table: .connection),
-            message: AppLocalization.string("Conduit was signed out of this dashboard, so it can’t reach Hermes. Sign in again to reconnect.", table: .connection),
+            message: AppLocalization.string("Pandora was signed out of this dashboard, so it can’t reach Hermes. Sign in again to reconnect.", table: .connection),
             helpDestination: ConnectionFailure.loginRequired.helpDestination,
             offersRecoveryActions: true,
             classifiedFailure: .loginRequired
@@ -499,27 +499,27 @@ extension ConnectionFailure {
     var userMessage: String {
         switch self {
         case .invalidAddress:
-            return AppLocalization.string("That doesn’t look like a dashboard URL Conduit can use. Check it for typos — it should look like https://hermes.example.", table: .connection)
+            return AppLocalization.string("That doesn’t look like a dashboard URL Pandora can use. Check it for typos — it should look like https://hermes.example.", table: .connection)
         case .insecureTransport:
             return AppLocalization.string("Remote dashboards must use HTTPS. Plain HTTP is only accepted for local addresses like localhost, private LAN IPs, and Tailscale.", table: .connection)
         case .hostNotFound:
-            return AppLocalization.string("Conduit could not find that host. Check the dashboard address and try again.", table: .connection)
+            return AppLocalization.string("Pandora could not find that host. Check the dashboard address and try again.", table: .connection)
         case .unreachable, .connectionRefused:
-            return AppLocalization.string("Conduit could not connect to the dashboard at this address. Make sure the dashboard is running and that this device can reach it.", table: .connection)
+            return AppLocalization.string("Pandora could not connect to the dashboard at this address. Make sure the dashboard is running and that this device can reach it.", table: .connection)
         case .timedOut:
             return AppLocalization.string("The dashboard did not respond in time. Check the address, the network connection, and whether the Hermes dashboard is running.", table: .connection)
         case .offline:
             return AppLocalization.string("This device doesn’t appear to have a network connection. Reconnect to Wi-Fi or cellular and try again.", table: .connection)
         case .localNetworkDenied:
-            return AppLocalization.string("Conduit isn’t allowed on your local network, so it can’t reach the dashboard at this address. Turn on Local Network for Conduit in Settings > Privacy & Security > Local Network, then try again.", table: .connection)
+            return AppLocalization.string("Pandora isn’t allowed on your local network, so it can’t reach the dashboard at this address. Turn on Local Network for Pandora in Settings > Privacy & Security > Local Network, then try again.", table: .connection)
         case .tlsUntrusted:
-            return AppLocalization.string("Conduit reached the server, but iOS does not trust its TLS certificate. If you use your own certificate authority, make sure its root certificate is installed and trusted on this device.", table: .connection)
+            return AppLocalization.string("Pandora reached the server, but iOS does not trust its TLS certificate. If you use your own certificate authority, make sure its root certificate is installed and trusted on this device.", table: .connection)
         case .tlsBadDate:
             return AppLocalization.string("The dashboard certificate is expired or not yet valid. Check the certificate dates and this device’s date and time.", table: .connection)
         case .tlsFailure:
-            return AppLocalization.string("Conduit could not establish a secure connection to the dashboard. The server’s TLS certificate may be misconfigured.", table: .connection)
+            return AppLocalization.string("Pandora could not establish a secure connection to the dashboard. The server’s TLS certificate may be misconfigured.", table: .connection)
         case .tlsHostnameMismatch:
-            return AppLocalization.string("Conduit reached the server, but its TLS certificate isn’t issued for this address. Connect with a name or IP address the certificate lists, or add this address to the certificate.", table: .connection)
+            return AppLocalization.string("Pandora reached the server, but its TLS certificate isn’t issued for this address. Connect with a name or IP address the certificate lists, or add this address to the certificate.", table: .connection)
         case .tlsNotStandardsCompliant:
             return AppLocalization.string("iOS refuses this server certificate, whichever authority issued it. Apple requires a validity of 825 days or less, the serverAuth extended key usage, an RSA key of at least 2048 bits (or ECC 256 bits) and a SHA-2 signature.", table: .connection)
         case .authenticationRejected:
@@ -527,21 +527,21 @@ extension ConnectionFailure {
         case .rateLimited:
             return AppLocalization.string("Hermes temporarily blocked additional login attempts. Wait about a minute before trying again.", table: .connection)
         case .loginRequired:
-            return AppLocalization.string("Conduit needs you to sign in to the dashboard to reconnect.", table: .connection)
+            return AppLocalization.string("Pandora needs you to sign in to the dashboard to reconnect.", table: .connection)
         case .cloudflareTokenRejected:
             return AppLocalization.string("Cloudflare Access did not accept the configured service token. Verify the Client ID / Secret and that the token is allowed by a Service Auth policy for this Access application, or turn off \"Use Cloudflare Access service token\" to sign in interactively.", table: .connection)
         case .sessionTicketFailure:
-            return AppLocalization.string("Signing in succeeded, but Conduit could not start a Hermes session. The dashboard may be busy, restarting, or it did not accept the new session — try again.", table: .connection)
+            return AppLocalization.string("Signing in succeeded, but Pandora could not start a Hermes session. The dashboard may be busy, restarting, or it did not accept the new session — try again.", table: .connection)
         case .signInPageFailed:
             return AppLocalization.string("The sign-in page couldn’t open. Please try again.", table: .connection)
         case .accessDenied:
-            return AppLocalization.string("Conduit reached the server, but it refused this device. If a proxy, firewall or access list only lets in some networks, connect from one it allows, such as your VPN, Tailscale or home Wi-Fi.", table: .connection)
+            return AppLocalization.string("Pandora reached the server, but it refused this device. If a proxy, firewall or access list only lets in some networks, connect from one it allows, such as your VPN, Tailscale or home Wi-Fi.", table: .connection)
         case .dashboardUnavailable:
             return AppLocalization.string("The dashboard is reachable but reported a server error. It may be restarting or unhealthy — try again in a moment.", table: .connection)
         case .unexpectedServerResponse:
-            return AppLocalization.string("The dashboard responded in a way Conduit didn’t expect. Make sure the address points at a Hermes dashboard.", table: .connection)
+            return AppLocalization.string("The dashboard responded in a way Pandora didn’t expect. Make sure the address points at a Hermes dashboard.", table: .connection)
         case .noSignInMethod:
-            return AppLocalization.string("Conduit reached Hermes, but this dashboard doesn’t offer a sign-in method Conduit can use. If this is a local Webapp, enable remote sign-in or a session token on Hermes, then try again.", table: .connection)
+            return AppLocalization.string("Pandora reached Hermes, but this dashboard doesn’t offer a sign-in method Pandora can use. If this is a local Webapp, enable remote sign-in or a session token on Hermes, then try again.", table: .connection)
         case .unknown:
             return AppLocalization.string("Something went wrong while connecting to the dashboard. Try again.", table: .connection)
         }

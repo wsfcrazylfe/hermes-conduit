@@ -60,7 +60,7 @@ struct HermesUpdateSection: View {
                 .disabled(!appState.canUpdateHermes)
                 .conduitGlassControl(cornerRadius: 16, tint: .conduitAura.opacity(0.12))
                 .accessibilityIdentifier("settings.hermes.check")
-                Text(AppLocalization.string("Update Hermes runs hermes update on your host. Hermes restarts on the new version, and Conduit reconnects when it's back.", table: .connection))
+                Text(AppLocalization.string("Update Hermes runs hermes update on your host. Hermes restarts on the new version, and Pandora reconnects when it's back.", table: .connection))
                     .scaledFont(.footnote).foregroundStyle(.secondary)
             }
         }
@@ -151,7 +151,7 @@ struct HermesUpdateSection: View {
                        detail: AppLocalization.string("The update may still be running. Check for updates again in a few minutes.", table: .connection),
                        symbol: "clock.badge.exclamationmark", tint: .orange)
         case .unsupported:
-            outcomeRow(AppLocalization.string("This Hermes can't update from Conduit", table: .connection),
+            outcomeRow(AppLocalization.string("This Hermes can't update from Pandora", table: .connection),
                        detail: AppLocalization.string("Run hermes update on the host.", table: .connection),
                        symbol: "exclamationmark.circle.fill", tint: .orange)
         }

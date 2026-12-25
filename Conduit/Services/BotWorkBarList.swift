@@ -90,7 +90,7 @@ enum BotWorkBarList {
         let end = breaks.compactMap { title.range(of: $0)?.lowerBound }.min()
         guard let end else { return title }
         let head = title[..<end].trimmingCharacters(in: .whitespaces)
-        // One short word ("Conduit", "Fix") could be any of the bot's work.
+        // One short word ("Pandora", "Fix") could be any of the bot's work.
         guard head.contains(" ") || head.count >= 10 else { return title }
         return head
     }

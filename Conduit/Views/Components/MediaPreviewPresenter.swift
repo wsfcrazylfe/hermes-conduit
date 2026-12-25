@@ -585,7 +585,7 @@ final class MediaPreviewPresenter {
     // MARK: - Staging
 
     nonisolated static let stagingRoot = FileManager.default.temporaryDirectory
-        .appendingPathComponent("Conduit-Media-Preview", isDirectory: true)
+        .appendingPathComponent("Pandora-Media-Preview", isDirectory: true)
 
     /// Writes `text` to `<tmp>/Conduit-Media-Preview/<uuid>/<filename>`.
     nonisolated static func stage(text: String, filename: String) -> (directory: URL, file: URL)? {

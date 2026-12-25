@@ -111,7 +111,7 @@ struct GPTLiveVoicePicker: View {
             }
             // Leaving Settings with the keyboard still up keeps what was typed.
             .onDisappear(perform: save)
-            Text(AppLocalization.string("The ID of a voice you made in your OpenAI account, which starts with voice_. Your ChatGPT plan may not offer it: use the API key then. Needs the latest Conduit plugin on your Hermes server.", table: .voice))
+            Text(AppLocalization.string("The ID of a voice you made in your OpenAI account, which starts with voice_. Your ChatGPT plan may not offer it: use the API key then. Needs the latest Pandora plugin on your Hermes server.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(!typing && !typed.isEmpty && !GPTLiveVoice.isCustom(typed) ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
         }

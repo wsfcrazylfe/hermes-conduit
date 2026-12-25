@@ -16,7 +16,7 @@ struct ChatErrorShown: Equatable {
 ///
 /// Stage 1 of the all-live rework moves AppState's chat state here a slice at
 /// a time, with no change anyone sees (the plan: "Combining Hermes instances
-/// in Conduit", stage 1; the property cut list sorts what moves). There is
+/// in Pandora", stage 1; the property cut list sorts what moves). There is
 /// still one, `AppState.shownChat`, for the chat on screen, and it is never
 /// replaced: opening another chat refills it as AppState's own properties
 /// were refilled. Stage 2 keeps one per open or running chat, so a chat left

@@ -33,7 +33,7 @@ struct ClientCertificateSheet: View {
         NavigationStack {
             SettingsDetailContainer {
                 SettingsCard {
-                    Text(AppLocalization.string("For a proxy that asks for a client certificate (mTLS). Conduit presents it only to this address, over HTTPS, and keeps it in Keychain."))
+                    Text(AppLocalization.string("For a proxy that asks for a client certificate (mTLS). Pandora presents it only to this address, over HTTPS, and keeps it in Keychain."))
                         .scaledFont(.footnote)
                         .foregroundStyle(.secondary)
                     if let origin {
@@ -126,14 +126,14 @@ struct ClientCertificateSheet: View {
             ) {
                 Button(AppLocalization.string("Remove certificate", table: .connection), role: .destructive) {
                     guard store.setCertificate(nil, forServerURL: serverURL) else {
-                        problem = AppLocalization.string("Conduit couldn’t keep this certificate in Keychain. Try again.", table: .connection)
+                        problem = AppLocalization.string("Pandora couldn’t keep this certificate in Keychain. Try again.", table: .connection)
                         return
                     }
                     summary = nil
                     onChange()
                 }
             } message: {
-                Text(AppLocalization.string("A proxy that asks for it will turn Conduit away until you choose one again.", table: .connection))
+                Text(AppLocalization.string("A proxy that asks for it will turn Pandora away until you choose one again.", table: .connection))
             }
         }
     }
@@ -161,7 +161,7 @@ struct ClientCertificateSheet: View {
         switch result {
         case .success(let certificate):
             guard store.setCertificate(certificate, forServerURL: serverURL) else {
-                problem = AppLocalization.string("Conduit couldn’t keep this certificate in Keychain. Try again.", table: .connection)
+                problem = AppLocalization.string("Pandora couldn’t keep this certificate in Keychain. Try again.", table: .connection)
                 // Open tries again without choosing the file again.
                 pendingFile = data
                 return

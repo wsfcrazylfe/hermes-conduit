@@ -257,9 +257,9 @@ struct ConduitHandoffNote: Equatable {
     let ref: String?
     let status: String?
 
-    private static let entryPrefix = "Conduit handoff from "
+    private static let entryPrefix = "Pandora handoff from "
     private static let entrySuffix = " · one-way, no reply asked for"
-    private static let receiptPrefix = "Conduit handoff receipt "
+    private static let receiptPrefix = "Pandora handoff receipt "
     private static let statuses: Set<String> = ["queued", "delivered", "acknowledged", "failed"]
 
     static func parse(_ text: String) -> ConduitHandoffNote? {
@@ -267,7 +267,7 @@ struct ConduitHandoffNote: Equatable {
         let lines = text.components(separatedBy: "\n")
         guard let rawFirst = lines.first else { return nil }
         let first = rawFirst.trimmingCharacters(in: .whitespaces)
-        guard first.hasPrefix("[Conduit handoff "), first.hasSuffix("]") else { return nil }
+        guard first.hasPrefix("[Pandora handoff "), first.hasSuffix("]") else { return nil }
         let title = String(first.dropFirst().dropLast())
         let body = lines.dropFirst().joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
         if title.hasPrefix(Self.entryPrefix), title.hasSuffix(Self.entrySuffix),

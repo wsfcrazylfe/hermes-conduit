@@ -121,7 +121,7 @@ struct ComputerSignInSheet: View {
             }
         } else {
             ConduitSettingsSection(title: ComputerSignInText.title, symbol: "desktopcomputer", tint: .conduitAura) {
-                Text(AppLocalization.string("Conduit on your computer can send this phone its Hermes sign-ins, sealed to this phone so nobody in between can read them.", table: .connection))
+                Text(AppLocalization.string("Pandora on your computer can send this phone its Hermes sign-ins, sealed to this phone so nobody in between can read them.", table: .connection))
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

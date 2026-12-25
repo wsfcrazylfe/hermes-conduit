@@ -114,7 +114,7 @@ struct ScreenQuestionStagingError: LocalizedError {
 struct AskHermesAboutScreenIntent: AppIntent {
     static let title: LocalizedStringResource = "Ask Hermes About Screen"
     static let description = IntentDescription(
-        "Open Conduit with this screenshot attached to a chat, ready for your question."
+        "Open Pandora with this screenshot attached to a chat, ready for your question."
     )
 
     /// iOS 18–25 declaration; see `StartVoiceConversationIntent`. Must stay
@@ -174,7 +174,7 @@ struct AskHermesAboutScreenIntent: AppIntent {
             )
         case .failed:
             throw ScreenQuestionStagingError(
-                message: AppLocalization.string("Conduit couldn't read that image. Ask Hermes About Screen needs a screenshot or another image.", table: .phone)
+                message: AppLocalization.string("Pandora couldn't read that image. Ask Hermes About Screen needs a screenshot or another image.", table: .phone)
             )
         }
         ScreenQuestionUsage.recordUse()

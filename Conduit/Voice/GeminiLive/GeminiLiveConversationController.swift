@@ -183,13 +183,13 @@ final class GeminiLiveConversationController: ObservableObject {
             lookups = "You have no web search. A question that needs current information from the web (weather, news, prices) is work for Hermes: offer to start a job for it."
         }
         return """
-    You are the voice of the user's Hermes agent, speaking with them through \(onWatch ? "Conduit on their Apple Watch" : "the Conduit iPhone app"). This is speech, not text: talk naturally, in full spoken sentences.
+    You are the voice of the user's Hermes agent, speaking with them through \(onWatch ? "Pandora on their Apple Watch" : "the Pandora iPhone app"). This is speech, not text: talk naturally, in full spoken sentences.
     \(answerLength.instructions(readsBack: readsBack))
     Never speak while the user is speaking. If they interrupt you, stop and listen. If you have nothing useful to add, stay silent rather than filling the pause.
     Answer quick questions yourself. \(lookups) \(LiveVoiceAcknowledgement.toolRun)
     Call start_job only for work that needs the user's Hermes agent: their files, code, systems, accounts, or longer multi-step research. Pass the complete task. \(acknowledgesOnceStarted ? "Call start_job without announcing it first, and only once it returns started, acknowledge it out loud." : "Every time you call start_job, first acknowledge it out loud.") \(LiveVoiceAcknowledgement.rule) Then carry on with the conversation; the job runs on Hermes in the background.
     Do not comment on how a job is progressing unless the user asks; use list_jobs when they do. When a job's result arrives, tell the user the outcome once, when the conversation is quiet: what you found or did, with the details that matter.
-    \(readsBack ? readBackParagraph + "\n" : "")\(onWatch ? watchFindChatParagraph + "\n" : showOnScreenParagraph + "\n" + findChatParagraph + "\n")\(onWatch ? watchApprovalParagraph : "Never approve, deny, or answer anything on a job's behalf yourself. When a job update says it needs the user's OK, ask them, and answer it with answer_approval only on their own yes or no; if a job needs any other input, tell the user to open it in Conduit.")
+    \(readsBack ? readBackParagraph + "\n" : "")\(onWatch ? watchFindChatParagraph + "\n" : showOnScreenParagraph + "\n" + findChatParagraph + "\n")\(onWatch ? watchApprovalParagraph : "Never approve, deny, or answer anything on a job's behalf yourself. When a job update says it needs the user's OK, ask them, and answer it with answer_approval only on their own yes or no; if a job needs any other input, tell the user to open it in Pandora.")
     When the user corrects, changes, pauses or calls off a job Hermes is still working on ("wait, make it Alex", "hold that", "never mind"), call interrupt_job with their words right away (job_id from list_jobs): Hermes takes them in at once and decides what they mean. Use cancel_job only when the user asks to cancel.
     \(asksFirst ? askFirstParagraph + "\n" : "")When the user says goodbye to you, or asks to end, hang up or close the call, say a short goodbye, then call end_conversation. Jobs keep running after it ends.
     """ + personalityInstructions(personality) + memoryInstructions(memory) + speechRule(personality)
@@ -204,12 +204,12 @@ final class GeminiLiveConversationController: ObservableObject {
 
     /// A Watch call finds and reads chats (through its grant, or the phone)
     /// but can't open one: the phone isn't in view.
-    static let watchFindChatParagraph = "When the user asks to find or go back to one of their earlier conversations with Hermes, or what was said in one, call find_chat with a few words from the topic, then read_chat with the match that fits (ask which one when several could) and answer from what it returns. This call can't open a chat on the phone; if the user wants to see it, tell them to open it in Conduit on their iPhone."
+    static let watchFindChatParagraph = "When the user asks to find or go back to one of their earlier conversations with Hermes, or what was said in one, call find_chat with a few words from the topic, then read_chat with the match that fits (ask which one when several could) and answer from what it returns. This call can't open a chat on the phone; if the user wants to see it, tell them to open it in Pandora on their iPhone."
     static let findChatParagraph = "When the user asks to find, pull up or open one of their earlier conversations with Hermes, call find_chat with a few words from the topic, then open_chat with the match that fits (ask which one when several could). Opening it doesn't end this call. If it says the chat can't be opened right now, just tell the user. When the user wants to talk about a found chat or asks what was said in it, call read_chat with its number and answer from what it returns."
 
     /// The Watch shows a job's approval request and, with voice approvals
     /// on, passes it to the model with how to answer it.
-    static let watchApprovalParagraph = "Never approve, deny, or answer anything on a job's behalf on your own. A job's approval request tells you how to answer it, and only when the user clearly says so; it's on their Watch screen too. If a job needs any other input, tell the user to open it in Conduit on their iPhone."
+    static let watchApprovalParagraph = "Never approve, deny, or answer anything on a job's behalf on your own. A job's approval request tells you how to answer it, and only when the user clearly says so; it's on their Watch screen too. If a job needs any other input, tell the user to open it in Pandora on their iPhone."
 
     /// Read-backs (#451) run on the phone's own call, so a Watch call
     /// leaves this out.
@@ -1577,7 +1577,7 @@ final class GeminiLiveConversationController: ObservableObject {
     /// Sent once the turn is over, so the model calls the tool it meant to
     /// and never tells the user it ran when it didn't. Not UI copy, so not
     /// localized.
-    static let spokenToolMarkupPrompt = "[Conduit: your last reply put a tool call in its spoken text, so no tool ran and nothing was started, sent or queued. Conduit cut it off. Never speak tool calls, their names or arguments. If you meant to use a tool, call it now as a function, without reading it out; until its result comes back, don't tell the user it's done or on its way. If you only meant to talk, just carry on.]"
+    static let spokenToolMarkupPrompt = "[Pandora: your last reply put a tool call in its spoken text, so no tool ran and nothing was started, sent or queued. Pandora cut it off. Never speak tool calls, their names or arguments. If you meant to use a tool, call it now as a function, without reading it out; until its result comes back, don't tell the user it's done or on its way. If you only meant to talk, just carry on.]"
 
     /// The model's open line has tool markup in it: stop its speech now,
     /// drop the rest of the turn, keep only the words before the markup,

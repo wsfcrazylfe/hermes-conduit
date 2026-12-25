@@ -658,7 +658,7 @@ struct PulseSettingsPage: View {
                 ))
                 .disabled(working)
                 .accessibilityIdentifier("settings.pulse.where")
-                Text("Pulse can remind you of what you said you'd do at one of your saved places as you get there or leave, bring up something it saved for that moment, and use where you are when it looks things up. It reads your location only while this is on and Conduit shares it in the background. Each read is listed under When Hermes read your location.")
+                Text("Pulse can remind you of what you said you'd do at one of your saved places as you get there or leave, bring up something it saved for that moment, and use where you are when it looks things up. It reads your location only while this is on and Pandora shares it in the background. Each read is listed under When Hermes read your location.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if whereOn, !state.whereReady {
@@ -673,7 +673,7 @@ struct PulseSettingsPage: View {
                     ))
                     .disabled(working)
                     .accessibilityIdentifier("settings.pulse.walking-past")
-                    Text("Pulse can ask Conduit to watch for a few kinds of shop near you, like a florist before an anniversary or a shop you said you'd stop at. Conduit searches Apple Maps on this iPhone and tells your gateway the shop's name, when you came near it, how close, how accurate that was and how fast you were moving, never where the shop is. Only while Conduit shares your precise location in the background. Turning this off deletes the shops your gateway kept.")
+                    Text("Pulse can ask Pandora to watch for a few kinds of shop near you, like a florist before an anniversary or a shop you said you'd stop at. Pandora searches Apple Maps on this iPhone and tells your gateway the shop's name, when you came near it, how close, how accurate that was and how fast you were moving, never where the shop is. Only while Pandora shares your precise location in the background. Turning this off deletes the shops your gateway kept.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                     if walking, state.whereReady, let block = location.spotBlock {
@@ -683,7 +683,7 @@ struct PulseSettingsPage: View {
                             .scaledFont(.caption)
                             .foregroundStyle(.orange)
                     } else if walking, state.whereReady, location.places.count >= PulseSpotWatcher.conditionLimit {
-                        Text("This iPhone isn't watching shops: your saved places use all the places iOS lets Conduit watch. Remove one in Settings > Location to make room.")
+                        Text("This iPhone isn't watching shops: your saved places use all the places iOS lets Pandora watch. Remove one in Settings > Location to make room.")
                             .scaledFont(.caption)
                             .foregroundStyle(.orange)
                     }
@@ -1503,11 +1503,11 @@ extension LocationSpotBlock {
     var message: String {
         switch self {
         case .notSharing:
-            return AppLocalization.string("This iPhone isn't watching shops: in Settings > Location, share in the background at Precise, and allow Conduit's location Always, with Precise Location on.")
+            return AppLocalization.string("This iPhone isn't watching shops: in Settings > Location, share in the background at Precise, and allow Pandora's location Always, with Precise Location on.")
         case .detailNotPrecise:
             return AppLocalization.string("This iPhone isn't watching shops: in Settings > Location, set Detail to Precise under In the background.")
         case .iOSAccess:
-            return AppLocalization.string("This iPhone isn't watching shops: in the iOS Settings app, allow Conduit's location Always, with Precise Location on.")
+            return AppLocalization.string("This iPhone isn't watching shops: in the iOS Settings app, allow Pandora's location Always, with Precise Location on.")
         }
     }
 }
