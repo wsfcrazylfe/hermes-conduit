@@ -634,7 +634,7 @@ struct HermesCallSettingsSection: View {
             }
             .buttonStyle(.settings)
             .accessibilityIdentifier("settings.hermesCallsTest")
-            Text(AppLocalization.string("Opens a new chat with “\(PandoraCallSettingsFormat.testCallPrompt)” ready to send. Send it, and your iPhone rings when Pandora replies.", table: .voice))
+            Text(AppLocalization.string("Opens a new chat with “\(HermesCallSettingsFormat.testCallPrompt)” ready to send. Send it, and your iPhone rings when Pandora replies.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }

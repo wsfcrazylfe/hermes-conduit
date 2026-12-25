@@ -402,7 +402,7 @@ struct CronJobEditorSheet: View {
                 // A new job just shows by default, so only "act" is sent for
                 // it, which needs the id Hermes gave it.
                 if offersBotChoice, editedJob == nil, botActs, jobID == nil {
-                    failures.append(AppLocalization.string("The job is saved, but not whether the bot acts on it: \(PandoraError.invalidResponse.localizedDescription)", table: .tasks))
+                    failures.append(AppLocalization.string("The job is saved, but not whether the bot acts on it: \(HermesError.invalidResponse.localizedDescription)", table: .tasks))
                 } else if offersBotChoice, let jobID, editedJob == nil ? botActs : botChoiceChanged {
                     do {
                         try await appState.setCronJobLetsBotAct(botActs, jobID: jobID, profile: profile)

@@ -1641,7 +1641,7 @@ extension AppState {
             guard result.event.roomID == surface.room.roomID else {
                 // An answer naming another room settles nothing: keep the
                 // pending row (same event id) for an explicit retry.
-                showRoomSendError(AppLocalization.string("Could not send to this group chat: \(PandoraError.invalidResponse.localizedDescription)"))
+                showRoomSendError(AppLocalization.string("Could not send to this group chat: \(HermesError.invalidResponse.localizedDescription)"))
                 return true
             }
             let cursorBefore = activeRoomReplay.cursor
