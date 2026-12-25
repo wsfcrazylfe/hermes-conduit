@@ -15,7 +15,7 @@ import Security
 /// Wire format and derivation mirror hermes-conduit-notifier's `e2e.py`;
 /// NotificationE2ETests checks both against vectors produced by it.
 enum NotificationE2E {
-    static let appGroup = "group.com.milim.relay.notifications"
+    static let appGroup = "group.com.wsfcrazylfe.pandora.notifications"
     static let userInfoKey = "conduit_e2e"
     static let answerPrefix = "e2e1."
     static let maxAge: TimeInterval = 24 * 60 * 60
