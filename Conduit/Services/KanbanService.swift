@@ -571,7 +571,7 @@ final class KanbanService {
         do {
             return try decoder.decode(type, from: data)
         } catch {
-            throw KanbanServiceError.invalidResponse(AppLocalization.string("Hermes sent a Kanban reply Conduit didn't understand. Updating Hermes and Conduit usually fixes this.", table: .tasks))
+            throw KanbanServiceError.invalidResponse(AppLocalization.string("Hermes sent a Kanban reply Pandora didn't understand. Updating Hermes and Pandora usually fixes this.", table: .tasks))
         }
     }
 

@@ -443,7 +443,7 @@ final class GuestJoinModel: ObservableObject {
     /// Who can read what a guest sends, before accepting an invite.
     static var privacyNote: String {
         AppLocalization.string(
-            "Guest Access is for family members who trust each other. Private keeps your chats out of the host's chat list in Conduit. The host administrator can still read messages and files their machine processes. If the host uses a hosted AI model, its provider may also process what you send.",
+            "Guest Access is for family members who trust each other. Private keeps your chats out of the host's chat list in Pandora. The host administrator can still read messages and files their machine processes. If the host uses a hosted AI model, its provider may also process what you send.",
             table: .rooms)
     }
 

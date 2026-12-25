@@ -67,7 +67,7 @@ final class AppleOnDeviceSpeechTranscriber: DeviceSpeechTranscriptionService {
         do {
             try audio.wavData.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         } catch {
-            throw VoiceAudioError.unavailable(AppLocalization.string("Conduit could not prepare captured audio for transcription.", table: .voice))
+            throw VoiceAudioError.unavailable(AppLocalization.string("Pandora could not prepare captured audio for transcription.", table: .voice))
         }
         temporaryAudioURL = url
 

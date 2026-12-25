@@ -289,7 +289,8 @@ struct GuestsClient {
 extension AppState {
     /// Whether the host's plugin keeps guests (notifier#1771): Share with a guest and Multiplayer > Guests.
     var canShareWithGuests: Bool {
-        notifierPlugin.reports(GuestsClient.capability)
+        // Pandora build: guests are cut.
+        false
     }
 
     /// A Private guest's chat: theirs, so the owner's Chats list leaves it out (design: Private guests).

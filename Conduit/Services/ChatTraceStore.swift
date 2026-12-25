@@ -87,8 +87,8 @@ struct ChatTraceStore {
         let milliseconds = Int((now.timeIntervalSince1970 * 1000).rounded(.down))
         let name = "\(milliseconds)-\(reason.rawValue)-\(version)-\(buildPart).txt"
         let heading = [
-            "Conduit chat trace: \(reason.rawValue), saved \(ISO8601DateFormatter().string(from: now))",
-            "Conduit \(appVersion) (\(build)), \(os), \(device)",
+            "Pandora chat trace: \(reason.rawValue), saved \(ISO8601DateFormatter().string(from: now))",
+            "Pandora \(appVersion) (\(build)), \(os), \(device)",
         ].map(ChatViewportTrace.sanitized)
         let text = (heading + lines.suffix(Self.maxRingLines)).joined(separator: "\n") + "\n"
         do {
@@ -151,7 +151,7 @@ struct ChatTraceStore {
         let url = exportDirectory.appendingPathComponent(Self.exportFileName)
         var sections = saved.map { $0.joined(separator: "\n") }
         if !current.isEmpty {
-            sections.insert((["Conduit chat trace: now, not saved"] + current).joined(separator: "\n"), at: 0)
+            sections.insert((["Pandora chat trace: now, not saved"] + current).joined(separator: "\n"), at: 0)
         }
         guard !sections.isEmpty else {
             try? FileManager.default.removeItem(at: url)

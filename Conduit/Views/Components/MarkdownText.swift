@@ -3122,6 +3122,16 @@ private struct GatewayMediaFileCard: View {
     @State private var markdown: MarkdownDocument?
     /// Save to Files couldn't fetch the file or show the picker.
     @State private var saveFailed = false
+    /// A Markdown file sent with MEDIA: is drawn in place (the reply's own
+    /// renderer: headings, tables, mermaid, svg). Large ones stay a card.
+    @State private var inlineMarkdown: String?
+    @State private var inlineTried = false
+
+    private static let inlineMarkdownCeiling = 32_768
+
+    private var isMarkdownDocument: Bool {
+        kind == .document && MarkdownArtifact.isMarkdown(path)
+    }
 
     var body: some View {
         Group {
@@ -3138,10 +3148,13 @@ private struct GatewayMediaFileCard: View {
                     load: loadAudio,
                     openFull: open
                 )
+            } else if isMarkdownDocument, let inlineMarkdown {
+                markdownCard(text: inlineMarkdown)
             } else {
                 fileCard
             }
         }
+        .task(id: path) { await loadInlineMarkdown() }
         .onDisappear {
             openTask?.cancel()
             openTask = nil
@@ -3164,6 +3177,61 @@ private struct GatewayMediaFileCard: View {
                isPresented: $saveFailed) {
             Button(AppLocalization.string("OK"), role: .cancel) {}
         }
+    }
+
+    /// The Markdown file's text as the reply would draw it, under a header
+    /// that opens the full reader. Kept as a card when the file isn't
+    /// Markdown, is too large, or can't be read.
+    private func markdownCard(text: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button(action: open) {
+                HStack(spacing: 8) {
+                    Image(systemName: "doc.richtext")
+                        .scaledFont(.footnote.weight(.semibold))
+                        .foregroundStyle(Color.conduitAccent)
+                    Text(verbatim: displayName)
+                        .scaledFont(.footnote.weight(.semibold))
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Spacer(minLength: 8)
+                    if loading {
+                        ProgressView()
+                    } else {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            .scaledFont(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Divider().opacity(0.5)
+            MarkdownText(source: text, gatewayMediaDataURL: gatewayMediaDataURL, keepsLineBreaks: false)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+        }
+        .frame(maxWidth: 420, alignment: .leading)
+        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 13, style: .continuous).strokeBorder(Color.secondary.opacity(0.18), lineWidth: 1)
+        }
+    }
+
+    /// Reads a Markdown attachment's text once, so the transcript can draw
+    /// it in place instead of a file card.
+    private func loadInlineMarkdown() async {
+        guard isMarkdownDocument, inlineMarkdown == nil, !inlineTried else { return }
+        inlineTried = true
+        var read = gatewayMediaDataURL
+        if read == nil, let files = gatewayMediaFiles {
+            read = { path in await files.dataURL(for: path) }
+        }
+        guard let read else { return }
+        let text = await MarkdownArtifact.load(path: path, dataURL: read)
+        guard !Task.isCancelled, let text, text.utf8.count <= Self.inlineMarkdownCeiling else { return }
+        inlineMarkdown = text
     }
 
     private var fileCard: some View {

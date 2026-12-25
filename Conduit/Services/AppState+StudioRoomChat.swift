@@ -74,7 +74,7 @@ extension AppState {
             return words
         }
         let offline = AppLocalization.string(
-            "Conduit isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."
+            "Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."
         )
         // A switch already under way (the agent picked before this one)
         // ends first, so this open's own switch isn't refused by it.

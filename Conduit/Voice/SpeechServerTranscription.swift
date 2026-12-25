@@ -465,7 +465,7 @@ struct SpeechServerStatus: Equatable {
     var readFailed = false
 
     static var pluginMissingReason: String {
-        PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to use your own speech server.", table: .voice))
+        PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to use your own speech server.", table: .voice))
     }
 
     static var pluginMissing: SpeechServerStatus {

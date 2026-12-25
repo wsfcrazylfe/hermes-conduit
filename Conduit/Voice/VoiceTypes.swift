@@ -824,9 +824,9 @@ enum VoiceAudioError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .microphonePermissionDenied: return SystemSettings.worded(
-            iPhone: AppLocalization.string("Conduit needs the microphone for voice. Allow it in iPhone Settings > Conduit.", table: .voice),
-            iPad: AppLocalization.string("Conduit needs the microphone for voice. Allow it in iPad Settings > Conduit.", table: .voice),
-            mac: AppLocalization.string("Conduit needs the microphone for voice. Allow it in System Settings → Privacy & Security → Microphone.", table: .voice)
+            iPhone: AppLocalization.string("Pandora needs the microphone for voice. Allow it in iPhone Settings > Pandora.", table: .voice),
+            iPad: AppLocalization.string("Pandora needs the microphone for voice. Allow it in iPad Settings > Pandora.", table: .voice),
+            mac: AppLocalization.string("Pandora needs the microphone for voice. Allow it in System Settings → Privacy & Security → Microphone.", table: .voice)
         )
         case .noAudioCaptured: return AppLocalization.string("No speech was captured.")
         case .unavailable(let detail): return detail

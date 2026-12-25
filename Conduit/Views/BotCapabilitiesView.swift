@@ -273,7 +273,7 @@ struct BotMcpServersView: View {
                         // The catalog reads without the dashboard's link
                         // (issue 2394); an add needs it to hold to. A kept
                         // read keeps its Try Again below, which needs no link.
-                        Text(AppLocalization.string("Adding a server needs Conduit's link to this Hermes' dashboard. It comes back when Conduit reconnects.", table: .bots))
+                        Text(AppLocalization.string("Adding a server needs Pandora's link to this Hermes' dashboard. It comes back when Pandora reconnects.", table: .bots))
                     } else if mcpSetupKept && mcpSetupRead {
                         // Hermes didn't answer: Add and Sign In wait over the
                         // kept catalog until it does.

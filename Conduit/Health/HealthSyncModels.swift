@@ -722,9 +722,9 @@ enum HealthSyncPause: Codable, Equatable {
     func message(managedBy: String?) -> String {
         switch self {
         case .signInRequired:
-            return AppLocalization.string("Paused: sign in to this dashboard again. Sharing catches up when you open Conduit.", table: .phone)
+            return AppLocalization.string("Paused: sign in to this dashboard again. Sharing catches up when you open Pandora.", table: .phone)
         case .pluginMissing:
-            return PluginUpdateAsk.text(AppLocalization.string("Paused: update the Conduit plugin on this host to share health data.", table: .phone),
+            return PluginUpdateAsk.text(AppLocalization.string("Paused: update the Pandora plugin on this host to share health data.", table: .phone),
                                         lead: AppLocalization.string("Sharing is paused.", table: .phone), managedBy: managedBy)
         case .otherDashboard:
             return AppLocalization.string("Waiting: health data goes only to the dashboard it was turned on for. Switch back to it to sync.", table: .phone)

@@ -116,7 +116,7 @@ struct ScreenQuestionSettingsSection: View {
             symbol: "camera.viewfinder",
             tint: .conduitAccent
         ) {
-            Text("Press the Action Button in any app and Conduit opens with a screenshot of it, ready for your question.")
+            Text("Press the Action Button in any app and Pandora opens with a screenshot of it, ready for your question.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             addShortcutStep

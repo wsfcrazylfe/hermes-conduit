@@ -290,7 +290,7 @@ final class ConduitAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificat
             }
             return
         }
-        // "Draft ready in Conduit" from the share sheet (#812): coming to the
+        // "Draft ready in Pandora" from the share sheet (#812): coming to the
         // front picks the draft up; one already on screen takes it now.
         if request.identifier.hasPrefix(ShareDraftInbox.notificationIdentifierPrefix), !(request.trigger is UNPushNotificationTrigger) {
             Task { @MainActor in

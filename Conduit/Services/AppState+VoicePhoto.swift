@@ -62,7 +62,7 @@ extension AppState {
         case .tooLarge(let name):
             return AttachmentSizeLimit.tooLargeMessage(names: [name], megabytes: limit)
         case .failed:
-            return AppLocalization.string("Conduit couldn't save the photo. Try again.", table: .voice)
+            return AppLocalization.string("Pandora couldn't save the photo. Try again.", table: .voice)
         }
         guard activeDashboardID == dashboard else {
             Self.deleteStagedScreenshot(photo)
@@ -83,7 +83,7 @@ extension AppState {
     }
 
     private static var voicePhotoNoChatMessage: String {
-        AppLocalization.string("The photo goes to the chat this conversation is in, and Conduit couldn't open it. Open the chat and try again.", table: .voice)
+        AppLocalization.string("The photo goes to the chat this conversation is in, and Pandora couldn't open it. Open the chat and try again.", table: .voice)
     }
 
     private static var voicePhotoMovedOnMessage: String {

@@ -362,7 +362,7 @@ extension AppState {
         // (mid sign-out, before the connection lands) disable the button
         // instead of failing at tap time. Mirrors makeVoiceGateway().
         guard dashboardTicketBridge != nil, connection != nil else {
-            return AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Conduit to reconnect, then try again.")
+            return AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Pandora to reconnect, then try again.")
         }
         return MessageReadAloudController.unavailableReason(
             isConnected: isConnected,
@@ -637,8 +637,8 @@ extension AppState {
             switch appleSpeechAvailability {
             case .permissionDenied:
                 errorMessage = SystemSettings.worded(
-                    iPhone: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Conduit > Speech Recognition."),
-                    iPad: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Conduit > Speech Recognition."),
+                    iPhone: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Pandora > Speech Recognition."),
+                    iPad: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Pandora > Speech Recognition."),
                     mac: AppLocalization.string("Speech Recognition permission was denied. Please enable it in System Settings → Privacy & Security → Speech Recognition.")
                 )
             case .unsupported(let localeIdentifier):
@@ -1160,7 +1160,7 @@ extension AppState {
                 }
                 guard widgetLease?.isCurrent != false else { return false }
                 guard targetProfile == activeProfile else {
-                    errorMessage = AppLocalization.string("Conduit could not open the requested voice profile.")
+                    errorMessage = AppLocalization.string("Pandora could not open the requested voice profile.")
                     return true
                 }
                 guard isConnected else { return false }
@@ -1313,8 +1313,8 @@ extension AppState {
                 guard widgetLease?.isCurrent != false else { return .deferred }
             }
             guard requestedProfile.isEmpty || requestedProfile == activeProfile else {
-                errorMessage = AppLocalization.string("Conduit could not open the requested voice profile.")
-                return .failed(AppLocalization.string("Conduit could not open the requested voice profile."))
+                errorMessage = AppLocalization.string("Pandora could not open the requested voice profile.")
+                return .failed(AppLocalization.string("Pandora could not open the requested voice profile."))
             }
         }
         guard isConnected else { return .deferred }
@@ -1779,7 +1779,7 @@ extension AppState {
             return .failure(voiceUnavailableReason ?? AppLocalization.string("The selected speech-to-text option is unavailable."))
         }
         guard let gateway = makeVoiceGateway() else {
-            return .failure(AppLocalization.string("Conduit could not connect this test to the selected profile."))
+            return .failure(AppLocalization.string("Pandora could not connect this test to the selected profile."))
         }
         voiceConversationController.setGateway(gateway)
         let result = await voiceConversationController.runTranscriptionTest()
@@ -1799,7 +1799,7 @@ extension AppState {
             return .failure(voiceUnavailableReason ?? AppLocalization.string("The selected assistant speech provider is unavailable."))
         }
         guard let gateway = makeVoiceGateway(fallsBackToOnDeviceSpeech: false) else {
-            return .failure(AppLocalization.string("Conduit could not connect this test to the selected profile."))
+            return .failure(AppLocalization.string("Pandora could not connect this test to the selected profile."))
         }
         // The speech test speaks through the voice controller's own playback
         // instance (the same AVSpeech infrastructure read aloud uses, but a
@@ -1809,7 +1809,7 @@ extension AppState {
         messageReadAloudController.stop()
         voiceConversationController.setGateway(gateway)
         return await voiceConversationController.runSpeechTest(
-            text: AppLocalization.string("Conduit voice is ready for this profile.")
+            text: AppLocalization.string("Pandora voice is ready for this profile.")
         )
     }
 

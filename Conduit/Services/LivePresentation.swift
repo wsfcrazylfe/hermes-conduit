@@ -14,7 +14,7 @@ enum LivePresentation {
     static let prompt = """
     Create a presentation about [topic] for [audience]. Publish it as a new Hermes Live Page using conduit_page_publish and return its Live Page card. Use a clear opening, one key idea per slide, and a specific closing recommendation.
 
-    Make it a self-contained HTML document. Start with <!doctype html> followed on the next line by <!-- conduit:slides-v1 -->. In the body place the slides inside one <main data-conduit-deck>. Each slide must be a direct <section data-conduit-slide> child with its own heading. Use responsive CSS and keep every slide readable on a phone; no CDN, external fonts, JavaScript, or custom navigation needed. Conduit adds presentation controls. Keep the unpresented HTML usable as a scrolling document. When I ask for revisions, publish a new version of the same page, not a duplicate.
+    Make it a self-contained HTML document. Start with <!doctype html> followed on the next line by <!-- conduit:slides-v1 -->. In the body place the slides inside one <main data-conduit-deck>. Each slide must be a direct <section data-conduit-slide> child with its own heading. Use responsive CSS and keep every slide readable on a phone; no CDN, external fonts, JavaScript, or custom navigation needed. Pandora adds presentation controls. Keep the unpresented HTML usable as a scrolling document. When I ask for revisions, publish a new version of the same page, not a duplicate.
     """
 
     static func prelude(previous: String, next: String, countLabel: String, navigationLabel: String,

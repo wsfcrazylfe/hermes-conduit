@@ -10,7 +10,6 @@ struct HermesTurnLiveActivity: Widget {
         ActivityConfiguration(for: HermesTurnAttributes.self) { context in
             HermesTurnLockScreenView(attributes: context.attributes, state: context.state, isStale: context.isStale)
                 .widgetURL(context.attributes.card.link)
-                .activityBackgroundTint(HermesTurnStyle.glass)
                 .activitySystemActionForegroundColor(HermesTurnStyle.gold)
         } dynamicIsland: { context in
             let attributes = context.attributes
@@ -72,16 +71,16 @@ struct HermesTurnLiveActivity: Widget {
 }
 
 /// V2's colors, here because the widget extension doesn't build Theme.swift.
-/// The card is always dark glass, so these are the dark values of
-/// Theme.swift's conduitAdaptiveAccent (gold), conduitAdaptiveAccentSoft,
-/// conduitAdaptiveAttention and conduitAdaptiveSuccess: keep them in step.
+/// The card uses the system's glass background, like a notification banner,
+/// so these keep the dark values of Theme.swift's conduitAdaptiveAccent
+/// (gold), conduitAdaptiveAccentSoft, conduitAdaptiveAttention and
+/// conduitAdaptiveSuccess: keep them in step.
 enum HermesTurnStyle {
     static let gold = Color(red: 0.88, green: 0.67, blue: 0.28)
     static let goldSoft = Color(red: 0.98, green: 0.83, blue: 0.48)
     static let attention = Color(red: 0.96, green: 0.65, blue: 0.24)
     static let success = Color(red: 0.38, green: 0.80, blue: 0.50)
     static let failure = Color(red: 0.96, green: 0.42, blue: 0.40)
-    static let glass = Color(red: 0.09, green: 0.075, blue: 0.08).opacity(0.62)
 
     static func tint(for phase: HermesTurnPhase) -> Color {
         switch phase {
@@ -130,18 +129,6 @@ private struct HermesTurnLockScreenView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
-        .background(alignment: .leading) {
-            // The V2 backdrop glow, rising from behind the status disc.
-            GeometryReader { proxy in
-                RadialGradient(
-                    colors: [HermesTurnStyle.glow(attributes).opacity(0.34), .clear],
-                    center: UnitPoint(x: 0.08, y: 0.35),
-                    startRadius: 0,
-                    endRadius: proxy.size.width * 0.62
-                )
-            }
-        }
-        .environment(\.colorScheme, .dark)
         .accessibilityElement(children: .combine)
         .opacity(isStale && !state.turnPhase.isFinished ? 0.6 : 1)
     }
@@ -196,7 +183,7 @@ private struct HermesTurnFooter: View {
     let state: HermesTurnAttributes.ContentState
 
     static func hasContent(_ state: HermesTurnAttributes.ContentState) -> Bool {
-        state.turnPhase.waitsOnUser || state.tools > 0 || state.context != nil
+        state.turnPhase.waitsOnUser || state.tools > 0 || state.context != nil || (state.running ?? 0) > 0
     }
 
     var body: some View {
@@ -207,7 +194,7 @@ private struct HermesTurnFooter: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)
                 .background(HermesTurnStyle.attention, in: Capsule())
-        } else if state.tools > 0 || state.context != nil {
+        } else if state.tools > 0 || state.context != nil || (state.running ?? 0) > 0 {
             HStack(spacing: 10) {
                 if state.tools > 0 {
                     Text(verbatim: HermesTurnCopy.tools(state.tools, language: attributes.language))
@@ -215,8 +202,19 @@ private struct HermesTurnFooter: View {
                         .foregroundStyle(.primary)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 2)
-                        .background(Color.white.opacity(0.10), in: Capsule())
+                        .background(Color.primary.opacity(0.10), in: Capsule())
                         .fixedSize()
+                }
+                if let running = state.running, running > 0 {
+                    // Other turns running on this phone, merged into this card.
+                    Text(verbatim: "+\(running)")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 2)
+                        .background(Color.primary.opacity(0.10), in: Capsule())
+                        .fixedSize()
+                        .accessibilityLabel(Text(verbatim: HermesTurnCopy.running(running, language: attributes.language)))
                 }
                 if let context = state.context {
                     HermesTurnContextMeter(percent: context, isFinished: state.turnPhase.isFinished)
@@ -242,7 +240,7 @@ private struct HermesTurnContextMeter: View {
         let fraction = Double(max(0, min(100, percent))) / 100
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.12))
+                Capsule().fill(Color.primary.opacity(0.12))
                 if fraction > 0 {
                     Capsule()
                         .fill(isFinished

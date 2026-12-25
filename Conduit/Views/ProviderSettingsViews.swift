@@ -948,7 +948,7 @@ private struct ProviderKeyEditor: View {
         }
         if !editing { keyActions }
         if !key.heldVars.isEmpty {
-            Text(AppLocalization.string("Another provider reads this key too, so Conduit leaves it in this profile's settings.", table: .settings))
+            Text(AppLocalization.string("Another provider reads this key too, so Pandora leaves it in this profile's settings.", table: .settings))
                 .scaledFont(.caption).foregroundStyle(.secondary)
         }
         if let note {
@@ -1006,7 +1006,7 @@ private struct ProviderKeyEditor: View {
                     }
                     Button(AppLocalization.string("Cancel"), role: .cancel) {}
                 } message: {
-                    Text(verbatim: AppLocalization.string("Conduit never shows a key, so you'd paste it again to use it.", table: .settings) + usageLine)
+                    Text(verbatim: AppLocalization.string("Pandora never shows a key, so you'd paste it again to use it.", table: .settings) + usageLine)
                 }
             }
         } else if state == .own || state == .oldCopy, goesToShared || keyRemovable, leavesItsOwnKey {
@@ -1024,7 +1024,7 @@ private struct ProviderKeyEditor: View {
                 Button(AppLocalization.string("Remove"), role: .destructive) { run { try await service.useShared(entry) } }
                 Button(AppLocalization.string("Cancel"), role: .cancel) {}
             } message: {
-                Text(verbatim: AppLocalization.string("Conduit never shows a key, so you'd paste it again to use it.", table: .settings) + usageLine)
+                Text(verbatim: AppLocalization.string("Pandora never shows a key, so you'd paste it again to use it.", table: .settings) + usageLine)
             }
         }
     }

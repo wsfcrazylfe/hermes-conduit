@@ -259,7 +259,7 @@ final class AVAudioCaptureService: NSObject, AudioCaptureService {
             if let lastCaptureFailure {
                 // The conversion detail is for the log; the person gets what to try.
                 voiceAudioLogger.error("capture conversion failed: \(lastCaptureFailure, privacy: .public)")
-                throw VoiceAudioError.unavailable(AppLocalization.string("Conduit couldn't read audio from this microphone. Try again, or switch to another microphone or headset.", table: .voice))
+                throw VoiceAudioError.unavailable(AppLocalization.string("Pandora couldn't read audio from this microphone. Try again, or switch to another microphone or headset.", table: .voice))
             }
             throw VoiceAudioError.noAudioCaptured
         }
@@ -644,7 +644,7 @@ final class VoiceCaptureFrameConverter: @unchecked Sendable {
         let ratio = outputFormat.sampleRate / buffer.format.sampleRate
         let capacity = AVAudioFrameCount(ceil(Double(buffer.frameLength) * ratio) + 32)
         guard let converted = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: capacity) else {
-            return .failure(Failure(message: "Conduit could not allocate a microphone conversion buffer."))
+            return .failure(Failure(message: "Pandora could not allocate a microphone conversion buffer."))
         }
         var conversionError: NSError?
         var suppliedInput = false

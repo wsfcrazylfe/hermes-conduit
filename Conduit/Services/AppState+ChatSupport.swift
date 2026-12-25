@@ -241,7 +241,7 @@ extension AppState {
             // Signed out or never connected, there's no dashboard to ask; what
             // the page keeps on this device still shows under this.
             let error = connection == nil && !isConnecting
-                ? AppLocalization.string("Not connected. The gateway's status, connectors and logs show once Conduit reconnects.")
+                ? AppLocalization.string("Not connected. The gateway's status, connectors and logs show once Pandora reconnects.")
                 : AppLocalization.string("Dashboard diagnostics are still loading.")
             runtime.gatewayDiagnostics = GatewayDiagnostics(gatewayRunning: isConnected, gatewayState: nil, version: nil, pid: nil, connectors: [], logs: [], error: error)
             return

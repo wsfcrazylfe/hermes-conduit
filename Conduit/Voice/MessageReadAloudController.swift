@@ -635,7 +635,7 @@ final class MessageReadAloudController: ObservableObject {
     private func runPlayback(generation: UInt64, content: String) async {
         defer { if operationGeneration == generation { playbackTask = nil } }
         guard let gateway = activeGateway else {
-            fail(message: AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Conduit to reconnect, then try again."), generation: generation)
+            fail(message: AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Pandora to reconnect, then try again."), generation: generation)
             return
         }
         do {
@@ -740,7 +740,7 @@ final class MessageReadAloudController: ObservableObject {
     private func runLivePlayback(generation: UInt64, items: AsyncStream<LiveSpeech>) async {
         defer { if operationGeneration == generation { playbackTask = nil } }
         guard let gateway = activeGateway else {
-            fail(message: AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Conduit to reconnect, then try again."), generation: generation)
+            fail(message: AppLocalization.string("Read aloud needs a connection to Hermes. Wait for Pandora to reconnect, then try again."), generation: generation)
             return
         }
         preparePlayback(generation: generation)

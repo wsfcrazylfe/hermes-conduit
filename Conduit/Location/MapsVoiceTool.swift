@@ -66,7 +66,7 @@ enum MapsVoiceTool {
 
     static let notShared = "The user doesn't share their location with this voice mode on this Hermes profile, so lookups from where they are or "
         + "their saved places aren't available. Lookups between named places and addresses still work. They can allow "
-        + "it in Conduit's Settings > Location."
+        + "it in Pandora's Settings > Location."
 
     static let answerNote = "From Apple Maps on the user's iPhone. Answer by ear: names, rough distances and times, rounded. "
         + "Never read out coordinates or ids."
@@ -166,7 +166,7 @@ enum MapsVoiceTool {
         case .opened(let name):
             return ["result": "Apple Maps is open on the phone with directions to \(name); tell the user to tap Go there. The call keeps going."]
         case .notified(let name):
-            return ["result": "The phone isn't unlocked in Conduit, so a notification is waiting: tapping it opens Apple Maps with directions to \(name). Tell the user."]
+            return ["result": "The phone isn't unlocked in Pandora, so a notification is waiting: tapping it opens Apple Maps with directions to \(name). Tell the user."]
         case .failed(let failure):
             return ["error": "\(failure.code): \(failure.note)"]
         }

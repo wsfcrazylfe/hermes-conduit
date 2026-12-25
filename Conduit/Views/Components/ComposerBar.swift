@@ -121,6 +121,10 @@ struct ComposerBar: View {
     @State private var photoImportGeneration: UInt64 = 0
     @State private var documentImportContext: AsyncAttachmentContext?
     @State private var cameraImportContext: AsyncAttachmentContext?
+    @State private var scannerImportContext: AsyncAttachmentContext?
+    @State private var showScanner = false
+    @State private var drawingImportContext: AsyncAttachmentContext?
+    @State private var showDrawing = false
     @State private var attachmentGeneration: UInt64 = 0
     /// Drops still staging their files, by where each began: Send waits
     /// for the ones of the draft on screen (issue 3637).
@@ -941,6 +945,19 @@ struct ComposerBar: View {
             )
             .ignoresSafeArea()
         }
+        .fullScreenCover(isPresented: $showScanner, onDismiss: { scannerImportContext = nil }) {
+            DocumentScanner { pages in
+                for page in pages {
+                    handleCapturedPhoto(page, startedIn: scannerImportContext)
+                }
+            }
+            .ignoresSafeArea()
+        }
+        .sheet(isPresented: $showDrawing, onDismiss: { drawingImportContext = nil }) {
+            DrawingCanvas { image in
+                handleCapturedPhoto(image, startedIn: drawingImportContext)
+            }
+        }
     }
 
     /// The chat on screen's Predictive strip, or a kept chat's own (stage 4c,
@@ -1051,8 +1068,16 @@ struct ComposerBar: View {
     }
 
     private func chromeStage(_ content: AnyView) -> some View {
-        content
-        .background(composerFoundation, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+        Group {
+            if #available(iOS 26.0, *) {
+                // Glass behind the content itself: putting a glassEffect on a
+                // Color.clear background drew the glass over the field, so
+                // typed text and attachment chips vanished.
+                content.glassEffect(.regular, in: .rect(cornerRadius: 30))
+            } else {
+                content.background(composerFoundation, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+            }
+        }
         .overlay {
             RoundedRectangle(cornerRadius: 30, style: .continuous)
                 .strokeBorder(composerStroke, lineWidth: 1)
@@ -1673,7 +1698,7 @@ struct ComposerBar: View {
                 .buttonStyle(.bordered)
                 .tint(.conduitAccent)
                 .accessibilityIdentifier("composer.take-over-chat")
-                .accessibilityHint("Makes Conduit the app for this chat, then sends your message")
+                .accessibilityHint("Makes Pandora the app for this chat, then sends your message")
             case .waiting, .ready, .heldHere, .unavailable:
                 EmptyView()
             }
@@ -1840,6 +1865,13 @@ struct ComposerBar: View {
                     Label("Camera", systemImage: "camera")
                 }
             }
+            if DocumentScanner.isAvailable {
+                Button {
+                    openScanner()
+                } label: {
+                    Label("Scan Document", systemImage: "doc.viewfinder")
+                }
+            }
             Button {
                 openPhotoLibraryPicker()
             } label: {
@@ -1850,6 +1882,11 @@ struct ComposerBar: View {
                 showDocumentPicker = true
             } label: {
                 Label("Document", systemImage: "doc")
+            }
+            Button {
+                openDrawing()
+            } label: {
+                Label("Drawing", systemImage: "scribble.variable")
             }
             // V2 keeps the chat's folder in ⋯ › Artifacts (#1389); the
             // drawer shell has no Artifacts, so it stays here.
@@ -3304,6 +3341,37 @@ struct ComposerBar: View {
         default:
             showCameraAccessNotice()
         }
+    }
+
+    /// Scan Document: camera access first, as Camera asks it, then the
+    /// system document camera; each page arrives as a photo attachment.
+    private func openScanner() {
+        composerErrorMessage = nil
+        let origin = asyncAttachmentContext
+        let present = {
+            scannerImportContext = origin
+            showScanner = true
+        }
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            present()
+        case .notDetermined:
+            Task {
+                let granted = await AVCaptureDevice.requestAccess(for: .video)
+                guard shouldAcceptAsyncAttachmentCompletion(startedIn: origin) else { return }
+                if granted { present() } else { showCameraAccessNotice() }
+            }
+        default:
+            showCameraAccessNotice()
+        }
+    }
+
+    /// Drawing: the sketch sheet, whose picture arrives as a photo
+    /// attachment.
+    private func openDrawing() {
+        composerErrorMessage = nil
+        drawingImportContext = asyncAttachmentContext
+        showDrawing = true
     }
 
     private func showCameraAccessNotice() {

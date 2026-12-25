@@ -4,7 +4,7 @@ import Combine
 /// One bot's own state (a Hermes profile on the dashboard): its scheduled
 /// jobs, its skills, toolsets and tools, and its projects first, then its
 /// chat list, pins and settings, a slice at a time (the plan: "Combining
-/// Hermes instances in Conduit", stage 1, the cut list's bot rows). As with
+/// Hermes instances in Pandora", stage 1, the cut list's bot rows). As with
 /// `ChatState`, there is one, `AppState.shownBot`, for the bot on screen,
 /// never replaced: a profile switch refills it as AppState's own properties
 /// were refilled. Views and tests still read it through AppState's

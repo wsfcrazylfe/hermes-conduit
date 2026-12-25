@@ -40,9 +40,9 @@ enum AgentSettingsMode: String, CaseIterable, Identifiable {
     var summary: String {
         switch self {
         case .off:
-            return AppLocalization.string("Hermes can explain Conduit's settings but can't change them.", table: .bots)
+            return AppLocalization.string("Hermes can explain Pandora's settings but can't change them.", table: .bots)
         case .ask:
-            return AppLocalization.string("When you ask Hermes to change a setting, Conduit shows the change and waits for you to approve it.", table: .bots)
+            return AppLocalization.string("When you ask Hermes to change a setting, Pandora shows the change and waits for you to approve it.", table: .bots)
         case .small:
             return AppLocalization.string("Changes to how voice sounds apply right away with an Undo. Anything that costs money, shares more with a voice model or keeps the microphone on still asks.", table: .bots)
         }
@@ -182,10 +182,10 @@ enum AgentSettingDecision: Equatable {
     @MainActor
     static func decide(_ request: AgentSettingRequest, descriptor: AgentSettingDescriptor?, mode: AgentSettingsMode) -> AgentSettingDecision {
         guard let descriptor, descriptor.accepts(request.value) else {
-            return .answer(status: "refused", note: "Conduit doesn't let Hermes change this setting to that value.")
+            return .answer(status: "refused", note: "Pandora doesn't let Hermes change this setting to that value.")
         }
         guard mode != .off else {
-            return .answer(status: "refused", note: "The user turned off Hermes changing Conduit settings.")
+            return .answer(status: "refused", note: "The user turned off Hermes changing Pandora settings.")
         }
         let current = descriptor.read()
         if current == request.value {
@@ -395,7 +395,7 @@ final class AgentSettingsSync: ObservableObject {
                 continue
             }
             guard let descriptor = byKey[item.request.key], descriptor.accepts(item.request.value) else {
-                record(item.id, status: "refused", note: "Conduit no longer lets Hermes change this setting to that value.",
+                record(item.id, status: "refused", note: "Pandora no longer lets Hermes change this setting to that value.",
                        scope: scope)
                 continue
             }

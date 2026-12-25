@@ -139,7 +139,7 @@ struct ConnectionTimeline: Equatable, Codable {
     /// The copyable report: one header line, then one line per step with its
     /// offset from the start.
     var report: String {
-        var lines = ["Conduit connection timeline: \(trigger)"]
+        var lines = ["Pandora connection timeline: \(trigger)"]
         lines += events.map { event -> String in
             let offset = Self.seconds(event.offset)
             let padding = String(repeating: " ", count: max(0, 9 - offset.count))
@@ -323,7 +323,7 @@ struct ConnectionDropHistory: Equatable {
         clock.locale = Locale(identifier: "en_US_POSIX")
         clock.timeZone = timeZone
         clock.dateFormat = "HH:mm:ss"
-        var lines = ["Conduit connection drops since launch: \(total)"]
+        var lines = ["Pandora connection drops since launch: \(total)"]
         lines += drops.map { drop -> String in
             let open = drop.connectedFor.map { ", open \(Self.duration($0))" } ?? ""
             return "\(clock.string(from: drop.at))\(open): \(drop.cause ?? "cause not reported")"
@@ -380,7 +380,7 @@ struct ConnectionTimelineHistory: Equatable, Codable {
     func report(excluding current: ConnectionTimeline?, timeZone: TimeZone = .current) -> String? {
         let earlier = earlier(than: current)
         guard !earlier.isEmpty else { return nil }
-        return (["Conduit earlier connections, newest first:"] + earlier.map { $0.summaryLine(timeZone: timeZone) })
+        return (["Pandora earlier connections, newest first:"] + earlier.map { $0.summaryLine(timeZone: timeZone) })
             .joined(separator: "\n")
     }
 

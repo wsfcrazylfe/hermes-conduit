@@ -18,7 +18,7 @@ import Foundation
 enum OtherAppOffer {
     static let desktopURL = URL(string: "https://hermesconduit.app/desktop/")!
     static let linkStatusPath = "/api/plugins/conduit_push/link-status"
-    static let platformHeader = "X-Conduit-Platform"
+    static let platformHeader = "X-Pandora-Platform"
     static let platform = "ios"
     /// Days Conduit was used before the card shows: never on the first run.
     static let daysBeforeOffer = 3

@@ -15,7 +15,7 @@ struct NativeLauncherWidget: Widget {
             LauncherWidgetView(entry: entry, style: .native)
         }
         .configurationDisplayName("Native")
-        .description("Open your workspace, start a new chat, or talk with Conduit.")
+        .description("Open your workspace, start a new chat, or talk with Pandora.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
@@ -27,8 +27,8 @@ struct CharacterLauncherWidget: Widget {
         AppIntentConfiguration(kind: kind, intent: LauncherWidgetConfigurationIntent.self, provider: LauncherTimelineProvider()) { entry in
             LauncherWidgetView(entry: entry, style: .character)
         }
-        .configurationDisplayName("Conduit-chan")
-        .description("Open your workspace, start a new chat, or talk with Conduit-chan.")
+        .configurationDisplayName("Pandora-chan")
+        .description("Open your workspace, start a new chat, or talk with Pandora-chan.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }
@@ -62,7 +62,7 @@ struct NewChatControl: ControlWidget {
             }
         }
         .displayName("New Chat")
-        .description("Open Conduit on a new chat, ready to type.")
+        .description("Open Pandora on a new chat, ready to type.")
     }
 }
 
@@ -77,7 +77,7 @@ struct TalkControl: ControlWidget {
             }
         }
         .displayName("Talk")
-        .description("Open Conduit and start a voice conversation.")
+        .description("Open Pandora and start a voice conversation.")
     }
 }
 
@@ -92,7 +92,7 @@ struct VoiceMessageControl: ControlWidget {
             }
         }
         .displayName("Voice Message")
-        .description("Open Conduit on a new chat, recording a voice message.")
+        .description("Open Pandora on a new chat, recording a voice message.")
     }
 }
 
@@ -200,12 +200,26 @@ private struct LauncherWidgetView: View {
                 .widgetAccentedRenderingMode(.accentedDesaturated)
                 .scaledToFit()
                 .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous))
+                .accessibilityHidden(true)
+        } else if renderingMode == .vibrant {
+            // Vibrant (StandBy and HomeView's Night Mode) draws brightness
+            // as light, so the light artwork would glow as a solid square.
+            // Inverted, its dark parts carry the figure and the light
+            // backdrop falls away, like the character artwork below.
+            Image("WidgetMark")
+                .resizable()
+                .colorInvert()
+                .scaledToFit()
+                .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous))
                 .accessibilityHidden(true)
         } else {
             Image("WidgetMark")
                 .resizable()
                 .scaledToFit()
                 .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: size * 0.2237, style: .continuous))
                 .accessibilityHidden(true)
         }
     }

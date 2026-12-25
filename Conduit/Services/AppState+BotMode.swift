@@ -1110,7 +1110,7 @@ extension AppState {
         guard let client, isConnected else { throw CapabilitiesStoreError.notConnected }
         // The sheet was opened on another Hermes: nothing goes to this one.
         if let opened, !ownsDashboardRuntime(opened) {
-            throw CapabilitiesStoreError.declined(AppLocalization.string("Conduit switched to another Hermes, so the setup stopped."))
+            throw CapabilitiesStoreError.declined(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
         }
         let owner = currentDashboardRuntimeOwner()
         let added = try await client.addMcpServer(profile: profile, name: name, config: entry, bearerToken: bearerToken)
@@ -1120,7 +1120,7 @@ extension AppState {
         // Hermes already wrote it on the one the sheet opened on: say so, so
         // nobody adds it again there.
         guard client === self.client, let owner, ownsDashboardRuntime(owner) else {
-            throw CapabilitiesStoreError.declined(AppLocalization.string("Added \(name) on the Hermes this opened on, but Conduit switched to another, so it wasn't tested."))
+            throw CapabilitiesStoreError.declined(AppLocalization.string("Added \(name) on the Hermes this opened on, but Pandora switched to another, so it wasn't tested."))
         }
         keepBotMcpServerAdded(name: name, description: "", enabled: enabled, oauth: oauth, profile: profile, on: owner)
         return (enabled, oauth)
@@ -1136,14 +1136,14 @@ extension AppState {
         do {
             let tested = BotMcpSetup.testResult(try await client.testBotMcpServer(profile: profile, name: name))
             guard botOpenFenceIsCurrent(epoch: epoch, client: client) else {
-                return .failed(AppLocalization.string("Conduit switched to another Hermes, so the setup stopped."))
+                return .failed(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
             }
             return tested.ok
                 ? .ready
                 : .addedWithProblem(tested.error ?? AppLocalization.string("It did not connect."))
         } catch {
             guard botOpenFenceIsCurrent(epoch: epoch, client: client) else {
-                return .failed(AppLocalization.string("Conduit switched to another Hermes, so the setup stopped."))
+                return .failed(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
             }
             return .addedWithProblem(UserFacingError.message(for: error))
         }
@@ -1164,7 +1164,7 @@ extension AppState {
         // switch, keys and tests must not go to the other one.
         let epoch = botRosterEpoch
         let owner = currentDashboardRuntimeOwner()
-        let moved = BotMcpInstallOutcome.failed(AppLocalization.string("Conduit switched to another Hermes, so the setup stopped."))
+        let moved = BotMcpInstallOutcome.failed(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
         var oauth = false
         if !entry.installed {
             do {
@@ -1220,7 +1220,7 @@ extension AppState {
             open: open
         )
         guard botOpenFenceIsCurrent(epoch: epoch, client: client) else {
-            return .failed(AppLocalization.string("Conduit switched to another Hermes, so the setup stopped."))
+            return .failed(AppLocalization.string("Pandora switched to another Hermes, so the setup stopped."))
         }
         if outcome == .signedIn { keepMcpSignedIn(profile: profile, name: name, on: owner) }
         return outcome

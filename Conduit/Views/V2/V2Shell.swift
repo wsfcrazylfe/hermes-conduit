@@ -811,8 +811,385 @@ private struct V2ScrollHold: ViewModifier {
     }
 }
 
+/// The shell's own view of AppState: publishes are coalesced, so a burst of
+/// writes (a read answering several fields, a switch settling, a poll
+/// landing) re-runs the shell's body once instead of once per write.
+///
+/// The shell's body reads AppState in about a hundred places, so following
+/// AppState itself meant the whole shell re-ran for every publish.
+@MainActor
+final class V2ShellUpdates: ObservableObject {
+    let objectWillChange = ObservableObjectPublisher()
+    /// Read through here by the shell's body and its modifiers.
+    let appState: AppState
+    /// The shortest gap between two draws: about one frame, so a burst
+    /// inside one runloop turn collapses while nothing a person sees waits.
+    static let coalesceInterval: TimeInterval = 1.0 / 60
+    private let interval: TimeInterval
+    private var drawScheduled = false
+    private var subscription: AnyCancellable?
+
+    init(_ appState: AppState, interval: TimeInterval = V2ShellUpdates.coalesceInterval) {
+        self.appState = appState
+        self.interval = interval
+        subscription = appState.objectWillChange.sink { [weak self] _ in
+            // The write is already in AppState by the time this runs; the
+            // draw only has to be told, on the main actor.
+            Task { @MainActor [weak self] in self?.schedule() }
+        }
+    }
+
+    private func schedule() {
+        guard !drawScheduled else { return }
+        drawScheduled = true
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            try? await Task.sleep(for: .seconds(self.interval))
+            self.drawScheduled = false
+            self.objectWillChange.send()
+        }
+    }
+}
+
+/// Makes the shell's coalesced updates and hands them to the shell.
+struct V2ShellUpdatesHost<Content: View>: View {
+    @StateObject private var updates: V2ShellUpdates
+    private let content: Content
+
+    init(appState: AppState, @ViewBuilder content: () -> Content) {
+        _updates = StateObject(wrappedValue: Self.makeUpdates(appState))
+        self.content = content()
+    }
+
+    static func makeUpdates(_ appState: AppState) -> V2ShellUpdates {
+        V2ShellUpdates(appState)
+    }
+
+    var body: some View {
+        content.environmentObject(updates)
+    }
+}
+
+/// The shell's reactions to AppState and to its own paths, in a view of
+/// their own: this observes AppState itself, so the shell's body needn't,
+/// and a publish that changes nothing the shell draws no longer re-runs it.
+/// The shell's paths come in as bindings, so reading them here keeps these
+/// handlers firing on a path change too.
+private struct V2ShellEffects: View {
+    @ObservedObject var appState: AppState
+    @ObservedObject private var tabLayout = V2TabLayoutStore.shared
+    @Binding var chatsPath: [V2Route]
+    @Binding var botsPath: [V2Route]
+    @Binding var placesPath: [V2Route]
+    @Binding var pulsePath: [V2Route]
+    @Binding var artifactsPath: [V2Route]
+    @Binding var inboxPath: [V2Route]
+    @Binding var selectedTab: V2Tab
+    @Binding var visitedTabs: Set<V2Tab>
+    @Binding var programmaticTab: V2Tab?
+    @Binding var roomToReopen: V2ReopenedConversation.Launch?
+    @Binding var conversationOnLeave: String
+    @Binding var queuedProfilePick: V2QueuedProfilePick
+    @Binding var isPickingProfile: Bool
+    @Binding var isFadingOutForPick: Bool
+    @Binding var settingsLink: ConduitAppLink.SettingsLink?
+    let conversationVisible: Bool
+    let conversationPushed: Bool
+    let conversationToReopen: V2ReopenedConversation?
+    let openConversation: (Bool) -> Void
+    let closeConversation: () -> Void
+    let giveUpRoomIfLeft: () -> Void
+    let standDownIfChatLeft: () -> Void
+    let leavePulseTabIfEmpty: () -> Void
+    let leaveInboxTabIfEmpty: () -> Void
+    let movePendingInboxLaunchOffUnsupportedTab: () -> Void
+    let reopenRoomIfWaiting: () async -> Void
+    let changePath: (V2Tab, (inout [V2Route]) -> Void) -> Void
+    let pathOf: (V2Tab) -> [V2Route]
+    let pickProfile: (String, Bool, Bool) -> Void
+    let selectTab: (V2Tab) -> Void
+    let fadeContentBackIn: () -> Void
+
+    var body: some View {
+        Color.clear
+            .allowsHitTesting(false)
+            .onChange(of: conversationVisible, initial: true) { _, visible in
+                // A main window opened by a chat window's Open in Main
+                // Window shows that chat, not the list.
+                if !visible, appState.mainWindowOpensChat {
+                    appState.mainWindowOpensChat = false
+                    openConversation(false)
+                    return
+                }
+                // Covered means streaming rows needn't redraw and the chat
+                // doesn't count as seen (AppState.showSidebar).
+                if appState.showSidebar == visible {
+                    appState.showSidebar = !visible
+                }
+            }
+            .onChange(of: conversationToReopen, initial: true) { _, kept in
+                // A room still waiting to open keeps its record until it
+                // opens or is given up, so a launch cut short tries again.
+                guard kept != nil || roomToReopen == nil else { return }
+                // A chat or room on screen meanwhile: the reader moved on.
+                if kept != nil { roomToReopen = nil }
+                let value = kept?.encoded ?? ""
+                if conversationOnLeave != value { conversationOnLeave = value }
+            }
+            // Again once Hermes lists its rooms, whichever screen asked.
+            .task(id: [appState.isConnected, appState.groupRoomsListed]) { await reopenRoomIfWaiting() }
+            // A page tapped while a room waits takes the reader elsewhere too.
+            .onChange(of: chatsPath) { old, new in
+                giveUpRoomIfLeft()
+                if old.contains(.conversation) { standDownIfChatLeft() }
+            }
+            // Back from a chat's screen while a Bot Chat is on its way (the
+            // edge swipe, Close beside the list): that open stands down
+            // rather than land behind the list.
+            .onChange(of: botsPath) { old, new in
+                giveUpRoomIfLeft()
+                if old.contains(.conversation) { standDownIfChatLeft() }
+            }
+            // And from Places, where Pulse, Artifacts and Inbox open when they aren't tabs.
+            .onChange(of: placesPath) { old, new in
+                giveUpRoomIfLeft()
+                if old.contains(.conversation) { standDownIfChatLeft() }
+            }
+            // The same for a chat opened from Pulse, Artifacts, or Inbox as a tab.
+            .onChange(of: [pulsePath, artifactsPath, inboxPath]) { old, new in
+                giveUpRoomIfLeft()
+                if old.contains(where: { $0.contains(.conversation) }) { standDownIfChatLeft() }
+                // Back from a chat that kept Pulse's or Inbox's tab standing after the
+                // dashboard stopped serving it: its page has nothing to
+                // show, so the reader lands on the first tab left.
+                if !appState.showsPulseScreen { leavePulseTabIfEmpty() }
+                if appState.inboxScreenAvailability == .unsupported { leaveInboxTabIfEmpty() }
+            }
+            .onChange(of: appState.isModalSheetPresented) { _, presented in
+                // A sheet's dismissal shows the chat again: what came in under
+                // it is read now (#1579).
+                if !presented { appState.clearShownChatNotifications() }
+            }
+            .onChange(of: appState.showSidebar) { _, covered in
+                if !covered, !conversationVisible {
+                    // A call's screen covers the chat on its own; the list
+                    // stays where it was behind it.
+                    if appState.isVoiceCallScreenPresented {
+                        appState.showSidebar = true
+                    } else {
+                        openConversation(false)
+                    }
+                } else if covered, conversationVisible {
+                    closeConversation()
+                }
+            }
+            // The room's screen was popped (Back, the edge swipe, or the
+            // return-to-list setting): leave the room, so it stops polling
+            // and opens again on its next tap. Moving the screen between
+            // tabs keeps it pushed in one of them. Waits out the pop so the
+            // outgoing screen doesn't redraw as a chat while it slides away.
+            // A row tap in that wait reopens the same room id, which the
+            // room id change below can't see: the epoch moved, so the room
+            // stays and its screen is pushed again.
+            .onChange(of: conversationPushed) { _, pushed in
+                guard !pushed, appState.activeRoomSurface != nil else { return }
+                let epoch = appState.groupRoomEpoch
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(400))
+                    guard !conversationPushed, appState.activeRoomSurface != nil else { return }
+                    if appState.groupRoomEpoch == epoch {
+                        appState.closeGroupRoom()
+                    } else if !appState.isVoiceCallScreenPresented {
+                        openConversation(false)
+                    }
+                }
+            }
+            // Leaving a group room another way (disband, server change)
+            // ends that screen.
+            .onChange(of: appState.activeRoomSurface?.room.roomID) { old, new in
+                // Leaving: whichever tab holds the room's screen, even one
+                // that isn't showing, drops it so it doesn't come back. A
+                // chat opening in the room's place (Group Info's Ask and Wrap
+                // Up, a push or link tapped in the room) shows there instead,
+                // in the tab it belongs in, rather than leave the list under
+                // a chat nobody can see.
+                if old != nil, new == nil {
+                    let handoff = conversationVisible ? appState.roomHandedTo : AppState.RoomHandoff.none
+                    var popped = false
+                    for tab in V2Tab.chatTabs where pathOf(tab).last == .conversation {
+                        changePath(tab) { $0.removeLast() }
+                        popped = true
+                    }
+                    if handoff != AppState.RoomHandoff.none, !appState.isVoiceCallScreenPresented {
+                        // A new chat has no id yet, so the Bot Chat open
+                        // before the room would still place it in Bots.
+                        openConversation(handoff == .newChat)
+                    }
+                    // Only a pop that leaves no chat pushed reaches
+                    // standDownIfChatLeft, which takes a route's mark.
+                    appState.settleRouteChatScreenClose(popped: popped && !conversationPushed)
+                } else {
+                    appState.settleRouteChatScreenClose(popped: false)
+                    if new != nil, !conversationVisible, !appState.isVoiceCallScreenPresented {
+                        // A room opened without a row tap (just created) shows.
+                        openConversation(false)
+                    }
+                }
+            }
+            .onChange(of: selectedTab) { _, tab in
+                // A marker for the device trace: the tap's frame, or the
+                // screen that asked for the tab, so an Animation Hitches
+                // track can be lined up with what the person saw.
+                ResponsivenessSignposts.signposter.emitEvent("Tab selected", "\(tab.rawValue, privacy: .public)")
+                visitedTabs.insert(tab)
+                giveUpRoomIfLeft()
+                // Only a tab the user picked clicks; a chat or link that
+                // switches tabs for them doesn't.
+                if programmaticTab == tab {
+                    programmaticTab = nil
+                } else {
+                    Haptics.selection()
+                }
+            }
+            .onChange(of: appState.activeProfile) { _, _ in
+                // The new profile's chats show as soon as it's active (its
+                // saved list, until the live one lands), not once the whole
+                // switch is over. A tap kept for after this switch keeps the
+                // content out instead, so it doesn't flicker in and out
+                // between the two.
+                guard queuedProfilePick.profile == nil, !isFadingOutForPick else { return }
+                fadeContentBackIn()
+            }
+            .onChange(of: appState.isProfileSwitching) { _, switching in
+                // A strip switch drains its own kept tap when it ends; this
+                // is for a switch started elsewhere (the picker sheet,
+                // CarPlay).
+                guard !switching, !isPickingProfile else { return }
+                let leavesAll = queuedProfilePick.leavesAll
+                guard let next = queuedProfilePick.take(
+                    landedOn: appState.activeProfile,
+                    dashboardID: appState.activeDashboardID
+                ) else {
+                    // A strip pick that waited behind it came to nothing.
+                    fadeContentBackIn()
+                    return
+                }
+                // Its haptic came with the tap.
+                pickProfile(next, false, leavesAll)
+            }
+            .onChange(of: appState.showsPulseScreen, initial: true) { was, shows in
+                // The bar and the ⌘ keys leave Pulse's tab out where this
+                // dashboard has none.
+                tabLayout.setAvailable(.pulse, shows)
+                // No Pulse here any more (another dashboard, an older plugin): no badge or marks.
+                guard was, !shows else { return }
+                appState.pulseUnseen = 0
+                appState.pulseSources = [:]
+                appState.pulseHomeChatID = nil
+                // Its tab goes too: the reader lands on the first tab left,
+                // unless a chat opened from it is showing.
+                leavePulseTabIfEmpty()
+            }
+            .onChange(of: appState.notifierPlugin.mayServe(PagesClient.capability), initial: true) { _, serves in
+                // Live Pages' tab leaves the bar and the ⌘ keys where the
+                // plugin keeps none; until it has answered, it stays.
+                tabLayout.setAvailable(.pages, serves)
+                guard !serves, selectedTab == .pages else { return }
+                let next = tabLayout.layout.first(without: tabLayout.unavailable.union([.pages]))
+                visitedTabs.insert(next)
+                selectTab(next)
+            }
+            .onChange(of: false /* Pandora build: Code tab is cut */, initial: true) { _, serves in
+                // Code's tab leaves the bar and the ⌘ keys where the plugin
+                // offers no terminals; until it has answered, it stays.
+                tabLayout.setAvailable(.code, serves)
+                guard !serves, selectedTab == .code else { return }
+                let next = tabLayout.layout.first(without: tabLayout.unavailable.union([.code]))
+                visitedTabs.insert(next)
+                selectTab(next)
+            }
+            .onChange(of: false /* Pandora build: Studio is cut */, initial: true) { _, serves in
+                // Studio's tab, where the person put it in the bar, goes
+                // where the host keeps no films; until it has answered, it stays.
+                tabLayout.setAvailable(.studio, serves)
+                guard !serves, selectedTab == .studio else { return }
+                let next = tabLayout.layout.first(without: tabLayout.unavailable.union([.studio]))
+                visitedTabs.insert(next)
+                selectTab(next)
+            }
+            .onChange(of: appState.inboxScreenAvailability, initial: true) { _, availability in
+                let shows = false /* Pandora build: Inbox is cut */
+                tabLayout.setAvailable(.inbox, shows)
+                guard !shows else { return }
+                // The server says there is no Inbox, whether the launch
+                // already knew (`.unsupported`) or found out now (`.unknown`
+                // until the first answer): a waiting room keeps its room and
+                // path on a tab that still exists.
+                movePendingInboxLaunchOffUnsupportedTab()
+                leaveInboxTabIfEmpty()
+            }
+            .onChange(of: appState.pulseOpenRequest, initial: true) { _, request in
+                // The page reads the card to show and clears the request. A
+                // push tapped at launch can ask before the shell is up.
+                guard request != nil else { return }
+                guard !appState.isModalSheetPresented else {
+                    appState.pulseOpenRequest = nil
+                    return
+                }
+                if tabLayout.tabs.contains(.pulse) {
+                    // Pulse is a tab: its own page, back from a chat opened
+                    // from it.
+                    if !pulsePath.isEmpty { pulsePath.removeAll() }
+                    visitedTabs.insert(.pulse)
+                    selectTab(.pulse)
+                    return
+                }
+                if placesPath.last != .pulse {
+                    // Pushed in Places, where Pulse opens from. One Pulse
+                    // page: over a chat opened from it, it comes back to the top.
+                    placesPath.removeAll { $0 == .pulse }
+                    placesPath.append(.pulse)
+                }
+                visitedTabs.insert(.places)
+                selectTab(.places)
+            }
+            .onChange(of: appState.settingsLinkRequest) { _, page in
+                guard let page else { return }
+                appState.settingsLinkRequest = nil
+                guard !appState.isModalSheetPresented else { return }
+                settingsLink = page
+                visitedTabs.insert(.settings)
+                selectTab(.settings)
+            }
+            .onReceive(KeyboardCommands.tabRequests) { tab in
+                visitedTabs.insert(tab)
+                selectTab(tab)
+            }
+            .onChange(of: appState.kanbanTaskOpenRequest) { _, request in
+                // Tasks › Board opens the task and clears the request.
+                guard request != nil else { return }
+                guard !appState.isModalSheetPresented else {
+                    appState.kanbanTaskOpenRequest = nil
+                    return
+                }
+                visitedTabs.insert(.tasks)
+                selectTab(.tasks)
+            }
+            .onDisappear {
+                // Sign-in replaces the shell; nothing covers the chat there.
+                appState.showSidebar = false
+            }
+    }
+}
+
 struct V2Shell: View {
-    @EnvironmentObject private var appState: AppState
+    /// The shell's coalesced view of AppState (`V2ShellUpdates`): its body
+    /// reads AppState in about a hundred places across its modifier chain,
+    /// so following every publish re-evaluated the whole shell for each
+    /// one. What it draws still comes from the live AppState; only when it
+    /// is asked to draw again is coalesced.
+    @EnvironmentObject private var shellUpdates: V2ShellUpdates
+    private var appState: AppState { shellUpdates.appState }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
     /// The bar's order and the tabs it shows (Settings > Appearance > Tabs).
@@ -1164,274 +1541,49 @@ struct V2Shell: View {
         sizedTabs
             .background { HermesInboxReader() }
             .callEndingSwitchConfirmation($pendingCallEndingSwitch)
-            .onChange(of: conversationVisible, initial: true) { _, visible in
-                // A main window opened by a chat window's Open in Main
-                // Window shows that chat, not the list.
-                if !visible, appState.mainWindowOpensChat {
-                    appState.mainWindowOpensChat = false
-                    openConversation()
-                    return
-                }
-                // Covered means streaming rows needn't redraw and the chat
-                // doesn't count as seen (AppState.showSidebar).
-                if appState.showSidebar == visible {
-                    appState.showSidebar = !visible
-                }
-            }
-            .onChange(of: conversationToReopen, initial: true) { _, kept in
-                // A room still waiting to open keeps its record until it
-                // opens or is given up, so a launch cut short tries again.
-                guard kept != nil || roomToReopen == nil else { return }
-                // A chat or room on screen meanwhile: the reader moved on.
-                if kept != nil { roomToReopen = nil }
-                let value = kept?.encoded ?? ""
-                if conversationOnLeave != value { conversationOnLeave = value }
-            }
-            // Again once Hermes lists its rooms, whichever screen asked.
-            .task(id: [appState.isConnected, appState.groupRoomsListed]) { await reopenRoomIfWaiting() }
-            // A page tapped while a room waits takes the reader elsewhere too.
-            .onChange(of: chatsPath) { old, new in
-                giveUpRoomIfLeft()
-                if old.contains(.conversation) { standDownIfChatLeft() }
-            }
-            // Back from a chat's screen while a Bot Chat is on its way (the
-            // edge swipe, Close beside the list): that open stands down
-            // rather than land behind the list.
-            .onChange(of: botsPath) { old, new in
-                giveUpRoomIfLeft()
-                if old.contains(.conversation) { standDownIfChatLeft() }
-            }
-            // And from Places, where Pulse, Artifacts and Inbox open when they aren't tabs.
-            .onChange(of: placesPath) { old, new in
-                giveUpRoomIfLeft()
-                if old.contains(.conversation) { standDownIfChatLeft() }
-            }
-            // The same for a chat opened from Pulse, Artifacts, or Inbox as a tab.
-            .onChange(of: [pulsePath, artifactsPath, inboxPath]) { old, new in
-                giveUpRoomIfLeft()
-                if old.contains(where: { $0.contains(.conversation) }) { standDownIfChatLeft() }
-                // Back from a chat that kept Pulse's or Inbox's tab standing after the
-                // dashboard stopped serving it: its page has nothing to
-                // show, so the reader lands on the first tab left.
-                if !appState.showsPulseScreen { leavePulseTabIfEmpty() }
-                if appState.inboxScreenAvailability == .unsupported { leaveInboxTabIfEmpty() }
-            }
-            .onChange(of: appState.isModalSheetPresented) { _, presented in
-                // A sheet's dismissal shows the chat again: what came in under
-                // it is read now (#1579).
-                if !presented { appState.clearShownChatNotifications() }
-            }
-            .onChange(of: appState.showSidebar) { _, covered in
-                if !covered, !conversationVisible {
-                    // A call's screen covers the chat on its own; the list
-                    // stays where it was behind it.
-                    if appState.isVoiceCallScreenPresented {
-                        appState.showSidebar = true
-                    } else {
-                        openConversation()
-                    }
-                } else if covered, conversationVisible {
-                    closeConversation()
-                }
-            }
-            // The room's screen was popped (Back, the edge swipe, or the
-            // return-to-list setting): leave the room, so it stops polling
-            // and opens again on its next tap. Moving the screen between
-            // tabs keeps it pushed in one of them. Waits out the pop so the
-            // outgoing screen doesn't redraw as a chat while it slides away.
-            // A row tap in that wait reopens the same room id, which the
-            // room id change below can't see: the epoch moved, so the room
-            // stays and its screen is pushed again.
-            .onChange(of: conversationPushed) { _, pushed in
-                guard !pushed, appState.activeRoomSurface != nil else { return }
-                let epoch = appState.groupRoomEpoch
-                Task { @MainActor in
-                    try? await Task.sleep(for: .milliseconds(400))
-                    guard !conversationPushed, appState.activeRoomSurface != nil else { return }
-                    if appState.groupRoomEpoch == epoch {
-                        appState.closeGroupRoom()
-                    } else if !appState.isVoiceCallScreenPresented {
-                        openConversation()
-                    }
-                }
-            }
-            // Leaving a group room another way (disband, server change)
-            // ends that screen.
-            .onChange(of: appState.activeRoomSurface?.room.roomID) { old, new in
-                // Leaving: whichever tab holds the room's screen, even one
-                // that isn't showing, drops it so it doesn't come back. A
-                // chat opening in the room's place (Group Info's Ask and Wrap
-                // Up, a push or link tapped in the room) shows there instead,
-                // in the tab it belongs in, rather than leave the list under
-                // a chat nobody can see.
-                if old != nil, new == nil {
-                    let handoff = conversationVisible ? appState.roomHandedTo : AppState.RoomHandoff.none
-                    var popped = false
-                    for tab in V2Tab.chatTabs where path(of: tab).last == .conversation {
-                        changePath(of: tab) { $0.removeLast() }
-                        popped = true
-                    }
-                    if handoff != AppState.RoomHandoff.none, !appState.isVoiceCallScreenPresented {
-                        // A new chat has no id yet, so the Bot Chat open
-                        // before the room would still place it in Bots.
-                        openConversation(ordinary: handoff == .newChat)
-                    }
-                    // Only a pop that leaves no chat pushed reaches
-                    // standDownIfChatLeft, which takes a route's mark.
-                    appState.settleRouteChatScreenClose(popped: popped && !conversationPushed)
-                } else {
-                    appState.settleRouteChatScreenClose(popped: false)
-                    if new != nil, !conversationVisible, !appState.isVoiceCallScreenPresented {
-                        // A room opened without a row tap (just created) shows.
-                        openConversation()
-                    }
-                }
-            }
-            .onChange(of: selectedTab) { _, tab in
-                // A marker for the device trace: the tap's frame, or the
-                // screen that asked for the tab, so an Animation Hitches
-                // track can be lined up with what the person saw.
-                ResponsivenessSignposts.signposter.emitEvent("Tab selected", "\(tab.rawValue, privacy: .public)")
-                visitedTabs.insert(tab)
-                giveUpRoomIfLeft()
-                // Only a tab the user picked clicks; a chat or link that
-                // switches tabs for them doesn't.
-                if programmaticTab == tab {
-                    programmaticTab = nil
-                } else {
-                    Haptics.selection()
-                }
-            }
-            .onChange(of: appState.activeProfile) { _, _ in
-                // The new profile's chats show as soon as it's active (its
-                // saved list, until the live one lands), not once the whole
-                // switch is over. A tap kept for after this switch keeps the
-                // content out instead, so it doesn't flicker in and out
-                // between the two.
-                guard queuedProfilePick.profile == nil, !isFadingOutForPick else { return }
-                fadeContentBackIn()
-            }
-            .onChange(of: appState.isProfileSwitching) { _, switching in
-                // A strip switch drains its own kept tap when it ends; this
-                // is for a switch started elsewhere (the picker sheet,
-                // CarPlay).
-                guard !switching, !isPickingProfile else { return }
-                let leavesAll = queuedProfilePick.leavesAll
-                guard let next = queuedProfilePick.take(
-                    landedOn: appState.activeProfile,
-                    dashboardID: appState.activeDashboardID
-                ) else {
-                    // A strip pick that waited behind it came to nothing.
-                    fadeContentBackIn()
-                    return
-                }
-                // Its haptic came with the tap.
-                pickProfile(next, haptic: false, leavesAll: leavesAll)
-            }
-            .onChange(of: appState.showsPulseScreen, initial: true) { was, shows in
-                // The bar and the ⌘ keys leave Pulse's tab out where this
-                // dashboard has none.
-                tabLayout.setAvailable(.pulse, shows)
-                // No Pulse here any more (another dashboard, an older plugin): no badge or marks.
-                guard was, !shows else { return }
-                appState.pulseUnseen = 0
-                appState.pulseSources = [:]
-                appState.pulseHomeChatID = nil
-                // Its tab goes too: the reader lands on the first tab left,
-                // unless a chat opened from it is showing.
-                leavePulseTabIfEmpty()
-            }
-            .onChange(of: appState.notifierPlugin.mayServe(PagesClient.capability), initial: true) { _, serves in
-                // Live Pages' tab leaves the bar and the ⌘ keys where the
-                // plugin keeps none; until it has answered, it stays.
-                tabLayout.setAvailable(.pages, serves)
-                guard !serves, selectedTab == .pages else { return }
-                let next = tabLayout.layout.first(without: tabLayout.unavailable.union([.pages]))
-                visitedTabs.insert(next)
-                selectTab(next)
-            }
-            .onChange(of: appState.notifierPlugin.mayServe("terminals"), initial: true) { _, serves in
-                // Code's tab leaves the bar and the ⌘ keys where the plugin
-                // offers no terminals; until it has answered, it stays.
-                tabLayout.setAvailable(.code, serves)
-                guard !serves, selectedTab == .code else { return }
-                let next = tabLayout.layout.first(without: tabLayout.unavailable.union([.code]))
-                visitedTabs.insert(next)
-                selectTab(next)
-            }
-            .onChange(of: appState.notifierPlugin.mayServe(StudioFilmsClient.capability), initial: true) { _, serves in
-                // Studio's tab, where the person put it in the bar, goes
-                // where the host keeps no films; until it has answered, it stays.
-                tabLayout.setAvailable(.studio, serves)
-                guard !serves, selectedTab == .studio else { return }
-                let next = tabLayout.layout.first(without: tabLayout.unavailable.union([.studio]))
-                visitedTabs.insert(next)
-                selectTab(next)
-            }
-            .onChange(of: appState.inboxScreenAvailability, initial: true) { _, availability in
-                let shows = availability != .unsupported
-                tabLayout.setAvailable(.inbox, shows)
-                guard !shows else { return }
-                // The server says there is no Inbox, whether the launch
-                // already knew (`.unsupported`) or found out now (`.unknown`
-                // until the first answer): a waiting room keeps its room and
-                // path on a tab that still exists.
-                movePendingInboxLaunchOffUnsupportedTab()
-                leaveInboxTabIfEmpty()
-            }
-            .onChange(of: appState.pulseOpenRequest, initial: true) { _, request in
-                // The page reads the card to show and clears the request. A
-                // push tapped at launch can ask before the shell is up.
-                guard request != nil else { return }
-                guard !appState.isModalSheetPresented else {
-                    appState.pulseOpenRequest = nil
-                    return
-                }
-                if tabLayout.tabs.contains(.pulse) {
-                    // Pulse is a tab: its own page, back from a chat opened
-                    // from it.
-                    if !pulsePath.isEmpty { pulsePath.removeAll() }
-                    visitedTabs.insert(.pulse)
-                    selectTab(.pulse)
-                    return
-                }
-                if placesPath.last != .pulse {
-                    // Pushed in Places, where Pulse opens from. One Pulse
-                    // page: over a chat opened from it, it comes back to the top.
-                    placesPath.removeAll { $0 == .pulse }
-                    placesPath.append(.pulse)
-                }
-                visitedTabs.insert(.places)
-                selectTab(.places)
-            }
-            .onChange(of: appState.settingsLinkRequest) { _, page in
-                guard let page else { return }
-                appState.settingsLinkRequest = nil
-                guard !appState.isModalSheetPresented else { return }
-                settingsLink = page
-                visitedTabs.insert(.settings)
-                selectTab(.settings)
-            }
             // ⌘1 to ⌘5, in the bar's order, and ⌘, (KeyboardShortcuts.swift);
             // nothing is in front, which the command checked.
             .focusedSceneValue(\.codeTabSelected, selectedTab == .code)
-            .onReceive(KeyboardCommands.tabRequests) { tab in
-                visitedTabs.insert(tab)
-                selectTab(tab)
-            }
-            .onChange(of: appState.kanbanTaskOpenRequest) { _, request in
-                // Tasks › Board opens the task and clears the request.
-                guard request != nil else { return }
-                guard !appState.isModalSheetPresented else {
-                    appState.kanbanTaskOpenRequest = nil
-                    return
-                }
-                visitedTabs.insert(.tasks)
-                selectTab(.tasks)
-            }
-            .onDisappear {
-                // Sign-in replaces the shell; nothing covers the chat there.
-                appState.showSidebar = false
+            // The shell's reactions to AppState and to its own paths live in
+            // a view of their own (`V2ShellEffects`): it follows AppState
+            // itself, so the shell's body no longer has to.
+            .background {
+                V2ShellEffects(
+                    appState: appState,
+                    chatsPath: $chatsPath,
+                    botsPath: $botsPath,
+                    placesPath: $placesPath,
+                    pulsePath: $pulsePath,
+                    artifactsPath: $artifactsPath,
+                    inboxPath: $inboxPath,
+                    selectedTab: $selectedTab,
+                    visitedTabs: $visitedTabs,
+                    programmaticTab: $programmaticTab,
+                    roomToReopen: $roomToReopen,
+                    conversationOnLeave: $conversationOnLeave,
+                    queuedProfilePick: $queuedProfilePick,
+                    isPickingProfile: $isPickingProfile,
+                    isFadingOutForPick: $isFadingOutForPick,
+                    settingsLink: $settingsLink,
+                    conversationVisible: conversationVisible,
+                    conversationPushed: conversationPushed,
+                    conversationToReopen: conversationToReopen,
+                    openConversation: { ordinary in self.openConversation(ordinary: ordinary) },
+                    closeConversation: { self.closeConversation() },
+                    giveUpRoomIfLeft: { self.giveUpRoomIfLeft() },
+                    standDownIfChatLeft: { self.standDownIfChatLeft() },
+                    leavePulseTabIfEmpty: { self.leavePulseTabIfEmpty() },
+                    leaveInboxTabIfEmpty: { self.leaveInboxTabIfEmpty() },
+                    movePendingInboxLaunchOffUnsupportedTab: { self.movePendingInboxLaunchOffUnsupportedTab() },
+                    reopenRoomIfWaiting: { await self.reopenRoomIfWaiting() },
+                    changePath: { tab, change in self.changePath(of: tab, change) },
+                    pathOf: { self.path(of: $0) },
+                    pickProfile: { profile, haptic, leavesAll in
+                        self.pickProfile(profile, haptic: haptic, leavesAll: leavesAll)
+                    },
+                    selectTab: { self.selectTab($0) },
+                    fadeContentBackIn: { self.fadeContentBackIn() }
+                )
             }
     }
 
@@ -2882,7 +3034,7 @@ private struct V2StripTabBar: View {
 /// and drops when the user swiped Conduit away: so a return after iOS
 /// closed Conduit comes back to the chat, and a launch the user chose
 /// still opens on Chats (Eric, 2026-10-15 and 2026-10-31). The chat is the
-/// one Conduit resumes, by "When returning to Conduit"; a room opens again
+/// one Conduit resumes, by "When returning to Pandora"; a room opens again
 /// once Hermes is connected.
 struct V2ReopenedConversation: Codable, Equatable {
     static let sceneStorageKey = "conduit.v2.conversationOnLeave"

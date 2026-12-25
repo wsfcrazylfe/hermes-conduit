@@ -38,7 +38,7 @@ struct ServerCertificateSection: View {
                 Text("Install this server’s certificate")
                     .scaledFont(.headline)
                     .accessibilityAddTraits(.isHeader)
-                Text("If your dashboard uses its own certificate authority or a self-signed certificate, Conduit can save it as a profile for you to install and trust in Settings.")
+                Text("If your dashboard uses its own certificate authority or a self-signed certificate, Pandora can save it as a profile for you to install and trust in Settings.")
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -67,12 +67,12 @@ struct ServerCertificateSection: View {
     private func result(_ check: ServerCertificateCheck, url: URL) -> some View {
         switch check {
         case .alreadyTrusted:
-            ConnectionSetupNote(symbol: "checkmark.seal", text: AppLocalization.string("iOS already trusts this server’s certificate, so certificates aren’t what’s stopping Conduit.", table: .connection))
+            ConnectionSetupNote(symbol: "checkmark.seal", text: AppLocalization.string("iOS already trusts this server’s certificate, so certificates aren’t what’s stopping Pandora.", table: .connection))
             checkAgain(url)
         case .installable(let certificate):
             installable(certificate, url: url)
         case .rootNotSent:
-            ConnectionSetupNote(symbol: "exclamationmark.triangle", text: AppLocalization.string("The server doesn’t send its certificate authority’s root, so Conduit can’t save it. Install the root certificate from wherever you made your certificates, then turn on full trust for it.", table: .connection))
+            ConnectionSetupNote(symbol: "exclamationmark.triangle", text: AppLocalization.string("The server doesn’t send its certificate authority’s root, so Pandora can’t save it. Install the root certificate from wherever you made your certificates, then turn on full trust for it.", table: .connection))
             checkAgain(url)
         case .notFixedByInstalling(let failure), .unreachable(let failure):
             ConnectionSetupPanel(spacing: 6) {
@@ -124,7 +124,7 @@ struct ServerCertificateSection: View {
                 }
             }
         } else if profileFailed {
-            ConnectionSetupNote(symbol: "exclamationmark.triangle", text: AppLocalization.string("Conduit couldn’t save the profile. Try again.", table: .connection))
+            ConnectionSetupNote(symbol: "exclamationmark.triangle", text: AppLocalization.string("Pandora couldn’t save the profile. Try again.", table: .connection))
             checkAgain(url)
         }
     }

@@ -29,13 +29,17 @@ struct HermesTurnAttributes: ActivityAttributes {
         /// When the turn ended, in seconds since 1970 (pushes can't carry a
         /// `Date` in a form ActivityKit's decoder reads).
         var endedAt: Double?
+        /// Other turns running on this phone at the same time (the relay
+        /// counts them for a merged card): nil or 0 when this one is alone.
+        var running: Int?
 
-        init(phase: HermesTurnPhase, tool: HermesToolCategory? = nil, tools: Int = 0, context: Int? = nil, endedAt: Date? = nil) {
+        init(phase: HermesTurnPhase, tool: HermesToolCategory? = nil, tools: Int = 0, context: Int? = nil, endedAt: Date? = nil, running: Int? = nil) {
             self.phase = phase.rawValue
             self.tool = tool?.rawValue
             self.tools = tools
             self.context = context
             self.endedAt = endedAt?.timeIntervalSince1970
+            self.running = running
         }
 
         var turnPhase: HermesTurnPhase { HermesTurnPhase(rawValue: phase) ?? .thinking }
@@ -317,6 +321,11 @@ enum HermesTurnCopy {
     /// variants ("1 tool", Russian one/few/many) are picked.
     static func tools(_ count: Int, language: String) -> String {
         String(localized: "\(count) tools", bundle: WidgetLocalization.bundle(language: language), locale: locale(language))
+    }
+
+    /// The chip's spoken label: other turns running on this phone at once.
+    static func running(_ count: Int, language: String) -> String {
+        String(localized: "\(count) more running", bundle: WidgetLocalization.bundle(language: language), locale: locale(language))
     }
 
     static func context(_ percent: Int, language: String) -> String {

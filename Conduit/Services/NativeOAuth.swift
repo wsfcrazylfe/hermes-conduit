@@ -430,7 +430,7 @@ final class NativeOAuthAPIClient {
         // Live Pages serves the document itself. Require the notifier's
         // version marker too: a proxy's HTML sign-in page isn't a Live Page.
         if method == "GET", http.url == request.url, http.mimeType?.lowercased() == "text/html",
-           let version = http.value(forHTTPHeaderField: "X-Conduit-Page-Version").flatMap(Int.init), version > 0,
+           let version = http.value(forHTTPHeaderField: "X-Pandora-Page-Version").flatMap(Int.init), version > 0,
            PagesClient.isHTMLRoute(path, serving: version), let html = String(data: data, encoding: .utf8) {
             return ["value": html]
         }
@@ -1376,10 +1376,10 @@ final class NativeOAuthLoopbackServer: @unchecked Sendable {
                 expectedState: expectedState,
                 expectedPort: port
             )
-            sendResponse(on: connection, status: "200 OK", message: AppLocalization.string("✓ Signed in to Hermes. You can close this window and return to Conduit.", table: .connection))
+            sendResponse(on: connection, status: "200 OK", message: AppLocalization.string("✓ Signed in to Hermes. You can close this window and return to Pandora.", table: .connection))
             finish(.success(code))
         } catch NativeOAuthError.callbackRejected {
-            sendResponse(on: connection, status: "400 Bad Request", message: AppLocalization.string("Sign-in was not completed. You can return to Conduit.", table: .connection))
+            sendResponse(on: connection, status: "400 Bad Request", message: AppLocalization.string("Sign-in was not completed. You can return to Pandora.", table: .connection))
             finish(.failure(NativeOAuthError.callbackRejected))
         } catch NativeOAuthError.stateMismatch {
             // A different local process must not be able to terminate the
@@ -1400,9 +1400,9 @@ final class NativeOAuthLoopbackServer: @unchecked Sendable {
                 expectedPort: port
             )
             if values["error"]?.isEmpty == false {
-                sendResponse(on: connection, status: "200 OK", message: AppLocalization.string("Sign-in was not completed. You can return to Conduit.", table: .connection))
+                sendResponse(on: connection, status: "200 OK", message: AppLocalization.string("Sign-in was not completed. You can return to Pandora.", table: .connection))
             } else {
-                sendResponse(on: connection, status: "200 OK", message: AppLocalization.string("Finishing the sign-in. You can return to Conduit.", table: .connection))
+                sendResponse(on: connection, status: "200 OK", message: AppLocalization.string("Finishing the sign-in. You can return to Pandora.", table: .connection))
             }
             finish(.success(NativeOAuthFlow.encodedQuery(values)))
         } catch NativeOAuthError.stateMismatch {
@@ -1858,7 +1858,7 @@ struct SessionTokenSignInForm: View {
                         .autocorrectionDisabled()
                         .accessibilityIdentifier("session-token.field")
                 } footer: {
-                    Text(AppLocalization.string("The session token this Hermes was set up with (HERMES_DASHBOARD_SESSION_TOKEN). Conduit keeps it in Keychain and sends it only to this server.", table: .connection))
+                    Text(AppLocalization.string("The session token this Hermes was set up with (HERMES_DASHBOARD_SESSION_TOKEN). Pandora keeps it in Keychain and sends it only to this server.", table: .connection))
                 }
                 if let problem {
                     Section {

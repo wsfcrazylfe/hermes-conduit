@@ -49,7 +49,7 @@ enum PulseWidgetKeychain {
 /// Keychain: readable after first unlock, never synced.
 enum WidgetAccessKeychain {
     /// NotificationE2E.appGroup, which the widget doesn't compile.
-    static let accessGroup = "group.com.milim.relay.notifications"
+    static let accessGroup = "group.com.wsfcrazylfe.pandora.notifications"
     static let service = "com.milim.relay.pulse-widget"
 
     private static func query(account: String) -> [String: Any] {

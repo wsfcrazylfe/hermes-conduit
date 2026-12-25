@@ -195,7 +195,7 @@ struct PastedTextSheet: View {
             Group {
                 if unreadable {
                     ContentUnavailableView {
-                        Label(AppLocalization.string("Conduit couldn't read the pasted text.", table: .chat), systemImage: "doc.text")
+                        Label(AppLocalization.string("Pandora couldn't read the pasted text.", table: .chat), systemImage: "doc.text")
                     }
                 } else if original == nil {
                     ProgressView()

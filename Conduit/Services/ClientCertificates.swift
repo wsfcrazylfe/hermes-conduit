@@ -59,7 +59,7 @@ enum ClientCertificateIssue: Error, Equatable {
         case .noIdentity:
             return AppLocalization.string("This file has no private key. Choose a .p12 or .pfx file that holds the certificate and its key.", table: .connection)
         case .unreadable:
-            return AppLocalization.string("Conduit couldn’t read this certificate. Choose a .p12 or .pfx file.", table: .connection)
+            return AppLocalization.string("Pandora couldn’t read this certificate. Choose a .p12 or .pfx file.", table: .connection)
         }
     }
 }

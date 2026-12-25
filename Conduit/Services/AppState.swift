@@ -483,7 +483,6 @@ final class AppState: ObservableObject {
     /// for the running one to end (`waitOutProfileSwitchSlideIn`).
     var profileSwitchSlideIn: Task<Void, Never>?
     var profileSwitchEndWaiters: [CheckedContinuation<Void, Never>] = []
-    @Published var appIconChoice: AppIconChoice
     var dashboardTicketBridge: DashboardTicketBridge? {
         get { shownRuntime.dashboardTicketBridge }
         set {
@@ -2374,7 +2373,7 @@ final class AppState: ObservableObject {
         set { shownRuntime.hermesInbox = newValue }
     }
     /// Inbox feeds show there too, on a Hermes without scheduled-job Inbox.
-    var showsInboxScreen: Bool { shownRuntime.hermesInbox.available || offersFeeds }
+    var showsInboxScreen: Bool { false /* Pandora build: Inbox is cut */ }
     /// `unknown`, `available`, or `unsupported`: the shell tells a cold
     /// launch that hasn't asked yet from a server that answered `-32601`.
     var inboxAvailability: HermesInboxState.Availability { shownRuntime.hermesInbox.availability }
@@ -4516,7 +4515,12 @@ final class AppState: ObservableObject {
         initialRuntime.profileDeviceNames = self.profileAppearanceStore.loadDeviceNames(dashboardID: initialDashboardID)
         initialRuntime.profileBotTitles = self.profileAppearanceStore.loadBotTitles(dashboardID: initialDashboardID)
         initialRuntime.profileHermesNames = self.profileAppearanceStore.loadHermesNames(dashboardID: initialDashboardID)
-        appIconChoice = AppIconChoice(alternateIconName: UIApplication.shared.alternateIconName)
+        // Earlier builds could pin a fixed alternate icon. The Home Screen
+        // icon now follows Light and Dark Mode (AppIcon's dark appearance),
+        // so return to the primary icon once if an alternate was left set.
+        if UIApplication.shared.alternateIconName != nil {
+            UIApplication.shared.setAlternateIconName(nil)
+        }
         themePreference = ThemePreference(
             rawValue: defaults.string(forKey: themePreferenceKey) ?? ""
         ) ?? .dark
@@ -5435,7 +5439,7 @@ final class AppState: ObservableObject {
     /// Face ID or Touch ID for a saved password. Test seam.
     var unlockWithFaceID: @MainActor () async -> Bool = {
         guard BiometricAuth.isAvailable else { return false }
-        return await BiometricAuth.authenticate(reason: AppLocalization.string("Unlock Conduit"))
+        return await BiometricAuth.authenticate(reason: AppLocalization.string("Unlock Pandora"))
     }
 
     // MARK: - Session management (AppState+Session.swift)

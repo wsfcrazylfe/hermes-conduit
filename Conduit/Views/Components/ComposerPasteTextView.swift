@@ -775,7 +775,7 @@ final class ImagePasteTextView: ReturnKeyTextView {
     ) {
         let pasteEditorIdentity = pasteEditorIdentity ?? editorIdentity
         let message = error.map { UserFacingError.message(for: $0) }
-            ?? AppLocalization.string("Conduit couldn't read that image. Try copying it again.", table: .chat)
+            ?? AppLocalization.string("Pandora couldn't read that image. Try copying it again.", table: .chat)
         DispatchQueue.main.async { [weak self] in
             guard let self, self.editorIdentity == pasteEditorIdentity else { return }
             self.onPastedImageError?(message)

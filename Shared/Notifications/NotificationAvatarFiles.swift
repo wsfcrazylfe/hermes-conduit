@@ -20,7 +20,7 @@ enum NotificationAvatars {
     /// Extension's, and the widgets' (the Bots widget draws each bot's face,
     /// issue 3666). The same group as NotificationE2E's, named here so a
     /// target that only reads the pictures needs only this file.
-    static let appGroup = "group.com.milim.relay.notifications"
+    static let appGroup = "group.com.wsfcrazylfe.pandora.notifications"
 
     /// The app group folder; nil where the target has no app group (the
     /// Watch, a unit test host without the entitlement).

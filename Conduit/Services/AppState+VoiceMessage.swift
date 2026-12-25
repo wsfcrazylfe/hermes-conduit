@@ -26,7 +26,7 @@ extension AppState {
             if chatScreenAwaitsAnotherChat {
                 return AppLocalization.string("Voice messages send once the chat you opened is on screen.", table: .voice)
             }
-            return AppLocalization.string("Voice messages send once Conduit is connected to the chat.", table: .voice)
+            return AppLocalization.string("Voice messages send once Pandora is connected to the chat.", table: .voice)
         }
     }
 
@@ -464,7 +464,7 @@ extension AppState {
         if recorder.recording?.url != recording.url {
             errorMessage = uncertain
                 ? AppLocalization.string(
-                    "Conduit couldn't confirm your voice message went. It's waiting in the chat you recorded it in.", table: .voice
+                    "Pandora couldn't confirm your voice message went. It's waiting in the chat you recorded it in.", table: .voice
                 )
                 : reason ?? AppLocalization.string(
                     "Your voice message wasn't sent. It's waiting in the chat you recorded it in.", table: .voice

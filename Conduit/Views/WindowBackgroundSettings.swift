@@ -125,7 +125,7 @@ struct WindowBackgroundSettingsSection: View {
                         try store.giveOwn(owner)
                         problem = nil
                     } catch {
-                        problem = AppLocalization.string("Conduit couldn’t copy the picture.", table: .settings)
+                        problem = AppLocalization.string("Pandora couldn’t copy the picture.", table: .settings)
                     }
                 } label: {
                     Text("Give \(botName) Its Own Background")
@@ -306,7 +306,7 @@ struct WindowBackgroundSettingsSection: View {
         }
         slider(title: "Dim", value: picture.dim, range: ConduitBackground.dimRange, unit: "%") { dim in update { $0.picture.dim = dim } }
         slider(title: "Blur", value: picture.blur, range: ConduitBackground.blurRange, unit: " pt") { blur in update { $0.picture.blur = blur } }
-        Text("Kept in Conduit’s own storage on this device.")
+        Text("Kept in Pandora’s own storage on this device.")
             .scaledFont(.footnote)
             .foregroundStyle(.secondary)
     }
@@ -360,7 +360,7 @@ struct WindowBackgroundSettingsSection: View {
             problem = AppLocalization.string("That picture is over 20 MB.", table: .settings)
         } catch {
             guard request == pictureRequest else { return }
-            problem = AppLocalization.string("Conduit couldn’t use that picture.", table: .settings)
+            problem = AppLocalization.string("Pandora couldn’t use that picture.", table: .settings)
         }
     }
 

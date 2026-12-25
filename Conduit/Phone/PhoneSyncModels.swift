@@ -349,9 +349,9 @@ enum PhoneSyncPause: Codable, Equatable {
     func message(managedBy: String?) -> String {
         switch self {
         case .signInRequired:
-            return AppLocalization.string("Paused: sign in to this dashboard again. Sharing catches up when you open Conduit.", table: .phone)
+            return AppLocalization.string("Paused: sign in to this dashboard again. Sharing catches up when you open Pandora.", table: .phone)
         case .pluginMissing:
-            return PluginUpdateAsk.text(AppLocalization.string("Paused: update the Conduit plugin on this host to share your calendar and phone status.", table: .phone),
+            return PluginUpdateAsk.text(AppLocalization.string("Paused: update the Pandora plugin on this host to share your calendar and phone status.", table: .phone),
                                         lead: AppLocalization.string("Sharing is paused.", table: .phone), managedBy: managedBy)
         case .otherDashboard:
             return AppLocalization.string("Waiting: this goes only to the dashboard it was turned on for. Switch back to it to sync.", table: .phone)

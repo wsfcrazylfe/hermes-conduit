@@ -10,7 +10,7 @@ struct LivePageChoice: AppEntity {
 
     var displayRepresentation: DisplayRepresentation {
         if let title { return DisplayRepresentation(title: "\(title)") }
-        return DisplayRepresentation(title: "Open Conduit to refresh")
+        return DisplayRepresentation(title: "Open Pandora to refresh")
     }
 }
 
@@ -170,7 +170,7 @@ private struct LivePagesView: View {
                 }
             } else {
                 Spacer(minLength: 0)
-                Text(verbatim: WidgetLocalization.string("Open Conduit to refresh", language: entry.language))
+                Text(verbatim: WidgetLocalization.string("Open Pandora to refresh", language: entry.language))
                     .font(.subheadline).foregroundStyle(.secondary)
             }
         }

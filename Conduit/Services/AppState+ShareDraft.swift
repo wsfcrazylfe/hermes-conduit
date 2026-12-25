@@ -226,7 +226,7 @@ extension AppState {
         defaults.removeObject(forKey: Self.sharedDraftOpeningKey)
         guard let id = mark["draft"].flatMap(UUID.init(uuidString:)), inbox.pending(id: id) != nil else { return }
         removeSharedDraft(id)
-        let message = AppLocalization.string("Conduit stopped while opening what you shared from another app, so it let that go. Share it again if you still need it.")
+        let message = AppLocalization.string("Pandora stopped while opening what you shared from another app, so it let that go. Share it again if you still need it.")
         errorMessage = message
         // The composer shows errorMessage only while it's locked, and the
         // V2 lists cover it, so a notice says it too.
@@ -331,7 +331,7 @@ extension AppState {
                     reportSharedDraftProblems(staged, limitMegabytes: limit, openedItsChat: true)
                     return true
                 }
-                notice = AppLocalization.string("Conduit couldn't send what you shared, so it's in the composer. Send it when you're ready.", table: .chat)
+                notice = AppLocalization.string("Pandora couldn't send what you shared, so it's in the composer. Send it when you're ready.", table: .chat)
             }
         }
         composerRestoreRequests.append(ComposerRestoreRequest(
@@ -387,7 +387,7 @@ extension AppState {
     private func reportSharedDraftProblems(_ staged: SharedDraftStagedFiles, limitMegabytes: Int, openedItsChat: Bool) {
         var messages: [String] = []
         if !openedItsChat {
-            messages.append(AppLocalization.string("Conduit couldn't open the chat you picked, so the shared draft is in this one."))
+            messages.append(AppLocalization.string("Pandora couldn't open the chat you picked, so the shared draft is in this one."))
         }
         if !staged.oversized.isEmpty {
             messages.append(AttachmentSizeLimit.tooLargeMessage(names: staged.oversized, megabytes: limitMegabytes))

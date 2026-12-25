@@ -88,14 +88,14 @@ struct HermesTestCallResult: Equatable {
     func message(thisInstallationID: String?, developmentBuild: Bool) -> String {
         let here = wentHere(thisInstallationID: thisInstallationID)
         let name = deviceName ?? AppLocalization.string("The paired device", table: .voice)
-        let devHint = AppLocalization.string("A development build of Conduit can't be rung through the relay. Install Conduit from TestFlight or the App Store.", table: .voice)
+        let devHint = AppLocalization.string("A development build of Pandora can't be rung through the relay. Install Pandora from TestFlight or the App Store.", table: .voice)
         switch outcome {
         case .rang:
             return here
                 ? AppLocalization.string("Rang this iPhone. Answer it to hear that calls work.", table: .voice)
                 : AppLocalization.string("Rang \(name). Calls from this profile go to that device.", table: .voice)
         case .computer:
-            return AppLocalization.string("Rang Conduit on your computer. No iPhone is paired with this profile.", table: .voice)
+            return AppLocalization.string("Rang Pandora on your computer. No iPhone is paired with this profile.", table: .voice)
         case .notRung:
             let lead = AppLocalization.string("\(name) got a notification instead of a ring.", table: .voice)
             switch ringRefused {
@@ -122,7 +122,7 @@ struct HermesTestCallResult: Equatable {
         case .relayFailed:
             return AppLocalization.string("Nothing rang: the push relay couldn't take the call. Try again in a moment.", table: .voice)
         case .nowhere:
-            return AppLocalization.string("Nothing rang: no device is paired with this profile, and no computer running Conduit is asking for its calls.", table: .voice)
+            return AppLocalization.string("Nothing rang: no device is paired with this profile, and no computer running Pandora is asking for its calls.", table: .voice)
         }
     }
 }
@@ -157,7 +157,7 @@ enum HermesTestCallFailure: Error, Equatable {
         case .unreachable:
             return AppLocalization.string("Couldn't reach Hermes to ring. Check your connection and try again.", table: .voice)
         case .notUnderstood:
-            return AppLocalization.string("Hermes answered in a way this version of Conduit doesn't understand. Update Conduit and try again.", table: .voice)
+            return AppLocalization.string("Hermes answered in a way this version of Pandora doesn't understand. Update Pandora and try again.", table: .voice)
         case .signInNeeded:
             return AppLocalization.string("Your sign-in to this dashboard ran out, so nothing rang. Sign in again and try once more.", table: .voice)
         }

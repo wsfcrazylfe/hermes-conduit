@@ -3714,7 +3714,7 @@ extension AppState {
             turnState = .running
         } else if TurnState.fromGatewayRunning(result.snapshot.running) == .unsupportedGateway {
             turnState = .unsupportedGateway
-            errorMessage = AppLocalization.string("Update Hermes to send, stop, and steer messages from Conduit. This version can't report whether a reply is still running.")
+            errorMessage = AppLocalization.string("Update Hermes to send, stop, and steer messages from Pandora. This version can't report whether a reply is still running.")
             return true
         } else if result.snapshot.running == false, queueIsStartingATurn(in: result.sessionId) {
             // About to start its queue's next turn: no turn ended.

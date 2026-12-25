@@ -205,7 +205,7 @@ enum AttachmentTypePolicy {
 enum AttachmentStaging {
     static var directory: URL {
         FileManager.default.temporaryDirectory
-            .appendingPathComponent("Hermes-Conduit-Attachments", isDirectory: true)
+            .appendingPathComponent("Hermes-Pandora-Attachments", isDirectory: true)
     }
 
     static func destination(for name: String) throws -> URL {

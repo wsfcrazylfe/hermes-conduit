@@ -120,7 +120,7 @@ extension AppState {
             guard activeDashboardID == dashboardID else { return }
             guard read else {
                 errorMessage = AppLocalization.string(
-                    "Conduit isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."
+                    "Pandora isn't connected to Hermes right now. It reconnects on its own, so try again in a moment."
                 )
                 return
             }

@@ -651,7 +651,7 @@ struct V2StudioScreen: View {
             }
         case .loaded where model.films.isEmpty:
             // a film the computer opens after this shows up on Refresh
-            StudioMessage(text: AppLocalization.string("Films you open in Conduit Studio on your computer, and the ones your bots make on your Hermes host, show up here."),
+            StudioMessage(text: AppLocalization.string("Films you open in Pandora Studio on your computer, and the ones your bots make on your Hermes host, show up here."),
                           action: AppLocalization.string("Refresh")) {
                 Task { await model.reload(client) }
             }

@@ -10,7 +10,7 @@
 import SwiftUI
 
 enum ConduitDesktopText {
-    static var title: String { AppLocalization.string("Conduit for desktop", table: .settings) }
+    static var title: String { AppLocalization.string("Pandora for desktop", table: .settings) }
     static var platforms: String { AppLocalization.string("Windows, Mac and Linux", table: .settings) }
     static var shareLink: String { AppLocalization.string("Send the Link to Your Computer", table: .settings) }
 }
@@ -32,8 +32,8 @@ struct ConduitDesktopSettingsDetail: View {
                 if let clients {
                     Label(
                         clients.desktopSeen
-                            ? AppLocalization.string("Conduit for desktop has used this Hermes.", table: .settings)
-                            : AppLocalization.string("Conduit for desktop hasn't used this Hermes yet.", table: .settings),
+                            ? AppLocalization.string("Pandora for desktop has used this Hermes.", table: .settings)
+                            : AppLocalization.string("Pandora for desktop hasn't used this Hermes yet.", table: .settings),
                         systemImage: clients.desktopSeen ? "checkmark.circle" : "circle.dashed"
                     )
                     .scaledFont(.footnote)
@@ -84,7 +84,7 @@ struct ConduitDesktopCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text(AppLocalization.string("Conduit is on your computer too", table: .settings))
+                Text(AppLocalization.string("Pandora is on your computer too", table: .settings))
                     .scaledFont(.subheadline.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 8)

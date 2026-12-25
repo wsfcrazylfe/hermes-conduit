@@ -348,7 +348,7 @@ struct VoiceAudioDeviceSettingsSection: View {
                     .buttonStyle(.plain)
                     .accessibilityHint(Text(AppLocalization.string("Chooses the microphone and its Mic Mode", table: .voice)))
                     .accessibilityIdentifier("voice.audioDevices.microphone")
-                    caption(AppLocalization.string("Choose the microphone calls use and its Mic Mode, such as Voice Isolation to keep the room's sound out or Wide Spectrum to pick up everyone nearby. iOS remembers your choice for Conduit's calls.", table: .voice))
+                    caption(AppLocalization.string("Choose the microphone calls use and its Mic Mode, such as Voice Isolation to keep the room's sound out or Wide Spectrum to pick up everyone nearby. iOS remembers your choice for Pandora's calls.", table: .voice))
                 } else {
                     caption(AppLocalization.string("Mic Mode, such as Voice Isolation to keep the room's sound out, is in Control Center during a call. On iOS 26 and later you can choose the microphone and its Mic Mode here.", table: .voice))
                 }

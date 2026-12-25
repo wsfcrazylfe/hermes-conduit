@@ -57,7 +57,7 @@ final class WatchDirectBroker {
     /// A start_job sent again after this phone lost the first one's answer
     /// (Conduit restarted, or the call ended here): Hermes may have the job
     /// already, so it isn't sent twice. Written for the model, not shown.
-    static let jobAlreadySent = ["status": "already_sent", "message": "This job was already sent before Conduit on the iPhone lost track of it, so it wasn't sent again. If it started, its result will arrive later as a message. Don't start it again unless the user asks."]
+    static let jobAlreadySent = ["status": "already_sent", "message": "This job was already sent before Pandora on the iPhone lost track of it, so it wasn't sent again. If it started, its result will arrive later as a message. Don't start it again unless the user asks."]
     /// Start_job calls kept in memory for their repeats.
     static let jobCallLimit = 32
     /// How long a token, tool or poll waits for a Hermes connection the
@@ -715,7 +715,7 @@ final class WatchDirectBroker {
             ledger.setGrant(grantScope, for: id)
             guard let grant, let audio = grant.audio else {
                 throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Hermes couldn't open GPT-Live for the Watch: \($0)", table: .watchCarPlay) }
-                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open GPT-Live for the Watch. Update the Conduit notifier plugin and the push relay.", table: .watchCarPlay),
+                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open GPT-Live for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
                                          lead: AppLocalization.string("Hermes couldn't open GPT-Live for the Watch.", table: .watchCarPlay)))
             }
             if !audio.engines.contains(engine) {
@@ -838,7 +838,7 @@ final class WatchDirectBroker {
             ledger.setGrant(grantScope, for: id)
             guard let grant, let audio = grant.audio, audio.engines.contains(WatchAudioBridgeWire.grok) else {
                 throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Hermes couldn't open Grok for the Watch: \($0)", table: .watchCarPlay) }
-                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open Grok for the Watch. Update the Conduit notifier plugin and the push relay.", table: .watchCarPlay),
+                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open Grok for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
                                          lead: AppLocalization.string("Hermes couldn't open Grok for the Watch.", table: .watchCarPlay)))
             }
             guard appState.watchConnectionIsCurrent(plan.connection) else {
@@ -974,7 +974,7 @@ final class WatchDirectBroker {
             ledger.setGrant(grantScope, for: id)
             guard let grant, let audio = grant.audio, audio.engines.contains(WatchAudioBridgeWire.localLive) else {
                 throw WatchDirectPrepareError(lastGrantError.map { AppLocalization.string("Hermes couldn't open Local Live for the Watch: \($0)", table: .watchCarPlay) }
-                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open Local Live for the Watch. Update the Conduit notifier plugin and the push relay.", table: .watchCarPlay),
+                    ?? PluginUpdateAsk.text(AppLocalization.string("Hermes couldn't open Local Live for the Watch. Update the Pandora notifier plugin and the push relay.", table: .watchCarPlay),
                                          lead: AppLocalization.string("Hermes couldn't open Local Live for the Watch.", table: .watchCarPlay)))
             }
             guard appState.watchConnectionIsCurrent(plan.connection) else {

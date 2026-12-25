@@ -453,7 +453,7 @@ final class PagesListModel: ObservableObject {
     static func describe(_ error: Error) -> String {
         // An answer Conduit can't read is most likely another plugin version's.
         if let failure = error as? PagesClient.Failure, failure == .malformed {
-            return AppLocalization.string("Update the Conduit plugin")
+            return AppLocalization.string("Update the Pandora plugin")
         }
         return error.localizedDescription
     }

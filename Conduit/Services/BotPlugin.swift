@@ -74,7 +74,7 @@ enum BotPlugin {
     static func leftAsMadeWarning(startsFresh: Bool) -> String? {
         guard startsFresh else { return nil }
         return AppLocalization.string(
-            "The Conduit plugin wasn't turned on for this bot. Edit the bot to turn it on.",
+            "The Pandora plugin wasn't turned on for this bot. Edit the bot to turn it on.",
             table: .bots
         )
     }
@@ -165,7 +165,7 @@ extension AppState {
             return nil
         case .askForUpdate:
             return AppLocalization.string(
-                "Conduit's features need the Conduit plugin turned on for this bot. Update the plugin, then turn it on in Edit Bot.",
+                "Pandora's features need the Pandora plugin turned on for this bot. Update the plugin, then turn it on in Edit Bot.",
                 table: .bots
             )
         case .turnOn:
@@ -182,7 +182,7 @@ extension AppState {
             guard isCurrent() else { return BotPlugin.leftAsMadeWarning(startsFresh: startsFresh) }
             guard let failure = await turnOnBotPlugin(profile: slug) else { return nil }
             return AppLocalization.string(
-                "The Conduit plugin wasn't turned on for this bot: \(failure) Edit the bot to try again.",
+                "The Pandora plugin wasn't turned on for this bot: \(failure) Edit the bot to try again.",
                 table: .bots
             )
         }

@@ -458,7 +458,7 @@ final class BotScreenModel: ObservableObject {
         let leave = leaveGeneration
         await perform { client in
             let answer = try await client.display("display.lease.acquire", profile: self.profile,
-                                                  params: ["viewer_id": viewerID, "reason": "Conduit"])
+                                                  params: ["viewer_id": viewerID, "reason": "Pandora"])
             guard leave == self.leaveGeneration else {
                 // Nobody watches any more: the bot isn't kept off its screen,
                 // and a release that fails is owed like the sheet's own.

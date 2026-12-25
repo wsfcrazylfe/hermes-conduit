@@ -352,7 +352,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
         // Toolset config was added after some public gateways. Its absence is
         // a capability limitation, not a failed text-chat connection.
         if sttReadiness == nil && ttsReadiness == nil {
-            errorMessage = AppLocalization.string("Update Hermes to use Voice. This version can't tell Conduit whether voice is ready.", table: .voice)
+            errorMessage = AppLocalization.string("Update Hermes to use Voice. This version can't tell Pandora whether voice is ready.", table: .voice)
         }
     }
 
@@ -494,7 +494,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
                 return true
             } catch let error as DashboardTicketBridgeError where GeminiLiveTokenClient.isMissingRoute(error) {
                 errorMessage = DashboardTicketBridgeError.pluginOffDetail(of: error)
-                    ?? PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to clear this setting.", table: .voice))
+                    ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to clear this setting.", table: .voice))
                 return false
             } catch {
                 errorMessage = AppLocalization.string("Could not save \(keys.joined(separator: ", ")): \(UserFacingError.message(for: error))")
@@ -551,7 +551,7 @@ final class HermesVoiceConfigurationService: ObservableObject {
             // own save would keep it: say so rather than show it cleared.
             // A profile that turned the plugin off says how to turn it on.
             errorMessage = DashboardTicketBridgeError.pluginOffDetail(of: error)
-                ?? PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to clear this setting.", table: .voice))
+                ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to clear this setting.", table: .voice))
             return false
         } catch {
             errorMessage = AppLocalization.string("Could not save \(key): \(UserFacingError.message(for: error))")
@@ -1139,7 +1139,7 @@ enum VoiceConfigurationParser {
     /// Shared help copy for provider endpoint overrides: this redirects the
     /// provider Hermes calls, never Conduit's own dashboard connection.
     private static func customEndpointHelp(_ provider: String) -> String {
-        AppLocalization.string("Optional \(provider)-compatible speech endpoint Hermes should call (for example https://your-host/v1). Leave blank for the provider default. This does not change the server Conduit connects to.", table: .voice)
+        AppLocalization.string("Optional \(provider)-compatible speech endpoint Hermes should call (for example https://your-host/v1). Leave blank for the provider default. This does not change the server Pandora connects to.", table: .voice)
     }
 
     private static func decimalField(for key: String) -> VoiceTypedField? {
@@ -1168,7 +1168,7 @@ enum VoiceConfigurationParser {
             return AppLocalization.string("\(field.label) must be a number between \(String(range.lowerBound)) and \(String(range.upperBound)), or leave blank to remove the override.", table: .voice)
         }
         guard range.contains(parsed) else {
-            return AppLocalization.string("\(field.label) must be between \(String(range.lowerBound)) and \(String(range.upperBound)). Hermes clamps values into this range; Conduit refuses them instead of saving something upstream would silently rewrite.", table: .voice)
+            return AppLocalization.string("\(field.label) must be between \(String(range.lowerBound)) and \(String(range.upperBound)). Hermes clamps values into this range; Pandora refuses them instead of saving something upstream would silently rewrite.", table: .voice)
         }
         return nil
     }

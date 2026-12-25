@@ -43,7 +43,7 @@ enum CustomHeaderIssue: Equatable {
         switch self {
         case .emptyName: return AppLocalization.string("Enter a header name.", table: .connection)
         case .invalidName: return AppLocalization.string("This isn’t a valid header name. Use letters, digits, and dashes.", table: .connection)
-        case .reservedName: return AppLocalization.string("Conduit manages this header itself, so it can't be set here.", table: .connection)
+        case .reservedName: return AppLocalization.string("Pandora manages this header itself, so it can't be set here.", table: .connection)
         case .invalidValue: return AppLocalization.string("Header values can't contain line breaks.", table: .connection)
         }
     }
@@ -83,7 +83,7 @@ enum CustomHeaderPolicy {
     /// token sign-in (Hermes' own header) send it (issue 2442).
     static func note(for header: CustomHeader) -> String? {
         guard header.trimmedName.lowercased() == "authorization" else { return nil }
-        return AppLocalization.string("A sign-in through the system browser uses the Authorization header itself, so this one is left off its requests. Behind a proxy that needs this header, sign in with a password, or set HERMES_DASHBOARD_SESSION_TOKEN on the Hermes host and Conduit asks for that token instead.", table: .connection)
+        return AppLocalization.string("A sign-in through the system browser uses the Authorization header itself, so this one is left off its requests. Behind a proxy that needs this header, sign in with a password, or set HERMES_DASHBOARD_SESSION_TOKEN on the Hermes host and Pandora asks for that token instead.", table: .connection)
     }
 
     /// The headers that may go on the wire: valid ones, names trimmed, the

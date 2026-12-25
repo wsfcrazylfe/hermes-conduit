@@ -12,7 +12,8 @@ import Foundation
 extension AppState {
     /// Whether the host's notifier plugin keeps Studio's films.
     var supportsStudioFilms: Bool {
-        notifierPlugin.reports(StudioFilmsClient.capability)
+        // Pandora build: Studio is cut.
+        false
     }
 
     /// Where the phone keeps the previews it plays; Studio removes it when it closes.

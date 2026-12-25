@@ -18,7 +18,7 @@ import Foundation
 
 struct StartVoiceMessageIntent: AppIntent {
     static let title: LocalizedStringResource = "Start Voice Message"
-    static let description = IntentDescription("Open Conduit on a new chat, recording a voice message.")
+    static let description = IntentDescription("Open Pandora on a new chat, recording a voice message.")
 
     /// iOS 18–25 declaration; see `StartVoiceConversationIntent`. Must stay
     /// a boolean literal for the App Intents metadata processor. The

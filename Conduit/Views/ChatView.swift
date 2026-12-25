@@ -424,6 +424,9 @@ struct ChatView: View {
             )
             // The chat's standing goal, loop and heartbeat (issue 821).
             SessionControlDock(store: appState.sessionControl, appState: appState, openChatID: appState.activeSessionId)
+            // Pandora's session timeline (pandora-timeline plugin): the chat's
+            // task tree and reports, above the composer.
+            PandoraTimelineDock(appState: appState, openChatID: appState.activeSessionId)
             // A turn of the chat running in the gateway, on hermes dashboard
             // (an API chat's, another app's), with its subagents' own steps;
             // its reads fill the queue dock below (Eric, 2026-11-27).
@@ -6515,13 +6518,13 @@ struct EmptyChatState: View {
     var body: some View {
         VStack(spacing: 18) {
             ConduitAppIconArtwork(
-                assetName: appState.appIconChoice.previewAssetName,
+                assetName: "AppIconPreview",
                 size: 62
             )
             VStack(spacing: 6) {
                 Text("Start a conversation")
                     .scaledFont(.title3.weight(.semibold))
-                Text("Conduit is ready when you are.")
+                Text("Pandora is ready when you are.")
                     .scaledFont(.subheadline)
                     .foregroundStyle(.secondary)
             }

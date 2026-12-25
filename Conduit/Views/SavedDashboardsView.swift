@@ -43,7 +43,7 @@ struct SavedDashboardsSettingsDetail: View {
                     .foregroundStyle(.secondary)
                 if appState.savedDashboardsUnsaved {
                     // The store refused the write (issue 4710): what's here may not be what opens next time.
-                    Label(AppLocalization.string("Conduit couldn't save this list on this iPhone just now. It tries again with your next change and when you come back to Conduit.", table: .connection),
+                    Label(AppLocalization.string("Pandora couldn't save this list on this iPhone just now. It tries again with your next change and when you come back to Pandora.", table: .connection),
                           systemImage: "exclamationmark.triangle.fill")
                         .scaledFont(.footnote)
                         .foregroundStyle(.orange)
@@ -68,7 +68,7 @@ struct SavedDashboardsSettingsDetail: View {
                         Label("Ask Which Dashboard at Launch", systemImage: "list.bullet.rectangle")
                     }
                     .accessibilityIdentifier("settings.ask-dashboard-at-launch")
-                    Text("When Conduit opens, your dashboards stay listed until you tap one, instead of signing in to the last one you used. A notification, a link, Siri, CarPlay, the Apple Watch or a call from Hermes still signs in on its own.")
+                    Text("When Pandora opens, your dashboards stay listed until you tap one, instead of signing in to the last one you used. A notification, a link, Siri, CarPlay, the Apple Watch or a call from Hermes still signs in on its own.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                     combineDashboards
@@ -151,7 +151,7 @@ struct SavedDashboardsSettingsDetail: View {
                 }
                 .accessibilityIdentifier("settings.combine-dashboard")
             }
-            Text("Combined dashboards connect when Conduit opens, up to four at a time, and stay connected while you use another one, so switching between them is quick. One that needs you to sign in waits until you open it. Switch on two or more.")
+            Text("Combined dashboards connect when Pandora opens, up to four at a time, and stay connected while you use another one, so switching between them is quick. One that needs you to sign in waits until you open it. Switch on two or more.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }

@@ -57,7 +57,7 @@ struct SpeechServerSettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Your voice is recognized by a server you run, such as Hugging Face speech-to-speech or the one Hermes Live Voice starts. Hermes connects to it for Conduit, so it can run on another machine on your network.", systemImage: "server.rack")
+            Label("Your voice is recognized by a server you run, such as Hugging Face speech-to-speech or the one Hermes Live Voice starts. Hermes connects to it for Pandora, so it can run on another machine on your network.", systemImage: "server.rack")
                 .scaledFont(.footnote)
                 .foregroundStyle(.secondary)
 
@@ -148,7 +148,7 @@ struct SpeechServerSettingsView: View {
                         ))
                         .disabled(!answered || isSaving)
                         .accessibilityIdentifier("voice.speechServer.driveTurns")
-                        Text(AppLocalization.string("For a server with a model of its own, such as a hosted realtime model: it then only listens and reads Hermes' replies aloud. Leave it off for a server you point at Conduit, such as speech-to-speech.", table: .voice))
+                        Text(AppLocalization.string("For a server with a model of its own, such as a hosted realtime model: it then only listens and reads Hermes' replies aloud. Leave it off for a server you point at Pandora, such as speech-to-speech.", table: .voice))
                             .scaledFont(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)

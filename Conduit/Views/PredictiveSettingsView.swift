@@ -71,8 +71,8 @@ struct PredictiveSettingsPage: View {
             if !appState.predictiveIsServed {
                 Label {
                     Text(PluginUpdateAsk.text(
-                        AppLocalization.string("Needs a newer Conduit plugin on your Hermes host (\(Predictive.minimumPlugin) or later).", table: .settings),
-                        lead: AppLocalization.string("Needs Conduit plugin \(Predictive.minimumPlugin) or later.")
+                        AppLocalization.string("Needs a newer Pandora plugin on your Hermes host (\(Predictive.minimumPlugin) or later).", table: .settings),
+                        lead: AppLocalization.string("Needs Pandora plugin \(Predictive.minimumPlugin) or later.")
                     ))
                 } icon: {
                     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
@@ -183,13 +183,13 @@ struct PredictiveSettingsPage: View {
                         if predictionsSlotListed {
                             Text("Fast model on your host: \(fast). Change it in Models & providers under Helper models.")
                         } else {
-                            Text(PluginUpdateAsk.text(AppLocalization.string("Fast model on your host: \(fast). Update the Conduit plugin to change it here.", table: .settings),
+                            Text(PluginUpdateAsk.text(AppLocalization.string("Fast model on your host: \(fast). Update the Pandora plugin to change it here.", table: .settings),
                                                       lead: AppLocalization.string("Fast model on your host: \(fast).", table: .settings)))
                         }
                     } else if predictionsSlotListed {
-                        Text("Your host has no fast model set, so the chat's own model answers. Pick one in Models & providers under Helper models, as Conduit predictions.")
+                        Text("Your host has no fast model set, so the chat's own model answers. Pick one in Models & providers under Helper models, as Pandora predictions.")
                     } else {
-                        Text(PluginUpdateAsk.text(AppLocalization.string("Your host has no fast model set, so the chat's own model answers. Update the Conduit plugin to pick one here.", table: .settings),
+                        Text(PluginUpdateAsk.text(AppLocalization.string("Your host has no fast model set, so the chat's own model answers. Update the Pandora plugin to pick one here.", table: .settings),
                                                       lead: AppLocalization.string("Your host has no fast model set, so the chat's own model answers.", table: .settings)))
                     }
                 }
@@ -225,8 +225,8 @@ struct PredictiveSettingsPage: View {
                 Text("Guides only these guesses, not your agent's usual replies. Kept on this device and sent with each of these requests to your Hermes host's model.")
             } else {
                 Text(PluginUpdateAsk.text(
-                    AppLocalization.string("Instructions need a newer Conduit plugin on your Hermes host (\(Predictive.instructionsMinimumPlugin) or later).", table: .settings),
-                    lead: AppLocalization.string("Needs Conduit plugin \(Predictive.instructionsMinimumPlugin) or later.")
+                    AppLocalization.string("Instructions need a newer Pandora plugin on your Hermes host (\(Predictive.instructionsMinimumPlugin) or later).", table: .settings),
+                    lead: AppLocalization.string("Needs Pandora plugin \(Predictive.instructionsMinimumPlugin) or later.")
                 ))
             }
         }

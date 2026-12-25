@@ -9,7 +9,7 @@
 //  plugin (its `turn-surface` capability) the surface, how the message was
 //  entered and the hash of the exact text it sends; the plugin adds one
 //  line to the context of the turn with that text, such as
-//  "[Conduit: this message came from CarPlay in the user's car, spoken.]".
+//  "[Pandora: this message came from CarPlay in the user's car, spoken.]".
 //  `prompt.submit` refuses keys Hermes doesn't know, so it can't ride there.
 //
 

@@ -1010,9 +1010,9 @@ enum PresentVoiceTool {
     static let tool = VoiceHostTool(
         name: name,
         description: "Confirmations Hermes is waiting on, shown on the user's screen as a panel. list: what's waiting. "
-            + "confirm: only right after the user said yes or the confirming phrase out loud in this call; Conduit "
+            + "confirm: only right after the user said yes or the confirming phrase out loud in this call; Pandora "
             + "checks their words and refuses otherwise. decline: only right after the user said no or not now out "
-            + "loud in this call; Conduit checks their words too and refuses otherwise. Before asking, "
+            + "loud in this call; Pandora checks their words too and refuses otherwise. Before asking, "
             + "tell the user in a sentence what it will do (from its title and preview). List once early in the call: "
             + "some may be waiting from before it.",
         parameters: [
@@ -1058,11 +1058,11 @@ enum PresentVoiceTool {
         let details = String(data: data, encoding: .utf8) ?? ""
         let gptLive = mode == .gptLive
         if !prompt.canConfirm {
-            let no = gptLive ? "Conduit hears it if they say no, they won't answer" : "call \(name) with decline and its id if they say no, they won't answer"
+            let no = gptLive ? "Pandora hears it if they say no, they won't answer" : "call \(name) with decline and its id if they say no, they won't answer"
             return "[A linked person's Hermes asked the user something on their screen: \(details). At the next natural pause, tell the user in a sentence; they type their answer on the panel, or \(no). Don't interrupt the user for it.]"
         }
         if gptLive {
-            return "[Hermes put a confirmation on the user's screen: \(details). At the next natural pause, tell the user in a sentence what it will do and ask whether to go ahead. Conduit hears their answer and answers the panel itself, then tells you how it went: don't delegate their yes or no to Hermes, and never say it's sent or done before Conduit says it was confirmed. If Conduit says nothing about it, their words weren't a clear yes or no: ask them to say yes or no, or tap the panel. Don't interrupt the user for it.]"
+            return "[Hermes put a confirmation on the user's screen: \(details). At the next natural pause, tell the user in a sentence what it will do and ask whether to go ahead. Pandora hears their answer and answers the panel itself, then tells you how it went: don't delegate their yes or no to Hermes, and never say it's sent or done before Pandora says it was confirmed. If Pandora says nothing about it, their words weren't a clear yes or no: ask them to say yes or no, or tap the panel. Don't interrupt the user for it.]"
         }
         return "[Hermes put a confirmation on the user's screen: \(details). At the next natural pause, tell the user in a sentence what it will do and ask whether to go ahead; then call \(name) with confirm or decline and its id. Don't interrupt the user for it.]"
     }
@@ -1074,9 +1074,9 @@ enum PresentVoiceTool {
             return "[The confirmation \"\(prompt.title)\" was already answered on the screen or is no longer waiting; nothing was changed by voice. Don't say it was sent or done unless Hermes reports it.]"
         }
         if outcome == .confirmed {
-            return "[The user said yes out loud, so Conduit confirmed \"\(prompt.title)\" on their screen and Hermes goes ahead with it now. Tell them in a few words that it's going ahead. Don't delegate it again, and don't say it's sent or done: Hermes reports when it is.]"
+            return "[The user said yes out loud, so Pandora confirmed \"\(prompt.title)\" on their screen and Hermes goes ahead with it now. Tell them in a few words that it's going ahead. Don't delegate it again, and don't say it's sent or done: Hermes reports when it is.]"
         }
-        return "[The user said no out loud, so Conduit declined \"\(prompt.title)\" on their screen; Hermes won't do it. Acknowledge it in a few words, and don't delegate it.]"
+        return "[The user said no out loud, so Pandora declined \"\(prompt.title)\" on their screen; Hermes won't do it. Acknowledge it in a few words, and don't delegate it.]"
     }
 
     /// One call. `lastUserTurn` is the user's most recent turn in the call,

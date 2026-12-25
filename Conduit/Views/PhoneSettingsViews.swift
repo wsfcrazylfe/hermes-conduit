@@ -70,13 +70,13 @@ struct PhoneSettingsPage: View {
     var body: some View {
         SettingsDetailContainer {
             ConduitSettingsSection(title: AppLocalization.string("Calendar & phone for Hermes", table: .phone), symbol: "calendar", tint: .red) {
-                Text("Share your calendar, reminders, Focus and phone status with Hermes so your agent can plan around your day, keep your reminders and pick good moments to reach you. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Conduit's notification relay.")
+                Text("Share your calendar, reminders, Focus and phone status with Hermes so your agent can plan around your day, keep your reminders and pick good moments to reach you. It goes straight from this iPhone to your Hermes host, sealed end to end, and never through Pandora's notification relay.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                 if preferences.isOn {
                     statusRows
                 } else if !pluginServes {
-                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to share your calendar and phone status.", table: .phone)))
+                    Text(PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to share your calendar and phone status.", table: .phone)))
                         .scaledFont(.caption)
                         .foregroundStyle(.orange)
                 }
@@ -126,7 +126,7 @@ struct PhoneSettingsPage: View {
             Button("Turn off, keep data on the host") { turnOff(delete: false) }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Conduit stops sending your calendar, reminders, Focus and phone status, and Hermes can't ask for calendar changes. Deleting removes what this iPhone sent from the host.")
+            Text("Pandora stops sending your calendar, reminders, Focus and phone status, and Hermes can't ask for calendar changes. Deleting removes what this iPhone sent from the host.")
         }
     }
 
@@ -279,7 +279,7 @@ struct PhoneSettingsPage: View {
                 Text("New events and reminders").foregroundStyle(.secondary)
             }
             .accessibilityIdentifier("settings.phone.auto-add")
-            Text("Hermes always asks before it changes or deletes anything. Without asking, new items go in when Conduit next runs, with Undo. In a voice call, Hermes asks you out loud.")
+            Text("Hermes always asks before it changes or deletes anything. Without asking, new items go in when Pandora next runs, with Undo. In a voice call, Hermes asks you out loud.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -291,7 +291,7 @@ struct PhoneSettingsPage: View {
                 Label("Focus", systemImage: "moon")
             }
             .accessibilityIdentifier("settings.phone.focus")
-            Text("Add Conduit to a Focus in Settings > Focus > Focus Filters, give it a name for Hermes such as Work, and choose whether Hermes holds its calls while it's on.")
+            Text("Add Pandora to a Focus in Settings > Focus > Focus Filters, give it a name for Hermes such as Work, and choose whether Hermes holds its calls while it's on.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Toggle(isOn: binding(\.status)) {
@@ -306,7 +306,7 @@ struct PhoneSettingsPage: View {
                     Text(AppLocalization.string("With each message", table: .phone))
                 }
                 .accessibilityIdentifier("settings.phone.turn-status")
-                Text(AppLocalization.string("Each message you send from Conduit tells Hermes your battery, Low Power Mode, CarPlay and Focus, as shared above, so it can answer to fit.", table: .phone))
+                Text(AppLocalization.string("Each message you send from Pandora tells Hermes your battery, Low Power Mode, CarPlay and Focus, as shared above, so it can answer to fit.", table: .phone))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -335,7 +335,7 @@ struct PhoneSettingsPage: View {
                 Label("Let Hermes run shortcuts you list", systemImage: "square.2.layers.3d")
             }
             .accessibilityIdentifier("settings.phone.shortcuts")
-            Text("Add shortcuts from the Shortcuts app by name, with a note on what each does. Hermes can ask to run one, with some text as its input, and gets back the text it ends with. A run opens the Shortcuts app, so it happens with Conduit open: Hermes' request waits on a card until you tap Run. With Run without asking on, it runs straight away when Conduit is open.")
+            Text("Add shortcuts from the Shortcuts app by name, with a note on what each does. Hermes can ask to run one, with some text as its input, and gets back the text it ends with. A run opens the Shortcuts app, so it happens with Pandora open: Hermes' request waits on a card until you tap Run. With Run without asking on, it runs straight away when Pandora is open.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if choices.shortcuts {
@@ -378,7 +378,7 @@ struct PhoneSettingsPage: View {
                     Text("Run without asking")
                 }
                 .accessibilityIdentifier("settings.phone.shortcuts.auto")
-                Text("When Conduit is open, a shortcut Hermes asks for runs straight away. When it isn't, it waits on its card.")
+                Text("When Pandora is open, a shortcut Hermes asks for runs straight away. When it isn't, it waits on its card.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -405,10 +405,10 @@ struct PhoneSettingsPage: View {
                 Label("Let Hermes search your photos", systemImage: "photo.on.rectangle")
             }
             .accessibilityIdentifier("settings.phone.photos")
-            Text("Conduit describes each photo on this iPhone, a few at a time while it's open: what's in it (Apple's on-device labels), words in the picture, the town or area, and when it was taken. Only that description goes to your Hermes host, for your newest 5,000 photos, never the photo itself.")
+            Text("Pandora describes each photo on this iPhone, a few at a time while it's open: what's in it (Apple's on-device labels), words in the picture, the town or area, and when it was taken. Only that description goes to your Hermes host, for your newest 5,000 photos, never the photo itself.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("To name the town or area, Conduit looks up the photo's location with Apple's map service. The description also says whether it's a favorite or a screenshot, and its size.")
+            Text("To name the town or area, Pandora looks up the photo's location with Apple's map service. The description also says whether it's a favorite or a screenshot, and its size.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text("When Hermes wants to see a photo, it shows on a card and goes to your host only if you tap Send.")
@@ -423,7 +423,7 @@ struct PhoneSettingsPage: View {
                         .monospacedDigit()
                 }
                 if engine.photoSource.access == .limited {
-                    Text("Conduit sees only the photos you chose for it. To let Hermes search them all, allow full access for Conduit in Settings.")
+                    Text("Pandora sees only the photos you chose for it. To let Hermes search them all, allow full access for Pandora in Settings.")
                         .scaledFont(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -437,7 +437,7 @@ struct PhoneSettingsPage: View {
                 Label("Share the people you pick", systemImage: "person.2")
             }
             .accessibilityIdentifier("settings.phone.contacts")
-            Text("Pick the people Hermes should know, and say who they are to you, such as wife or boss, so \"text my wife\" or \"Mum's birthday\" just works. Hermes gets their name, phone numbers, email addresses and birthday. Conduit reads only the people you pick here, nothing else in your contacts.")
+            Text("Pick the people Hermes should know, and say who they are to you, such as wife or boss, so \"text my wife\" or \"Mum's birthday\" just works. Hermes gets their name, phone numbers, email addresses and birthday. Pandora reads only the people you pick here, nothing else in your contacts.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Text("Their nickname and company go too, when the contact has them.")
@@ -508,7 +508,7 @@ struct PhoneSettingsPage: View {
     private var peopleUpdates: some View {
         switch engine.contactsAccess {
         case .notAsked:
-            Text("Conduit has what each card said when you picked them. To bring in edits you make in Contacts, let Conduit read the people you pick.")
+            Text("Pandora has what each card said when you picked them. To bring in edits you make in Contacts, let Pandora read the people you pick.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Button {
@@ -522,7 +522,7 @@ struct PhoneSettingsPage: View {
             }
             .accessibilityIdentifier("settings.phone.contacts.access")
         case .denied:
-            Text("Edits you make in Contacts reach Hermes only when you pick the person again. To bring them in at each sync, allow Contacts for Conduit in Settings.")
+            Text("Edits you make in Contacts reach Hermes only when you pick the person again. To bring them in at each sync, allow Contacts for Pandora in Settings.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Button(AppLocalization.string("Open Settings")) {
@@ -571,7 +571,7 @@ struct PhoneSettingsPage: View {
             Text("A call starts knowing your phone's battery, CarPlay and Focus, as you share them, so it can keep things short while you drive or focus.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
-            Text("Conduit on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
+            Text("Pandora on your computer follows these switches too: its live calls on the same Hermes profile may read this, once your iPhone has told your Hermes host.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if !voiceUses.entries.isEmpty {
@@ -760,8 +760,8 @@ struct PhoneSettingsPage: View {
                 // A profile that turned the plugin off was reached and refused:
                 // say how to turn it on (issue 1671).
                 errorMessage = appState.phoneSync.deleteRefusedPluginOff.map {
-                    AppLocalization.string("Sharing is off. \($0) Conduit deletes the data there once it's on.", table: .phone)
-                } ?? AppLocalization.string("Sharing is off. The host couldn't be reached, so Conduit deletes the data there the next time it connects.", table: .phone)
+                    AppLocalization.string("Sharing is off. \($0) Pandora deletes the data there once it's on.", table: .phone)
+                } ?? AppLocalization.string("Sharing is off. The host couldn't be reached, so Pandora deletes the data there the next time it connects.", table: .phone)
             }
             choices = PhoneSyncPreferences(calendar: .full, reminders: true, status: true, focus: true)
             voiceUses = HealthVoiceReadLog()
@@ -819,23 +819,23 @@ struct PhonePersonRow: View {
     private func problemNote(_ problem: PhonePersonProblem) -> some View {
         switch problem {
         case .notShared:
-            Label("Conduit can't see this contact, so edits to it don't reach Hermes. Hermes keeps what Conduit last read.",
+            Label("Pandora can't see this contact, so edits to it don't reach Hermes. Hermes keeps what Pandora last read.",
                   systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
             // Only where the picker is attached (not the iPad app on a Mac).
             if PhoneContactAccessPicker.isAvailable() {
-                Button("Let Conduit see them", action: allowAccess)
+                Button("Let Pandora see them", action: allowAccess)
                     .scaledFont(.caption.weight(.semibold))
                     .buttonStyle(.borderless)
             }
         case .notFound:
-            Label("This contact isn't in Contacts any more. Hermes keeps what Conduit last read.",
+            Label("This contact isn't in Contacts any more. Hermes keeps what Pandora last read.",
                   systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
         case .unreadable:
-            Label("Contacts couldn't be read just now. Hermes keeps what Conduit last read.",
+            Label("Contacts couldn't be read just now. Hermes keeps what Pandora last read.",
                   systemImage: "exclamationmark.triangle.fill")
                 .scaledFont(.caption)
                 .foregroundStyle(.orange)
@@ -890,7 +890,7 @@ struct PhoneSharingConsentSheet: View {
                         .accessibilityHidden(true)
                     Text("Share your calendar and phone with Hermes?")
                         .scaledFont(.title2.weight(.semibold))
-                    Label(AppLocalization.string("Conduit sends what you chose to the \(profile) profile on \(host), sealed end to end. It never goes through Conduit's notification relay, and Conduit's developer can't see it.", table: .phone), systemImage: "lock.shield")
+                    Label(AppLocalization.string("Pandora sends what you chose to the \(profile) profile on \(host), sealed end to end. It never goes through Pandora's notification relay, and Pandora's developer can't see it.", table: .phone), systemImage: "lock.shield")
                     Label("Your agent reads it when you ask, or when a task you set up needs it. Whatever it reads goes to the AI model provider your Hermes uses, under that provider's terms. If your Hermes is hosted by someone else, such as Hermes Cloud, they can read it too.", systemImage: "sparkles")
                     Label("Events can include other people's names. Notes, attendees and email addresses stay on this iPhone unless you turn them on.", systemImage: "person.2")
                     Label("Hermes can only ask for calendar changes. You approve each one unless you choose to let new items in without asking, and changes or deletions always ask.", systemImage: "hand.raised")

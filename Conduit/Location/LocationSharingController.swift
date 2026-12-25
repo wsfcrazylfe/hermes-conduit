@@ -30,7 +30,7 @@ enum LocationSharingError: LocalizedError {
         case .noDashboard:
             return AppLocalization.string("Connect to your Hermes dashboard first.", table: .phone)
         case .permissionDenied:
-            return AppLocalization.string("Conduit doesn't have permission to use your location. Allow it in the Settings app under Privacy & Security > Location Services > Conduit.", table: .phone)
+            return AppLocalization.string("Pandora doesn't have permission to use your location. Allow it in the Settings app under Privacy & Security > Location Services > Pandora.", table: .phone)
         case .unreadable:
             return AppLocalization.string("Unlock your iPhone and try again.", table: .phone)
         }

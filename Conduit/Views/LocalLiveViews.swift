@@ -149,7 +149,7 @@ struct LocalLiveOwnModelToggle: View {
                 ))
                 .disabled(isSaving)
                 .accessibilityIdentifier("voice.localLive.ownModel")
-                Text(AppLocalization.string("For a hosted realtime model, such as OpenAI Realtime or Qwen: it holds the call itself with Conduit's instructions and tools, and hands the work to Hermes as jobs. The call's instructions are sent to that server, with this profile's SOUL.md when the personality switch below is on. Classic voice and Apple Watch calls still get Hermes' replies, read aloud by it. Off, your fast model answers.", table: .voice))
+                Text(AppLocalization.string("For a hosted realtime model, such as OpenAI Realtime or Qwen: it holds the call itself with Pandora's instructions and tools, and hands the work to Hermes as jobs. The call's instructions are sent to that server, with this profile's SOUL.md when the personality switch below is on. Classic voice and Apple Watch calls still get Hermes' replies, read aloud by it. Off, your fast model answers.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -247,7 +247,7 @@ struct LocalLiveFrontModelSettingsView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if loaded && status == nil {
-                Text(pluginOffReason ?? PluginUpdateAsk.text(AppLocalization.string("Update the Conduit plugin on your Hermes host to use a fast model.", table: .voice)))
+                Text(pluginOffReason ?? PluginUpdateAsk.text(AppLocalization.string("Update the Pandora plugin on your Hermes host to use a fast model.", table: .voice)))
                     .scaledFont(.footnote)
                     .foregroundStyle(.orange)
             } else {

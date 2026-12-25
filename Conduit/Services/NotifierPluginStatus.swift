@@ -615,7 +615,7 @@ extension NotifierPluginStatus {
         case "workspace-files":
             return AppLocalization.string("The Folder is closed: Hermes couldn't say which folder it keeps files in. Check the files settings on the host.", table: .notifications)
         default:
-            return AppLocalization.string("The plugin reports a limit on this host that this version of Conduit doesn't know (\(code)).", table: .notifications)
+            return AppLocalization.string("The plugin reports a limit on this host that this version of Pandora doesn't know (\(code)).", table: .notifications)
         }
     }
 
@@ -661,7 +661,7 @@ enum PluginUpdateAsk {
 
     /// What a host managed by `managedBy` says in place of the ask.
     static func managedAsk(by managedBy: String) -> String {
-        AppLocalization.string("The Conduit plugin on this host doesn't have this yet.", table: .notifications)
+        AppLocalization.string("The Pandora plugin on this host doesn't have this yet.", table: .notifications)
             + " " + NotifierPluginStatus.managedText(managedBy)
     }
 

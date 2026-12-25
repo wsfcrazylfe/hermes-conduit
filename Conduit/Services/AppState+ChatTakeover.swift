@@ -453,15 +453,15 @@ extension AppState {
     static func chatTakeoverFailureMessage(_ error: Error) -> String {
         switch error {
         case ChatTakeoverError.pluginMissing:
-            return PluginUpdateAsk.text(AppLocalization.string("Update the Conduit notifier plugin on your Hermes host to take chats over."))
+            return PluginUpdateAsk.text(AppLocalization.string("Update the Pandora notifier plugin on your Hermes host to take chats over."))
         case ChatTakeoverError.pluginOff(let remedy):
             return remedy
         case ChatTakeoverError.unsupported:
             return AppLocalization.string("This Hermes version can't hand a chat over.")
         case ChatTakeoverError.malformed:
             // A managed host's plugin isn't missing the route: keep the retry, name who updates it.
-            return PluginUpdateAsk.text(AppLocalization.string("The Conduit notifier plugin gave an unexpected answer. Update it on your Hermes host and try again."),
-                                        instead: AppLocalization.string("The Conduit notifier plugin gave an unexpected answer. Try again in a moment."))
+            return PluginUpdateAsk.text(AppLocalization.string("The Pandora notifier plugin gave an unexpected answer. Update it on your Hermes host and try again."),
+                                        instead: AppLocalization.string("The Pandora notifier plugin gave an unexpected answer. Try again in a moment."))
         default:
             let detail = UserFacingError.message(for: error).trimmingCharacters(in: .whitespacesAndNewlines)
             guard !detail.isEmpty, !(error is DashboardTicketBridgeError) else {

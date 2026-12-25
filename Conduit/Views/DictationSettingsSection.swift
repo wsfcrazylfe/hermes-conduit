@@ -86,7 +86,7 @@ struct DictationSettingsSection: View {
                 .scaledFont(.subheadline.weight(.semibold))
             Text(vocabulary.isShared
                  ? AppLocalization.string("Names and terms dictation and calls should expect, written the way you want them: your company, people, products. Kept on your Hermes, so your other devices and Hermes' own speech to text use them too.", table: .voice)
-                 : AppLocalization.string("Names and terms dictation and calls should expect, written the way you want them: your company, people, products. Update the Conduit plugin and your Hermes keeps them for your other devices and its own speech to text.", table: .voice))
+                 : AppLocalization.string("Names and terms dictation and calls should expect, written the way you want them: your company, people, products. Update the Pandora plugin and your Hermes keeps them for your other devices and its own speech to text.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             ForEach(words, id: \.self) { word in
@@ -174,7 +174,7 @@ struct DictationSettingsSection: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Corrections")
                 .scaledFont(.subheadline.weight(.semibold))
-            Text("What dictation keeps getting wrong, and what you meant. Whatever engine heard it, the words are fixed before they reach the message, and calls are told too. When you fix dictated words before sending, Conduit offers to remember the fix.")
+            Text("What dictation keeps getting wrong, and what you meant. Whatever engine heard it, the words are fixed before they reach the message, and calls are told too. When you fix dictated words before sending, Pandora offers to remember the fix.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             ForEach(corrections) { pair in

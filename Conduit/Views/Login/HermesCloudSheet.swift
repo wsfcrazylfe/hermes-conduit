@@ -83,7 +83,7 @@ struct HermesCloudSheet: View {
     private var signedOutSection: some View {
         Section {
             Text(AppLocalization.string(
-                "Sign in with your Nous account once, and Conduit lists the agents Hermes Cloud runs for you. Pick one to connect, with no address to type.",
+                "Sign in with your Nous account once, and Pandora lists the agents Hermes Cloud runs for you. Pick one to connect, with no address to type.",
                 table: .connection
             ))
             .scaledFont(.subheadline)

@@ -163,7 +163,7 @@ struct ConnectLinkSheet: View {
                 .scaledFont(.title2.weight(.semibold))
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
-            Text("Check the address before you sign in. Conduit connects only when you tap Sign in.")
+            Text("Check the address before you sign in. Pandora connects only when you tap Sign in.")
                 .scaledFont(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

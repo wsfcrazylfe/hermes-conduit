@@ -4,7 +4,7 @@
 
 name: Conduit
 options:
-  bundleIdPrefix: com.milim
+  bundleIdPrefix: com.wsfcrazylfe
   deploymentTarget:
     iOS: "18.0"
   developmentLanguage: en
@@ -14,15 +14,15 @@ settings:
     SWIFT_VERSION: "5.9"
     IPHONEOS_DEPLOYMENT_TARGET: "18.0"
     ENABLE_BITCODE: NO
-    DEVELOPMENT_TEAM: U2TH557QA8
+    DEVELOPMENT_TEAM: LHZA667C6K
     CODE_SIGN_STYLE: Manual
     MARKETING_VERSION: "0.1.15"
-    CURRENT_PROJECT_VERSION: "162"
+    CURRENT_PROJECT_VERSION: "170"
     # The push relay used when Settings is blank (Info.plist
     # ConduitDefaultRelayURL). Empty means https://push.milim.dev; a build
     # signed for its own relay sets an https URL, e.g.
     # xcodebuild CONDUIT_DEFAULT_RELAY_URL=https://push.example.com
-    CONDUIT_DEFAULT_RELAY_URL: ""
+    CONDUIT_DEFAULT_RELAY_URL: "https://www.pandora.pub/conduit-push"
     # The app's link scheme (Info.plist CFBundleURLSchemes, ConduitAppLink).
     # Conduit Dev (scripts/mac-dev) registers its own, so conduit:// links
     # keep opening the installed Conduit.
@@ -57,10 +57,7 @@ targets:
     sources:
       - path: Conduit
         excludes:
-          - "Resources/AlternateIcons/**"
           - "Cards/card-runtime.js"
-      - path: Conduit/Resources/AlternateIcons
-        buildPhase: resources
       # The card runtime the hidden web view's workers run (CardRuntime.swift):
       # a resource, never a source to compile.
       - path: Conduit/Cards/card-runtime.js
@@ -74,7 +71,7 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.milim.relay
+        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora
         PRODUCT_NAME: Conduit
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Conduit/Info.plist
@@ -185,7 +182,7 @@ targets:
       - path: Conduit/Views/Components/ReplyHTML.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.milim.relay.watchkitapp
+        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.watchkitapp
         PRODUCT_NAME: ConduitWatch
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitWatch/Info.plist
@@ -222,7 +219,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.milim.relay.watchkitapp.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.watchkitapp.widgets
         PRODUCT_NAME: ConduitWatchWidgets
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitWatch/Widgets/Info.plist
@@ -234,7 +231,7 @@ targets:
         PROVISIONING_PROFILE_SPECIFIER: ""
   ConduitNotificationService:
     # Decrypts end-to-end encrypted notifications before iOS shows them
-    # (#431). APNs still targets com.milim.relay; this App ID has no Push
+    # (#431). APNs still targets com.wsfcrazylfe.pandora; this App ID has no Push
     # capability of its own.
     type: app-extension
     platform: iOS
@@ -265,7 +262,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.milim.relay.NotificationService
+        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.NotificationService
         PRODUCT_NAME: ConduitNotificationService
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitNotificationService/Info.plist
@@ -312,7 +309,7 @@ targets:
       - sdk: MapKit.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.milim.relay.LocationPush
+        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.LocationPush
         PRODUCT_NAME: ConduitLocationPush
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitLocationPush/Info.plist
@@ -353,7 +350,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.milim.relay.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.widgets
         PRODUCT_NAME: ConduitWidgets
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitWidgets/Info.plist
@@ -400,7 +397,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.milim.relay.ShareExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.ShareExtension
         PRODUCT_NAME: ConduitShareExtension
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitShareExtension/Info.plist

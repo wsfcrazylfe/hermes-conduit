@@ -251,8 +251,8 @@ struct PagesListContent: View {
         // Another combined dashboard that keeps pages still lists its own.
         if !appState.notifierPlugin.mayServe(PagesClient.capability), listed.isEmpty {
             unavailable(
-                title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Conduit plugin"))),
-                detail: Text(AppLocalization.string("Live Pages need a newer Conduit plugin on your Hermes host.", table: .chat)),
+                title: Text(PluginUpdateAsk.title(AppLocalization.string("Update the Pandora plugin"))),
+                detail: Text(AppLocalization.string("Live Pages need a newer Pandora plugin on your Hermes host.", table: .chat)),
                 symbol: "arrow.down.circle"
             )
         } else if shown.isEmpty, case .failed(let message) = model.phase {

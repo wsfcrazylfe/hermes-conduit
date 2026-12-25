@@ -485,7 +485,7 @@ struct VoiceSettingsView: View {
             .accessibilityIdentifier("voice.enableToggle")
             Text(voiceEnabled
                  ? AppLocalization.string("Voice is on for \(profileDisplayName) on this iPhone.", table: .voice)
-                 : AppLocalization.string("Turn this on to talk to \(profileDisplayName). Conduit asks for the microphone and Speech Recognition, and uses this iPhone to hear you and to speak the replies. Nothing to set up on Hermes.", table: .voice))
+                 : AppLocalization.string("Turn this on to talk to \(profileDisplayName). Pandora asks for the microphone and Speech Recognition, and uses this iPhone to hear you and to speak the replies. Nothing to set up on Hermes.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if isApplyingDefaults {
@@ -569,9 +569,9 @@ struct VoiceSettingsView: View {
             return setupStep(
                 AppLocalization.string("Microphone", table: .voice),
                 detail: SystemSettings.worded(
-                    iPhone: AppLocalization.string("Not allowed. Allow the microphone for Conduit in iPhone Settings.", table: .voice),
-                    iPad: AppLocalization.string("Not allowed. Allow the microphone for Conduit in iPad Settings.", table: .voice),
-                    mac: AppLocalization.string("Not allowed. Allow the microphone for Conduit in System Settings → Privacy & Security → Microphone.", table: .voice)
+                    iPhone: AppLocalization.string("Not allowed. Allow the microphone for Pandora in iPhone Settings.", table: .voice),
+                    iPad: AppLocalization.string("Not allowed. Allow the microphone for Pandora in iPad Settings.", table: .voice),
+                    mac: AppLocalization.string("Not allowed. Allow the microphone for Pandora in System Settings → Privacy & Security → Microphone.", table: .voice)
                 ),
                 state: .attention,
                 fix: (label: AppLocalization.string("Open Settings"), action: { SystemSettings.open(.microphone) })
@@ -598,9 +598,9 @@ struct VoiceSettingsView: View {
                 return setupStep(
                     title,
                     detail: SystemSettings.worded(
-                        iPhone: AppLocalization.string("Speech Recognition isn't allowed. Allow it for Conduit in iPhone Settings, or pick another under Listens with.", table: .voice),
-                        iPad: AppLocalization.string("Speech Recognition isn't allowed. Allow it for Conduit in iPad Settings, or pick another under Listens with.", table: .voice),
-                        mac: AppLocalization.string("Speech Recognition isn't allowed. Allow it for Conduit in System Settings → Privacy & Security → Speech Recognition, or pick another under Listens with.", table: .voice)
+                        iPhone: AppLocalization.string("Speech Recognition isn't allowed. Allow it for Pandora in iPhone Settings, or pick another under Listens with.", table: .voice),
+                        iPad: AppLocalization.string("Speech Recognition isn't allowed. Allow it for Pandora in iPad Settings, or pick another under Listens with.", table: .voice),
+                        mac: AppLocalization.string("Speech Recognition isn't allowed. Allow it for Pandora in System Settings → Privacy & Security → Speech Recognition, or pick another under Listens with.", table: .voice)
                     ),
                     state: .attention,
                     fix: (label: AppLocalization.string("Open Settings"), action: { SystemSettings.open(.speechRecognition) })
@@ -981,7 +981,7 @@ struct VoiceSettingsView: View {
                     Text(AppLocalization.string("Pause before sending", table: .voice)).foregroundStyle(.secondary)
                 }
                 .onChange(of: turnPause.choice) { _, newValue in turnPauseChoice = newValue }
-                Text(AppLocalization.string("How long you can pause to think before Conduit sends what you said: about 1 second, 3.5 or 5. It counts wherever you talk hands-free: CarPlay, calls from Hermes and a locked phone too.", table: .voice))
+                Text(AppLocalization.string("How long you can pause to think before Pandora sends what you said: about 1 second, 3.5 or 5. It counts wherever you talk hands-free: CarPlay, calls from Hermes and a locked phone too.", table: .voice))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1002,7 +1002,7 @@ struct VoiceSettingsView: View {
             .disabled(pushToTalk != nil && pushToTalkEnabled)
             Text(pushToTalk != nil && pushToTalkEnabled
                 ? AppLocalization.string("Not used while push to talk is on: each turn starts when you hold the button.", table: .voice)
-                : AppLocalization.string("When enabled, Conduit automatically listens again after each response and keeps listening through long silences until you pause the mic. When disabled, the session stays open and you start the next listening turn manually. This does not change Pause Mic, Interrupt, Close, or wake-word settings.", table: .voice))
+                : AppLocalization.string("When enabled, Pandora automatically listens again after each response and keeps listening through long silences until you pause the mic. When disabled, the session stays open and you start the next listening turn manually. This does not change Pause Mic, Interrupt, Close, or wake-word settings.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if let lockedListening {
@@ -1017,7 +1017,7 @@ struct VoiceSettingsView: View {
                     }
                 ))
                 .onChange(of: lockedListening.enabled) { _, newValue in keepListeningWhenLocked = newValue }
-                Text("A voice conversation that is already listening keeps going when you lock the phone or switch apps, so you can talk hands-free. While locked, Conduit always listens again after each response and keeps listening through silence. End it by saying a goodbye phrase or from the app. Uses more battery.")
+                Text("A voice conversation that is already listening keeps going when you lock the phone or switch apps, so you can talk hands-free. While locked, Pandora always listens again after each response and keeps listening through silence. End it by saying a goodbye phrase or from the app. Uses more battery.")
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -1753,8 +1753,8 @@ struct VoiceSettingsView: View {
         ConduitSettingsSection(title: AppLocalization.string("Read Aloud"), symbol: "speaker.wave.2", tint: .conduitAccent) {
             Toggle("Read replies aloud", isOn: $readsRepliesAloud)
                 .accessibilityIdentifier("voice.readRepliesAloud")
-                .accessibilityHint("Reads each reply in the open chat as it arrives, whether you typed or dictated the message, and each new message from the bots of the group room you have open. Stop it from the player or the speaker button. A reading starts only while Conduit is on screen, then carries on with the phone locked.")
-            Text("Reads each reply in the open chat as it arrives, whether you typed or dictated the message, and each new message from the bots of the group room you have open. Stop it from the player or the speaker button. A reading starts only while Conduit is on screen, then carries on with the phone locked.")
+                .accessibilityHint("Reads each reply in the open chat as it arrives, whether you typed or dictated the message, and each new message from the bots of the group room you have open. Stop it from the player or the speaker button. A reading starts only while Pandora is on screen, then carries on with the phone locked.")
+            Text("Reads each reply in the open chat as it arrives, whether you typed or dictated the message, and each new message from the bots of the group room you have open. Stop it from the player or the speaker button. A reading starts only while Pandora is on screen, then carries on with the phone locked.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
                 // The switch's hint already reads this.
@@ -1821,9 +1821,9 @@ struct VoiceSettingsView: View {
                 if actions.runTTSTest != nil, !isRunningTest { runTest(kind: .tts) }
             })
             Text(verbatim: SystemSettings.worded(
-                iPhone: AppLocalization.string("Conduit uses the best voice installed for the reply's language, or the one you pick. Siri's own voices aren't open to apps, and Premium voices come closest: search iPhone Settings for “Voices” to download them.", table: .voice),
-                iPad: AppLocalization.string("Conduit uses the best voice installed for the reply's language, or the one you pick. Siri's own voices aren't open to apps, and Premium voices come closest: search iPad Settings for “Voices” to download them.", table: .voice),
-                mac: AppLocalization.string("Conduit uses the best voice installed for the reply's language, or the one you pick. Siri's own voices aren't open to apps, and Premium voices come closest: search System Settings for “Voices” to download them.", table: .voice)
+                iPhone: AppLocalization.string("Pandora uses the best voice installed for the reply's language, or the one you pick. Siri's own voices aren't open to apps, and Premium voices come closest: search iPhone Settings for “Voices” to download them.", table: .voice),
+                iPad: AppLocalization.string("Pandora uses the best voice installed for the reply's language, or the one you pick. Siri's own voices aren't open to apps, and Premium voices come closest: search iPad Settings for “Voices” to download them.", table: .voice),
+                mac: AppLocalization.string("Pandora uses the best voice installed for the reply's language, or the one you pick. Siri's own voices aren't open to apps, and Premium voices come closest: search System Settings for “Voices” to download them.", table: .voice)
             ))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
@@ -1852,16 +1852,16 @@ struct VoiceSettingsView: View {
                 EmptyView()
             case .permissionRequired:
                 Text(verbatim: SystemSettings.worded(
-                    iPhone: AppLocalization.string("Enable Speech Recognition in Settings > Conduit > Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice),
-                    iPad: AppLocalization.string("Enable Speech Recognition in Settings > Conduit > Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice),
+                    iPhone: AppLocalization.string("Enable Speech Recognition in Settings > Pandora > Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice),
+                    iPad: AppLocalization.string("Enable Speech Recognition in Settings > Pandora > Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice),
                     mac: AppLocalization.string("Enable Speech Recognition in System Settings → Privacy & Security → Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice)
                 ))
                     .scaledFont(.caption)
                     .foregroundStyle(.secondary)
             case .permissionDenied:
                 Text(verbatim: SystemSettings.worded(
-                    iPhone: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Conduit > Speech Recognition."),
-                    iPad: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Conduit > Speech Recognition."),
+                    iPhone: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Pandora > Speech Recognition."),
+                    iPad: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Pandora > Speech Recognition."),
                     mac: AppLocalization.string("Speech Recognition permission was denied. Please enable it in System Settings → Privacy & Security → Speech Recognition.")
                 ))
                     .scaledFont(.caption)
@@ -2078,14 +2078,14 @@ struct VoiceSettingsView: View {
                 testStatus = nil
             } else if case .permissionRequired = appleSpeechAvailability {
                 testStatus = SystemSettings.worded(
-                    iPhone: AppLocalization.string("Enable Speech Recognition in Settings > Conduit > Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice),
-                    iPad: AppLocalization.string("Enable Speech Recognition in Settings > Conduit > Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice),
+                    iPhone: AppLocalization.string("Enable Speech Recognition in Settings > Pandora > Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice),
+                    iPad: AppLocalization.string("Enable Speech Recognition in Settings > Pandora > Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice),
                     mac: AppLocalization.string("Enable Speech Recognition in System Settings → Privacy & Security → Speech Recognition, then retry selecting \"On this iPhone\".", table: .voice)
                 )
             } else if case .permissionDenied = appleSpeechAvailability {
                 testStatus = SystemSettings.worded(
-                    iPhone: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Conduit > Speech Recognition."),
-                    iPad: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Conduit > Speech Recognition."),
+                    iPhone: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Pandora > Speech Recognition."),
+                    iPad: AppLocalization.string("Speech Recognition permission was denied. Please enable it in Settings > Pandora > Speech Recognition."),
                     mac: AppLocalization.string("Speech Recognition permission was denied. Please enable it in System Settings → Privacy & Security → Speech Recognition.")
                 )
             } else if case .unsupported = appleSpeechAvailability {
@@ -2265,18 +2265,18 @@ private struct WakePhraseSettingsSection: View {
                 }
             ))
             .disabled(isRequestingPermission)
-            Text("Say the phrase while Conduit is open to start voice on this profile, in whichever voice mode it uses. Listening runs on this iPhone, stops during calls and in the background, and the microphone indicator stays on while it listens.")
+            Text("Say the phrase while Pandora is open to start voice on this profile, in whichever voice mode it uses. Listening runs on this iPhone, stops during calls and in the background, and the microphone indicator stays on while it listens.")
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             if permissionDenied {
-                Label("Allow Microphone and Speech Recognition for Conduit in Settings to use a wake phrase.", systemImage: "exclamationmark.triangle")
+                Label("Allow Microphone and Speech Recognition for Pandora in Settings to use a wake phrase.", systemImage: "exclamationmark.triangle")
                     .scaledFont(.caption)
                     .foregroundStyle(.orange)
             }
             if !phrases.isEmpty {
                 SpokenPhraseListEditor(
                     title: AppLocalization.string("Wake phrases", table: .voice),
-                    purposeText: AppLocalization.string("Use at least two words, such as \"\(model.suggestedPhrase)\". Add a second spelling if Conduit mishears a name.", table: .voice),
+                    purposeText: AppLocalization.string("Use at least two words, such as \"\(model.suggestedPhrase)\". Add a second spelling if Pandora mishears a name.", table: .voice),
                     initialPhrases: phrases,
                     onChange: { save($0) }
                 )
@@ -2663,7 +2663,7 @@ struct VoiceCallSaveStatusSection: View {
                      AppLocalization.string("Your Hermes server can't save voice calls yet. Install or update the Hermes notifier plugin on your Hermes server, then tap Save Now.", table: .voice),
                      lead: AppLocalization.string("Your Hermes server can't save voice calls yet.", table: .voice)
                  )
-                 : AppLocalization.string("These calls are kept on this device and Conduit retries them automatically. It keeps up to 20 calls, and a call that still hasn't saved after 7 days is dropped.", table: .voice))
+                 : AppLocalization.string("These calls are kept on this device and Pandora retries them automatically. It keeps up to 20 calls, and a call that still hasn't saved after 7 days is dropped.", table: .voice))
                 .scaledFont(.caption)
                 .foregroundStyle(.secondary)
             Button {

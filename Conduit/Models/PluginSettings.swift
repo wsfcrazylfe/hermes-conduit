@@ -108,7 +108,7 @@ enum PluginSettings {
 
         var errorDescription: String? {
             switched
-                ? AppLocalization.string("Conduit switched profiles after saving some keys, so the other settings weren't saved.", table: .bots)
+                ? AppLocalization.string("Pandora switched profiles after saving some keys, so the other settings weren't saved.", table: .bots)
                 : AppLocalization.string("The keys were saved, but the other settings weren't: \(reason)", table: .bots)
         }
     }

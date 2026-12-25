@@ -282,7 +282,7 @@ extension AppState {
                 + LiveVoiceStyle.askFirstInstructions(on: voiceBackgroundJobSupervisor.asksBeforeSending)
                 + liveCallStyle.instructions
                 + (voiceBackgroundJobSupervisor.liveThread != nil
-                    ? "\n[When Conduit says it will handle a question in the chat this call is attached to, do not delegate its answer as a chat message or say it was sent before Conduit confirms. If Conduit reports no clear choice, ask again.]"
+                    ? "\n[When Pandora says it will handle a question in the chat this call is attached to, do not delegate its answer as a chat message or say it was sent before Pandora confirms. If Pandora reports no clear choice, ask again.]"
                     : "")
         let vocabulary = DictationVocabulary.liveCallNote()
         let language = LiveVoiceLanguage.current

@@ -104,11 +104,7 @@ struct CombinedDashboardBotPortrait<MenuContent: View>: View {
             image: url.flatMap { ProfileAvatarImageCache.image(at: $0) },
             size: size,
             playback: animated ? playback : nil,
-            face: bot.faceLook,
-            // Pets as pictures: its pet, read from its own dashboard.
-            petProfile: bot.name,
-            petDashboard: section.dashboardID,
-            petMoves: animated
+            face: bot.faceLook
         )
     }
 
@@ -148,13 +144,6 @@ struct CombinedDashboardBotPortrait<MenuContent: View>: View {
                     if isUnread, !status.isNeedsYouForDot {
                         BotsHomeUnreadDot().offset(x: -2, y: 2)
                     }
-                }
-                .overlay(alignment: .leading) {
-                    // Its pet (petdex), read from its own dashboard, where
-                    // this dashboard's portraits hold theirs.
-                    BotPetMark(profile: bot.name, dashboard: section.dashboardID, pose: PetPose(status),
-                               height: max(22, portraitSize * 0.38), moving: animates, besideFace: true)
-                        .offset(x: -8)
                 }
                 .overlay(alignment: .bottomTrailing) {
                     if mergeReady || room == .member {

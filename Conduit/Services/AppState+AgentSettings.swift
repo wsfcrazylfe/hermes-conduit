@@ -227,7 +227,7 @@ extension AppState {
         ))
         catalog.append(boolDescriptor(
             key: "voice.keep_listening_when_locked", section: "Conversation", title: "Keep listening when locked",
-            description: "Keeps a Classic voice conversation listening with the phone locked or Conduit in the background.",
+            description: "Keeps a Classic voice conversation listening with the phone locked or Pandora in the background.",
             tier: .ask, displayTitle: { AppLocalization.string("Keep listening when locked") },
             read: { self.keepVoiceListeningWhenLocked },
             write: { _ = self.setKeepVoiceListeningWhenLocked($0) }

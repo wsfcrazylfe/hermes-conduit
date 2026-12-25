@@ -82,7 +82,7 @@ struct ChatTakeoverState: Equatable {
         switch owner {
         case .desktop: return AppLocalization.string("This chat is open in Hermes Desktop. Take it over to send from here.", table: .chat)
         case .terminal: return AppLocalization.string("This chat is open in a Hermes terminal. Take it over to send from here.", table: .chat)
-        case .otherBot: return AppLocalization.string("This bot is answering a message from another bot. Take the chat over, and Conduit sends yours when it finishes.", table: .chat)
+        case .otherBot: return AppLocalization.string("This bot is answering a message from another bot. Take the chat over, and Pandora sends yours when it finishes.", table: .chat)
         case .otherWindow: return AppLocalization.string("This chat is open in another Hermes window. Take it over to send from here.", table: .chat)
         }
     }
@@ -90,10 +90,10 @@ struct ChatTakeoverState: Equatable {
     /// Progress, while Conduit waits for the other app to let go.
     var takingOverMessage: String {
         switch owner {
-        case .desktop: return AppLocalization.string("Taking this chat over from Hermes Desktop. If it's replying, Conduit waits for the reply to finish.", table: .chat)
-        case .terminal: return AppLocalization.string("Taking this chat over from a Hermes terminal. If it's replying, Conduit waits for the reply to finish.", table: .chat)
-        case .otherBot: return AppLocalization.string("This bot is answering a message from another bot. Conduit sends yours when it finishes.", table: .chat)
-        case .otherWindow: return AppLocalization.string("Taking this chat over from another Hermes window. If it's replying, Conduit waits for the reply to finish.", table: .chat)
+        case .desktop: return AppLocalization.string("Taking this chat over from Hermes Desktop. If it's replying, Pandora waits for the reply to finish.", table: .chat)
+        case .terminal: return AppLocalization.string("Taking this chat over from a Hermes terminal. If it's replying, Pandora waits for the reply to finish.", table: .chat)
+        case .otherBot: return AppLocalization.string("This bot is answering a message from another bot. Pandora sends yours when it finishes.", table: .chat)
+        case .otherWindow: return AppLocalization.string("Taking this chat over from another Hermes window. If it's replying, Pandora waits for the reply to finish.", table: .chat)
         }
     }
 
@@ -110,7 +110,7 @@ struct ChatTakeoverState: Equatable {
     /// The notice while Conduit on another device or the web chat holds it.
     static var heldHereMessage: String {
         AppLocalization.string(
-            "This chat is open in Conduit on another device or in the Hermes web chat. Send from there, or close it there and try again.", table: .chat
+            "This chat is open in Pandora on another device or in the Hermes web chat. Send from there, or close it there and try again.", table: .chat
         )
     }
 

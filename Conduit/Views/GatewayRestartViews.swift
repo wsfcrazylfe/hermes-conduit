@@ -113,7 +113,7 @@ struct GatewayRestartStatusView: View {
             )
         case .unsupported:
             return GatewayRestartRow(
-                title: AppLocalization.string("This Hermes can't restart its gateway from Conduit", table: .connection),
+                title: AppLocalization.string("This Hermes can't restart its gateway from Pandora", table: .connection),
                 detail: AppLocalization.string("Update Hermes, or run hermes gateway restart on the host.", table: .connection),
                 symbol: "exclamationmark.circle.fill",
                 tint: .orange

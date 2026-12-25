@@ -815,13 +815,13 @@ final class HermesNativeCalls: NSObject {
         let onScreen = await waitForPhoneScreen()
         guard calls[id] != nil, !Task.isCancelled else { return }
         if onScreen {
-            HermesCallTrace.shared.note("Conduit on screen: opening like the Talk button")
+            HermesCallTrace.shared.note("Pandora on screen: opening like the Talk button")
             await openThroughRoute(id, target: target, appState: appState)
             return
         }
         // Answered locked, Conduit stays in the background, where nothing
         // routes: the call opens its chat itself.
-        HermesCallTrace.shared.note("Conduit in the background: opening from the call")
+        HermesCallTrace.shared.note("Pandora in the background: opening from the call")
         let connectionWait = Date()
         let wasConnected = appState.isConnected
         var connected = await CarPlayVoiceCoordinator.awaitConnection(of: appState, timeout: Self.connectionTimeout)
@@ -833,7 +833,7 @@ final class HermesNativeCalls: NSObject {
         // A cold launch can take longer to come on screen: once it has, the
         // same race holds.
         if PhoneScenePresence.isInForeground {
-            HermesCallTrace.shared.note("Conduit came on screen: opening like the Talk button")
+            HermesCallTrace.shared.note("Pandora came on screen: opening like the Talk button")
             await openThroughRoute(id, target: target, appState: appState)
             return
         }
@@ -996,7 +996,7 @@ final class HermesNativeCalls: NSObject {
     // MARK: Calls the user starts
 
     /// A call the user started with Siri (issue 3421): "Call <bot> in
-    /// Conduit". Nothing rang, so nothing is settled or told to Hermes
+    /// Pandora". Nothing rang, so nothing is settled or told to Hermes
     /// when it ends.
     private struct OutgoingCall {
         let profile: String
@@ -1038,7 +1038,7 @@ final class HermesNativeCalls: NSObject {
     }
 
     /// Starts a call to a bot through CallKit: Hermes connects, a fresh
-    /// voice conversation with the bot starts as Siri's "Talk to Conduit"
+    /// voice conversation with the bot starts as Siri's "Talk to Pandora"
     /// does, and the CallKit call lasts as long as it runs. iOS takes an
     /// outgoing call only from an app on screen (issue 4067: error 6 from
     /// the background or a locked iPhone), so one it refuses rings the
@@ -1059,15 +1059,15 @@ final class HermesNativeCalls: NSObject {
         guard Self.ringsBack(after: refused.code) else { return .failed }
         if let comeForward, Self.comesForwardFirst(unlocked: UIApplication.shared.isProtectedDataAvailable, onScreen: PhoneScenePresence.isInForeground) {
             if !(await comeForward()) {
-                HermesCallTrace.shared.note("Conduit couldn't come forward")
+                HermesCallTrace.shared.note("Pandora couldn't come forward")
             } else if await waitForPhoneScreen() {
-                HermesCallTrace.shared.note("Conduit came forward: starting it again")
+                HermesCallTrace.shared.note("Pandora came forward: starting it again")
                 guard !isBusyForOutgoing else { return .busy }
                 code = await placeOutgoing(profile: profile)
                 guard let again = code else { return .started }
                 guard Self.ringsBack(after: again.code) else { return .failed }
             } else {
-                HermesCallTrace.shared.note("Conduit wasn't on screen in time")
+                HermesCallTrace.shared.note("Pandora wasn't on screen in time")
             }
         }
         guard !isBusyForOutgoing else { return .busy }
@@ -1173,7 +1173,7 @@ final class HermesNativeCalls: NSObject {
                 try await self.callController.request(CXTransaction(action: CXAnswerCallAction(call: id)))
             } catch {
                 guard !Task.isCancelled, Self.ringStillWaitsForAnAnswer(answered: self.outgoing[id]?.answered) else { return }
-                HermesCallTrace.shared.note("Rings for a tap: iOS didn't let Conduit answer it")
+                HermesCallTrace.shared.note("Rings for a tap: iOS didn't let Pandora answer it")
             }
         }
         return .ringing
@@ -1349,7 +1349,7 @@ final class HermesNativeCalls: NSObject {
 
     /// A tap on a Hermes call in the Phone app's Recents opens Conduit
     /// with an INStartCallIntent naming the bot it was with. Its voice
-    /// starts as Siri's "Talk to Conduit" with it does: Conduit is on
+    /// starts as Siri's "Talk to Pandora" with it does: Conduit is on
     /// screen, so no CallKit call is needed. False for a call naming none
     /// of the dashboard in use's bots.
     @discardableResult
@@ -1799,7 +1799,7 @@ final class HermesNativeCalls: NSObject {
         // Its first reading counts only as a mute (made before the voice
         // was in use): the voice may not show a mute from the Watch yet.
         guard before.map({ $0 != muted }) ?? muted, call.controlMuted != muted else { return }
-        HermesCallTrace.shared.note(muted ? "Muted in Conduit" : "Unmuted in Conduit")
+        HermesCallTrace.shared.note(muted ? "Muted in Pandora" : "Unmuted in Pandora")
         muteOnWatch(id, muted: muted)
         callController.request(CXTransaction(action: CXSetMutedCallAction(call: id, muted: muted))) { _ in }
     }
@@ -1839,7 +1839,7 @@ final class HermesNativeCalls: NSObject {
         // A dashboard Conduit can't read fails closed: the call isn't run on
         // the one open here.
         guard !target.hasMalformedDashboardID else {
-            HermesCallTrace.shared.note("Answered on the Watch, for a dashboard Conduit can't read")
+            HermesCallTrace.shared.note("Answered on the Watch, for a dashboard Pandora can't read")
             return nil
         }
         return target
@@ -1918,7 +1918,7 @@ final class HermesNativeCalls: NSObject {
     private static func traceLabel(_ reason: CXCallEndedReason) -> String {
         switch reason {
         case .failed: return "failed"
-        case .remoteEnded: return "ended by Conduit"
+        case .remoteEnded: return "ended by Pandora"
         case .unanswered: return "unanswered"
         case .answeredElsewhere: return "answered elsewhere"
         case .declinedElsewhere: return "declined elsewhere"

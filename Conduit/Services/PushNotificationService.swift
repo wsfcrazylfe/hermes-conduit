@@ -2019,13 +2019,13 @@ final class PushNotificationService: ObservableObject {
             case .transport(let message):
                 return AppLocalization.string("Couldn't send your answer: \(message)", table: .notifications)
             case .server:
-                return AppLocalization.string("Your answer wasn't accepted. Open the chat in Conduit and answer there.", table: .notifications)
+                return AppLocalization.string("Your answer wasn't accepted. Open the chat in Pandora and answer there.", table: .notifications)
             case .insecureTransport:
                 return AppLocalization.string("The notification relay address must start with https://. Fix it in Settings > Notifications.", table: .notifications)
             case .answerTooLarge:
-                return AppLocalization.string("That answer is too long to send from a notification card. Open the chat in Conduit and answer there.", table: .notifications)
+                return AppLocalization.string("That answer is too long to send from a notification card. Open the chat in Pandora and answer there.", table: .notifications)
             case .needsReconnect:
-                return AppLocalization.string("This answer can't be sent privately yet. Reconnect to this Hermes in Conduit, then answer again.", table: .notifications)
+                return AppLocalization.string("This answer can't be sent privately yet. Reconnect to this Hermes in Pandora, then answer again.", table: .notifications)
             }
         }
     }
@@ -4075,7 +4075,7 @@ final class PushNotificationService: ObservableObject {
         case "unauthorized":
             return AppLocalization.string("The push relay no longer knows this iPhone. Turn notifications off and on again in Settings > Notifications.", table: .notifications)
         case "invalid_topic", "production_only":
-            return AppLocalization.string("The push relay can't send to this build of Conduit. Check the relay's APNs settings.", table: .notifications)
+            return AppLocalization.string("The push relay can't send to this build of Pandora. Check the relay's APNs settings.", table: .notifications)
         case "invalid_device_token", "token_proof_required", "token_proof_invalid":
             return AppLocalization.string("The push relay couldn't confirm this iPhone's push token. Try again.", table: .notifications)
         case "installation_limit_reached", "gateway_limit_reached":

@@ -409,7 +409,7 @@ extension AppState {
                 // refused in its own words ("End the call…"): no generic
                 // error over it (issue 3088).
                 if intent.source == .siri || !self.isCallEndingDashboardSwitch(to: dashboardID) {
-                    self.errorMessage = AppLocalization.string("Conduit could not open the requested voice profile.")
+                    self.errorMessage = AppLocalization.string("Pandora could not open the requested voice profile.")
                 }
                 return
             }

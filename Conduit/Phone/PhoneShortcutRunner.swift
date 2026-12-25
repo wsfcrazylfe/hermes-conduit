@@ -25,7 +25,7 @@ enum PhoneShortcutError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .notOnScreen: return AppLocalization.string("Open Conduit to run this shortcut.", table: .phone)
+        case .notOnScreen: return AppLocalization.string("Open Pandora to run this shortcut.", table: .phone)
         case .couldNotOpen: return AppLocalization.string("The Shortcuts app couldn't be opened.", table: .phone)
         case .failed(let message):
             guard let message, !message.isEmpty else { return AppLocalization.string("The shortcut stopped with an error.", table: .phone) }

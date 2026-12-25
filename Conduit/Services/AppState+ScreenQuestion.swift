@@ -548,7 +548,7 @@ extension AppState {
                 switchedProfile = true
             } else {
                 // Kept, not dropped: it waits in the profile on screen.
-                errorMessage = AppLocalization.string("Conduit could not open the profile the shortcut asked for, so the screenshot is in this one.", table: .phone)
+                errorMessage = AppLocalization.string("Pandora could not open the profile the shortcut asked for, so the screenshot is in this one.", table: .phone)
             }
         }
 

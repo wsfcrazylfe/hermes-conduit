@@ -129,7 +129,7 @@ struct VoiceConversationSheet: View {
                 }
                     .frame(height: 20)
                     .accessibilityHint(Text(isInputMeterActive
-                        ? AppLocalization.string("Shows audio reaching Conduit while the microphone is live.", table: .voice)
+                        ? AppLocalization.string("Shows audio reaching Pandora while the microphone is live.", table: .voice)
                         : AppLocalization.string("The microphone is not capturing right now.", table: .voice)))
                 Spacer(minLength: 0)
             }
@@ -630,8 +630,6 @@ extension VoiceConversationSheet {
             .padding(.top, 20)
             Spacer(minLength: 16)
             let meterActive = isInputMeterActive
-            // The call's bot's pet, small over the bars, acting the call.
-            BotPetMark(profile: profile, pose: PetPose(call: callPhase), height: 40)
             VoiceMicrophoneLevelReader(meter: controller.microphoneMeter) { level in
                 V2CallLevelBars(
                     phase: callPhase,

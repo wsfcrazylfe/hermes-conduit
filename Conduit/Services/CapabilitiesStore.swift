@@ -35,7 +35,7 @@ enum CapabilitiesStoreError: LocalizedError, Equatable {
         case .editUnsupported:
             return AppLocalization.string("This Hermes can't change servers yet. Update Hermes and try again.", table: .bots)
         case .profileChanged:
-            return AppLocalization.string("Conduit switched to another profile, so nothing was saved.", table: .bots)
+            return AppLocalization.string("Pandora switched to another profile, so nothing was saved.", table: .bots)
         }
     }
 }

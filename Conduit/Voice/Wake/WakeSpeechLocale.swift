@@ -159,7 +159,7 @@ enum WakeSpeechLocale {
             return (AppLocalization.string("“\(phrase)” can't be heard: this iPhone has no on-device speech recognition for \(language).", table: .voice), true)
         }
         guard locale.identifier != appLocale.identifier else { return nil }
-        return (AppLocalization.string("Conduit listens for “\(phrase)” in \(languageName(locale)).", table: .voice), false)
+        return (AppLocalization.string("Pandora listens for “\(phrase)” in \(languageName(locale)).", table: .voice), false)
     }
 
     /// The name of the language a phrase is heard in.

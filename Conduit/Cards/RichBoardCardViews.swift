@@ -167,7 +167,7 @@ struct RichBoardMarkdown: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             MarkdownText(source: markdown)
-            Text("This version of Conduit can't draw these cards, so they're shown as text.")
+            Text("This version of Pandora can't draw these cards, so they're shown as text.")
                 .scaledFont(.caption2)
                 .foregroundStyle(.secondary)
         }

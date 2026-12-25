@@ -8,8 +8,8 @@ enum WidgetTitleCopy: Equatable {
 
     var sourceValue: String {
         switch self {
-        case .openConduit: "Open Conduit"
-        case .openConduitToRefresh: "Open Conduit to refresh"
+        case .openConduit: "Open Pandora"
+        case .openConduitToRefresh: "Open Pandora to refresh"
         case .resumeChat: "Resume chat"
         case let .cached(value): value
         }

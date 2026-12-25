@@ -172,7 +172,7 @@ extension AppState {
     }
 
     static var projectCreateScopeMovedMessage: String {
-        AppLocalization.string("Conduit switched to another dashboard or profile after this form opened, so the project wasn’t made. Open New Project again to make it there.", table: .chat)
+        AppLocalization.string("Pandora switched to another dashboard or profile after this form opened, so the project wasn’t made. Open New Project again to make it there.", table: .chat)
     }
 
     @discardableResult
@@ -274,7 +274,7 @@ extension AppState {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, projectMutationID == nil else { return false }
         guard let client, isProjectEditable(project) else {
-            errorMessage = AppLocalization.string("Could not rename \(project.title): Conduit is not connected to Hermes.")
+            errorMessage = AppLocalization.string("Could not rename \(project.title): Pandora is not connected to Hermes.")
             return false
         }
         let profile = activeProfile
@@ -305,7 +305,7 @@ extension AppState {
     func deleteProject(_ project: ProjectSummary) async -> Bool {
         guard projectMutationID == nil else { return false }
         guard let client, isProjectEditable(project) else {
-            errorMessage = AppLocalization.string("Could not delete \(project.title): Conduit is not connected to Hermes.")
+            errorMessage = AppLocalization.string("Could not delete \(project.title): Pandora is not connected to Hermes.")
             return false
         }
         let profile = activeProfile

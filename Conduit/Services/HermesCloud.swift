@@ -93,13 +93,13 @@ enum HermesCloudError: LocalizedError, Equatable {
         case .insecureAddress:
             return AppLocalization.string("Hermes Cloud dashboards are reached over HTTPS.", table: .connection)
         case .wait(let seconds):
-            return AppLocalization.string("Hermes Cloud asked Conduit to wait \(String(seconds)) s before connecting again.", table: .connection)
+            return AppLocalization.string("Hermes Cloud asked Pandora to wait \(String(seconds)) s before connecting again.", table: .connection)
         case .unreachable:
             return AppLocalization.string("Couldn’t reach Hermes Cloud. Check your connection and try again.", table: .connection)
         case .http(let status):
             return AppLocalization.string("Hermes Cloud couldn’t answer (HTTP \(String(status))). Try again in a moment.", table: .connection)
         case .unreadable:
-            return AppLocalization.string("Hermes Cloud sent an answer Conduit can’t read.", table: .connection)
+            return AppLocalization.string("Hermes Cloud sent an answer Pandora can’t read.", table: .connection)
         case .cancelled:
             return AppLocalization.string("Sign-in was cancelled.", table: .connection)
         }

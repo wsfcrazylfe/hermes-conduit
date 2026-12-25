@@ -526,7 +526,7 @@ struct ConnectionSetupView: View {
         readinessQuestion(
             symbol: "server.rack",
             question: AppLocalization.string("Is your Hermes dashboard running?", table: .connection),
-            explanation: AppLocalization.string("Hermes Conduit connects to a Hermes dashboard you (or your assistant) run yourself. The dashboard has to be up before Conduit can reach it.", table: .connection),
+            explanation: AppLocalization.string("Hermes Pandora connects to a Hermes dashboard you (or your assistant) run yourself. The dashboard has to be up before Pandora can reach it.", table: .connection),
             selectedAnswer: flow.dashboardAnswer,
             onAnswer: { flow.answerDashboard($0) },
             guidance: { dashboardGuidance }
@@ -587,7 +587,7 @@ struct ConnectionSetupView: View {
                 progress: flow.progressLabel,
                 progressStep: flow.progressStep,
                 title: AppLocalization.string("How will this iPhone or iPad reach Hermes?", table: .connection),
-                detail: AppLocalization.string("Pick how Conduit should reach your self-hosted Hermes dashboard. You can change this later.", table: .connection)
+                detail: AppLocalization.string("Pick how Pandora should reach your self-hosted Hermes dashboard. You can change this later.", table: .connection)
             )
 
             let existingAddress = flow.draft.existingServerURL.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -608,7 +608,7 @@ struct ConnectionSetupView: View {
                 ConnectionSetupChoiceRow(
                     icon: "wifi",
                     title: ConnectionAccessMethod.lan.displayTitle,
-                    detail: AppLocalization.string("Use this when Conduit and the Hermes machine are on the same home or local network.", table: .connection),
+                    detail: AppLocalization.string("Use this when Pandora and the Hermes machine are on the same home or local network.", table: .connection),
                     identifier: "setup.method-lan"
                 ) {
                     flow.selectAccessMethod(.lan)
@@ -655,7 +655,7 @@ struct ConnectionSetupView: View {
 
             if showNotSureGuidance {
                 VStack(alignment: .leading, spacing: 12) {
-                    ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Using Conduit at home, on the same network as the Hermes machine? Choose “I’m on the same network as Hermes”.", table: .connection))
+                    ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Using Pandora at home, on the same network as the Hermes machine? Choose “I’m on the same network as Hermes”.", table: .connection))
                     ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Need access away from home without existing remote access? Choose Tailscale — the simplest secure option.", table: .connection))
                     ConnectionSetupListItem(marker: .bullet, text: AppLocalization.string("Already operating an HTTPS domain or reverse proxy for Hermes? Choose “I already have a domain or reverse proxy”.", table: .connection))
                 }
@@ -674,7 +674,7 @@ struct ConnectionSetupView: View {
         branchShell(
             symbol: "wifi",
             title: AppLocalization.string("Same network as Hermes", table: .connection),
-            intro: AppLocalization.string("Here is what you will need to connect Conduit over your local network:", table: .connection),
+            intro: AppLocalization.string("Here is what you will need to connect Pandora over your local network:", table: .connection),
             prompt: .lanDetails
         ) {
             ConnectionSetupPanel {
@@ -683,7 +683,7 @@ struct ConnectionSetupView: View {
                 ConnectionSetupListItem(marker: .check, text: AppLocalization.string("You know the Hermes machine’s local IP address.", table: .connection))
                 ConnectionSetupListItem(marker: .check, text: AppLocalization.string("You know the dashboard port.", table: .connection))
                 ConnectionSetupListItem(marker: .check, text: AppLocalization.string("This device is on the same reachable network.", table: .connection))
-                ConnectionSetupListItem(marker: .check, text: AppLocalization.string("Conduit is allowed on your local network: tap Allow when asked, or turn it on in Settings > Privacy & Security > Local Network.", table: .connection))
+                ConnectionSetupListItem(marker: .check, text: AppLocalization.string("Pandora is allowed on your local network: tap Allow when asked, or turn it on in Settings > Privacy & Security > Local Network.", table: .connection))
             }
         }
     }
@@ -703,11 +703,11 @@ struct ConnectionSetupView: View {
                 ConnectionSetupListItem(marker: .number(3), text: AppLocalization.string("Both are signed in to the same tailnet.", table: .connection))
                 ConnectionSetupListItem(marker: .number(4), text: AppLocalization.string("The Hermes dashboard is running.", table: .connection))
                 ConnectionSetupListItem(marker: .number(5), text: AppLocalization.string("Hermes configures Tailscale Serve for the dashboard.", table: .connection))
-                ConnectionSetupListItem(marker: .number(6), text: AppLocalization.string("Hermes tells you the address to enter into Conduit.", table: .connection))
+                ConnectionSetupListItem(marker: .number(6), text: AppLocalization.string("Hermes tells you the address to enter into Pandora.", table: .connection))
             }
             ConnectionSetupNote(
                 symbol: "hand.raised",
-                text: AppLocalization.string("Conduit never installs or configures Tailscale, and it doesn’t assume an address or port — Hermes tells you what to use.", table: .connection)
+                text: AppLocalization.string("Pandora never installs or configures Tailscale, and it doesn’t assume an address or port — Hermes tells you what to use.", table: .connection)
             )
         }
     }
@@ -718,7 +718,7 @@ struct ConnectionSetupView: View {
         branchShell(
             symbol: "globe",
             title: AppLocalization.string("Use your existing HTTPS domain", table: .connection),
-            intro: AppLocalization.string("This branch is only for HTTPS infrastructure you already operate — Conduit does not guide you through creating one.", table: .connection),
+            intro: AppLocalization.string("This branch is only for HTTPS infrastructure you already operate — Pandora does not guide you through creating one.", table: .connection),
             prompt: .reverseProxyDetails
         ) {
             ConnectionSetupPanel {
@@ -733,7 +733,7 @@ struct ConnectionSetupView: View {
             }
             ConnectionSetupNote(
                 symbol: "lock.shield",
-                text: AppLocalization.string("Conduit will not ask you to expose a raw public port, create firewall rules, or bypass certificate checks.", table: .connection)
+                text: AppLocalization.string("Pandora will not ask you to expose a raw public port, create firewall rules, or bypass certificate checks.", table: .connection)
             )
         }
     }

@@ -472,7 +472,7 @@ struct WorkspaceEnvironmentFileNotice: View {
         ContentUnavailableView {
             Label(AppLocalization.string("Couldn't open this file"), systemImage: "lock")
         } description: {
-            Text(AppLocalization.string("Hermes protects environment files. For a Hermes provider or tool key, use its settings in Conduit.", table: .chat))
+            Text(AppLocalization.string("Hermes protects environment files. For a Hermes provider or tool key, use its settings in Pandora.", table: .chat))
         }
     }
 }

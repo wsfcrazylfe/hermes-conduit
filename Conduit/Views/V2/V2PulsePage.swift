@@ -2673,7 +2673,7 @@ struct V2PulsePage: View {
                 } else if outcome != .synced {
                     // Still Adding… because this phone's pass didn't get the change, not just slow.
                     showError(AppLocalization.string(
-                        "This iPhone couldn't get the change from Hermes yet. Conduit tries again the next time it syncs with Hermes.", table: .pulse))
+                        "This iPhone couldn't get the change from Hermes yet. Pandora tries again the next time it syncs with Hermes.", table: .pulse))
                 }
                 // Synced and still Adding…: the label says so, and the next load settles it.
             } catch {

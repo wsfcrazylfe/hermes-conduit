@@ -139,7 +139,7 @@ extension AppState {
     private func showNewChatLinkTextNotice(_ confirmation: NewChatLinkConfirmation) {
         guard activeDashboardID == confirmation.dashboardID else { return }
         if composerDraftKeysAreSameChat(confirmation.key, composerDraftKeyOnScreen) {
-            composerNotice = AppLocalization.string("Conduit couldn't send this, so it's in the composer. Send it when you're ready.", table: .chat)
+            composerNotice = AppLocalization.string("Pandora couldn't send this, so it's in the composer. Send it when you're ready.", table: .chat)
         } else {
             let named = confirmation.title ?? AppLocalization.string("New chat")
             composerNotice = AppLocalization.string("Your message to “\(named)” wasn't sent. It's back in that chat's draft.", table: .chat)
