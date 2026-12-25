@@ -63,7 +63,7 @@ struct WatchHomeView: View {
                         .foregroundStyle(Color.watchAttention)
                         .multilineTextAlignment(.center)
                 } else if notSetUp, HermesWatchCalls.ringingBuilt, link.phoneContext?.callsRing == true {
-                    Text("Calls from Pandora ring only your iPhone until \(call.engine.title) is set up. Voice settings in Conduit on your iPhone show what it needs.")
+                    Text("Calls from Pandora ring only your iPhone until \(call.engine.title) is set up. Voice settings in Pandora on your iPhone show what it needs.")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -71,7 +71,7 @@ struct WatchHomeView: View {
             }
             .padding(.horizontal, 4)
         }
-        .navigationTitle("Conduit")
+        .navigationTitle("Pandora")
         .watchBackdrop()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -88,9 +88,9 @@ struct WatchHomeView: View {
     /// The iPhone rings for calls from Hermes only where they ring at all.
     private var oldWatchOSNote: Text {
         if HermesWatchCalls.ringingBuilt, link.phoneContext?.callsRing == true {
-            return Text("Calls from the Watch don't work on watchOS 10. Talk to Pandora in Conduit on your iPhone, which rings for calls from Pandora too.")
+            return Text("Calls from the Watch don't work on watchOS 10. Talk to Pandora in Pandora on your iPhone, which rings for calls from Pandora too.")
         }
-        return Text("Calls from the Watch don't work on watchOS 10. Talk to Pandora in Conduit on your iPhone.")
+        return Text("Calls from the Watch don't work on watchOS 10. Talk to Pandora in Pandora on your iPhone.")
     }
 
     /// The bots to call, the hands-free profile's first: a tap calls
@@ -234,7 +234,7 @@ struct WatchSettingsView: View {
                     Toggle("Call on open", isOn: $call.startsOnOpen)
                         .tint(accent)
                 } footer: {
-                    Text("Opening Conduit starts a call right away. Turn this off to start each call with a tap.")
+                    Text("Opening Pandora starts a call right away. Turn this off to start each call with a tap.")
                 }
             }
             Section {
@@ -258,7 +258,7 @@ struct WatchSettingsView: View {
                 .font(.footnote)
                 .foregroundStyle(link.isReachable ? .primary : .secondary)
             } footer: {
-                Text("Calls need Conduit on your iPhone to start. Once a call is on, it carries on with your wrist down and your iPhone locked.")
+                Text("Calls need Pandora on your iPhone to start. Once a call is on, it carries on with your wrist down and your iPhone locked.")
             }
             // As the padlock or shield on the iPhone's dashboard row.
             if let encryption = link.phoneContext?.encryption {
@@ -272,8 +272,8 @@ struct WatchSettingsView: View {
                     .font(.footnote)
                 } footer: {
                     Text(encryption == .quantumSafe
-                        ? String(localized: "Your active dashboard's notifications are end-to-end encrypted and quantum-safe: the relay sees when they arrive, not what they say. Conduit on your iPhone has the details.")
-                        : String(localized: "Your active dashboard's notifications are end-to-end encrypted: the relay sees when they arrive, not what they say. Conduit on your iPhone has the details."))
+                        ? String(localized: "Your active dashboard's notifications are end-to-end encrypted and quantum-safe: the relay sees when they arrive, not what they say. Pandora on your iPhone has the details.")
+                        : String(localized: "Your active dashboard's notifications are end-to-end encrypted: the relay sees when they arrive, not what they say. Pandora on your iPhone has the details."))
                 }
             }
             if let version {

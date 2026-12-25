@@ -477,7 +477,7 @@ final class WatchBridgeCallModel: ObservableObject {
                 // Job news has stopped (the calls left are kept for
                 // answers), so the new request's card can't follow.
                 if result["status"] == "changed", !self.followingJobs {
-                    self.caption = String(localized: "The job's request changed. Answer it in Conduit on your iPhone.")
+                    self.caption = String(localized: "The job's request changed. Answer it in Pandora on your iPhone.")
                 }
             }
             self.note("bridgeApproval", ["choice": choice, "taken": taken, "outcome": outcome.logLabel])
@@ -543,7 +543,7 @@ final class WatchBridgeCallModel: ObservableObject {
                     self.linkGaveUp = true
                     return
                 }
-                self.finish(String(localized: "Couldn't reach Conduit on your iPhone."))
+                self.finish(String(localized: "Couldn't reach Pandora on your iPhone."))
                 return
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + Self.sessionRetryDelay) { [weak self] in
@@ -569,7 +569,7 @@ final class WatchBridgeCallModel: ObservableObject {
             note("bridgeOnPhone", [:])
             finish(WatchCallEnd.onPhone)
         default:
-            finish(String(localized: "Conduit on the iPhone sent something this Watch app can't read. Update both."))
+            finish(String(localized: "Pandora on the iPhone sent something this Watch app can't read. Update both."))
         }
     }
 
@@ -589,7 +589,7 @@ final class WatchBridgeCallModel: ObservableObject {
                 self.sessionAnswered(message)
             case .unavailable(let why):
                 self.note("bridgeHandoff", ["session": false, "why": why, "afterTapMs": Int((self.now - self.callStartedAt) * 1000)])
-                if self.linkGaveUp { self.finish(String(localized: "Couldn't reach Conduit on your iPhone.")) }
+                if self.linkGaveUp { self.finish(String(localized: "Couldn't reach Pandora on your iPhone.")) }
             }
         }
     }
@@ -599,16 +599,16 @@ final class WatchBridgeCallModel: ObservableObject {
         guard let bridge = session.grant.audio,
               let url = URL(string: bridge.url), url.scheme == "wss",
               let root = WatchToolSeal.data(base64URL: session.grant.key), root.count == 32 else {
-            finish(String(localized: "The iPhone's GPT-Live call couldn't be read. Update Conduit on both devices."))
+            finish(String(localized: "The iPhone's GPT-Live call couldn't be read. Update Pandora on both devices."))
             return
         }
         guard bridge.version == Int(WatchAudioBridgeWire.version) else {
-            finish(String(localized: "Update the Pandora notifier plugin and Conduit to matching versions."))
+            finish(String(localized: "Update the Pandora notifier plugin and Pandora to matching versions."))
             return
         }
         // Delegations, jobs and approvals all go through the grant.
         guard let relayClient = WatchToolRelayClient(session.grant) else {
-            finish(String(localized: "The iPhone's GPT-Live call couldn't be read. Update Conduit on both devices."))
+            finish(String(localized: "The iPhone's GPT-Live call couldn't be read. Update Pandora on both devices."))
             return
         }
         bridgeURL = url
@@ -853,7 +853,7 @@ final class WatchBridgeCallModel: ObservableObject {
             // would play at the wrong speed and send mis-framed audio.
             if info.inputRate != Int(Self.captureRate) || info.outputRate != Int(Self.playbackRate) {
                 note("bridgeRateMismatch", ["input": info.inputRate, "output": info.outputRate])
-                finish(String(localized: "Pandora sends GPT-Live's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together."))
+                finish(String(localized: "Pandora sends GPT-Live's audio in a format this Watch build can't play. Update Pandora and the conduit_push plugin together."))
                 return
             }
             // A call from Hermes: the model says what it called about, as
@@ -1401,12 +1401,12 @@ final class WatchBridgeCallModel: ObservableObject {
         if marker.hasPrefix("answer:") {
             answer(id, relay.tools.contains(WatchCallAnswer.tool)
                 ? WatchCallAnswer.missingArgument(name: "answer_question")["error"] ?? ""
-                : "This call can't give Hermes the answer. Tell the user to answer in that chat in Conduit on their iPhone.",
+                : "This call can't give Hermes the answer. Tell the user to answer in that chat in Pandora on their iPhone.",
                 channel: .commentary)
             return
         }
         if ["approve:", "deny:"].contains(where: marker.hasPrefix) {
-            answer(id, "Approvals aren't given by voice on the Watch. Tell the user to answer in that chat in Conduit on their iPhone.", channel: .commentary)
+            answer(id, "Approvals aren't given by voice on the Watch. Tell the user to answer in that chat in Pandora on their iPhone.", channel: .commentary)
             return
         }
         // "Job 2: make it Alex" puts the user's words into job 2 while it
@@ -1476,7 +1476,7 @@ final class WatchBridgeCallModel: ObservableObject {
     private func startNewWork(for id: String, request: String, userWords: String, ownWords: String, relay: WatchToolRelayClient, spentOnProbe: Int = 0) {
         let tool = relay.hasJobs ? WatchJobAnswer.startJob : WatchToolAnswer.webSearch
         guard relay.tools.contains(tool) else {
-            answer(id, WatchBridgeDelegation.notStarted("jobs from the Watch are off in Conduit's Watch settings."), channel: .speakable)
+            answer(id, WatchBridgeDelegation.notStarted("jobs from the Watch are off in Pandora's Watch settings."), channel: .speakable)
             return
         }
         // The grant's half hour or its calls ran out. Renewing it wouldn't
@@ -1492,7 +1492,7 @@ final class WatchBridgeCallModel: ObservableObject {
                 return
             }
             guard starts.reserved < relay.maxJobs else {
-                answer(id, WatchBridgeDelegation.notStarted("this call has used all \(relay.maxJobs) job slots, including any unconfirmed starts. They can raise it in Conduit's Watch settings."), channel: .speakable)
+                answer(id, WatchBridgeDelegation.notStarted("this call has used all \(relay.maxJobs) job slots, including any unconfirmed starts. They can raise it in Pandora's Watch settings."), channel: .speakable)
                 return
             }
             let start = Self.startArguments(request, relay: relay)
@@ -1689,7 +1689,7 @@ final class WatchBridgeCallModel: ObservableObject {
                             otherwise: ((Int) -> Void)? = nil) {
         guard relay.canRun(WatchCallAnswer.tool) else {
             let ranOut: String = WatchBridgeDelegation.grantRanOut
-            answer(delegationID, "The answer didn't reach Hermes: " + ranOut + " Tell the user to answer in Conduit on their iPhone.", channel: .commentary)
+            answer(delegationID, "The answer didn't reach Hermes: " + ranOut + " Tell the user to answer in Pandora on their iPhone.", channel: .commentary)
             return
         }
         let id = callID
@@ -1727,7 +1727,7 @@ final class WatchBridgeCallModel: ObservableObject {
             return
         }
         guard relay.tools.contains(name) else {
-            answer(delegationID, failed("the Hermes host's Conduit plugin needs an update (0.18) for chats on the Watch."), channel: .commentary)
+            answer(delegationID, failed("the Hermes host's Pandora plugin needs an update (0.18) for chats on the Watch."), channel: .commentary)
             return
         }
         guard relay.canRun(name) else {
@@ -2069,7 +2069,7 @@ final class WatchBridgeCallModel: ObservableObject {
             phase = .needsTap
         }
         if phase == .preparing, at - callStartedAt >= Self.sessionWait + 15 {
-            finish(String(localized: "Conduit on your iPhone didn't answer."))
+            finish(String(localized: "Pandora on your iPhone didn't answer."))
             return
         }
         if !live, let sent = startSentAt, at - sent > Self.startedWait {

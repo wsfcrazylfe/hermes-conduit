@@ -31,7 +31,7 @@ enum WatchCallEnd {
     /// watchOS 10 refuses every call socket (-1009) whatever the audio
     /// route, headphones included (#1346): a call there ends before it
     /// starts, and says so. Trying again can't help.
-    static let oldWatchOS = String(localized: "Calls from the Watch don't work on watchOS 10, which gives them no network connection. Talk to Pandora in Conduit on your iPhone instead.")
+    static let oldWatchOS = String(localized: "Calls from the Watch don't work on watchOS 10, which gives them no network connection. Talk to Pandora in Pandora on your iPhone instead.")
 
     static func canRetry(_ reason: String?) -> Bool {
         !isNormal(reason) && reason != oldWatchOS

@@ -65,7 +65,7 @@ struct TalkToHermesComplicationView: View {
                 Image(systemName: "waveform")
                     .font(.title3.weight(.semibold))
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Conduit")
+                    Text("Pandora")
                         .font(.headline)
                     Text("Talk to Pandora")
                         .font(.caption)

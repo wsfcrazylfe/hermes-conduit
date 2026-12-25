@@ -442,7 +442,7 @@ struct WatchApprovalCard: View {
                 } else {
                     // More requests wait, or the command is too long to show
                     // whole: approving here could approve what wasn't read.
-                    Text("To approve it, open the chat in Conduit on your iPhone.")
+                    Text("To approve it, open the chat in Pandora on your iPhone.")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }

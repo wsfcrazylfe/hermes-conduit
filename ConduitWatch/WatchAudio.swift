@@ -438,7 +438,7 @@ enum WatchAudioError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noMicrophoneFormat: return String(localized: "The microphone isn't ready.")
-        case .permissionDenied: return String(localized: "Conduit needs the microphone. Allow it in Settings on your Watch.")
+        case .permissionDenied: return String(localized: "Pandora needs the microphone. Allow it in Settings on your Watch.")
         }
     }
 }

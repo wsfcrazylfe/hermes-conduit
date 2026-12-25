@@ -755,7 +755,7 @@ final class WatchDirectCallModel: ObservableObject {
                     self.linkGaveUp = true
                     return
                 }
-                self.finish(String(localized: "Couldn't reach Conduit on your iPhone."))
+                self.finish(String(localized: "Couldn't reach Pandora on your iPhone."))
                 return
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + Self.sessionRetryDelay) { [weak self] in
@@ -787,7 +787,7 @@ final class WatchDirectCallModel: ObservableObject {
             WatchCallLog.shared.note("directOnPhone")
             finish(WatchCallEnd.onPhone)
         default:
-            finish(String(localized: "Conduit on the iPhone sent something this Watch app can't read. Update both."))
+            finish(String(localized: "Pandora on the iPhone sent something this Watch app can't read. Update both."))
         }
     }
 
@@ -807,7 +807,7 @@ final class WatchDirectCallModel: ObservableObject {
                 self.sessionAnswered(message)
             case .unavailable(let why):
                 WatchCallLog.shared.note("directHandoff", ["session": false, "why": why, "afterTapMs": Int((self.now - self.callStartedAt) * 1000)])
-                if self.linkGaveUp { self.finish(String(localized: "Couldn't reach Conduit on your iPhone.")) }
+                if self.linkGaveUp { self.finish(String(localized: "Couldn't reach Pandora on your iPhone.")) }
             }
         }
     }
@@ -818,7 +818,7 @@ final class WatchDirectCallModel: ObservableObject {
               let functions = setup.declarations,
               let token = direct.token.geminiToken,
               token.isQwen == (engine == .qwen) else {
-            finish(String(localized: "The iPhone's session couldn't be read. Update Conduit on both devices."))
+            finish(String(localized: "The iPhone's session couldn't be read. Update Pandora on both devices."))
             return
         }
         memoryTicket = direct.memoryTicket
@@ -887,11 +887,11 @@ final class WatchDirectCallModel: ObservableObject {
               let url = URL(string: audioBridge.url), url.scheme == "wss",
               let root = WatchToolSeal.data(base64URL: grok.grant.key), root.count == 32,
               let relay = WatchToolRelayClient(grok.grant) else {
-            finish(String(localized: "The iPhone's session couldn't be read. Update Conduit on both devices."))
+            finish(String(localized: "The iPhone's session couldn't be read. Update Pandora on both devices."))
             return
         }
         guard audioBridge.version == Int(WatchAudioBridgeWire.version) else {
-            finish(String(localized: "Update the Pandora notifier plugin and Conduit to matching versions."))
+            finish(String(localized: "Update the Pandora notifier plugin and Pandora to matching versions."))
             return
         }
         memoryTicket = grok.memoryTicket
@@ -958,11 +958,11 @@ final class WatchDirectCallModel: ObservableObject {
               let url = URL(string: audioBridge.url), url.scheme == "wss",
               let root = WatchToolSeal.data(base64URL: call.grant.key), root.count == 32,
               let relay = WatchToolRelayClient(call.grant) else {
-            finish(String(localized: "The iPhone's session couldn't be read. Update Conduit on both devices."))
+            finish(String(localized: "The iPhone's session couldn't be read. Update Pandora on both devices."))
             return
         }
         guard audioBridge.version == Int(WatchAudioBridgeWire.version) else {
-            finish(String(localized: "Update the Pandora notifier plugin and Conduit to matching versions."))
+            finish(String(localized: "Update the Pandora notifier plugin and Pandora to matching versions."))
             return
         }
         endPhrases = call.endPhrases ?? []
@@ -2100,12 +2100,12 @@ final class WatchDirectCallModel: ObservableObject {
                 runningJobs = max(runningJobs, 1)
                 result = [
                     "status": "queued",
-                    "message": "Conduit on the user's iPhone can't be reached right now. The job is queued and starts on Hermes once the iPhone takes it; its result comes as a Conduit notification. Tell the user in a sentence.",
+                    "message": "Pandora on the user's iPhone can't be reached right now. The job is queued and starts on Hermes once the iPhone takes it; its result comes as a Pandora notification. Tell the user in a sentence.",
                 ]
             } else {
                 result = [
                     "status": "not_started",
-                    "message": "Conduit on the user's iPhone can't be reached right now, so the job didn't start. Tell the user in a sentence.",
+                    "message": "Pandora on the user's iPhone can't be reached right now, so the job didn't start. Tell the user in a sentence.",
                 ]
             }
         } else if wristDown, !withdrawn {
@@ -2116,7 +2116,7 @@ final class WatchDirectCallModel: ObservableObject {
             if !duplicate { wristQueue.append((call, now, Date())) }
             result = ["status": "waiting_for_wrist", "message": Self.wristWaitMessage]
         } else {
-            result = ["error": "Conduit on the user's iPhone can't be reached right now, so this isn't available. Tell the user in a few words."]
+            result = ["error": "Pandora on the user's iPhone can't be reached right now, so this isn't available. Tell the user in a few words."]
         }
         WatchCallLog.shared.note("directTool", [
             "name": call.name,
@@ -2198,7 +2198,7 @@ final class WatchDirectCallModel: ObservableObject {
             WatchCallLog.shared.note("directJobRelay", ["name": wire.name, "outcome": "capped", "maxJobs": relay.maxJobs])
             answer(.toolResponse(id: wire.id, name: wire.name, result: [
                 "status": "not_started",
-                "message": "This call has used all \(relay.maxJobs) job slots, including any unconfirmed starts. Tell them; they can raise it in Conduit's Watch settings or start more from their iPhone.",
+                "message": "This call has used all \(relay.maxJobs) job slots, including any unconfirmed starts. Tell them; they can raise it in Pandora's Watch settings or start more from their iPhone.",
             ], scheduling: whenIdle, fallback: nil), generation: generation)
             return
         }
@@ -2601,7 +2601,7 @@ final class WatchDirectCallModel: ObservableObject {
             case .timedOut:
                 result = WatchToolAnswer.tookTooLong
             case .unavailable:
-                result = ["error": "The answer didn't reach Hermes. Tell the user to answer in Conduit on their iPhone."]
+                result = ["error": "The answer didn't reach Hermes. Tell the user to answer in Pandora on their iPhone."]
             }
             WatchCallLog.shared.note("directCallAnswer", [
                 "name": call.name,
@@ -2682,7 +2682,7 @@ final class WatchDirectCallModel: ObservableObject {
             case .unavailable(let reason, let grantGone, _):
                 fields["status"] = "unavailable"
                 fields["reason"] = reason
-                result = ["error": "The answer didn't reach Hermes. Tell the user to try again on their Watch screen or in Conduit."]
+                result = ["error": "The answer didn't reach Hermes. Tell the user to try again on their Watch screen or in Pandora."]
                 if grantGone, !self.mayBeCarried(relay) { self.stopFollowing(relay) }
             }
             if taken {
@@ -3407,7 +3407,7 @@ final class WatchDirectCallModel: ObservableObject {
             phase = .needsTap
         }
         if phase == .preparing, now - callStartedAt >= Self.sessionWait + 15 {
-            finish(String(localized: "Conduit on your iPhone didn't answer."))
+            finish(String(localized: "Pandora on your iPhone didn't answer."))
             return
         }
         if let since = awaitingReplySince, now - since >= Self.unansweredAfter, !modelTurnActive {
@@ -4105,8 +4105,8 @@ enum WatchDirectError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .ended: return String(localized: "The call ended.")
-        case .unreadable: return String(localized: "Conduit on the iPhone sent something this Watch app can't read.")
-        case .timedOut: return String(localized: "Conduit on the iPhone didn't answer in time.")
+        case .unreadable: return String(localized: "Pandora on the iPhone sent something this Watch app can't read.")
+        case .timedOut: return String(localized: "Pandora on the iPhone didn't answer in time.")
         case .refused(let reason): return reason
         case .noRelayToken(let provider): return provider == .qwen ? String(localized: "This call can't get a Qwen token through the relay.") : String(localized: "This call can't get a Gemini token through the relay.")
         case .relayToken(let reason, let provider): return provider == .qwen ? String(localized: "No Qwen token through the relay: \(reason)") : String(localized: "No Gemini token through the relay: \(reason)")

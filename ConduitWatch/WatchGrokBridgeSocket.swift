@@ -357,8 +357,8 @@ final class WatchGrokBridgeSocket: GeminiLiveSocket {
             // audio.
             guard info.inputRate == Self.rate, info.outputRate == Self.rate else {
                 refusal = GeminiLiveServerClose(code: 4400, reason: bridge.isLocalLive
-                    ? String(localized: "Pandora sends Local Live's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together.")
-                    : String(localized: "Pandora sends Grok's audio in a format this Watch build can't play. Update Conduit and the conduit_push plugin together."))
+                    ? String(localized: "Pandora sends Local Live's audio in a format this Watch build can't play. Update Pandora and the conduit_push plugin together.")
+                    : String(localized: "Pandora sends Grok's audio in a format this Watch build can't play. Update Pandora and the conduit_push plugin together."))
                 fail(Failure.closed)
                 return
             }
@@ -366,8 +366,8 @@ final class WatchGrokBridgeSocket: GeminiLiveSocket {
             // to this one. Only Grok's older hosts left the engine out.
             guard info.engine == bridge.engine || (info.engine.isEmpty && !bridge.isLocalLive) else {
                 refusal = GeminiLiveServerClose(code: 4400, reason: bridge.isLocalLive
-                    ? String(localized: "Pandora started \(info.engine), not Local Live. Update Conduit and the conduit_push plugin together.")
-                    : String(localized: "Pandora started \(info.engine), not Grok. Update Conduit and the conduit_push plugin together."))
+                    ? String(localized: "Pandora started \(info.engine), not Local Live. Update Pandora and the conduit_push plugin together.")
+                    : String(localized: "Pandora started \(info.engine), not Grok. Update Pandora and the conduit_push plugin together."))
                 fail(Failure.closed)
                 return
             }
