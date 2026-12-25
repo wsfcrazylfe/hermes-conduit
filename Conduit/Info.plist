@@ -8,61 +8,11 @@
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIcons</key>
 	<dict>
-		<key>CFBundleAlternateIcons</key>
-		<dict>
-			<key>Light</key>
-			<dict>
-				<key>CFBundleIconFiles</key>
-				<array>
-					<string>icon-light-120</string>
-					<string>icon-light-152</string>
-					<string>icon-light-167</string>
-					<string>icon-light-180</string>
-				</array>
-				<key>UIPrerenderedIcon</key>
-				<false/>
-			</dict>
-			<key>Dark</key>
-			<dict>
-				<key>CFBundleIconFiles</key>
-				<array>
-					<string>icon-dark-120</string>
-					<string>icon-dark-152</string>
-					<string>icon-dark-167</string>
-					<string>icon-dark-180</string>
-				</array>
-				<key>UIPrerenderedIcon</key>
-				<false/>
-			</dict>
-		</dict>
 		<key>CFBundlePrimaryIcon</key>
 		<string>AppIcon</string>
 	</dict>
 	<key>CFBundleIcons~ipad</key>
 	<dict>
-		<key>CFBundleAlternateIcons</key>
-		<dict>
-			<key>Light</key>
-			<dict>
-				<key>CFBundleIconFiles</key>
-				<array>
-					<string>icon-light-152</string>
-					<string>icon-light-167</string>
-				</array>
-				<key>UIPrerenderedIcon</key>
-				<false/>
-			</dict>
-			<key>Dark</key>
-			<dict>
-				<key>CFBundleIconFiles</key>
-				<array>
-					<string>icon-dark-152</string>
-					<string>icon-dark-167</string>
-				</array>
-				<key>UIPrerenderedIcon</key>
-				<false/>
-			</dict>
-		</dict>
 		<key>CFBundlePrimaryIcon</key>
 		<string>AppIcon</string>
 	</dict>

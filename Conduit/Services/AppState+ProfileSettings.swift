@@ -505,30 +505,6 @@ extension AppState {
         profileAppearanceStore.defaultNamesByDashboard()
     }
 
-    func selectAppIcon(_ choice: AppIconChoice) async -> Bool {
-        guard choice.needsChange(saved: appIconChoice, systemName: UIApplication.shared.alternateIconName) else {
-            return true
-        }
-        guard UIApplication.shared.supportsAlternateIcons else {
-            errorMessage = AppLocalization.string("This build does not include alternate app icons.")
-            return false
-        }
-
-        return await withCheckedContinuation { continuation in
-            UIApplication.shared.setAlternateIconName(choice.alternateIconName) { [weak self] error in
-                Task { @MainActor in
-                    if let error {
-                        self?.errorMessage = AppLocalization.string("Could not change the app icon: \(UserFacingError.message(for: error))")
-                        continuation.resume(returning: false)
-                    } else {
-                        self?.appIconChoice = choice
-                        continuation.resume(returning: true)
-                    }
-                }
-            }
-        }
-    }
-
     /// A photo kept on this device only: the gateway has no profile asset
     /// store (older Hermes).
     func saveProfileAvatarOnDevice(_ data: Data, for profile: String) throws {

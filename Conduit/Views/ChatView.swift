@@ -6518,7 +6518,7 @@ struct EmptyChatState: View {
     var body: some View {
         VStack(spacing: 18) {
             ConduitAppIconArtwork(
-                assetName: appState.appIconChoice.previewAssetName,
+                assetName: "AppIconPreview",
                 size: 62
             )
             VStack(spacing: 6) {

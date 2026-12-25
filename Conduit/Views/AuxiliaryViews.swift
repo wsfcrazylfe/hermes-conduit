@@ -3992,7 +3992,6 @@ private struct AppearanceSettingsDetail: View {
     @AppStorage(ConduitAccent.storageKey) private var accentChoice = ConduitAccent.defaultValue
     @AppStorage(ConduitBackdropMotionPolicy.preferenceKey) private var backdropDrift = ConduitBackdropMotionPolicy.preferenceDefault
     @State private var selected: ThemePreference
-    @State private var isChangingIcon = false
     init(theme: ThemePreference, saveTheme: @escaping (ThemePreference) -> Void) { self.theme = theme; self.saveTheme = saveTheme; _selected = State(initialValue: theme) }
     private var isPad: Bool { UIDevice.current.userInterfaceIdiom == .pad }
     var body: some View {
@@ -4068,56 +4067,9 @@ private struct AppearanceSettingsDetail: View {
                     }
                 }
             }
-            ConduitSettingsSection(title: AppLocalization.string("App icon", table: .settings), symbol: "app.badge", tint: .conduitAura) {
-                Text("Choose the icon shown on your Home Screen.")
-                    .scaledFont(.footnote)
-                    .foregroundStyle(.secondary)
-                HStack(spacing: 12) {
-                    ForEach(AppIconChoice.allCases) { choice in
-                        Button {
-                            Task {
-                                isChangingIcon = true
-                                let changed = await appState.selectAppIcon(choice)
-                                isChangingIcon = false
-                                changed ? Haptics.success() : Haptics.error()
-                            }
-                        } label: {
-                            VStack(spacing: 8) {
-                                Image(choice.previewAssetName)
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 64, height: 64)
-                                    .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-                                HStack(spacing: 4) {
-                                    Text(choice.title)
-                                        .multilineTextAlignment(.center)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                    if appState.appIconChoice == choice {
-                                        Image(systemName: "checkmark.circle.fill")
-                                    }
-                                }
-                                .scaledFont(.caption.weight(.semibold))
-                            }
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 10)
-                            .foregroundStyle(appState.appIconChoice == choice ? Color.conduitAccent : .primary)
-                            .conduitGlassSurface(
-                                cornerRadius: 18,
-                                tint: appState.appIconChoice == choice ? .conduitAccent.opacity(0.14) : .clear
-                            )
-                            // The whole tile selects the icon: the tile's
-                            // padding and the space beside the title are part
-                            // of the hit region by declaration.
-                            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(isChangingIcon)
-                        .accessibilityIdentifier("appearance.appIcon.\(choice.rawValue)")
-                        .accessibilityLabel("Use \(choice == .mark ? choice.title : choice.title.lowercased()) app icon")
-                        .accessibilityAddTraits(appState.appIconChoice == choice ? .isSelected : [])
-                    }
-                }
-            }
+            // The Home Screen icon follows Light and Dark Mode from the
+            // asset catalog (AppIcon's dark appearance), so there is no icon
+            // to choose here.
 
             // The gold button beside V2's tabs: voice, or New chat for
             // people who'd rather not talk. A chat keeps its voice button.
@@ -5335,7 +5287,7 @@ private struct AboutSettingsDetail: View {
             ConduitSettingsSection(title: "Hermes Pandora", symbol: "info.circle", tint: .conduitAccent) {
                 HStack(spacing: 12) {
                     ConduitAppIconArtwork(
-                        assetName: appState.appIconChoice.previewAssetName,
+                        assetName: "AppIconPreview",
                         size: 48
                     )
                     Text("A touch-first native client for your Hermes gateway.")

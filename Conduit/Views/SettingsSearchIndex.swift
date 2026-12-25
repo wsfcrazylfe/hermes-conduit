@@ -120,7 +120,6 @@ extension SettingsSearch {
         Card(page: .appearance, title: .key("Avatar shape", .settings), within: [], rows: [.key("Avatar shape", .settings)]),
         Card(page: .appearance, title: .key("Moving background"), within: [], rows: [.key("Moving background")]),
         Card(page: .appearance, title: .key("App language"), within: [], rows: [.key("App language"), .key("Language")]),
-        Card(page: .appearance, title: .key("App icon", .settings), within: [], rows: []),
         Card(page: .appearance, title: .key("Tabs", .settings), within: [], rows: []),
         Card(page: .appearance, title: .key("Main button"), within: [], rows: [.key("Main button")], choices: [.key("Main button"): [.key("Voice"), .key("New Chat")]]),
         Card(page: .appearance, title: .key("Sessions bar", .settings), within: [], rows: [.key("Profiles"), .key("Projects")], choices: [.key("Profiles"): [.key("All"), .key("Current only")]]),

@@ -483,7 +483,6 @@ final class AppState: ObservableObject {
     /// for the running one to end (`waitOutProfileSwitchSlideIn`).
     var profileSwitchSlideIn: Task<Void, Never>?
     var profileSwitchEndWaiters: [CheckedContinuation<Void, Never>] = []
-    @Published var appIconChoice: AppIconChoice
     var dashboardTicketBridge: DashboardTicketBridge? {
         get { shownRuntime.dashboardTicketBridge }
         set {
@@ -4516,7 +4515,12 @@ final class AppState: ObservableObject {
         initialRuntime.profileDeviceNames = self.profileAppearanceStore.loadDeviceNames(dashboardID: initialDashboardID)
         initialRuntime.profileBotTitles = self.profileAppearanceStore.loadBotTitles(dashboardID: initialDashboardID)
         initialRuntime.profileHermesNames = self.profileAppearanceStore.loadHermesNames(dashboardID: initialDashboardID)
-        appIconChoice = AppIconChoice(alternateIconName: UIApplication.shared.alternateIconName)
+        // Earlier builds could pin a fixed alternate icon. The Home Screen
+        // icon now follows Light and Dark Mode (AppIcon's dark appearance),
+        // so return to the primary icon once if an alternate was left set.
+        if UIApplication.shared.alternateIconName != nil {
+            UIApplication.shared.setAlternateIconName(nil)
+        }
         themePreference = ThemePreference(
             rawValue: defaults.string(forKey: themePreferenceKey) ?? ""
         ) ?? .dark

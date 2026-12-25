@@ -927,7 +927,7 @@ struct LoginHeader: View {
         let iconSize: CGFloat = style == .firstLaunch ? 84 : 64
         VStack(spacing: style == .firstLaunch ? 14 : 12) {
             ConduitAppIconArtwork(
-                assetName: appState.appIconChoice.previewAssetName,
+                assetName: "AppIconPreview",
                 size: iconSize
             )
             VStack(spacing: 4) {
