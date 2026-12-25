@@ -950,9 +950,7 @@ struct MainView: View {
             // tabs, issue 2084), or on the chat iOS closed it on in the
             // background (#1559); a chat a
             // notification or widget opens is pushed over it.
-            V2ShellUpdatesHost(appState: appState) {
-                V2Shell(conversationOnLeave: $conversationOnLeave, reopening: conversationToReopen, showsPulse: appState.showsPulseScreen, inboxAvailability: appState.inboxScreenAvailability)
-            }
+            V2Shell(conversationOnLeave: $conversationOnLeave, reopening: conversationToReopen, showsPulse: appState.showsPulseScreen, inboxAvailability: appState.inboxScreenAvailability)
         } else if isPersistentSidebarActive {
             HStack(spacing: 0) {
                 SidebarView(
