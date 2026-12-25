@@ -71,14 +71,14 @@ final class ShareDraftModel: ObservableObject {
     func collect(_ items: [NSExtensionItem]) async {
         guard !Task.isCancelled else { return }
         guard let inbox else {
-            phase = .failed(AppLocalization.string("Conduit can't keep shared drafts on this device."))
+            phase = .failed(AppLocalization.string("Pandora can't keep shared drafts on this device."))
             return
         }
         let staging: ShareDraftStagingFolder
         do {
             staging = try inbox.beginStaging()
         } catch {
-            phase = .failed(AppLocalization.string("Conduit couldn't save the draft. Share it again."))
+            phase = .failed(AppLocalization.string("Pandora couldn't save the draft. Share it again."))
             return
         }
         self.staging = staging
@@ -98,7 +98,7 @@ final class ShareDraftModel: ObservableObject {
         collection = collected
         if collected.isEmpty {
             discardStaging()
-            phase = .failed(AppLocalization.string("There's nothing here Conduit can add to a chat."))
+            phase = .failed(AppLocalization.string("There's nothing here Pandora can add to a chat."))
         } else {
             phase = .ready
         }
@@ -119,7 +119,7 @@ final class ShareDraftModel: ObservableObject {
             try inbox.commit(envelope, from: staging)
         } catch {
             discardStaging()
-            phase = .failed(AppLocalization.string("Conduit couldn't save the draft. Share it again."))
+            phase = .failed(AppLocalization.string("Pandora couldn't save the draft. Share it again."))
             return
         }
         self.staging = nil
@@ -158,10 +158,10 @@ final class ShareDraftModel: ObservableObject {
     private func postReadyNotification(for envelope: ShareDraftEnvelope) async {
         let content = UNMutableNotificationContent()
         if envelope.action.sendsOnPickup {
-            content.title = AppLocalization.string("Ready to send in Conduit")
-            content.body = AppLocalization.string("Tap to open Conduit, which sends it to Hermes.")
+            content.title = AppLocalization.string("Ready to send in Pandora")
+            content.body = AppLocalization.string("Tap to open Pandora, which sends it to Pandora.")
         } else {
-            content.title = AppLocalization.string("Draft ready in Conduit")
+            content.title = AppLocalization.string("Draft ready in Pandora")
             content.body = AppLocalization.string("Tap to review it before you send it.")
         }
         content.threadIdentifier = "conduit.share-draft"
@@ -185,8 +185,8 @@ extension ShareDraftProblem {
             let tooLarge = AppLocalization.string("\(name) is larger than the \(limit) a shared file can be.")
             let composerTakesMore = (composerLimitMegabytes ?? ShareDraftLimits.defaultFileMegabytes) > ShareDraftLimits.maximumFileMegabytes
             return tooLarge + " " + (composerTakesMore
-                ? AppLocalization.string("Attach it from Conduit instead.")
-                : AppLocalization.string("You can raise the limit in Conduit's Settings › Chat."))
+                ? AppLocalization.string("Attach it from Pandora instead.")
+                : AppLocalization.string("You can raise the limit in Pandora's Settings › Chat."))
         case .totalTooLarge(let name, let limitBytes):
             let limit = ByteCountFormatter.string(fromByteCount: limitBytes, countStyle: .binary)
             return AppLocalization.string("\(name) was left out: one share can carry \(limit) in all.")

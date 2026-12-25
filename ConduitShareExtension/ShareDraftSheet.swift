@@ -18,7 +18,7 @@ struct ShareDraftSheet: View {
     var body: some View {
         NavigationStack {
             content
-                .navigationTitle(Text(verbatim: "Conduit"))
+                .navigationTitle(Text(verbatim: "Pandora"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
         }
@@ -91,8 +91,8 @@ struct ShareDraftSheet: View {
                 }
                 .disabled(model.phase != .ready)
                 .accessibilityHint(model.action.sendsOnPickup
-                    ? Text("Conduit sends it to Hermes when it opens.")
-                    : Text("Saves the draft for Conduit. Nothing is sent."))
+                    ? Text("Pandora sends it to Pandora when it opens.")
+                    : Text("Saves the draft for Pandora. Nothing is sent."))
             }
         }
     }
@@ -154,9 +154,9 @@ struct ShareDraftSheet: View {
                 case .chat:
                     EmptyView()
                 case .sortOut:
-                    Text("Hermes turns anything with a date into events and reminders, as your calendar sharing in Conduit allows. It's sent in a new chat when Conduit opens.")
+                    Text("Pandora turns anything with a date into events and reminders, as your calendar sharing in Pandora allows. It's sent in a new chat when Pandora opens.")
                 case .remember:
-                    Text("Hermes keeps what's worth knowing in its memory, not word for word. What you shared stays in the chat. It's sent in a new chat when Conduit opens.")
+                    Text("Pandora keeps what's worth knowing in its memory, not word for word. What you shared stays in the chat. It's sent in a new chat when Pandora opens.")
                 }
             }
 
@@ -203,10 +203,10 @@ struct ShareDraftSheet: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 6) {
                     if !model.action.sendsOnPickup, model.snapshot == nil || model.workspaces.isEmpty {
-                        Text("Open Conduit once to see your recent chats here.")
+                        Text("Open Pandora once to see your recent chats here.")
                     }
                     if !model.action.sendsOnPickup {
-                        Text("Conduit shows this draft in the chat for you to review. Nothing is sent until you send it.")
+                        Text("Pandora shows this draft in the chat for you to review. Nothing is sent until you send it.")
                     }
                 }
             }
@@ -291,9 +291,9 @@ struct ShareDraftSheet: View {
             .accessibilityAddTraits(.isHeader)
             Group {
                 if model.action.sendsOnPickup {
-                    Text("Open Conduit and it sends this to Hermes in a new chat. It waits there for a day.")
+                    Text("Open Pandora and it sends this to Pandora in a new chat. It waits there for a day.")
                 } else {
-                    Text("Open Conduit to review it and send it. It waits there for a day.")
+                    Text("Open Pandora to review it and send it. It waits there for a day.")
                 }
             }
             .multilineTextAlignment(.center)
