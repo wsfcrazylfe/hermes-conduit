@@ -451,3 +451,19 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: Conduit
+
+# Xcode Cloud builds this shared scheme; xcodegen writes it into
+# Conduit.xcodeproj/xcshareddata/xcschemes so it exists after ci_post_clone.sh.
+schemes:
+  Conduit:
+    build:
+      targets:
+        Conduit: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
