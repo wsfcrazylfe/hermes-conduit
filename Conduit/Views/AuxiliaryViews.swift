@@ -5279,7 +5279,7 @@ private struct AboutSettingsDetail: View {
 
     var body: some View {
         SettingsDetailContainer {
-            ConduitSettingsSection(title: "Hermes Pandora", symbol: "info.circle", tint: .conduitAccent) {
+            ConduitSettingsSection(title: AppLocalization.string("Hermes Pandora"), symbol: "info.circle", tint: .conduitAccent) {
                 HStack(spacing: 12) {
                     ConduitAppIconArtwork(
                         assetName: "AppIconPreview",

@@ -710,7 +710,7 @@ enum PulseCardKind {
     static func title(_ kind: String) -> String {
         switch kind {
         case "followup": return AppLocalization.string("Follow-ups")
-        case "report": return AppLocalization.string("Reports", table: .pulse)
+        case "report": return AppLocalization.string("Reports")
         case "brief": return AppLocalization.string("Morning brief")
         case "noticed": return AppLocalization.string("Noticed")
         case PulseProposal.kind: return AppLocalization.string("Suggestion", table: .pulse)

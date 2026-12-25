@@ -120,7 +120,7 @@ struct PandoraTimelineDock: View {
                     }
                     if !reports.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(verbatim: AppLocalization.string("Reports", table: .chat))
+                            Text(verbatim: AppLocalization.string("Reports"))
                                 .font(.headline)
                                 .padding(.horizontal, 16)
                             ForEach(reports) { report in
