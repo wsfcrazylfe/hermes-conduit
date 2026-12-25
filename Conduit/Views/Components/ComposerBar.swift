@@ -1051,12 +1051,14 @@ struct ComposerBar: View {
     }
 
     private func chromeStage(_ content: AnyView) -> some View {
-        content
-        .background {
+        Group {
             if #available(iOS 26.0, *) {
-                Color.clear.glassEffect(.regular, in: .rect(cornerRadius: 30))
+                // Glass behind the content itself: putting a glassEffect on a
+                // Color.clear background drew the glass over the field, so
+                // typed text and attachment chips vanished.
+                content.glassEffect(.regular, in: .rect(cornerRadius: 30))
             } else {
-                RoundedRectangle(cornerRadius: 30, style: .continuous).fill(composerFoundation)
+                content.background(composerFoundation, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
             }
         }
         .overlay {
