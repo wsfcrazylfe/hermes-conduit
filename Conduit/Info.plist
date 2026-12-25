@@ -70,8 +70,10 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleDisplayName</key>
+	<string>PandoraAgent</string>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>PandoraAgent</string>
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
@@ -183,8 +185,8 @@
 	</array>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.wsfcrazylfe.pandora.health-sync</string>
-		<string>com.wsfcrazylfe.pandora.phone-sync</string>
+		<string>com.milim.relay.health-sync</string>
+		<string>com.milim.relay.phone-sync</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
