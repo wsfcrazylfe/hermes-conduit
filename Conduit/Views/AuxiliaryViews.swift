@@ -1386,7 +1386,7 @@ private struct SettingsHome: View {
             people.append(SettingsHomeRow(.open(.botDirectory), icon: "person.2.badge.key", title: AppLocalization.string("Bot directory"), detail: AppLocalization.string("Who can find what your bots have", table: .settings), identifier: "settings.bot-directory"))
         }
         var groups = [
-            SettingsHomeGroup(id: "talk", title: AppLocalization.string("Talk to Pandora", table: .settings), symbol: "waveform", tint: .conduitAccent, rows: talk),
+            SettingsHomeGroup(id: "talk", title: AppLocalization.string("Talk to Pandora"), symbol: "waveform", tint: .conduitAccent, rows: talk),
             SettingsHomeGroup(id: "hermes", title: AppLocalization.string("How Pandora works", table: .settings), symbol: "gearshape.2", tint: .conduitAura, rows: works),
             SettingsHomeGroup(id: "sees", title: AppLocalization.string("What Pandora can see & do", table: .settings), symbol: "eye", tint: .conduitAura, rows: sees),
         ]
@@ -5279,7 +5279,7 @@ private struct AboutSettingsDetail: View {
 
     var body: some View {
         SettingsDetailContainer {
-            ConduitSettingsSection(title: "Pandora", symbol: "info.circle", tint: .conduitAccent) {
+            ConduitSettingsSection(title: AppLocalization.string("Pandora"), symbol: "info.circle", tint: .conduitAccent) {
                 HStack(spacing: 12) {
                     ConduitAppIconArtwork(
                         assetName: "AppIconPreview",

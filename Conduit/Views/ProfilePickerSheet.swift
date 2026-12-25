@@ -317,7 +317,7 @@ private struct ProfilePickerRow: View {
             Button(action: select) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(appState.profileDisplayName(profile)).scaledFont(.headline).foregroundStyle(.primary)
-                    Text(BotManagement.isDefaultProfile(profile) ? AppLocalization.string("Primary Pandora profile", table: .settings) : AppLocalization.string("Pandora profile", table: .settings)).scaledFont(.caption).foregroundStyle(.secondary)
+                    Text(BotManagement.isDefaultProfile(profile) ? AppLocalization.string("Primary Pandora profile", table: .settings) : AppLocalization.string("Pandora profile")).scaledFont(.caption).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
             }

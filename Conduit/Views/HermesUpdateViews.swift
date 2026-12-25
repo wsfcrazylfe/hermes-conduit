@@ -21,7 +21,7 @@ struct HermesUpdateSection: View {
     private var state: HermesUpdateState { appState.activeHermesUpdate }
 
     var body: some View {
-        ConduitSettingsSection(title: "Pandora", symbol: "arrow.down.circle", tint: .conduitAccent) {
+        ConduitSettingsSection(title: AppLocalization.string("Pandora"), symbol: "arrow.down.circle", tint: .conduitAccent) {
             if let version = lastCheck?.currentVersion, !version.isEmpty {
                 SettingsMetricRow(label: AppLocalization.string("Version"), value: version, lineLimit: 1)
             }
