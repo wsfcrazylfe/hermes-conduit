@@ -120,7 +120,7 @@ private struct InboxWidgetView: View {
                     }
                 }
             } else {
-                Text(verbatim: string("Open Conduit to see your feeds."))
+                Text(verbatim: string("Open Pandora to see your feeds."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

@@ -17,7 +17,7 @@ struct PulseWidget: Widget {
                 .environment(\.locale, WidgetLocalization.locale(language: entry.snapshot?.appLanguage ?? "system"))
         }
         .configurationDisplayName("Pulse")
-        .description("See what Pulse brought up, and handle it without opening Conduit.")
+        .description("See what Pulse brought up, and handle it without opening Pandora.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }
 }

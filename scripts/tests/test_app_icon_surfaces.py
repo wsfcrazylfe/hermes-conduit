@@ -42,3 +42,15 @@ class AppIconSurfaceTests(unittest.TestCase):
                 ]
                 self.assertEqual(len(dark), 1)
                 self.assertTrue((folder / dark[0]["filename"]).is_file())
+
+    def test_widget_mark_carries_a_dark_appearance(self):
+        folder = ROOT / "ConduitWidgets/Resources/Assets.xcassets/WidgetMark.imageset"
+        contents = json.loads((folder / "Contents.json").read_text(encoding="utf-8"))
+        dark = [
+            image for image in contents["images"]
+            if {"appearance": "luminosity", "value": "dark"} in image.get("appearances", [])
+        ]
+        self.assertEqual(len(dark), 1)
+        self.assertTrue((folder / dark[0]["filename"]).is_file())
+        for image in contents["images"]:
+            self.assertTrue((folder / image["filename"]).is_file())

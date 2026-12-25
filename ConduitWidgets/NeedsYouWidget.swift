@@ -20,7 +20,7 @@ struct NeedsYouWidget: Widget {
                 .environment(\.locale, WidgetLocalization.locale(language: entry.appLanguage))
         }
         .configurationDisplayName("Needs you")
-        .description("Open Needs you in Conduit. Optionally show the last checked waiting counts.")
+        .description("Open Needs you in Pandora. Optionally show the last checked waiting counts.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -94,7 +94,7 @@ private struct NeedsYouWidgetView: View {
                 }
                 .privacySensitive()
             } else {
-                Text(verbatim: string(entry.showsCounts ? "Open Conduit to refresh" : "Open Conduit"))
+                Text(verbatim: string(entry.showsCounts ? "Open Pandora to refresh" : "Open Pandora"))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)

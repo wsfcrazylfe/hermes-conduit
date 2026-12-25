@@ -63,7 +63,7 @@ private struct BotsWidgetView: View {
                         .font(.title2)
                         .foregroundStyle(.secondary)
                         .accessibilityHidden(true)
-                    Text(verbatim: WidgetLocalization.string("Open Conduit to see your bots.", language: entry.appLanguage))
+                    Text(verbatim: WidgetLocalization.string("Open Pandora to see your bots.", language: entry.appLanguage))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
