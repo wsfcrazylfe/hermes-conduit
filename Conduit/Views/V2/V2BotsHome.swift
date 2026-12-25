@@ -1131,21 +1131,6 @@ enum BotDragPayload {
     }
 }
 
-extension PetPose {
-    /// A bot's pet's pose for what its Bots Home status says (grid and list):
-    /// a reply on a thinking step reviews and one waiting on the person
-    /// waits, as the chat's working line poses them.
-    init(_ status: BotPortraitStatus) {
-        switch status {
-        case .needsYou, .waitingOn: self = .waiting
-        case .replying(let step) where ConduitOrb.waitsOnPerson(step): self = .waiting
-        case .replying(let step) where step?.phase == .thinking: self = .review
-        case .working, .agents, .helping, .replying, .inRooms: self = .run
-        case .idle: self = .idle
-        }
-    }
-}
-
 /// What a bot's status line on Bots Home says: what needs the user first,
 /// then what's working, else nothing. It never names the policy: that's a
 /// setting, in Edit Bot.
@@ -1655,7 +1640,7 @@ struct BotPortraitCell<MenuContent: View>: View {
         // 72 at the default Text Size (larger with one or two bots); the
         // monogram scales it once, up to accessibility1 (about 115 from 72),
         // so a two-column cell still holds it.
-        return BotMonogramView(bot: bot, size: portraitSize, animates: animates, dashboard: dashboardBadge)
+        return BotMonogramView(bot: bot, size: portraitSize, animates: animates)
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             // Where its face flies from when it joins a room being started.
             .anchorPreference(key: BotsHomeAnchorKey.self, value: .bounds) { [BotsHomeAnchorKey.bot(bot.name): $0] }
@@ -1672,17 +1657,6 @@ struct BotPortraitCell<MenuContent: View>: View {
                 askerColor: askerColor(status)
             ))
             .scaleEffect(mergeReady ? 1.1 : 1)
-            .overlay(alignment: .leading) {
-                // The bot's pet (petdex), small at the face's leading edge,
-                // the one place nothing else sits (the pin, the Needs you
-                // badge, the check and the dashboard badge hold the corners;
-                // the status pill the lower edge), moving only while the
-                // bot works. A far dashboard's bot in a combined grid reads
-                // its pet from its own dashboard.
-                BotPetMark(profile: bot.name, dashboard: dashboardBadge, pose: PetPose(status), height: max(22, portraitSize * 0.38),
-                           moving: animates, besideFace: true)
-                    .offset(x: -8)
-            }
             .overlay(alignment: .topLeading) {
                 // Pinned: first among the bots, as in Hermes Desktop.
                 if bot.isPinned {
@@ -2196,10 +2170,7 @@ struct BotOverviewSheet: View {
                             image: url.flatMap { ProfileAvatarImageCache.image(at: $0) },
                             size: 52,
                             playback: playback,
-                            face: bot.faceLook,
-                            petProfile: bot.name,
-                            petDashboard: farDashboardID,
-                            petMoves: animates
+                            face: bot.faceLook
                         )
                         .modifier(BotPortraitMotion(
                             status: headerStatus,

@@ -458,27 +458,8 @@ struct ChatWorkingLine: View {
     @Environment(\.chatRowState) private var rowState
     @ObservedObject private var appLanguage = AppLanguageStore.shared
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ObservedObject private var pets = BotPets.shared
-    @AppStorage(BotPets.shownKey) private var petsShown = true
-
-    /// The pet's pose: reviewing while Hermes thinks, else at work.
-    private var petPose: PetPose {
-        if repliesElsewhere { return .idle }
-        return PetPose.of(needsYou: false, running: true, thinking: isThinking && currentToolName == nil)
-    }
-
-    /// What the bot is saying through its pet (`conduit_pet_say`), while
-    /// its pet shows in this line.
-    private var petSaid: PetSaidLine? {
-        guard petsShown, !repliesElsewhere, let profile = rowState.petProfile,
-              pets.pet(for: profile, on: rowState.petDashboard) != nil else { return nil }
-        return pets.said(for: profile, on: rowState.petDashboard)
-    }
-
     private var phrase: String {
         if repliesElsewhere { return AppLocalization.string("Replying on another device", table: .chat) }
-        // The bot's own line, beside its pet, in place of the step.
-        if let petSaid { return petSaid.text }
         if let currentToolTitle { return currentToolTitle }
         if let currentToolName {
             return ChatStepLabel(toolName: currentToolName, input: currentToolInput, catalog: rowState.toolCatalog).runningTitle
@@ -528,37 +509,17 @@ struct ChatWorkingLine: View {
                     .layoutPriority(1)
 
                 HStack(spacing: 6) {
-                    // The bot's pet (petdex), when it has one, in the orb's
-                    // place: running at work, reviewing while it thinks.
-                    if petsShown, let profile = rowState.petProfile, pets.pet(for: profile, on: rowState.petDashboard) != nil {
-                        BotPetMark(profile: profile, dashboard: rowState.petDashboard, pose: petPose, height: 24, follows: false)
-                    } else {
-                        ConduitOrb(state: orbState)
-                    }
+                    ConduitOrb(state: orbState)
                     Text(phrase)
                         .scaledFont(.subheadline)
-                        // The bot's own words read as words, not a step.
-                        .foregroundStyle(petSaid.map { $0.tone == .error ? Color.red : $0.tone == .success ? Color.green : Color.primary } ?? Color.blue)
-                        .lineLimit(petSaid == nil ? lineLimit : largeText ? nil : 2)
+                        .foregroundStyle(Color.blue)
+                        .lineLimit(lineLimit)
                         .contentTransition(.opacity)
                         .animation(ConduitMotion.settle, value: phrase)
                 }
             }
         }
         .accessibilityElement(children: .ignore)
-        // On the switch too, so turning pets on reads the pet and off stops.
-        .task(id: petsShown ? rowState.petProfile.map { "\(rowState.petDashboard?.uuidString ?? "")\u{1F}\($0)" } : nil) {
-            guard petsShown, let profile = rowState.petProfile else { return }
-            await pets.follow(profile, on: rowState.petDashboard)
-        }
-        // What the bot says through its pet, read while it has one here, from
-        // its own dashboard's plugin.
-        .task(id: petsShown ? rowState.petProfile.flatMap { profile in
-            pets.pet(for: profile, on: rowState.petDashboard) == nil ? nil : "\(rowState.petDashboard?.uuidString ?? "")\u{1F}\(profile)"
-        } : nil) {
-            guard petsShown, let profile = rowState.petProfile, pets.pet(for: profile, on: rowState.petDashboard) != nil else { return }
-            await pets.followSaid(profile, on: rowState.petDashboard)
-        }
         .accessibilityLabel(AppLocalization.string("\(identity.name) is working", table: .chat))
         .accessibilityValue(phrase)
 

@@ -919,7 +919,7 @@ final class SidebarLayoutTests: XCTestCase {
         XCTAssertTrue(V2ShownUpdates.pageDefaultsKeys.contains(ArtifactsClient.showMissingKey),
                       "the Artifacts tab's page and a chat's panel both draw the list")
         XCTAssertTrue(Set(BotRosterHost.defaultsKeys).isSuperset(of: [
-            BotsHomeLayoutChoice.storageKey, BotCategories.foldedKey, BotPets.shownKey, BotPets.picturesKey,
+            BotsHomeLayoutChoice.storageKey, BotCategories.foldedKey,
         ]))
     }
 
