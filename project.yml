@@ -105,7 +105,6 @@ targets:
       # builds 297-300 didn't launch on a Mac. Never touched on a Mac.
       - sdk: ContactsUI.framework
         weak: true
-      - target: PandoraWatch
       # Embedded as Pandora.app/PlugIns/PandoraNotificationService.appex.
       - target: PandoraNotificationService
       # The configured launcher widgets are embedded with the app.
@@ -133,104 +132,6 @@ targets:
         script: |
           python3 "$SRCROOT/scripts/stamp-plugin-version.py" \
             --info-plist "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
-  # The Apple Watch app: voice calls to Hermes, Gemini Live on the Watch
-  # itself or GPT-Live through the host's audio bridge
-  # (designs/apple-watch-voice-direct.md, apple-watch-gpt-live.md).
-  # Embedded in the iPhone app; signed automatically so Xcode registers
-  # its App ID on the first archive.
-  PandoraWatch:
-    type: application
-    platform: watchOS
-    deploymentTarget: "10.0"
-    sources:
-      - path: PandoraWatch
-        # The widget extension's own code (PandoraWatchWidgets).
-        excludes:
-          - "Widgets/**"
-      - path: Shared/WatchVoice
-      # The ringtones a call from Hermes can ring with (issue 2445), which
-      # CallKit takes from the app's own bundle: the iPhone app has them
-      # with its folder.
-      - path: Pandora/Resources/Ringtones
-        buildPhase: resources
-      # Audio session interruptions read from whichever notifications the
-      # running watchOS posts (issue 826).
-      - path: Shared/AudioSession
-      # The iPhone's own Gemini Live code: the Watch runs the same session
-      # (designs/apple-watch-voice-direct.md).
-      - path: Shared/GeminiLive
-      # The iPhone's Grok Live session, which a Watch call to Grok runs
-      # through the host's audio bridge.
-      - path: Shared/GrokLive
-      # The iPhone's Local Live session, which a Watch call to the user's
-      # own speech server runs through the host's audio bridge.
-      - path: Shared/LocalLive
-      # Hermes' approval texts in the user's language (#1589), for the
-      # Watch's approval card.
-      - path: Shared/Approvals
-      # Date's <= and >= without Foundation's back-deployed ones
-      # (Shared/DateOrder/DateOrder.swift); in every shipped target.
-      - path: Shared/DateOrder
-      # GPT-Live's events, which the Watch reads and answers through the
-      # host's audio bridge (designs/apple-watch-gpt-live.md).
-      - path: Pandora/Voice/GPTLive/GPTLiveProtocol.swift
-      # Hermes' file tags, which job results and chats read into a call
-      # name as files rather than paths.
-      - path: Pandora/Views/Components/GatewayMediaTags.swift
-      # Hermes Desktop's directives, which the same names read as a file
-      # or a card for Hermes Desktop.
-      - path: Pandora/Views/Components/TranscriptDirectives.swift
-      # HTML a reply writes, which the same names read as a page.
-      - path: Pandora/Views/Components/ReplyHTML.swift
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.watchkitapp
-        PRODUCT_NAME: PandoraWatch
-        GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: PandoraWatch/Info.plist
-        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        TARGETED_DEVICE_FAMILY: "4"
-        SKIP_INSTALL: YES
-        CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_IDENTITY: "Apple Development"
-        PROVISIONING_PROFILE_SPECIFIER: ""
-        # Push Notifications, for the PushKit token calls from Hermes ring
-        # on (designs/hermes-calls-watch.md). Automatic signing adds the
-        # capability to the App ID. Production, as the iPhone's: the relay
-        # sends only to production APNs.
-        CODE_SIGN_ENTITLEMENTS: PandoraWatch/PandoraWatch.entitlements
-    dependencies:
-      # Embedded as PandoraWatch.app/PlugIns/PandoraWatchWidgets.appex.
-      - target: PandoraWatchWidgets
-  # The Watch's complication and its control for the Action button,
-  # Control Center and the Smart Stack: both start a call
-  # (PandoraWatch/TalkToHermesIntent.swift). watchOS 26, where Watch apps
-  # first get controls. Signed automatically, as the Watch app.
-  PandoraWatchWidgets:
-    type: app-extension
-    platform: watchOS
-    deploymentTarget: "26.0"
-    sources:
-      - path: PandoraWatch/Widgets
-        excludes:
-          - "Info.plist"
-      # The control's intent runs in the app, so both build it.
-      - path: PandoraWatch/TalkToHermesIntent.swift
-      - path: Shared/DateOrder
-      - path: PandoraWatch/Localizable.xcstrings
-        buildPhase: resources
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.watchkitapp.widgets
-        PRODUCT_NAME: PandoraWatchWidgets
-        GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: PandoraWatch/Widgets/Info.plist
-        TARGETED_DEVICE_FAMILY: "4"
-        APPLICATION_EXTENSION_API_ONLY: YES
-        SKIP_INSTALL: YES
-        CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_IDENTITY: "Apple Development"
-        PROVISIONING_PROFILE_SPECIFIER: ""
   PandoraNotificationService:
     # Decrypts end-to-end encrypted notifications before iOS shows them
     # (#431). APNs still targets com.wsfcrazylfe.pandora; this App ID has no Push
@@ -476,30 +377,6 @@ schemes:
     build:
       targets:
         Pandora: all
-    run:
-      config: Debug
-    profile:
-      config: Release
-    analyze:
-      config: Debug
-    archive:
-      config: Release
-  PandoraWatch:
-    build:
-      targets:
-        PandoraWatch: all
-    run:
-      config: Debug
-    profile:
-      config: Release
-    analyze:
-      config: Debug
-    archive:
-      config: Release
-  ConduitWatch:
-    build:
-      targets:
-        PandoraWatch: all
     run:
       config: Debug
     profile:

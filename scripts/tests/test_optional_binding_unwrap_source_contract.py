@@ -14,7 +14,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE_DIRS = ["Pandora", "Shared", "PandoraWatch", "PandoraWidgets", "PandoraNotificationService", "PandoraShareExtension"]
+SOURCE_DIRS = ["Pandora", "Shared", "PandoraWidgets", "PandoraNotificationService", "PandoraShareExtension"]
 UNWRAP = re.compile(r"\bBinding\(\s*\$")
 
 

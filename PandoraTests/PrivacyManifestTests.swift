@@ -19,12 +19,6 @@ final class PrivacyManifestTests: XCTestCase {
             fileTimestamp: ["C617.1"],
             bootTime: ["35F9.1"],
         ],
-        // Its own defaults, call log sizes, systemUptime for audio timing.
-        "PandoraWatch": [
-            userDefaults: ["CA92.1"],
-            fileTimestamp: ["C617.1"],
-            bootTime: ["35F9.1"],
-        ],
         // NotificationSharedSettings reads the App Group defaults; the
         // avatar copies' file dates (NotificationAvatars.needsCopy).
         "PandoraNotificationService": [userDefaults: ["1C8F.1"], fileTimestamp: ["C617.1"]],
@@ -91,7 +85,6 @@ final class PrivacyManifestTests: XCTestCase {
             ("PandoraNotificationService", app.appendingPathComponent("PlugIns/PandoraNotificationService.appex")),
             ("PandoraLocationPush", app.appendingPathComponent("PlugIns/PandoraLocationPush.appex")),
             ("PandoraShareExtension", app.appendingPathComponent("PlugIns/PandoraShareExtension.appex")),
-            ("PandoraWatch", app.appendingPathComponent("Watch/PandoraWatch.app")),
         ]
         for (folder, bundle) in embedded where FileManager.default.fileExists(atPath: bundle.path) {
             let manifest = try Self.manifest(at: bundle.appendingPathComponent("PrivacyInfo.xcprivacy"))

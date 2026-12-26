@@ -266,7 +266,6 @@ Key places:
 - `Pandora/Views/V2/` - the app shell: Bots, Sessions, Tasks, Places, Settings
 - `Pandora/Voice/` - Classic voice, dictation and the live voice engines (Gemini Live, Qwen Live, GPT-Live, Grok Live, Local Live)
 - `Pandora/Health`, `Pandora/Location`, `Pandora/Phone` - opt-in phone data sync
-- `PandoraWatch/` - the Apple Watch app
 - `Shared/` - code shared with the extensions and the Watch
 - `docs/FEATURE_MAP.md` - features that must change together, such as one behavior across the voice modes, the Watch and CarPlay ([CONTRIBUTING.md](CONTRIBUTING.md) says how to use it)
 

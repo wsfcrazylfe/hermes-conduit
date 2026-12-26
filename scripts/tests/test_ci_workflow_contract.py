@@ -350,11 +350,9 @@ class WorkflowContractTests(unittest.TestCase):
                                          "app-store-screenshots.yml"))
         self.assertIn('os.environ.get("SIMULATOR_OS")', screenshots)
         self.assertIn('r.endswith("iOS-" + pin.replace(".", "-"))', screenshots)
-        self.assertIn('os.environ.get("WATCH_SIMULATOR_OS")', screenshots)
-        self.assertIn('r.endswith("watchOS-" + pin.replace(".", "-"))', screenshots)
-        # Run both embedded lookups against a simctl inventory.
+        # Run the embedded lookup against a simctl inventory.
         lookups = re.findall(r"python3 -c '\n(.*?)\n\s*' \"\$", screenshots, re.S)
-        self.assertEqual(len(lookups), 2)
+        self.assertEqual(len(lookups), 1)
         rt = "com.apple.CoreSimulator.SimRuntime."
         inventory = json.dumps({"devices": {
             rt + "iOS-27-2": [{"name": "iPhone 18 Pro", "udid": "ios-27-2"}],
@@ -368,11 +366,9 @@ class WorkflowContractTests(unittest.TestCase):
             return subprocess.run(
                 ["python3", "-c", textwrap.dedent(code), name], input=inventory,
                 env=dict(env, **pins), capture_output=True, text=True).stdout.strip()
-        ios, watch = lookups
+        ios = lookups[0]
         self.assertEqual(lookup(ios, "iPhone 18 Pro"), "ios-27-3")
         self.assertEqual(lookup(ios, "iPhone 18 Pro", SIMULATOR_OS="27.2"), "ios-27-2")
-        self.assertEqual(lookup(watch, "Apple Watch Ultra 4"), "watch-13-3")
-        self.assertEqual(lookup(watch, "Apple Watch Ultra 4", WATCH_SIMULATOR_OS="13.2"), "watch-13-2")
 
     def test_select_xcode_only_pins_an_older_default_sdk(self):
         # Xcode.app can be newer than the named releases. Compare each

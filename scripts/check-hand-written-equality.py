@@ -27,7 +27,6 @@ import sys
 SOURCE_DIRS = (
     "Pandora",
     "Shared",
-    "PandoraWatch",
     "PandoraWidgets",
     "PandoraShareExtension",
     "PandoraNotificationService",

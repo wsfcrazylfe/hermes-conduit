@@ -20,8 +20,6 @@ EXTENSIONS = {
     "PandoraNotificationService": "PandoraNotificationService",
     "PandoraShareExtension": "PandoraShareExtension",
     "PandoraWidgets": "PandoraWidgets",
-    # No requests of its own.
-    "PandoraWatchWidgets": "PandoraWatch/Widgets",
 }
 # What sends a request to the dashboard. Only the target's own directory is
 # scanned; a Shared/ file it compiles (LocationHostClient) is named here.

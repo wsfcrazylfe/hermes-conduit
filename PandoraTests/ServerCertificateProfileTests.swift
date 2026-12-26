@@ -96,7 +96,7 @@ final class ServerCertificateProfileTests: XCTestCase {
         var offenders: [String] = []
         var scanned = 0
         var clientCertificateSourceFound = false
-        for folder in ["Pandora", "Shared", "PandoraWatch", "PandoraNotificationService", "PandoraLocationPush", "PandoraShareExtension", "PandoraWidgets"] {
+        for folder in ["Pandora", "Shared", "PandoraNotificationService", "PandoraLocationPush", "PandoraShareExtension", "PandoraWidgets"] {
             let enumerator = FileManager.default.enumerator(at: root.appendingPathComponent(folder), includingPropertiesForKeys: nil)
             while let file = enumerator?.nextObject() as? URL {
                 guard file.pathExtension == "swift" else { continue }

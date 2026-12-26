@@ -138,7 +138,7 @@ final class LogRedactionTests: XCTestCase {
         )
         var offenders: [String] = []
         var scanned = 0
-        for folder in ["Pandora", "Shared", "PandoraWatch", "PandoraNotificationService", "PandoraLocationPush"] {
+        for folder in ["Pandora", "Shared", "PandoraNotificationService", "PandoraLocationPush"] {
             let enumerator = FileManager.default.enumerator(at: root.appendingPathComponent(folder), includingPropertiesForKeys: nil)
             while let file = enumerator?.nextObject() as? URL {
                 guard file.pathExtension == "swift" else { continue }

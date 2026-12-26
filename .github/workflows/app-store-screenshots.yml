@@ -10,9 +10,6 @@ on:
       devices:
         description: "Simulator names, comma-separated"
         default: "iPhone 18 Pro Max,iPad Pro 13-inch"
-      watch:
-        description: "Watch simulator name"
-        default: "Apple Watch Ultra 4"
 
 # The capture jobs run the demo Hermes, its plugins and Homebrew packages, so
 # they only read; the publish job, which runs none of them, pushes the refs.
@@ -240,120 +237,6 @@ jobs:
             exit 1
           fi
 
-  watch:
-    # The Watch app needs no dashboard: its screens come from the
-    # -conduitScreenshotCall fixture (PandoraWatch/WatchVoiceCall.swift).
-    runs-on: xcode-27
-    timeout-minutes: 45
-    env:
-      WATCH_DEVICE: ${{ inputs.watch || 'Apple Watch Ultra 4' }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          # Only the publish job writes.
-          persist-credentials: false
-
-      - name: Select Xcode
-        run: sudo --preserve-env=GITHUB_ENV bash scripts/ci-select-xcode.sh
-
-      - name: Install xcodegen
-        run: brew install xcodegen
-
-      - name: Generate Xcode project
-        run: xcodegen generate
-
-      - name: Build, install and capture
-        timeout-minutes: 35
-        run: |
-          set -euo pipefail
-          udid=$(xcrun simctl list devices available -j | python3 -c '
-          import json, os, sys
-          name = sys.argv[1]
-          runtimes = json.load(sys.stdin)["devices"]
-          watch = sorted((r for r in runtimes if "watchOS" in r), reverse=True)
-          # A fallback Xcode (ci-select-xcode.sh) pins the runtime it builds for.
-          pin = os.environ.get("WATCH_SIMULATOR_OS")
-          if pin:
-              watch = [r for r in watch if r.endswith("watchOS-" + pin.replace(".", "-"))]
-          for exact in (True, False):
-              for r in watch:
-                  for d in runtimes[r]:
-                      if d["name"] == name if exact else d["name"].startswith(name):
-                          print(d["udid"]); sys.exit()
-          print("available:", sorted({d["name"] for r in watch for d in runtimes[r]}), file=sys.stderr)
-          ' "$WATCH_DEVICE")
-          if [ -z "$udid" ]; then echo "::error::no Watch simulator named $WATCH_DEVICE"; exit 1; fi
-          xcrun simctl boot "$udid" || true
-          xcrun simctl bootstatus "$udid" -b
-          xcodebuild build \
-            -project Pandora.xcodeproj -scheme PandoraWatch \
-            -destination "id=$udid" -configuration Debug \
-            -derivedDataPath watch-dd \
-            COMPILER_INDEX_STORE_ENABLE=NO \
-            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
-            DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER="" \
-            > watch-build.log 2>&1 || { grep -E "error:" watch-build.log | head -20; exit 1; }
-          app=$(find watch-dd/Build/Products -name 'PandoraWatch.app' -path '*watchsimulator*' | head -1)
-          xcrun simctl install "$udid" "$app"
-          xcrun simctl status_bar "$udid" override --time 9:41 \
-            || xcrun simctl status_bar "$udid" override --time "2026-10-18T09:41:00" \
-            || echo "::warning::the Watch status bar time could not be set"
-          mkdir -p shots/watch
-          n=1
-          for state in home speaking listening approval; do
-            xcrun simctl terminate "$udid" com.milim.relay.watchkitapp 2>/dev/null || true
-            xcrun simctl launch "$udid" com.milim.relay.watchkitapp -conduitScreenshotCall "$state"
-            sleep 6
-            xcrun simctl io "$udid" screenshot "shots/watch/0$n-$state.png"
-            n=$((n + 1))
-          done
-          # Showcase clips for the README and website.
-          command -v ffmpeg >/dev/null || brew install ffmpeg >/dev/null
-          mkdir -p shots/clips
-          clip_failed=0
-          for state in speaking approval; do
-            scripts/app-store/record-clip.sh "$udid" com.milim.relay.watchkitapp "$state" "shots/clips/watch-$state.mp4" 8 \
-              || { echo "::error::Watch $state clip not recorded"; clip_failed=1; }
-          done
-          ls -l shots/watch shots/clips
-          exit "$clip_failed"
-
-      - name: Stage the git ref's files
-        # The publish job pushes these as refs/app-store-shots/<run id>-watch.
-        if: always()
-        run: |
-          set -euo pipefail
-          out="$RUNNER_TEMP/shots-ref"
-          mkdir -p "$out"
-          cp -R shots "$out/" 2>/dev/null || true
-          mkdir -p "$out/logs"
-          if [ -f watch-build.log ]; then tail -c 400000 watch-build.log > "$out/logs/watch-build.log"; fi
-
-      - name: Upload the git ref's files
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-store-shots-ref-watch
-          path: ${{ runner.temp }}/shots-ref
-          if-no-files-found: ignore
-          retention-days: 1
-
-      - name: Upload screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-store-watch-screenshots
-          path: shots
-          if-no-files-found: warn
-
-      - name: Upload logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-store-watch-logs
-          path: watch-build.log
-          if-no-files-found: ignore
-
   publish:
     # Cloud sessions can't download artifacts (blob storage is blocked there)
     # but can fetch git refs: refs/app-store-shots/<run id> (and <run id>-watch)
@@ -361,7 +244,7 @@ jobs:
     # the branch list; delete old refs with git push --delete. Its own job, so
     # nothing the capture jobs ran shares a runner with the write token: this
     # one only commits the files they uploaded, in a git dir of its own.
-    needs: [capture, watch]
+    needs: [capture]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -401,6 +284,4 @@ jobs:
           }
           publish refs/app-store-shots-ref "refs/app-store-shots/$RUN_ID" "App Store screenshots, run $RUN_ID" \
             && echo "::notice::git fetch origin refs/app-store-shots/$RUN_ID"
-          publish refs/app-store-shots-ref-watch "refs/app-store-shots/$RUN_ID-watch" \
-            "App Store Watch screenshots, run $RUN_ID" --allow-empty
           exit "$failed"

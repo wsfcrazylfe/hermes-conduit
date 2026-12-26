@@ -56,9 +56,6 @@ CATALOGS = (
     "Pandora/Localizable.xcstrings",
     "Pandora/AppShortcuts.xcstrings",
     "Pandora/InfoPlist.xcstrings",
-    "PandoraWatch/Localizable.xcstrings",
-    "PandoraWatch/AppShortcuts.xcstrings",
-    "PandoraWatch/InfoPlist.xcstrings",
 )
 TABLES_DIRECTORY = "Pandora/Strings"
 
@@ -66,7 +63,6 @@ TABLES_DIRECTORY = "Pandora/Strings"
 # the worksheet's "where" hints.
 SITE_ROOTS = {
     "Pandora/Localizable.xcstrings": ("Pandora", "Shared", "PandoraShareExtension"),
-    "PandoraWatch/Localizable.xcstrings": ("PandoraWatch", "Shared"),
 }
 
 

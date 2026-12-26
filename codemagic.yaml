@@ -47,8 +47,6 @@ workflows:
         EXT_LOCATION: com.wsfcrazylfe.pandora.LocationPush
         EXT_WIDGETS: com.wsfcrazylfe.pandora.widgets
         EXT_SHARE: com.wsfcrazylfe.pandora.ShareExtension
-        EXT_WATCH: com.wsfcrazylfe.pandora.watchkitapp
-        EXT_WATCH_WIDGETS: com.wsfcrazylfe.pandora.watchkitapp.widgets
     scripts:
       - name: Show the toolchain
         script: |
@@ -65,7 +63,7 @@ workflows:
       - name: Fetch signing files
         script: |
           set -euo pipefail
-          for id in "$BUNDLE_ID" "$EXT_NOTIFICATION" "$EXT_LOCATION" "$EXT_WIDGETS" "$EXT_SHARE" "$EXT_WATCH" "$EXT_WATCH_WIDGETS"; do
+          for id in "$BUNDLE_ID" "$EXT_NOTIFICATION" "$EXT_LOCATION" "$EXT_WIDGETS" "$EXT_SHARE"; do
             app-store-connect fetch-signing-files "$id" --type IOS_APP_STORE --create
           done
       - name: Set up signing certificates

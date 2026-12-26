@@ -19,7 +19,7 @@ class TargetTests(unittest.TestCase):
         names = set(check_weak_imports.shipped_targets(project))
         self.assertEqual(names, {
             "Pandora", "PandoraNotificationService", "PandoraLocationPush", "PandoraWidgets",
-            "PandoraShareExtension", "PandoraWatch", "PandoraWatchWidgets",
+            "PandoraShareExtension",
         })
         self.assertNotIn("PandoraTests", names)
 
