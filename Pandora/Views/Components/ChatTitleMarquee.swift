@@ -64,6 +64,12 @@ struct ChatTitleMarquee: View {
                     slidingTitle(visible: visible)
                 }
             }
+            // GeometryReader pins its content to the top-leading corner, so
+            // without this the title rides at the top of the capsule while
+            // the plain capsule's title (same 7 pt vertical padding) is
+            // centred. Hand the content the reader's full height, left
+            // aligned and vertically centred.
+            .frame(width: visible, height: proxy.size.height, alignment: .leading)
             .onAppear { room = visible }
             .onChange(of: visible) { _, new in room = new }
         }
