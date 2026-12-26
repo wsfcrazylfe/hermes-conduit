@@ -28,7 +28,7 @@ Add `testBufferedConflictingSessionInfoPreservesNonYoloRuntimeFields`. Use the e
 - [ ] **Step 2: Run the focused test and confirm the current whole-event filter fails because `runtime.model` remains `resume-model`.**
 
 ```bash
-xcodebuild test -quiet -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -quiet -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-yolo-followup-red CODE_SIGNING_ALLOWED=NO \
   -only-testing:PandoraTests/SessionYoloPersistenceTests/testBufferedConflictingSessionInfoPreservesNonYoloRuntimeFields
@@ -47,7 +47,7 @@ xcodebuild test -quiet -project Pandora.xcodeproj -scheme Pandora \
 - [ ] **Step 2: Run the new regression plus the existing stale-ordering tests.**
 
 ```bash
-xcodebuild test -quiet -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -quiet -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-yolo-followup-buffered-green CODE_SIGNING_ALLOWED=NO \
   -only-testing:PandoraTests/SessionYoloPersistenceTests/testBufferedConflictingSessionInfoPreservesNonYoloRuntimeFields \
@@ -84,7 +84,7 @@ func testModelPickerYoloDraftDoesNotReseedAnExistingBaseline() {
 - [ ] **Step 2: Run `ModelPickerTests`; the current source must fail to compile because `seededIfNeeded` is missing.**
 
 ```bash
-xcodebuild test -quiet -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -quiet -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-yolo-followup-picker-red CODE_SIGNING_ALLOWED=NO \
   -only-testing:PandoraTests/ModelPickerTests
@@ -121,7 +121,7 @@ git commit -m "fix: preserve Model Picker YOLO drafts"
 - [ ] **Step 1: Run focused coverage for `SessionYoloPersistenceTests` and `ModelPickerTests`.**
 
 ```bash
-xcodebuild test -quiet -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -quiet -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-yolo-followup-focused CODE_SIGNING_ALLOWED=NO \
   -only-testing:PandoraTests/SessionYoloPersistenceTests \

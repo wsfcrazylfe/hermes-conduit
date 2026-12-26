@@ -56,7 +56,7 @@ Run:
 
 ```bash
 /Users/agrias/bin/bin/xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -only-testing:PandoraTests/ChatTitleScrollTests CODE_SIGNING_ALLOWED=NO
 ```
@@ -91,7 +91,7 @@ Move the existing `Text(appState.activeSessionTitle)` font, line limit, padding,
 Run:
 
 ```bash
-xcodebuild build -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild build -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' CODE_SIGNING_ALLOWED=NO
 ```
 
@@ -145,7 +145,7 @@ After the scroll settles, allow `topVisibleChatID` changes to flow through the e
 
 ```bash
 /Users/agrias/bin/bin/xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -only-testing:PandoraTests/ChatTitleScrollTests \
   -only-testing:PandoraTests/ChatScrollStateTests \
@@ -164,7 +164,7 @@ git commit -m "fix: scroll chat to top from the title"
 - [ ] **Step 1: Run the full simulator test suite**
 
 ```bash
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   CODE_SIGNING_ALLOWED=NO
 ```

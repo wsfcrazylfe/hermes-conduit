@@ -18,7 +18,7 @@
     - a failed YOLO gateway operation leaving both the store and visible runtime unchanged.
   - Use the existing `AppState` test constructor seams and an isolated defaults suite; add the `setSessionYolo` lifecycle operation seam before wiring the failure test rather than opening a real socket.
   - Refresh the generated project with `/Users/agrias/bin/bin/xcodegen generate`, then run both new test classes before adding production types:
-    `xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination 'platform=iOS Simulator,id=E174DE05-4FA3-43F6-8135-38F8835E2313' -derivedDataPath /tmp/conduit-yolo-red CODE_SIGNING_ALLOWED=NO -only-testing:PandoraTests/SessionYoloStoreTests -only-testing:PandoraTests/SessionYoloPersistenceTests`
+    `xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination 'platform=iOS Simulator,id=E174DE05-4FA3-43F6-8135-38F8835E2313' -derivedDataPath /tmp/conduit-yolo-red CODE_SIGNING_ALLOWED=NO -only-testing:PandoraTests/SessionYoloStoreTests -only-testing:PandoraTests/SessionYoloPersistenceTests`
   - Confirm the tests fail to compile or fail assertions because `SessionYoloStore` and the persistence path do not yet exist.
 
 - [x] 2. Implement the injectable persistence store
@@ -42,12 +42,12 @@
 
 - [x] 4. Run focused verification (GREEN)
   - Run the store and AppState-focused tests, then the Hermes/client tests if the lifecycle seam changes:
-    `xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination 'platform=iOS Simulator,id=E174DE05-4FA3-43F6-8135-38F8835E2313' -derivedDataPath /tmp/conduit-yolo-focused CODE_SIGNING_ALLOWED=NO -only-testing:PandoraTests/SessionYoloStoreTests -only-testing:PandoraTests/AppStateChatResumeTests -only-testing:PandoraTests/HermesClientTests`
+    `xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination 'platform=iOS Simulator,id=E174DE05-4FA3-43F6-8135-38F8835E2313' -derivedDataPath /tmp/conduit-yolo-focused CODE_SIGNING_ALLOWED=NO -only-testing:PandoraTests/SessionYoloStoreTests -only-testing:PandoraTests/AppStateChatResumeTests -only-testing:PandoraTests/HermesClientTests`
   - Confirm true/false/absent semantics, profile/session isolation, canonical IDs, precedence, session switching, relaunch, and failure behavior.
   - Review the diff for accidental changes to global approval settings or unrelated runtime fields.
 
 - [x] 5. Verify the branch and prepare the PR
-  - Refresh `Pandora.xcodeproj` with `/Users/agrias/bin/bin/xcodegen generate` after the final source changes.
+  - Refresh `Conduit.xcodeproj` with `/Users/agrias/bin/bin/xcodegen generate` after the final source changes.
   - Run the full XCTest suite in the iOS Simulator and record the final test count/result.
   - Run `git diff --check`, inspect `git diff main...HEAD`, and confirm only the YOLO persistence implementation, tests, and plan/spec documentation are present.
   - Commit the implementation as `fix: persist session YOLO overrides`.

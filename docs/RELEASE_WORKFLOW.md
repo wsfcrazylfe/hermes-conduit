@@ -27,7 +27,7 @@ Update `project.yml` on the release branch:
 - `MARKETING_VERSION` is the App Store version, such as `0.1.3`.
 - `CURRENT_PROJECT_VERSION` is the monotonically increasing build number. Every new TestFlight/App Store upload needs a new build number.
 
-Then regenerate and commit the release metadata. The generated `Pandora.xcodeproj` is not the source of truth; `project.yml` is.
+Then regenerate and commit the release metadata. The generated `Conduit.xcodeproj` is not the source of truth; `project.yml` is.
 
 ```bash
 xcodegen generate

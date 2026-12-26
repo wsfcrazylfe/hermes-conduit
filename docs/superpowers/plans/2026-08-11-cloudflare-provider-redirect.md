@@ -40,7 +40,7 @@ Run:
 ```bash
 xcodegen generate
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
   -only-testing:PandoraTests/NativeAuthClientTests/testProviderDiscoveryRedirectFallsBackToWebView \
@@ -120,7 +120,7 @@ Run:
 
 ```bash
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
   -only-testing:PandoraTests/NativeAuthClientTests \

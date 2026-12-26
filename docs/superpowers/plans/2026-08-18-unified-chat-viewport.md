@@ -28,11 +28,11 @@
 - Generate the Xcode project after adding/removing files: `xcodegen generate` (repo has no checked-in .xcodeproj).
 - Build/test commands (isolated derived data; iPhone 17 sim UDID `124B405C-07CF-44F4-A024-9AD87B9992B0` is already booted; if it wedges, reboot via `xcrun simctl shutdown/boot`):
   ```bash
-  xcodebuild build-for-testing -project Pandora.xcodeproj -scheme Pandora \
+  xcodebuild build-for-testing -project Conduit.xcodeproj -scheme Pandora \
     -destination 'platform=iOS Simulator,id=124B405C-07CF-44F4-A024-9AD87B9992B0' \
     -derivedDataPath .dd 2>&1 | tail -3
 
-  xcodebuild test-without-building -project Pandora.xcodeproj -scheme Pandora \
+  xcodebuild test-without-building -project Conduit.xcodeproj -scheme Pandora \
     -destination 'platform=iOS Simulator,id=124B405C-07CF-44F4-A024-9AD87B9992B0' \
     -derivedDataPath .dd \
     -only-testing:PandoraTests/<SuiteName> 2>&1 | grep -E "Test Suite|Executed|failed" | tail -10
@@ -849,7 +849,7 @@ private func runScroll(_ command: ChatViewportCommand, using proxy: ScrollViewPr
 
 **Files:** none new (except PR body).
 
-- [ ] **Step 1: Run the full simulator suite** once (fresh boot first): `xcrun simctl shutdown 124B405C-07CF-44F4-A024-9AD87B9992B0; xcrun simctl boot 124B405C-07CF-44F4-A024-9AD87B9992B0; xcrun simctl bootstatus 124B405C-07CF-44F4-A024-9AD87B9992B0 -b` then `xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination '...' -derivedDataPath .dd`. If the local sim wedges (known issue), erase+reboot once, retry once, then fall back to pushing the branch and validating via CI per repo practice.
+- [ ] **Step 1: Run the full simulator suite** once (fresh boot first): `xcrun simctl shutdown 124B405C-07CF-44F4-A024-9AD87B9992B0; xcrun simctl boot 124B405C-07CF-44F4-A024-9AD87B9992B0; xcrun simctl bootstatus 124B405C-07CF-44F4-A024-9AD87B9992B0 -b` then `xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination '...' -derivedDataPath .dd`. If the local sim wedges (known issue), erase+reboot once, retry once, then fall back to pushing the branch and validating via CI per repo practice.
 - [ ] **Step 2: Manual/simulator streaming stress checklist** (spec's 10 scenarios; use the real gateway if reachable, else the chaos harness at /tmp/conduit-chaos for transport; record `ChatViewportTrace.dump()` for each run and confirm: never more than one current command generation, no scroll command during active drag, no latest command while browsing):
   1. long normal answer untouched; 2. scroll up during stream; 3. manual return to bottom resumes follow; 4. title tap during stream; 5. latest button after title tap; 6. rapid conversation switching during streaming; 7. background/foreground in Continue and Latest modes; 8. large Markdown table/code response; 9. notification open while another transcript visible; 10. text selection + nested horizontal table scrolling afterwards.
 - [ ] **Step 3: Final-review invariant sweep** (spec's list — verify each in the finished diff, note evidence in PR body): one viewport state machine; one scrollTo boundary; `onChange(streamingText)` does not scroll; geometry reports facts (no independent ownership booleans mutated in geometry callbacks); no ephemeral ID can become a persisted anchor; all delayed commands carry validated tokens; automatic restoration yields to every explicit action; reconnect never uses Latest preference to navigate; resume-store data compatible (schema untouched); no new global gesture; no connection-code cleanup; no weakened tests.

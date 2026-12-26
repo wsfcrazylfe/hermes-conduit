@@ -66,17 +66,17 @@ class NormalizeMtimesTests(unittest.TestCase):
         self.assertEqual(before, os.stat(link, follow_symlinks=False).st_mtime_ns)
 
     def test_generated_trees_are_stamped_by_their_bytes(self):
-        project = self.repo / "Pandora.xcodeproj"
+        project = self.repo / "Conduit.xcodeproj"
         project.mkdir()
         (project / "project.pbxproj").write_text("// generated\n")
-        mtimes.normalize(str(self.repo), ["Pandora.xcodeproj"])
-        first = self.mtime("Pandora.xcodeproj/project.pbxproj")
+        mtimes.normalize(str(self.repo), ["Conduit.xcodeproj"])
+        first = self.mtime("Conduit.xcodeproj/project.pbxproj")
         (project / "project.pbxproj").write_text("// generated\n")
-        mtimes.normalize(str(self.repo), ["Pandora.xcodeproj"])
-        self.assertEqual(first, self.mtime("Pandora.xcodeproj/project.pbxproj"))
+        mtimes.normalize(str(self.repo), ["Conduit.xcodeproj"])
+        self.assertEqual(first, self.mtime("Conduit.xcodeproj/project.pbxproj"))
         (project / "project.pbxproj").write_text("// regenerated\n")
-        mtimes.normalize(str(self.repo), ["Pandora.xcodeproj"])
-        self.assertNotEqual(first, self.mtime("Pandora.xcodeproj/project.pbxproj"))
+        mtimes.normalize(str(self.repo), ["Conduit.xcodeproj"])
+        self.assertNotEqual(first, self.mtime("Conduit.xcodeproj/project.pbxproj"))
 
     def test_a_file_deleted_from_the_working_tree_is_skipped(self):
         (self.repo / "Pandora" / "B.swift").unlink()

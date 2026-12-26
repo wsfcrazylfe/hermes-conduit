@@ -78,7 +78,7 @@ for runtime, devices in data["devices"].items():
 sys.exit(1)
 ')
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "platform=iOS Simulator,id=$SIMULATOR" \
   -only-testing:PandoraTests/InterfaceOrientationTests \
@@ -139,7 +139,7 @@ commit contains only the plist declaration and its regression tests.
 ### Task 3: Verify the complete merged application
 
 **Files:**
-- Verify: generated `Pandora.xcodeproj` and built app `Info.plist`
+- Verify: generated `Conduit.xcodeproj` and built app `Info.plist`
 
 **Interfaces:**
 - Consumes: the committed orientation declaration and tests from Task 2.
@@ -164,7 +164,7 @@ for runtime, devices in data["devices"].items():
 sys.exit(1)
 ')
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "platform=iOS Simulator,id=$SIMULATOR" \
   -configuration Debug \

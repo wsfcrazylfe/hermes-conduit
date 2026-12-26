@@ -24,7 +24,7 @@
 - Modify `Pandora/Views/LoginView.swift`: pass the normalized dashboard URL and set `forMainFrameOnly: true`.
 - Modify `Pandora/Services/DashboardTicketBridge.swift`: use the same origin-aware script and main-frame restriction.
 - Modify `PandoraTests/CloudflareAccessTests.swift`: prove escaping, origin scoping, and fail-closed generation.
-- Regenerate `Pandora.xcodeproj` with XcodeGen; do not hand-edit generated project files.
+- Regenerate `Conduit.xcodeproj` with XcodeGen; do not hand-edit generated project files.
 
 ### Task 1: Prove safe credential serialization
 
@@ -50,7 +50,7 @@ control characters inside the assigned values.
 Run:
 
 ~~~bash
-xcodebuild -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -only-testing:PandoraTests/CloudflareAccessTests \
   test
@@ -112,7 +112,7 @@ Keep the existing header and quote tests pointed at the new method.
 Run:
 
 ~~~bash
-xcodebuild -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -only-testing:PandoraTests/CloudflareAccessTests \
   test
@@ -191,7 +191,7 @@ git commit -m "fix: restrict Cloudflare injection to dashboard main frames"
 
 **Files:**
 
-- Modify: regenerated `Pandora.xcodeproj` only if XcodeGen changes it.
+- Modify: regenerated `Conduit.xcodeproj` only if XcodeGen changes it.
 
 - [ ] **Step 1: Regenerate the Xcode project and inspect the diff**
 
@@ -206,7 +206,7 @@ Expected: no unrelated source changes and no whitespace errors.
 - [ ] **Step 2: Run the focused regression suite**
 
 ~~~bash
-xcodebuild -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -only-testing:PandoraTests/CloudflareAccessTests \
   test
@@ -218,7 +218,7 @@ Expected: all Cloudflare tests pass.
 
 ~~~bash
 set -o pipefail
-xcodebuild -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   test -resultBundlePath /tmp/conduit-cloudflare-token-guard.xcresult \
   | tee /tmp/conduit-cloudflare-token-guard.log | tail -160

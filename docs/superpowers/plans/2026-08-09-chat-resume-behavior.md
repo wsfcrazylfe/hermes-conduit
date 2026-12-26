@@ -79,7 +79,7 @@ Resolve `CONDUIT_SIMULATOR_ID` using the Global Constraints command, then run:
 
 ```bash
 xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -configuration Debug CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER=""
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -configuration Debug CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER=""
 ```
 
 Expected: all existing tests pass. If any existing test fails, stop implementation and report the baseline failure separately rather than attributing it to the first TDD change.
@@ -194,7 +194,7 @@ Run:
 
 ```bash
 xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumePolicyTests CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumePolicyTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: compilation fails because `ChatResumeBehavior`, `ChatResumeSyncPurpose`, and `ChatResumeSessionResolver` do not exist.
@@ -280,7 +280,7 @@ Rerun the Step 2 command. Expected: all `ChatResumePolicyTests` pass.
 - [ ] **Step 5: Commit the policy**
 
 ```bash
-git add Pandora/Services/ChatResumePolicy.swift PandoraTests/ChatResumePolicyTests.swift Pandora.xcodeproj/project.pbxproj
+git add Pandora/Services/ChatResumePolicy.swift PandoraTests/ChatResumePolicyTests.swift Conduit.xcodeproj/project.pbxproj
 git commit -m "feat: define chat resume selection policy"
 ```
 
@@ -360,7 +360,7 @@ Run:
 
 ```bash
 xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumeStoreTests CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumeStoreTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: compilation fails because `ChatResumeStore` does not exist.
@@ -500,7 +500,7 @@ func testSnapshotMigratesFromRuntimeToCanonicalKey() {
 Run:
 
 ```bash
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumeStoreTests -only-testing:PandoraTests/ChatScrollStateTests CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumeStoreTests -only-testing:PandoraTests/ChatScrollStateTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: all store and scroll-state tests pass.
@@ -508,7 +508,7 @@ Expected: all store and scroll-state tests pass.
 - [ ] **Step 7: Commit the store**
 
 ```bash
-git add Pandora/Services/ChatResumeStore.swift Pandora/Services/ChatScrollState.swift PandoraTests/ChatResumeStoreTests.swift Pandora.xcodeproj/project.pbxproj
+git add Pandora/Services/ChatResumeStore.swift Pandora/Services/ChatScrollState.swift PandoraTests/ChatResumeStoreTests.swift Conduit.xcodeproj/project.pbxproj
 git commit -m "feat: persist chat resume state"
 ```
 
@@ -589,7 +589,7 @@ Run:
 
 ```bash
 xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumeCoordinatorTests CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumeCoordinatorTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: compilation fails because the coordinator and request types do not exist.
@@ -732,7 +732,7 @@ func testMissingContinueTargetSelectsNewestChat() {
 Run:
 
 ```bash
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumePolicyTests -only-testing:PandoraTests/ChatResumeStoreTests -only-testing:PandoraTests/ChatResumeCoordinatorTests CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumePolicyTests -only-testing:PandoraTests/ChatResumeStoreTests -only-testing:PandoraTests/ChatResumeCoordinatorTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: all pass without fixed-delay test waits.
@@ -740,7 +740,7 @@ Expected: all pass without fixed-delay test waits.
 - [ ] **Step 7: Commit the coordinator**
 
 ```bash
-git add Pandora/Services/ChatResumeCoordinator.swift PandoraTests/ChatResumeCoordinatorTests.swift Pandora.xcodeproj/project.pbxproj
+git add Pandora/Services/ChatResumeCoordinator.swift PandoraTests/ChatResumeCoordinatorTests.swift Conduit.xcodeproj/project.pbxproj
 git commit -m "feat: coordinate durable chat restoration"
 ```
 
@@ -883,7 +883,7 @@ In `handleScenePhase`:
 Run:
 
 ```bash
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumePolicyTests -only-testing:PandoraTests/ChatResumeStoreTests -only-testing:PandoraTests/ChatResumeCoordinatorTests -only-testing:PandoraTests/ChatScrollStateTests -only-testing:PandoraTests/StreamEventParserTests -only-testing:PandoraTests/TurnStateTests CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumePolicyTests -only-testing:PandoraTests/ChatResumeStoreTests -only-testing:PandoraTests/ChatResumeCoordinatorTests -only-testing:PandoraTests/ChatScrollStateTests -only-testing:PandoraTests/StreamEventParserTests -only-testing:PandoraTests/TurnStateTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: all selected suites pass.
@@ -951,7 +951,7 @@ Retain the existing source-message re-anchor and duplicate-fingerprint cases.
 Run:
 
 ```bash
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumePolicyTests -only-testing:PandoraTests/ChatScrollStateTests CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatResumePolicyTests -only-testing:PandoraTests/ChatScrollStateTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: compilation fails because `ChatResumeViewportResolver` does not exist.
@@ -1025,7 +1025,7 @@ Delete only tests that assert the old in-memory `ChatScrollStateStore` owns sess
 Run:
 
 ```bash
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatScrollStateTests -only-testing:PandoraTests/ChatResumePolicyTests -only-testing:PandoraTests/ChatResumeCoordinatorTests CODE_SIGNING_ALLOWED=NO
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" -only-testing:PandoraTests/ChatScrollStateTests -only-testing:PandoraTests/ChatResumePolicyTests -only-testing:PandoraTests/ChatResumeCoordinatorTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: all selected suites pass.
@@ -1113,7 +1113,7 @@ Initialize local state from the snapshot and persist immediately on selection. L
 Run the focused policy tests, then:
 
 ```bash
-xcodebuild build -project Pandora.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" CODE_SIGNING_ALLOWED=NO
+xcodebuild build -project Conduit.xcodeproj -scheme Pandora -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: tests pass and the app builds.
@@ -1157,7 +1157,7 @@ Resolve an available iPhone UDID using the same JSON selection strategy as `.git
 ```bash
 CONDUIT_RESULT_DIR=$(mktemp -d /tmp/conduit-chat-resume.XXXXXX)
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "platform=iOS Simulator,id=$CONDUIT_SIMULATOR_ID" \
   -configuration Debug \

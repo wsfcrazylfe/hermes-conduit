@@ -38,12 +38,12 @@
 
 - [x] 3. Run focused verification (GREEN)
   - Run the complete integration group:
-    `xcodebuild test -project Pandora.xcodeproj -scheme Pandora -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' -derivedDataPath /tmp/conduit-pending-decision-focused CODE_SIGNING_ALLOWED=NO -only-testing:PandoraTests/SessionPresentationCacheTests`
+    `xcodebuild test -project Conduit.xcodeproj -scheme Pandora -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' -derivedDataPath /tmp/conduit-pending-decision-focused CODE_SIGNING_ALLOWED=NO -only-testing:PandoraTests/SessionPresentationCacheTests`
   - Confirm cached and gateway-provided clarification and approval tests pass, including explicit settled idle state, resolved gateway suppression, retryable submitting cards, and expiry.
   - Review the diff for accidental changes to response APIs, notification routing, or Hermes protocol behavior.
 
 - [x] 4. Verify and publish the updated PR
-  - Refresh `Pandora.xcodeproj` with `/Users/agrias/bin/bin/xcodegen generate` after final source changes.
+  - Refresh `Conduit.xcodeproj` with `/Users/agrias/bin/bin/xcodegen generate` after final source changes.
   - Run the full XCTest suite in the iOS Simulator and record the final result: 509 tests, 0 failures.
   - Run `git diff --check`, inspect `git diff origin/main...HEAD`, and confirm only pending-decision resume implementation, tests, and spec/plan documentation are present.
   - Commit the implementation with a message describing pending decision cards after background resume.

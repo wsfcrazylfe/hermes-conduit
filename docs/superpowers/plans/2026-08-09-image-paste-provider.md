@@ -75,7 +75,7 @@ Run:
 ~~~shell
 xcodegen generate
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
   -only-testing:PandoraTests/ComposerPasteTextViewTests/testPasteItemProvidersDeliversImageData \
@@ -193,7 +193,7 @@ Run:
 
 ~~~shell
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination 'platform=iOS Simulator,name=iPhone 16 Pro' \
   -only-testing:PandoraTests/ComposerPasteTextViewTests \
@@ -225,7 +225,7 @@ for runtime, devices in data["devices"].items():
 sys.exit(1)
 ')
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "platform=iOS Simulator,id=$SIMULATOR" \
   -configuration Debug \

@@ -144,7 +144,7 @@ focused-test, and salvage-document scope.
 ### Task 3: Run full verification
 
 **Files:**
-- Generate: ignored `Pandora.xcodeproj` from `project.yml`.
+- Generate: ignored `Conduit.xcodeproj` from `project.yml`.
 - Test: all targets in the `Pandora` scheme.
 
 **Interfaces:**
@@ -159,7 +159,7 @@ Run:
 DESTINATION="${DESTINATION:-platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5}"
 xcodegen generate
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "$DESTINATION" \
   -configuration Debug \

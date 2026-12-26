@@ -239,7 +239,7 @@ git clone https://github.com/kaishi00/hermes-conduit.git
 cd hermes-conduit
 brew install xcodegen
 xcodegen generate
-open Pandora.xcodeproj
+open Conduit.xcodeproj
 ```
 
 Select your team in Signing & Capabilities, then build and run on your device.

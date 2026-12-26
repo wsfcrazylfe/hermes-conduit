@@ -1,8 +1,10 @@
 # xcodegen project spec — Pandora (native SwiftUI)
 # Generate with: xcodegen generate
-# Then open Pandora.xcodeproj in Xcode
+# Then open Conduit.xcodeproj in Xcode
 
-name: Pandora
+# The .xcodeproj file name stays Conduit: the Xcode Cloud app is bound to
+# "Conduit.xcodeproj" at the repo root. Everything inside is Pandora.
+name: Conduit
 options:
   bundleIdPrefix: com.wsfcrazylfe
   deploymentTarget:
@@ -453,7 +455,7 @@ targets:
       - target: Pandora
 
 # Xcode Cloud builds this shared scheme; xcodegen writes it into
-# Pandora.xcodeproj/xcshareddata/xcschemes so it exists after ci_post_clone.sh.
+# Conduit.xcodeproj/xcshareddata/xcschemes so it exists after ci_post_clone.sh.
 schemes:
   Pandora:
     build:

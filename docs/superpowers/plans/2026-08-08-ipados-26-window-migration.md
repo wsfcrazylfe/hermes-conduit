@@ -56,7 +56,7 @@ if [ -z "$simulator" ]; then
   simulator="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')"
 fi
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "platform=iOS Simulator,id=$simulator" \
   -derivedDataPath /tmp/hermes-conduit-ipados26-red-derived \
@@ -112,7 +112,7 @@ if [ -z "$simulator" ]; then
   simulator="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')"
 fi
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "platform=iOS Simulator,id=$simulator" \
   -derivedDataPath /tmp/hermes-conduit-ipados26-green-derived \
@@ -145,7 +145,7 @@ Run `xcodegen generate`, then:
 
 ```bash
 xcodebuild test \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "platform=iOS Simulator,id=$simulator" \
   -derivedDataPath /tmp/hermes-conduit-ipados26-full-derived \
@@ -158,7 +158,7 @@ Expected: all existing tests pass with zero failures.
 
 ```bash
 xcodebuild build \
-  -project Pandora.xcodeproj \
+  -project Conduit.xcodeproj \
   -scheme Pandora \
   -destination "platform=iOS Simulator,id=0A743B4B-B5DE-4974-8263-D867D98329F0" \
   -derivedDataPath /tmp/hermes-conduit-ipados26-ui-derived

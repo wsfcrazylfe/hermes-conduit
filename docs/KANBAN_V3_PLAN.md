@@ -7,7 +7,7 @@ Status: V3A implementation in progress. Written 2026-08-23.
 - Branch: feature/kanban-v3a-orchestration-triage (tracking origin/main; PR #94)
 - Base commit: 10719f4 — "Merge pull request #93 from kaishi00/feature/kanban-v2" (V2 merged; upstream iOS baseline)
 - iOS test target: the Harness ios_test tool against this repo (scheme Pandora, prepare 'xcodegen generate'; see .ios-test.json at the repo root)
-- project.yml picks up Pandora/** and PandoraTests/** automatically (XcodeGen). Never edit Pandora.xcodeproj.
+- project.yml picks up Pandora/** and PandoraTests/** automatically (XcodeGen). Never edit Conduit.xcodeproj.
 
 ## Keep-out list (do NOT modify)
 - Pandora/Services/HermesClient.swift, chat/session WebSocket transport, reconnect logic, session restoration, prompt submission, streaming, message handling, viewport restoration.

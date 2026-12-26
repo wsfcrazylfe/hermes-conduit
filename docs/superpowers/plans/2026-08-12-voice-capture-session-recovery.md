@@ -76,7 +76,7 @@ Run:
 
 ```bash
 xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-voice-capture-policy \
   CODE_SIGNING_ALLOWED=NO \
@@ -147,7 +147,7 @@ Run:
 
 ```bash
 xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-haptics-policy \
   CODE_SIGNING_ALLOWED=NO \
@@ -234,7 +234,7 @@ Run:
 
 ```bash
 xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-capture-failure \
   CODE_SIGNING_ALLOWED=NO \
@@ -281,7 +281,7 @@ Run:
 
 ```bash
 xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-voice-capture-focused \
   CODE_SIGNING_ALLOWED=NO \
@@ -323,14 +323,14 @@ Run:
 /Users/agrias/bin/bin/xcodegen generate
 ```
 
-Expected: `Pandora.xcodeproj` regenerates successfully and remains ignored by Git.
+Expected: `Conduit.xcodeproj` regenerates successfully and remains ignored by Git.
 
 - [ ] **Step 2: Run the complete unit suite**
 
 Run:
 
 ```bash
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -derivedDataPath /tmp/conduit-voice-capture-final \
   CODE_SIGNING_ALLOWED=NO

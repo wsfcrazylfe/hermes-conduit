@@ -17,7 +17,7 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/ci-lib.sh"
 
-PROJECT="Pandora.xcodeproj"
+PROJECT="Conduit.xcodeproj"
 SCHEME="Pandora"
 # Workspace-anchored by default: GITHUB_WORKSPACE is byte-identical across
 # GitHub-hosted runners for the same repository, which is what makes the

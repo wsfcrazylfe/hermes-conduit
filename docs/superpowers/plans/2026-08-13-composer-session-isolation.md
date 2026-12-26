@@ -85,7 +85,7 @@ Run:
 
 ```bash
 /Users/agrias/bin/bin/xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -only-testing:PandoraTests/ComposerDraftStoreTests CODE_SIGNING_ALLOWED=NO
 ```
@@ -206,7 +206,7 @@ git commit -m "fix: restore composer drafts per active session"
 
 ```bash
 /Users/agrias/bin/bin/xcodegen generate
-xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
+xcodebuild test -project Conduit.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   -only-testing:PandoraTests/ComposerDraftStoreTests \
   -only-testing:PandoraTests/ComposerPasteTextViewTests \
