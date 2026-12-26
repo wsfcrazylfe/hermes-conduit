@@ -105,11 +105,20 @@ protocol ComposerChat: AnyObject, Sendable {
     func consumeComposerRestoreRequest(_ id: UUID)
     var predictiveComposerRequest: PredictiveComposerRequest? { get }
     func consumePredictiveComposerRequest(_ id: UUID)
+    /// A composer whose screen has no chat pushed behind it (Bots Home's
+    /// lone-bot field): its Return key sends even though the shell's chat
+    /// takes no keys there. Default false.
+    var composerOwnsKeyboard: Bool { get }
+}
+
+extension ComposerChat {
+    var composerOwnsKeyboard: Bool { false }
 }
 
 /// The chat on screen: AppState's own members, unchanged. Its changes
 /// come through AppState's publish and Observation.
 extension AppState: ComposerChat {
+    var composerOwnsKeyboard: Bool { true }
     var composerChanges: AnyPublisher<Void, Never>? { nil }
     func makeDictationGateway() -> HermesVoiceGateway? { makeVoiceGateway() }
 }

@@ -564,7 +564,7 @@ struct ComposerBar: View {
     /// Return and ⌘Return send only from the chat on screen: not a hidden
     /// tab's, one split Settings covers, or one a Bot Chat on its way covers.
     private var returnKeysReachChat: Bool {
-        shell.chatTakesKeys && !updates.inputs.botChatComing
+        (shell.chatTakesKeys || chat.composerOwnsKeyboard) && !updates.inputs.botChatComing
     }
 
     private var actionSymbol: String {

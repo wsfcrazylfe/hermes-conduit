@@ -239,8 +239,10 @@ struct BotLastReply: View {
     }
 }
 
-/// Bots Home's field for a lone bot: what's typed goes to its Bot Chat,
-/// which opens as a portrait's tap opens it, and is sent there.
+/// Bots Home's field for a lone bot: the chat composer's full bar
+/// (attachments, the knowledge base, pictures, dictation, voice), writing
+/// to its Bot Chat, which opens as a portrait's tap opens it and the
+/// message is sent there (`HomeComposerChat`).
 struct BotsHomeAskField: View {
     let bot: BotProfile
     /// Bots Home's held updates (`V2ShownUpdates`): hidden or covered,
@@ -248,71 +250,14 @@ struct BotsHomeAskField: View {
     @EnvironmentObject private var updates: V2ShownUpdates
     private var appState: AppState { updates.appState }
     @Environment(\.v2OpenBeside) private var openBeside
-    @Environment(\.colorScheme) private var colorScheme
-    @State private var text = ""
-    @State private var sending = false
-    @FocusState private var focused: Bool
-
-    private var words: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
-    private var canSend: Bool { !words.isEmpty && !sending && appState.isConnected }
-
-    /// The composer's own solid body and hairline, so the field reads as
-    /// the place to type, as it does in a chat.
-    private var foundation: Color {
-        colorScheme == .dark ? Color(red: 0.072, green: 0.080, blue: 0.106) : Color.white
-    }
-
-    private var stroke: Color {
-        colorScheme == .dark ? Color.white.opacity(0.14) : Color.black.opacity(0.09)
-    }
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 4) {
-            TextField(AppLocalization.string("Message \(bot.displayLabel)…"), text: $text, axis: .vertical)
-                .scaledFont(.callout)
-                .lineLimit(1...5)
-                .focused($focused)
-                .padding(.vertical, 13)
-                .padding(.leading, 18)
-                .accessibilityIdentifier("bots.home.ask")
-            Button(action: send) {
-                Image(systemName: "arrow.up")
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(canSend ? Color.conduitAccent : Color.secondary.opacity(0.35)))
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .disabled(!canSend)
-            .accessibilityLabel(Text(AppLocalization.string("Send")))
-            .padding(.trailing, 4)
-            .padding(.bottom, 2)
-        }
-        .background(foundation, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 30, style: .continuous)
-                .strokeBorder(stroke, lineWidth: 1)
-        }
-        // Return makes a new line in this field and the keyboard covers
-        // the tab bar, so Done puts it away; a scroll of Bots Home does too.
-        // Only while this field has focus: the new room's name field keeps
-        // Return as its Done.
-        .keyboardDoneButton(identifier: "bots.home.ask.done", isActive: focused) { focused = false }
-    }
-
-    private func send() {
-        let message = words
-        guard canSend else { return }
-        Haptics.light()
-        sending = true
-        focused = false
-        appState.askBotFromHome(bot, text: message, zooms: openBeside == nil) { handed in
-            sending = false
-            // Still here when the chat didn't open, to send again.
-            if handed { text = "" }
-        }
+        ComposerBar(
+            appState: appState,
+            chat: HomeComposerChat(bot: bot, appState: appState, zooms: openBeside == nil)
+        )
+        .id(bot.name)
+        .accessibilityIdentifier("bots.home.ask")
     }
 }
 
