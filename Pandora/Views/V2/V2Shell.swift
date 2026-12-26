@@ -63,7 +63,7 @@ enum V2Tab: String, Identifiable, Hashable {
         switch self {
         case .chats: return AppLocalization.string("Sessions")
         case .tasks: return AppLocalization.string("Tasks")
-        case .bots: return AppLocalization.string("Bots")
+        case .bots: return AppLocalization.string("Pandora")
         case .settings: return AppLocalization.string("Settings")
         case .pulse: return AppLocalization.string("Pulse")
         case .artifacts: return AppLocalization.string("Artifacts")

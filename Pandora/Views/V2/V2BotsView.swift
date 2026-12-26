@@ -59,10 +59,6 @@ struct V2BotsView: View {
         V2ListVisibility(shell: shell)
     }
 
-    private var canCreate: Bool {
-        appState.botModePhase == .available && appState.isConnected
-    }
-
     /// Every bot Bots Home can show: the group's, one copy per Hermes as
     /// the grid draws them, and this dashboard's hidden ones.
     private var botCount: Int {
@@ -102,10 +98,6 @@ struct V2BotsView: View {
                     if BotSearch.offered(bots: botCount), !showsSearch {
                         searchButton
                     }
-                    V2AddButton(title: AppLocalization.string("New Bot", table: .bots)) {
-                        createRequest = true
-                    }
-                    .disabled(!canCreate)
                 }
                 // Pulse, Artifacts, Inbox, Live Pages and Studio open from
                 // Places, not shortcuts here (Eric 2026-12-15).

@@ -14,7 +14,7 @@ enum SidebarTab: String, CaseIterable, Identifiable {
     var displayName: String {
         switch self {
         case .sessions: return AppLocalization.string("Sessions")
-        case .bots: return AppLocalization.string("Bots")
+        case .bots: return AppLocalization.string("Pandora")
         case .cron: return AppLocalization.string("Cron")
         case .kanban: return AppLocalization.string("Kanban")
         }

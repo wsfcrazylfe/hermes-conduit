@@ -481,9 +481,6 @@ struct BotRosterView: View {
         .onChange(of: createRequest?.wrappedValue ?? false) { _, requested in
             guard requested else { return }
             createRequest?.wrappedValue = false
-            guard canManageBots else { return }
-            Haptics.light()
-            editorMode = .create
         }
     }
 
@@ -2268,15 +2265,8 @@ struct BotRosterView: View {
                 }
             }
             if !appState.shownBotRoster.isEmpty {
-                Section(AppLocalization.string("Bots")) {
+                Section(AppLocalization.string("Pandora")) {
                     botRows
-                    if canManageBots {
-                        newBotButton
-                    }
-                }
-            } else if canManageBots {
-                Section(AppLocalization.string("Bots")) {
-                    newBotButton
                 }
             }
             groupSection
@@ -2661,18 +2651,6 @@ struct BotRosterView: View {
         }
     }
 
-    private var newBotButton: some View {
-        Button {
-            Haptics.light()
-            editorMode = .create
-        } label: {
-            createCard(title: AppLocalization.string("New Bot", table: .bots))
-        }
-        .buttonStyle(.plain)
-        .rosterListRow(divider: false)
-        .accessibilityLabel(Text(AppLocalization.string("New Bot", table: .bots)))
-    }
-
     private var newGroupCard: some View {
         createCard(title: AppLocalization.string("New Group Chat"))
     }
@@ -2745,13 +2723,6 @@ struct BotRosterView: View {
             } description: {
                 Text(AppLocalization.string("Bots you create with Pandora appear here.", table: .bots))
             } actions: {
-                if canManageBots {
-                    Button(AppLocalization.string("New Bot", table: .bots)) {
-                        Haptics.light()
-                        editorMode = .create
-                    }
-                    .buttonStyle(.borderedProminent)
-                }
                 Button(AppLocalization.string("Retry")) {
                     Task { await appState.refreshBotRoster() }
                 }
@@ -3224,9 +3195,6 @@ private struct BotRosterMenu: View {
             Divider()
             Button(action: actions.edit) {
                 Label(AppLocalization.string("Edit Bot"), systemImage: "pencil")
-            }
-            Button(action: actions.duplicate) {
-                Label(AppLocalization.string("Duplicate"), systemImage: "plus.square.on.square")
             }
             if canDelete {
                 Divider()
