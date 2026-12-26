@@ -484,6 +484,18 @@ schemes:
       config: Debug
     archive:
       config: Release
+  PandoraWatch:
+    build:
+      targets:
+        PandoraWatch: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
   ConduitWatch:
     build:
       targets:
