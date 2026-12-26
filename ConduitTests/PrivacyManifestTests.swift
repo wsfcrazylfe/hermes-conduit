@@ -78,7 +78,7 @@ final class PrivacyManifestTests: XCTestCase {
     func testAppBundleShipsItsManifest() throws {
         let url = try XCTUnwrap(
             Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"),
-            "Conduit.app has no PrivacyInfo.xcprivacy"
+            "Pandora.app has no PrivacyInfo.xcprivacy"
         )
         XCTAssertEqual(try Self.accessedReasons(Self.manifest(at: url)), Self.expected["Conduit"])
     }
@@ -88,10 +88,10 @@ final class PrivacyManifestTests: XCTestCase {
     func testEmbeddedBundlesShipTheirManifests() throws {
         let app = Bundle.main.bundleURL
         let embedded = [
-            ("ConduitNotificationService", app.appendingPathComponent("PlugIns/ConduitNotificationService.appex")),
-            ("ConduitLocationPush", app.appendingPathComponent("PlugIns/ConduitLocationPush.appex")),
-            ("ConduitShareExtension", app.appendingPathComponent("PlugIns/ConduitShareExtension.appex")),
-            ("ConduitWatch", app.appendingPathComponent("Watch/ConduitWatch.app")),
+            ("ConduitNotificationService", app.appendingPathComponent("PlugIns/PandoraNotificationService.appex")),
+            ("ConduitLocationPush", app.appendingPathComponent("PlugIns/PandoraLocationPush.appex")),
+            ("ConduitShareExtension", app.appendingPathComponent("PlugIns/PandoraShareExtension.appex")),
+            ("ConduitWatch", app.appendingPathComponent("Watch/PandoraWatch.app")),
         ]
         for (folder, bundle) in embedded where FileManager.default.fileExists(atPath: bundle.path) {
             let manifest = try Self.manifest(at: bundle.appendingPathComponent("PrivacyInfo.xcprivacy"))

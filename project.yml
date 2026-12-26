@@ -72,7 +72,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora
-        PRODUCT_NAME: Conduit
+        PRODUCT_NAME: Pandora
+        # The Swift module keeps the target's name: the tests and extensions
+        # say `import Conduit`, and only the built product is renamed.
+        PRODUCT_MODULE_NAME: Conduit
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Conduit/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -104,7 +107,7 @@ targets:
       - sdk: ContactsUI.framework
         weak: true
       - target: ConduitWatch
-      # Embedded as Conduit.app/PlugIns/ConduitNotificationService.appex.
+      # Embedded as Pandora.app/PlugIns/PandoraNotificationService.appex.
       - target: ConduitNotificationService
       # The configured launcher widgets are embedded with the app.
       - target: ConduitWidgets
@@ -183,7 +186,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.watchkitapp
-        PRODUCT_NAME: ConduitWatch
+        PRODUCT_NAME: PandoraWatch
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitWatch/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -198,7 +201,7 @@ targets:
         # sends only to production APNs.
         CODE_SIGN_ENTITLEMENTS: ConduitWatch/ConduitWatch.entitlements
     dependencies:
-      # Embedded as ConduitWatch.app/PlugIns/ConduitWatchWidgets.appex.
+      # Embedded as PandoraWatch.app/PlugIns/PandoraWatchWidgets.appex.
       - target: ConduitWatchWidgets
   # The Watch's complication and its control for the Action button,
   # Control Center and the Smart Stack: both start a call
@@ -220,7 +223,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.watchkitapp.widgets
-        PRODUCT_NAME: ConduitWatchWidgets
+        PRODUCT_NAME: PandoraWatchWidgets
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitWatch/Widgets/Info.plist
         TARGETED_DEVICE_FAMILY: "4"
@@ -263,7 +266,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.NotificationService
-        PRODUCT_NAME: ConduitNotificationService
+        PRODUCT_NAME: PandoraNotificationService
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitNotificationService/Info.plist
         CODE_SIGN_IDENTITY: "Apple Distribution"
@@ -310,7 +313,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.LocationPush
-        PRODUCT_NAME: ConduitLocationPush
+        PRODUCT_NAME: PandoraLocationPush
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitLocationPush/Info.plist
         CODE_SIGN_IDENTITY: "Apple Distribution"
@@ -351,7 +354,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.widgets
-        PRODUCT_NAME: ConduitWidgets
+        PRODUCT_NAME: PandoraWidgets
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitWidgets/Info.plist
         CODE_SIGN_IDENTITY: "Apple Distribution"
@@ -398,7 +401,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.ShareExtension
-        PRODUCT_NAME: ConduitShareExtension
+        PRODUCT_NAME: PandoraShareExtension
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: ConduitShareExtension/Info.plist
         CODE_SIGN_IDENTITY: "Apple Distribution"
