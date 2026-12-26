@@ -1,6 +1,6 @@
 //
 //  HermesTimestamp.swift
-//  Conduit
+//  Pandora
 //
 //  The times Hermes writes: a cron run's, a quota window's reset. In
 //  Shared/ so the Plan limits widget reads them as the app does (issue 2796).

@@ -1,6 +1,6 @@
 //
 //  LocationSharedStore.swift
-//  Conduit
+//  Pandora
 //
 //  Where location sharing keeps its state, shared by the app and the
 //  Location Push extension through the App Group:

@@ -25,7 +25,7 @@ enum WidgetLocalization {
     /// app language, else the device's locale when its language and script
     /// are the ones the widget's strings resolved to, else that language, as
     /// `AppLocalization.formattingLocale` does in the app. A widget showing
-    /// English on a phone set to a language Conduit doesn't ship keeps
+    /// English on a phone set to a language Pandora doesn't ship keeps
     /// English times beside its English words.
     static func locale(language: String, shown: String? = Bundle.main.preferredLocalizations.first,
                        device: Locale = .current) -> Locale {
@@ -45,8 +45,8 @@ enum WidgetLocalization {
     static func title(_ copy: WidgetTitleCopy, language: String) -> String {
         switch copy {
         case .cached(let value): value
-        case .openConduit: string("Open Pandora", language: language)
-        case .openConduitToRefresh: string("Open Pandora to refresh", language: language)
+        case .openPandora: string("Open Pandora", language: language)
+        case .openPandoraToRefresh: string("Open Pandora to refresh", language: language)
         case .resumeChat: string("Resume chat", language: language)
         }
     }

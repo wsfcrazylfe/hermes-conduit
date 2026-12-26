@@ -1,6 +1,6 @@
 //
 //  VoiceChatToolText.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  What a live call's voice model hears from the chat tools (find_chat,
 //  open_chat, read_chat, and GPT-Live's "Find chat:", "Open chat:" and

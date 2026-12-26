@@ -1,7 +1,7 @@
 # Animation libraries
 
 A reference list of motion and loader libraries Eric collected (2026-11-29),
-what each is good for, and where it could go in Conduit. Nothing here is
+what each is good for, and where it could go in Pandora. Nothing here is
 adopted yet; this page keeps the links and the reasoning so a later change
 can start from it. Facts were checked on 2026-11-29 (npm registry and each
 README); sizes and dates move, so check again before adopting one.
@@ -53,7 +53,7 @@ it, it's unmaintained, or its license doesn't fit.
   `composing`, `responding`, `shaping`), dot and contour variants, 32 to 128
   px, light and dark, pauses offscreen and in background tabs, honours reduced
   motion, gives each state an accessible label.
-- Its states line up with Conduit's own: a turn working, reconnecting to a
+- Its states line up with Pandora's own: a turn working, reconnecting to a
   dashboard, a web search tool, a call listening, a reply streaming.
 - If adopted, vendor the source with its license (as the phone does with the
   liquid orb shader) rather than depend on a git URL, so a rename or deletion
@@ -68,8 +68,8 @@ it, it's unmaintained, or its license doesn't fit.
 - https://github.com/GriffinJohnston/ldrs, https://uiball.com/ldrs
 - MIT. Last published Oct 2025.
 - Dozens of loaders as web components or React components.
-- Skip as a dependency; keep as a catalogue. Conduit needs one or two loaders
-  that look like Conduit, not a menu of styles.
+- Skip as a dependency; keep as a catalogue. Pandora needs one or two loaders
+  that look like Pandora, not a menu of styles.
 
 ### SVG Spinners
 
@@ -126,7 +126,7 @@ it, it's unmaintained, or its license doesn't fit.
 - Draws SVG strokes on. Skip the library: the same effect is a few lines of
   CSS (`stroke-dashoffset`) or Motion's `pathLength`, and `.trim(from:to:)`
   on the phone. The idea is worth keeping for the gold-node icons and the
-  Conduit mark on first launch or sign-in.
+  Pandora mark on first launch or sign-in.
 
 ### Theatre.js
 
@@ -152,7 +152,7 @@ it, it's unmaintained, or its license doesn't fit.
   column. Rows carry `data-motion-key`; only transform and opacity move, a
   move under way carries on from where it is, and nothing moves on a list's
   first draw or under Reduce Motion. The phone's lists glide with
-  `reorderMotion` (`Conduit/Theme.swift`): Chats (still while it scrolls),
+  `reorderMotion` (`Pandora/Theme.swift`): Chats (still while it scrolls),
   Bots Home's portraits and group chats, and the Needs you sheet. A phone
   Kanban card leaves one lane and arrives in the other rather than gliding
   across, since each lane scrolls by itself.

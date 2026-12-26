@@ -13,8 +13,8 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-BAR = ROOT / "Conduit/Views/Components/ComposerBar.swift"
-ROOM = ROOT / "Conduit/Views/Components/GroupRoomComposer.swift"
+BAR = ROOT / "Pandora/Views/Components/ComposerBar.swift"
+ROOM = ROOT / "Pandora/Views/Components/GroupRoomComposer.swift"
 
 STAGES = (
     "layoutStage",

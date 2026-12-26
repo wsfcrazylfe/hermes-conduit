@@ -1,6 +1,6 @@
 //
 //  LocalLiveProtocol.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  Wire format for Local Live: a live call through the user's own speech
 //  server (Hugging Face speech-to-speech), relayed by the notifier's
@@ -9,7 +9,7 @@
 //  GrokLiveProtocol. What is Local Live's own: the session.update (no tools,
 //  the server answers each turn by itself) and the turn frames the plugin
 //  adds on the same socket. When the server asks its model address for an
-//  answer, the plugin sends `conduit.turn`; Conduit runs it as a Hermes chat
+//  answer, the plugin sends `conduit.turn`; Pandora runs it as a Hermes chat
 //  turn and streams the reply back as `conduit.turn.delta`, then
 //  `conduit.turn.done`. A Watch call runs the same session through the
 //  host's audio bridge, where the host answers the turns itself.
@@ -60,7 +60,7 @@ enum LocalLiveProtocol {
     // MARK: Client → server
 
     /// Server turn detection that answers on its own (the server asks the
-    /// plugin, which asks Conduit) and stops speaking when the user talks.
+    /// plugin, which asks Pandora) and stops speaking when the user talks.
     /// No instructions or tools: the speech server's model is Hermes.
     static var sessionUpdate: [String: Any] {
         let format: [String: Any] = ["type": "audio/pcm", "rate": Int(sampleRate)]

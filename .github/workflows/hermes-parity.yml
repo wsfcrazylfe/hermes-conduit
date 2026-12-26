@@ -1,6 +1,6 @@
 name: Hermes slash-command parity
 
-# Weekly: compares Conduit's slash-command lists and argument words with
+# Weekly: compares Pandora's slash-command lists and argument words with
 # Hermes main (scripts/check-hermes-slash-parity.py) and files what drifted
 # as one issue. Never part of the merge gate.
 

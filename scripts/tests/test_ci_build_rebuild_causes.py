@@ -10,10 +10,10 @@ from _util import load_module
 
 causes = load_module("ci_build_rebuild_causes", "ci-build-rebuild-causes.py")
 
-SRC = "/Users/runner/work/hermes-conduit/hermes-conduit/Conduit"
+SRC = "/Users/runner/work/hermes-conduit/hermes-conduit/Pandora"
 LOG = f"""\
-SwiftDriver Conduit normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Conduit' from project 'Conduit')
-remark: Incremental compilation: Read dependency graph '/dd/Conduit.priors'
+SwiftDriver Pandora normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Pandora' from project 'Pandora')
+remark: Incremental compilation: Read dependency graph '/dd/Pandora.priors'
 remark: Incremental compilation: Fingerprint changed for existing interface of source file from BotWorkGlyph.swiftdeps in {SRC}/Views/BotWorkGlyph.swift
 remark: Incremental compilation: Queuing (initial): {{compile: BotWorkGlyph.o <= {SRC}/Views/BotWorkGlyph.swift}}
 remark: Incremental compilation: Traced: interface of source file from BotWorkGlyph.swiftdeps in {SRC}/Views/BotWorkGlyph.swift -> interface of top-level name 'BotWorkGlyph' in {SRC}/Views/BotWorkGlyph.swift -> implementation of source file from A.swiftdeps in {SRC}/Views/A.swift
@@ -24,15 +24,15 @@ remark: Incremental compilation: Queuing because of dependencies discovered late
 remark: Incremental compilation: Queuing because of dependencies discovered later: {{compile: C.o <= {SRC}/C.swift}}
 remark: Incremental compilation: Queuing because of dependencies discovered later: {{compile: C.o <= {SRC}/C.swift}}
 remark: Incremental compilation: Skipping input: {{compile: D.o <= {SRC}/D.swift}}
-SwiftCompile normal arm64 {SRC}/Views/A.swift (in target 'Conduit' from project 'Conduit')
+SwiftCompile normal arm64 {SRC}/Views/A.swift (in target 'Pandora' from project 'Pandora')
 """
 
 
 # What Xcode 27.2 printed in #3814's Smoke (2026-12-03), trimmed.
-T = " (in target 'Conduit' from project 'Conduit')"
+T = " (in target 'Pandora' from project 'Pandora')"
 SDK = "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs"
 REAL = f"""\
-2026-12-03T06:05:13.1Z note: Incremental compilation: Read dependency graph '/dd/Conduit-primary.priors'{T}
+2026-12-03T06:05:13.1Z note: Incremental compilation: Read dependency graph '/dd/Pandora-primary.priors'{T}
 2026-12-03T06:05:13.2Z note: Incremental compilation: Dependency module SwiftShims is older than input file {SDK}/iPhoneSimulator27.2.sdk/usr/lib/swift/shims/module.modulemap{T}
 2026-12-03T06:05:13.2Z note: Incremental compilation: Dependency module 'Foundation(swiftmodule)' will be re-built: Invalidated by downstream dependency{T}
 2026-12-03T06:05:13.3Z note: Incremental compilation: Following explicit module dependencies will be re-built: [Foundation(pcm), Foundation(swiftmodule), SwiftShims(pcm)]{T}
@@ -41,7 +41,7 @@ REAL = f"""\
 2026-12-03T06:05:13.5Z note: Incremental compilation: Queuing (initial):  {{compile: BotWorkViews.o <= BotWorkViews.swift}}{T}
 2026-12-03T06:05:13.5Z note: Incremental compilation: May skip current input:  {{compile: A.o <= A.swift}}{T}
 2026-12-03T06:05:13.6Z note: Incremental compilation: Skipping input:  {{compile: A.o <= A.swift}}{T}
-2026-12-03T06:05:13.7Z note: Incremental compilation: Incremental compilation has been disabled, because the following inputs were used in the previous compilation but not in this one: ATests.swift (in target 'ConduitTests' from project 'Conduit')
+2026-12-03T06:05:13.7Z note: Incremental compilation: Incremental compilation has been disabled, because the following inputs were used in the previous compilation but not in this one: ATests.swift (in target 'PandoraTests' from project 'Pandora')
 """
 
 
@@ -60,7 +60,7 @@ class RebuildCausesTests(unittest.TestCase):
     def test_xcode_notes_name_rebuilt_sdk_modules_and_stale_ones(self):
         lines = self.run_on(REAL).splitlines()
         self.assertEqual(lines[0], "SDK module builds: 3 in 1 targets; 1 called older than their SDK inputs (SwiftShims)")
-        self.assertEqual(lines[1], "incremental off in ConduitTests: the following inputs were used "
+        self.assertEqual(lines[1], "incremental off in PandoraTests: the following inputs were used "
                                    "in the previous compilation but not in this one")
         self.assertEqual(lines[2], "changed: BotWorkViews.swift")
         self.assertEqual(lines[3], "1 inputs queued: 1 Scheduling changed input")
@@ -90,9 +90,9 @@ class RebuildCausesTests(unittest.TestCase):
     def test_a_same_named_file_in_another_target_is_a_dependent(self):
         text = self.run_on(
             f"remark: Incremental compilation: Traced: interface of top-level name 'Foo' in {SRC}/Foo.swift"
-            f" -> implementation of source file from Foo.swiftdeps in /w/ConduitTests/Foo.swift\n"
+            f" -> implementation of source file from Foo.swiftdeps in /w/PandoraTests/Foo.swift\n"
             f"remark: Incremental compilation: Queuing (initial): {{compile: Foo.o <= {SRC}/Foo.swift}}\n"
-            f"remark: Incremental compilation: Queuing (initial): {{compile: Foo.o <= /w/ConduitTests/Foo.swift}}\n")
+            f"remark: Incremental compilation: Queuing (initial): {{compile: Foo.o <= /w/PandoraTests/Foo.swift}}\n")
         self.assertIn("  Foo.swift, Foo: 1", text)
         self.assertIn("2 inputs queued: 2 Queuing (initial)", text)
 
@@ -100,10 +100,10 @@ class RebuildCausesTests(unittest.TestCase):
         text = self.run_on(
             f"remark: Incremental compilation: Traced: interface of top-level name 'Foo' in {SRC}/Foo.swift"
             f" -> implementation of source file from A.swiftdeps in {SRC}/A.swift\n"
-            f"remark: Incremental compilation: Traced: interface of top-level name 'Foo' in /w/ConduitTests/Foo.swift"
-            f" -> implementation of source file from B.swiftdeps in /w/ConduitTests/B.swift\n")
-        self.assertIn("  Conduit/Foo.swift, Foo: 1", text)
-        self.assertIn("  ConduitTests/Foo.swift, Foo: 1", text)
+            f"remark: Incremental compilation: Traced: interface of top-level name 'Foo' in /w/PandoraTests/Foo.swift"
+            f" -> implementation of source file from B.swiftdeps in /w/PandoraTests/B.swift\n")
+        self.assertIn("  Pandora/Foo.swift, Foo: 1", text)
+        self.assertIn("  PandoraTests/Foo.swift, Foo: 1", text)
 
     def test_a_first_look_does_not_stand_in_for_the_queue_reason(self):
         text = self.run_on(
@@ -118,7 +118,7 @@ class RebuildCausesTests(unittest.TestCase):
         self.assertNotIn("roots", text)
 
     def test_a_log_without_remarks_prints_nothing(self):
-        self.assertEqual(self.run_on("SwiftCompile normal arm64 /x/A.swift (in target 'Conduit')\n"), "")
+        self.assertEqual(self.run_on("SwiftCompile normal arm64 /x/A.swift (in target 'Pandora')\n"), "")
 
     def test_an_unreadable_log_fails(self):
         with contextlib.redirect_stderr(io.StringIO()):

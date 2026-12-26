@@ -54,7 +54,7 @@ struct PulseWidgetSnapshot: Codable, Equatable {
     let nextLookAt: Date?
     /// Pulse is quiet now, until then.
     let quietUntil: Date?
-    /// Why the last button press didn't go through, or that Conduit needs
+    /// Why the last button press didn't go through, or that Pandora needs
     /// opening to sign in again, and since when.
     let note: String?
     let noteAt: Date?
@@ -148,7 +148,7 @@ struct PulseWidgetSnapshot: Codable, Equatable {
 
 /// The widget's own notes, as keys of the app's catalog.
 enum PulseWidgetNote {
-    static let openConduit = "Open Pandora to refresh"
+    static let openPandora = "Open Pandora to refresh"
     static let unreachable = "Pandora couldn't reach Pandora. Open Pandora and check the connection."
 }
 

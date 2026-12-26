@@ -1,6 +1,6 @@
 //
 //  LiveVoiceAcknowledgement.swift
-//  Conduit
+//  Pandora
 //
 
 /// How every live mode acknowledges work it hands to Hermes: Gemini and
@@ -33,10 +33,10 @@ enum LiveVoiceAcknowledgement {
     static let firstPerson = "To the user, you and Hermes are one assistant: speak of the work in the first person, as your own (\"I'll check.\", \"I'm on it.\", \"I found it.\"), never as something you send, pass or hand to Hermes or ask Hermes to do. Speaking in the first person never makes work started or done: until a tool says it started, say what you will do, not what you're doing. Name Hermes only when the user asks who's doing the work or how you work."
 
     /// GPT-Live's: the same first person, worded for delegations, which
-    /// Conduit confirms rather than a tool (issue 4198).
+    /// Pandora confirms rather than a tool (issue 4198).
     static let delegationRule = "Keep that acknowledgement to a word or a few, in your own words and different each time; \"Sure.\", \"On it.\" or \"Okay, give me a moment.\" only show the length, so don't reuse them word for word. " + delegationFirstPerson + " If you just told the user what you're about to do, that was the acknowledgement: don't add another."
 
-    /// `firstPerson` for GPT-Live, whose work starts when Conduit says a
+    /// `firstPerson` for GPT-Live, whose work starts when Pandora says a
     /// delegation went, not when a tool returns.
     static let delegationFirstPerson = "To the user, you and Hermes are one assistant: speak of the work in the first person, as your own (\"I'll check.\", \"I'm on it.\", \"I found it.\"), never as something you send, pass or hand to Hermes or ask Hermes to do. Speaking in the first person never makes work started or done: until Pandora says a request went, say what you will do, not what you're doing. Name Hermes only when the user asks who's doing the work or how you work."
 }

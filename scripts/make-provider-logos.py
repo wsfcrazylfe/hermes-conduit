@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Builds Conduit/Resources/ProviderLogos.xcassets from lobe-icons' SVGs.
+"""Builds Pandora/Resources/ProviderLogos.xcassets from lobe-icons' SVGs.
 
     curl -sO https://registry.npmjs.org/@lobehub/icons-static-svg/-/icons-static-svg-1.102.0.tgz
     tar xzf icons-static-svg-1.102.0.tgz
     pip install cairosvg
-    python3 scripts/make-provider-logos.py package/icons Conduit/Resources/ProviderLogos.xcassets
+    python3 scripts/make-provider-logos.py package/icons Pandora/Resources/ProviderLogos.xcassets
 
 Each logo becomes a vector PDF. A single-colour logo is a template image,
 so it takes the text colour; a "-color" one keeps its brand colours. A
 logo added here also needs its Hermes slugs in ProviderLogo.bySlug
-(Conduit/Views/Components/ProviderLogoView.swift). Pick a single-colour
+(Pandora/Views/Components/ProviderLogoView.swift). Pick a single-colour
 logo when the coloured one has black parts, which vanish in Dark Mode.
 """
 import json, os, re, shutil, sys, tempfile

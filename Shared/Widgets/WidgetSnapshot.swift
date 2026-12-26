@@ -2,7 +2,7 @@ import Foundation
 
 /// WidgetKit kinds, shared so the app reloads the same widgets the
 /// extension declares.
-enum ConduitWidgetKind {
+enum PandoraWidgetKind {
     static let native = "com.milim.relay.widgets.native"
     static let character = "com.milim.relay.widgets.character"
     /// Pulse's open cards, with Done, Do it and Not now (issue 2190).

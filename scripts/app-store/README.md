@@ -38,19 +38,19 @@ Results:
 ## How it works
 
 1. `start-demo-hermes.sh` installs Hermes Agent at a pinned commit with the
-   Conduit notifier plugin, turns on password sign-in, and serves the
+   Pandora notifier plugin, turns on password sign-in, and serves the
    dashboard at `http://hermes.tail-demo.ts.net:9119` (an `/etc/hosts` name,
    so the app's Tailscale rules allow plain HTTP).
 2. The model is `llm_stub.py`, an OpenAI-compatible server that replays
    `demo-script.json`: each turn's `match` text picks the scripted reasoning,
    tool calls and answer, and chat titles come from the script too.
 3. `seed_demo.py` creates the bots and chats through the gateway's own RPC,
-   the way Conduit does. `seed_board.py` stages the Kanban board, and the
+   the way Pandora does. `seed_board.py` stages the Kanban board, and the
    start script adds the scheduled jobs.
-4. `ConduitScreenshots/AppStoreScreenshotTests.swift` signs in, walks the
+4. `PandoraScreenshots/AppStoreScreenshotTests.swift` signs in, walks the
    screens and saves each as a named attachment. Live voice screens use the
    DEBUG-only `-conduitScreenshotCall listening|speaking` fixture
-   (`Conduit/Services/ScreenshotCallFixture.swift`); the Watch job launches the
+   (`Pandora/Services/ScreenshotCallFixture.swift`); the Watch job launches the
    Watch app with the same argument (`home|speaking|listening|approval`;
    `ended` and `approvalDenyOnly` also exist).
 5. `testRecordPreview` runs while `simctl io recordVideo` records; its
@@ -95,7 +95,7 @@ in the room it hosts, Studio for Chibi's in Needs you. Their seeded turns run
 nothing that asks, and `seed_demo.py` refuses a seeded tool call on an instance
 that asks; tool calls go in `replies`, sent while the video records.
 
-`ConduitScreenshots/DemoVideoTests.swift` signs in to Home, adds Studio and
+`PandoraScreenshots/DemoVideoTests.swift` signs in to Home, adds Studio and
 combines the two, and plays the scenes while `simctl io recordVideo` runs.
 Each scene prints `SCENE start <name>` and `SCENE end <name>` with the time,
 and `cut-scenes.sh` cuts the recording at those marks, so the setup between
@@ -120,9 +120,9 @@ The multiplayer scene adds a third dashboard, **Sam**
 (`http://sam.tail-demo.ts.net:9139`, `videos/sam.json`): another person's
 Hermes, linked to Home as someone else (`link-demo-hermes.sh link` with
 `OWN=0`), never added to the app. The test makes the room in New Group Chat
-(Conduit-chan, inviting Sam), the director's `join-room` has Sam join with
+(Pandora-chan, inviting Sam), the director's `join-room` has Sam join with
 his bot Nori by the plugin's CLI, and `room-say` posts Sam's lines the way
-his Conduit would (`POST /rooms/copies/messages`), so the room shows two
+his Pandora would (`POST /rooms/copies/messages`), so the room shows two
 people and a bot each. `start-room` makes such a room without the app.
 
 Results: artifact `demo-videos` (`<device>/<scene>.mp4`, the raw recording and

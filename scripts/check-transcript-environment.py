@@ -5,15 +5,15 @@ Each row of the chat transcript draws in a hosting controller of its own
 (TranscriptView, #1533), the root of its own SwiftUI hierarchy, so it
 inherits nothing from ChatView: a value a row reads comes through
 TranscriptCellEnvironment, which copies it from the transcript's environment
-and applies it to every row. A key added to Conduit would otherwise read its
+and applies it to every row. A key added to Pandora would otherwise read its
 default in the rows, with nothing to say so.
 
-So every key Conduit declares (a `var` in an `extension EnvironmentValues`)
+So every key Pandora declares (a `var` in an `extension EnvironmentValues`)
 is copied there, set in its init (`key = values.key`, or the chat's own
 value, as for the disclosure) and applied to the rows
 (`.environment(\\.key, values.key)`), or listed in its `setInsideRows`, for
 a key the rows set themselves, where they read it. A listed key must be one
-Conduit declares, and one something in Conduit sets
+Pandora declares, and one something in Pandora sets
 (`.environment(\\.key, ...)`), or its default would reach the rows with
 nothing to say so. Being text-level, the check can't tell whether that
 setter is inside a row or above the transcript, so a key set above the
@@ -36,8 +36,8 @@ import os
 import re
 import sys
 
-SOURCE_DIRS = ("Conduit",)
-CELL_ENVIRONMENT = "Conduit/Views/TranscriptCellEnvironment.swift"
+SOURCE_DIRS = ("Pandora",)
+CELL_ENVIRONMENT = "Pandora/Views/TranscriptCellEnvironment.swift"
 ENVIRONMENT_EXTENSION = re.compile(r"\bextension\s+EnvironmentValues\b[^{]*\{")
 DECLARED_VAR = re.compile(r"\bvar\s+(\w+)\s*:")
 COPYING_INIT = re.compile(r"\binit\s*\(\s*_\s+values\s*:\s*EnvironmentValues\b[^{]*\{")
@@ -55,13 +55,13 @@ SET_INSIDE = re.compile(r"\bstatic\s+let\s+setInsideRows\s*=\s*\[([^\]]*)\]")
 SET_WHERE = {
     "richCardHostDashboard": [
         # A chat kept beside reads its own dashboard (#5261).
-        ("Conduit/Views/ChatView.swift", r"\bstruct\s+ChatBoardView\b",
+        ("Pandora/Views/ChatView.swift", r"\bstruct\s+ChatBoardView\b",
          "keptChat?.dashboardID ?? appState.richCardHostDashboard"),
-        ("Conduit/Views/GroupChatView.swift", r"\bfunc\s+roomRow\s*\(", "appState.activeRoomSurface?.dashboardID"),
-        ("Conduit/Views/V2/V2PulsePage.swift", r"\bfunc\s+lookBody\s*\(", "appState.pulseDashboardID"),
-        ("Conduit/Views/LiveVoiceCallJobs.swift", r"\bstruct\s+LiveVoiceScreenCardSheet\b",
+        ("Pandora/Views/GroupChatView.swift", r"\bfunc\s+roomRow\s*\(", "appState.activeRoomSurface?.dashboardID"),
+        ("Pandora/Views/V2/V2PulsePage.swift", r"\bfunc\s+lookBody\s*\(", "appState.pulseDashboardID"),
+        ("Pandora/Views/LiveVoiceCallJobs.swift", r"\bstruct\s+LiveVoiceScreenCardSheet\b",
          "appState.voiceCallDashboardID"),
-        ("Conduit/Views/RootView.swift", r"\.sheet\(\s*item:\s*\$appState\.chatCallTranscript\s*\)",
+        ("Pandora/Views/RootView.swift", r"\.sheet\(\s*item:\s*\$appState\.chatCallTranscript\s*\)",
          "appState.richCardHostDashboard"),
     ],
 }
@@ -164,9 +164,9 @@ def find_problems(sources):
         if key != source:
             problems.append(f"{CELL_ENVIRONMENT}: \\.{key} is applied to the rows from values.{source}")
     for key in sorted(set_inside - set(keys)):
-        problems.append(f"{CELL_ENVIRONMENT}: setInsideRows lists {key}, which Conduit doesn't declare")
+        problems.append(f"{CELL_ENVIRONMENT}: setInsideRows lists {key}, which Pandora doesn't declare")
     for key in sorted((set_inside & set(keys)) - set_elsewhere):
-        problems.append(f"{CELL_ENVIRONMENT}: setInsideRows lists {key}, which nothing in Conduit sets")
+        problems.append(f"{CELL_ENVIRONMENT}: setInsideRows lists {key}, which nothing in Pandora sets")
     return problems
 
 
@@ -193,7 +193,7 @@ def main(argv=None):
     if problems:
         print(f"FAIL: {len(problems)} environment key(s) the transcript rows would miss.")
         return 1
-    print(f"OK: every Conduit environment key reaches the transcript rows or is set inside them "
+    print(f"OK: every Pandora environment key reaches the transcript rows or is set inside them "
           f"({len(declared_keys(sources))} keys).")
     return 0
 

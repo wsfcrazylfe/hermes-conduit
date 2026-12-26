@@ -16,7 +16,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = ROOT / "Conduit"
+SOURCES = ROOT / "Pandora"
 SCREEN = SOURCES / "Views/V2/V2ConversationScreen.swift"
 COVER = SOURCES / "Views/V2/BotChatCoverFade.swift"
 
@@ -31,11 +31,11 @@ HIT_TEST = re.compile(r"override func hitTest\(")
 # Keyed by file and the class whose hitTest it is, so a second one in a
 # reviewed file is new too.
 REVIEWED = {
-    ("Conduit/Views/V2/BotChatCoverFade.swift", "PassThroughView"):
+    ("Pandora/Views/V2/BotChatCoverFade.swift", "PassThroughView"):
         "the Bot Chat cover's root; gated by BotChatCoverTakesTouches (checked below)",
-    ("Conduit/Views/Components/ImageGalleryViewer.swift", "ImageGalleryBarView"):
+    ("Pandora/Views/Components/ImageGalleryViewer.swift", "ImageGalleryBarView"):
         "the gallery's chrome, inside the gallery's own UIKit view controller",
-    ("Conduit/Views/Components/MarkdownSelectionHandles.swift", "MarkdownSelectionHandleContainerView"):
+    ("Pandora/Views/Components/MarkdownSelectionHandles.swift", "MarkdownSelectionHandleContainerView"):
         "the cross-block selection chrome's root (a representable over the chat), mounted "
         "only while a selection shows (MarkdownSelectionChromeRoot), never hidden in place",
 }

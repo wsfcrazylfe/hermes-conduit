@@ -9,7 +9,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-GUEST_VIEWS = sorted((ROOT / "Conduit/Views/Guests").glob("*.swift"))
+GUEST_VIEWS = sorted((ROOT / "Pandora/Views/Guests").glob("*.swift"))
 
 
 class GuestMediaMemorySourceContract(unittest.TestCase):

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Does Conduit still handle Hermes' slash commands the way Hermes expects?
+"""Does Pandora still handle Hermes' slash commands the way Hermes expects?
 
 Hermes' `slash.exec` refuses about half its commands for a chat like
-Conduit's (`unsupported_command`); its clients run those themselves or
+Pandora's (`unsupported_command`); its clients run those themselves or
 leave them out. Hermes publishes which ones in its gateway command parity
 table (apps/docs/content/en/developer-guide/gateway-command-parity.md, or
 website/docs/developer-guide/gateway-command-parity.md on older checkouts,
-generated from its registry). Conduit keeps two lists against it in
+generated from its registry). Pandora keeps two lists against it in
 AppState+SlashCommands.swift: the commands it runs itself
 (`executeSlashCommand`'s cases) and the ones it hides
-(`slashCommandsWithoutConduitRoute`). This script compares them, plus
+(`slashCommandsWithoutPandoraRoute`). This script compares them, plus
 the category Hermes lists quick commands under (`userSlashCommandsCategory`),
-plus the argument words Conduit sends for /fast, /reasoning and /approvals, with
+plus the argument words Pandora sends for /fast, /reasoning and /approvals, with
 a Hermes checkout. A name Hermes has retired (its `RETIRED_COMMANDS`) may
 stay hidden: it runs nothing on any surface, and the released Hermes most
 hosts still run may list it as a command it refuses.
@@ -38,23 +38,23 @@ LEGACY_PARITY_DOC = "website/docs/developer-guide/gateway-command-parity.md"
 PARITY_DOC_CANDIDATES = (PARITY_DOC, LEGACY_PARITY_DOC)
 COMMANDS_PY = "hermes_cli/commands.py"
 COMMAND_DISCOVERY_PY = "tui_gateway/command_discovery.py"
-SLASH_COMMANDS_FILE = "Conduit/Services/AppState+SlashCommands.swift"
-MODEL_PICKER = "Conduit/Views/ModelPickerView.swift"
-SETTINGS_VIEWS = "Conduit/Views/AuxiliaryViews.swift"
+SLASH_COMMANDS_FILE = "Pandora/Services/AppState+SlashCommands.swift"
+MODEL_PICKER = "Pandora/Views/ModelPickerView.swift"
+SETTINGS_VIEWS = "Pandora/Views/AuxiliaryViews.swift"
 
-# Hermes argument words Conduit leaves out on purpose. A new Hermes word
-# that isn't here is reported, so Conduit decides about it once.
+# Hermes argument words Pandora leaves out on purpose. A new Hermes word
+# that isn't here is reported, so Pandora decides about it once.
 ACKNOWLEDGED_WORDS = {
     # auto/cold are Hermes' adaptive tiers, ultra an alias of ultrafast.
     "fast": {"auto", "cold", "ultra", "status", "on", "off", "--global"},
     # Display toggles for terminals, not effort levels.
     "reasoning": {"show", "hide", "on", "off", "full", "clamp", "--global"},
     # One chat's own mode, typed in that chat: Hermes answers it there and
-    # writes nothing to the profile, whose modes are the ones Conduit lists.
+    # writes nothing to the profile, whose modes are the ones Pandora lists.
     "approvals": {"preapproved"},
 }
 
-# Commands Conduit runs only in some forms, so they stay hidden while
+# Commands Pandora runs only in some forms, so they stay hidden while
 # `executeSlashCommand` has a case for them: Hermes 0.23.6's `/reload mcp`
 # and `/reload skills` run as `/reload-mcp` and `/reload-skills`, while bare
 # `/reload` (the terminal's .env) is Hermes' and stays out of the suggestions.
@@ -129,7 +129,7 @@ def parse_retired_commands(text: str) -> set[str]:
 def parse_user_commands_category(text: str) -> str:
     """The category Hermes' `command_discovery` lists the user's
     `quick_commands` under (the name `_catalog_quick_commands` adds each one
-    with). Conduit tells a quick command from a built-in by that name, so a
+    with). Pandora tells a quick command from a built-in by that name, so a
     rename there silently drops quick commands named like a hidden built-in.
     A function this can't read is a ParseError, never a silent pass."""
     start = text.find("def _catalog_quick_commands(")
@@ -205,11 +205,11 @@ def find_drift(
     retired: set[str] = frozenset(),
     categories: tuple[str, str] | None = None,
 ) -> list[str]:
-    """`categories`: (Hermes' category for quick commands, Conduit's)."""
+    """`categories`: (Hermes' category for quick commands, Pandora's)."""
     problems: list[str] = []
     if categories is not None and categories[0] != categories[1]:
         problems.append(
-            f"Hermes lists the user's quick commands under \"{categories[0]}\", and Conduit looks for "
+            f"Hermes lists the user's quick commands under \"{categories[0]}\", and Pandora looks for "
             f"\"{categories[1]}\": set `userSlashCommandsCategory` to the new name, or quick commands named "
             "like a hidden built-in go back to being dropped."
         )
@@ -221,34 +221,34 @@ def find_drift(
         missing = sorted(names - hidden - native)
         if missing:
             problems.append(
-                f"Hermes refuses `/{canonical}` for Conduit chats, and Conduit neither runs nor hides "
+                f"Hermes refuses `/{canonical}` for Pandora chats, and Pandora neither runs nor hides "
                 f"{', '.join('`/' + n + '`' for n in missing)}: add them to "
-                "`slashCommandsWithoutConduitRoute` or give the command a route."
+                "`slashCommandsWithoutPandoraRoute` or give the command a route."
             )
     for name in sorted(hidden):
         verdict = verdict_of.get(name)
         if verdict is None:
             if name in retired:
                 continue
-            problems.append(f"`/{name}` is no longer a Hermes command: drop it from `slashCommandsWithoutConduitRoute`.")
+            problems.append(f"`/{name}` is no longer a Hermes command: drop it from `slashCommandsWithoutPandoraRoute`.")
         elif verdict != "refused":
             problems.append(
                 f"Hermes now runs `/{name}` through slash.exec ({verdict}): take it out of "
-                "`slashCommandsWithoutConduitRoute`."
+                "`slashCommandsWithoutPandoraRoute`."
             )
     for name in sorted((hidden & native) - PARTIAL_ROUTES):
-        problems.append(f"`/{name}` is both hidden and run by Conduit: keep one.")
+        problems.append(f"`/{name}` is both hidden and run by Pandora: keep one.")
 
     for command, words in sorted(conduit_words.items()):
         hermes = set(registry_subs.get(command, []))
         if not hermes:
-            problems.append(f"Hermes' `/{command}` lists no subcommands any more; Conduit sends {sorted(words)}.")
+            problems.append(f"Hermes' `/{command}` lists no subcommands any more; Pandora sends {sorted(words)}.")
             continue
         for word in sorted(words - hermes):
-            problems.append(f"Conduit sends `/{command} {word}`, which Hermes no longer offers.")
+            problems.append(f"Pandora sends `/{command} {word}`, which Hermes no longer offers.")
         for word in sorted(hermes - words - ACKNOWLEDGED_WORDS.get(command, set())):
             problems.append(
-                f"Hermes offers `/{command} {word}`, which Conduit doesn't: offer it, or list it in "
+                f"Hermes offers `/{command} {word}`, which Pandora doesn't: offer it, or list it in "
                 "ACKNOWLEDGED_WORDS in scripts/check-hermes-slash-parity.py."
             )
     return problems
@@ -270,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
         hermes_category = parse_user_commands_category((args.hermes_root / COMMAND_DISCOVERY_PY).read_text())
         app_state = (args.repo_root / SLASH_COMMANDS_FILE).read_text()
         picker = (args.repo_root / MODEL_PICKER).read_text()
-        hidden = parse_swift_string_set(app_state, "slashCommandsWithoutConduitRoute")
+        hidden = parse_swift_string_set(app_state, "slashCommandsWithoutPandoraRoute")
         conduit_category = parse_swift_string_constant(app_state, "userSlashCommandsCategory")
         native = parse_native_routes(app_state)
         conduit_words = {
@@ -284,10 +284,10 @@ def main(argv: list[str] | None = None) -> int:
 
     problems = find_drift(parity, registry_subs, hidden, native, conduit_words, retired, (hermes_category, conduit_category))
     if not problems:
-        print(f"OK: {len(parity)} Hermes commands, {len(native)} run by Conduit, {len(hidden)} hidden; words match.")
+        print(f"OK: {len(parity)} Hermes commands, {len(native)} run by Pandora, {len(hidden)} hidden; words match.")
         return 0
     report = "\n".join(
-        ["Conduit's slash-command handling has drifted from Hermes main:", ""]
+        ["Pandora's slash-command handling has drifted from Hermes main:", ""]
         + [f"- {p}" for p in problems]
         + ["", f"Source: Hermes `{parity_rel}`, `{COMMANDS_PY}` and `{COMMAND_DISCOVERY_PY}`."]
     )

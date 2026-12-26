@@ -46,7 +46,7 @@ STEP_WORKFLOWS = {UNIT_STEP: NIGHTLY, UNIT_SMOKE_STEP: WORKFLOW, UI_STEP: WORKFL
 LOST_RUNTIME_OUTPUT = "\n".join([
     "Testing failed:",
     "\tThe iOS 27.2 simulator runtime is not available.",
-    "\tConduit encountered an error (Failed to prepare device 'iPhone 18 Pro' for impending"
+    "\tPandora encountered an error (Failed to prepare device 'iPhone 18 Pro' for impending"
     " launch. (Underlying Error: The iOS 27.2 simulator runtime is not available. runtime path"
     " not found. Download the iOS 27.2 simulator runtime from the Xcode Settings.))",
     "** TEST EXECUTE FAILED **",
@@ -189,7 +189,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         invocations = self._invocations()
         self.assertEqual(len(invocations), 1, invocations)
-        self.assertEqual(invocations[0].count("-only-testing:ConduitTests/"), 7)
+        self.assertEqual(invocations[0].count("-only-testing:PandoraTests/"), 7)
         for flag in ("test-without-building", "-parallel-testing-enabled NO",
                      "-collect-test-diagnostics never", "-test-timeouts-enabled YES",
                      "-default-test-execution-time-allowance 180",
@@ -200,10 +200,10 @@ class SmokeJobRunnerTests(unittest.TestCase):
 
     def test_unit_smoke_failure_fails_once_without_retry_and_annotates(self):
         output = "\n".join([
-            "Test Case '-[ConduitTests.BotModeTests testA]' started.",
-            "/w/ConduitTests/BotModeTests.swift:12: error: -[ConduitTests.BotModeTests testA] :"
+            "Test Case '-[PandoraTests.BotModeTests testA]' started.",
+            "/w/PandoraTests/BotModeTests.swift:12: error: -[PandoraTests.BotModeTests testA] :"
             " XCTAssertEqual failed: (\"100%\") is not equal to (\"0%\")",
-            "Test Case '-[ConduitTests.BotModeTests testA]' failed (0.010 seconds).",
+            "Test Case '-[PandoraTests.BotModeTests testA]' failed (0.010 seconds).",
             "Failing tests:",
             "\tBotModeTests.testA()",
             "",
@@ -220,9 +220,9 @@ class SmokeJobRunnerTests(unittest.TestCase):
         self.assertEqual(notes[0].split("::", 2)[2].split("%0A"), [
             "Failing tests:",
             "\tBotModeTests.testA()",
-            "/w/ConduitTests/BotModeTests.swift:12: error: -[ConduitTests.BotModeTests testA] :"
+            "/w/PandoraTests/BotModeTests.swift:12: error: -[PandoraTests.BotModeTests testA] :"
             " XCTAssertEqual failed: (\"100%25\") is not equal to (\"0%25\")",
-            "Test Case '-[ConduitTests.BotModeTests testA]' failed (0.010 seconds).",
+            "Test Case '-[PandoraTests.BotModeTests testA]' failed (0.010 seconds).",
         ])
         self.assertRegex(proc.stdout, r"(?m)^::notice title=unit smoke took [0-9]+s::"
                          r"its output has no test totals$")
@@ -274,7 +274,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
     def test_a_test_failure_mentioning_the_runtime_is_not_rerun(self):
         # Once a test case has started, the failure is a test's, whatever the
         # log says: the unit shards and timing families never retry tests.
-        output = "Test Case '-[ConduitTests.Unit0Tests testA]' started.\n" + LOST_RUNTIME_OUTPUT
+        output = "Test Case '-[PandoraTests.Unit0Tests testA]' started.\n" + LOST_RUNTIME_OUTPUT
         for step, extra in ((UNIT_STEP, {"UNIT_CLASSES": self._classes("Unit", 3)}),
                             (TIMING_STEP, {"TIMING_CLASSES": "TranscriptPerformanceFixtureTests"})):
             with self.subTest(step=step):
@@ -323,7 +323,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
         invocations = self._invocations()
         self.assertEqual(len(invocations), 4, invocations)
         for invocation in invocations:
-            self.assertEqual(invocation.count("-only-testing:ConduitTests/"), 8,
+            self.assertEqual(invocation.count("-only-testing:PandoraTests/"), 8,
                              invocation)
         self.assertEqual(proc.stdout.count("::group::"), 4)
         self.assertEqual(proc.stdout.count("::group::"), proc.stdout.count("::endgroup::"))
@@ -343,7 +343,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
         proc = self._run_step(UNIT_STEP, UNIT_CLASSES=self._classes("Unit", 20),
                               UNIT_BATCH_SIZE=8)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        sized = [i.count("-only-testing:ConduitTests/") for i in self._invocations()]
+        sized = [i.count("-only-testing:PandoraTests/") for i in self._invocations()]
         self.assertEqual(sized, [7, 7, 6], sized)
 
     def test_unit_smoke_runs_a_single_class_in_one_batch(self):
@@ -369,11 +369,11 @@ class SmokeJobRunnerTests(unittest.TestCase):
         # The job log API returns only a job's last 5,000 lines, which an early
         # batch's failures do not reach; its annotations always can be read.
         output = "\n".join([
-            "Test Case '-[ConduitTests.Unit0Tests testA]' started.",
-            "/w/ConduitTests/Unit0Tests.swift:12: error: -[ConduitTests.Unit0Tests testA] :"
+            "Test Case '-[PandoraTests.Unit0Tests testA]' started.",
+            "/w/PandoraTests/Unit0Tests.swift:12: error: -[PandoraTests.Unit0Tests testA] :"
             " XCTAssertEqual failed: (\"100%\") is not equal to (\"0%\")",
-            "Test Case '-[ConduitTests.Unit0Tests testA]' failed (0.010 seconds).",
-            "Test Case '-[ConduitTests.Unit0Tests testB]' passed (0.001 seconds).",
+            "Test Case '-[PandoraTests.Unit0Tests testA]' failed (0.010 seconds).",
+            "Test Case '-[PandoraTests.Unit0Tests testB]' passed (0.001 seconds).",
             "Failing tests:",
             "\tUnit0Tests.testA()",
             "",
@@ -390,12 +390,12 @@ class SmokeJobRunnerTests(unittest.TestCase):
         self.assertEqual(notes[0].split("::", 2)[2].split("%0A"), [
             "Failing tests:",
             "\tUnit0Tests.testA()",
-            "/w/ConduitTests/Unit0Tests.swift:12: error: -[ConduitTests.Unit0Tests testA] :"
+            "/w/PandoraTests/Unit0Tests.swift:12: error: -[PandoraTests.Unit0Tests testA] :"
             " XCTAssertEqual failed: (\"100%25\") is not equal to (\"0%25\")",
-            "Test Case '-[ConduitTests.Unit0Tests testA]' failed (0.010 seconds).",
+            "Test Case '-[PandoraTests.Unit0Tests testA]' failed (0.010 seconds).",
         ])
         self.assertNotIn("unit batch 2 failures", proc.stdout)
-        self.assertIn("Test Case '-[ConduitTests.Unit0Tests testB]' passed", proc.stdout,
+        self.assertIn("Test Case '-[PandoraTests.Unit0Tests testB]' passed", proc.stdout,
                       "the batch's output still reaches the job log")
 
     def test_each_unit_batch_posts_its_timing(self):
@@ -478,7 +478,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         invocations = self._invocations()
         self.assertEqual(len(invocations), 1, invocations)
-        self.assertEqual(invocations[0].count("-only-testing:ConduitUITests/"), 2)
+        self.assertEqual(invocations[0].count("-only-testing:PandoraUITests/"), 2)
 
     def test_ui_smoke_absorbs_one_runner_flake_and_reports_it(self):
         # The lane runner's rule for a failing UI batch: one targeted retry,
@@ -495,7 +495,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
     @staticmethod
     def _result_doc(failed):
         return json.dumps({"testNodes": [{"children": [{"nodeType": "Test Bundle",
-            "name": "ConduitUITests", "children": [
+            "name": "PandoraUITests", "children": [
                 {"nodeType": "Test Suite", "name": cls, "children": [
                     {"nodeType": "Test Case", "name": "testFixture()",
                      "result": "Failed" if cls in failed else "Passed"}]}
@@ -509,9 +509,9 @@ class SmokeJobRunnerTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         invocations = self._invocations()
         self.assertEqual(len(invocations), 2)
-        self.assertIn("-only-testing:ConduitUITests/ConnectionSetupUITests", invocations[0])
-        self.assertIn("-only-testing:ConduitUITests/ProfilePickerUITests", invocations[1])
-        self.assertNotIn("-only-testing:ConduitUITests/ConnectionSetupUITests", invocations[1])
+        self.assertIn("-only-testing:PandoraUITests/ConnectionSetupUITests", invocations[0])
+        self.assertIn("-only-testing:PandoraUITests/ProfilePickerUITests", invocations[1])
+        self.assertNotIn("-only-testing:PandoraUITests/ConnectionSetupUITests", invocations[1])
 
     def test_ui_retry_includes_multiple_failed_classes_once(self):
         proc = self._run_step(UI_STEP,
@@ -520,7 +520,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
                               STUB_RESULT_DOC=self._result_doc(["ConnectionSetupUITests", "ProfilePickerUITests"]))
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(len(self._invocations()), 2)
-        self.assertEqual(self._invocations()[1].count("-only-testing:ConduitUITests/"), 2)
+        self.assertEqual(self._invocations()[1].count("-only-testing:PandoraUITests/"), 2)
 
     def test_ui_assertion_metadata_retries_only_the_failed_class(self):
         doc = json.loads(self._result_doc(["ProfilePickerUITests"]))
@@ -532,8 +532,8 @@ class SmokeJobRunnerTests(unittest.TestCase):
                               STUB_FAIL_FIRST_N=1, STUB_RESULT_DOC=json.dumps(doc))
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(len(self._invocations()), 2)
-        self.assertIn("-only-testing:ConduitUITests/ProfilePickerUITests", self._invocations()[1])
-        self.assertNotIn("-only-testing:ConduitUITests/ConnectionSetupUITests", self._invocations()[1])
+        self.assertIn("-only-testing:PandoraUITests/ProfilePickerUITests", self._invocations()[1])
+        self.assertNotIn("-only-testing:PandoraUITests/ConnectionSetupUITests", self._invocations()[1])
         self.assertNotIn("retaining entire selection", proc.stderr)
 
     def _retry_with_case_children(self, children, failed_class_children=True):
@@ -559,8 +559,8 @@ class SmokeJobRunnerTests(unittest.TestCase):
         ])
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         retry = self._invocations()[1]
-        self.assertIn("-only-testing:ConduitUITests/ProfilePickerUITests", retry)
-        self.assertNotIn("-only-testing:ConduitUITests/ConnectionSetupUITests", retry)
+        self.assertIn("-only-testing:PandoraUITests/ProfilePickerUITests", retry)
+        self.assertNotIn("-only-testing:PandoraUITests/ConnectionSetupUITests", retry)
         self.assertNotIn("retaining entire selection", proc.stderr)
 
     def test_a_passing_case_may_carry_a_runtime_warning(self):
@@ -568,7 +568,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
             [{"nodeType": "Runtime Warning", "name": "Main thread checker"}],
             failed_class_children=False)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertNotIn("-only-testing:ConduitUITests/ConnectionSetupUITests", self._invocations()[1])
+        self.assertNotIn("-only-testing:PandoraUITests/ConnectionSetupUITests", self._invocations()[1])
         self.assertNotIn("retaining entire selection", proc.stderr)
 
     def test_unknown_or_inconsistent_case_children_retain_the_entire_selection(self):
@@ -583,7 +583,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
         ):
             proc = self._retry_with_case_children(children, on_failed_class)
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-            self.assertEqual(self._invocations()[1].count("-only-testing:ConduitUITests/"), 2,
+            self.assertEqual(self._invocations()[1].count("-only-testing:PandoraUITests/"), 2,
                              "children {!r} must keep the whole selection".format(children))
             self.assertIn("retaining entire selection", proc.stderr)
 
@@ -599,7 +599,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
                                   UI_CLASSES="ConnectionSetupUITests,ProfilePickerUITests",
                                   STUB_FAIL_FIRST_N=1, STUB_RESULT_DOC=json.dumps(doc))
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-            self.assertEqual(self._invocations()[1].count("-only-testing:ConduitUITests/"), 2,
+            self.assertEqual(self._invocations()[1].count("-only-testing:PandoraUITests/"), 2,
                              "unknown/orphan failures may not disappear into a narrowed retry")
             self.assertIn("retaining entire selection", proc.stderr)
 
@@ -612,7 +612,7 @@ class SmokeJobRunnerTests(unittest.TestCase):
                               STUB_FAIL_FIRST_N=1, STUB_SILENT_FAIL=1)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(len(self._invocations()), 2, "the retry must still run")
-        self.assertEqual(self._invocations()[1].count("-only-testing:ConduitUITests/"), 2)
+        self.assertEqual(self._invocations()[1].count("-only-testing:PandoraUITests/"), 2)
 
     def test_ui_smoke_fails_when_the_targeted_retry_also_fails(self):
         proc = self._run_step(UI_STEP,
@@ -725,13 +725,13 @@ case ",${STUB_FAIL_RUNS:-}," in
 esac
 case ",$STUB_HANG_RUNS," in
   *",$count,"*)
-    if [ -n "${STUB_HANG_ERROR:-}" ]; then echo "$PWD/Conduit/App.swift:3:7: error: broken"; fi
+    if [ -n "${STUB_HANG_ERROR:-}" ]; then echo "$PWD/Pandora/App.swift:3:7: error: broken"; fi
     echo "SwiftCompile normal arm64 Compiling App.swift"
     sleep 60
     exit 0 ;;
 esac
 mkdir -p "$DERIVED_DATA_PATH/Build/Products"
-touch "$DERIVED_DATA_PATH/Build/Products/Conduit.xctestrun"
+touch "$DERIVED_DATA_PATH/Build/Products/Pandora.xctestrun"
 if [ -n "${STUB_BUILD_OUTPUT:-}" ]; then printf '%s\\n' "$STUB_BUILD_OUTPUT"; fi
 echo "** TEST BUILD SUCCEEDED **"
 """
@@ -813,7 +813,7 @@ class BuildResumeTests(_BuildScriptRun, unittest.TestCase):
         self.assertEqual(proc.returncode, 1)
         self.assertEqual(len(builds), 1)
         self.assertFalse(stopped)
-        self.assertIn("error file=Conduit/App.swift,line=3,col=7::broken", proc.stdout)
+        self.assertIn("error file=Pandora/App.swift,line=3,col=7::broken", proc.stdout)
 
 
 class SelectedTestsFallbackTests(_BuildScriptRun, unittest.TestCase):
@@ -823,7 +823,7 @@ class SelectedTestsFallbackTests(_BuildScriptRun, unittest.TestCase):
 
     def test_an_error_only_in_tests_builds_every_test(self):
         proc, builds, _ = self._run("", fail_runs="1", full_tests_spec="project.yml",
-                                    fail_files="ConduitTests/ATests.swift,ConduitTests/Sub/BTests.swift")
+                                    fail_files="PandoraTests/ATests.swift,PandoraTests/Sub/BTests.swift")
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(len(builds), 2)
         self.assertEqual(self.generated, ["XCODEGEN|generate --spec project.yml"])
@@ -832,33 +832,33 @@ class SelectedTestsFallbackTests(_BuildScriptRun, unittest.TestCase):
 
     def test_an_error_in_the_app_stands(self):
         proc, builds, _ = self._run("", fail_runs="1", full_tests_spec="project.yml",
-                                    fail_files="ConduitTests/ATests.swift,Conduit/App.swift")
+                                    fail_files="PandoraTests/ATests.swift,Pandora/App.swift")
         self.assertEqual(proc.returncode, 1)
         self.assertEqual(len(builds), 1)
         self.assertEqual(self.generated, [])
 
     def test_without_a_full_spec_a_test_error_stands(self):
         # Pushes and the nightly build every test already.
-        proc, builds, _ = self._run("", fail_runs="1", fail_files="ConduitTests/ATests.swift")
+        proc, builds, _ = self._run("", fail_runs="1", fail_files="PandoraTests/ATests.swift")
         self.assertEqual(proc.returncode, 1)
         self.assertEqual(len(builds), 1)
         self.assertEqual(self.generated, [])
 
     def test_a_test_error_with_every_test_fails_once_more_and_stops(self):
         proc, builds, _ = self._run("", fail_runs="1,2", full_tests_spec="project.yml",
-                                    fail_files="ConduitTests/ATests.swift")
+                                    fail_files="PandoraTests/ATests.swift")
         self.assertEqual(proc.returncode, 1)
         self.assertEqual(len(builds), 2)
-        self.assertIn("error file=ConduitTests/ATests.swift,line=5,col=9", proc.stdout)
+        self.assertIn("error file=PandoraTests/ATests.swift,line=5,col=9", proc.stdout)
 
 
 def compiled_log(count):
-    """A build log in which Conduit compiled COUNT files, all sent by one
+    """A build log in which Pandora compiled COUNT files, all sent by one
     changed name (one with a % in it, which a notice must escape)."""
-    src = "/w/Conduit"
+    src = "/w/Pandora"
     lines = [f"remark: Incremental compilation: Traced: interface of top-level name '100%' in {src}/Root.swift"
              f" -> implementation of source file from F{i}.swiftdeps in {src}/F{i}.swift" for i in range(count)]
-    lines += [f"SwiftCompile normal arm64 {src}/F{i}.swift (in target 'Conduit' from project 'Conduit')"
+    lines += [f"SwiftCompile normal arm64 {src}/F{i}.swift (in target 'Pandora' from project 'Pandora')"
               for i in range(count)]
     return "\n".join(lines)
 
@@ -871,7 +871,7 @@ class RebuildCausesNoticeTests(_BuildScriptRun, unittest.TestCase):
         proc, _, _ = self._run("", output=compiled_log(50))
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("::group::what made this build recompile", proc.stdout)
-        self.assertIn("what made it recompile (50 Conduit)::", proc.stdout)
+        self.assertIn("what made it recompile (50 Pandora)::", proc.stdout)
         self.assertIn("Root.swift, 100%25: 50", proc.stdout)
 
     def test_fewer_files_only_log_it(self):
@@ -881,7 +881,7 @@ class RebuildCausesNoticeTests(_BuildScriptRun, unittest.TestCase):
         self.assertNotIn("what made it recompile (", proc.stdout)
 
 
-PINNED_PACKAGES = """name: Conduit
+PINNED_PACKAGES = """name: Pandora
 packages:
   # A comment inside the list.
   WebRTC:
@@ -891,9 +891,9 @@ packages:
     url: https://github.com/mgriebling/SwiftMath.git
     exactVersion: 1.7.3
 targets:
-  Conduit:
+  Pandora:
     sources:
-      - path: Conduit
+      - path: Pandora
         url: not-a-package
 """
 

@@ -1,8 +1,8 @@
 //
 //  ShareDraftEnvelope.swift
-//  Conduit
+//  Pandora
 //
-//  A draft shared into Conduit from another app (#812). The share extension
+//  A draft shared into Pandora from another app (#812). The share extension
 //  writes one envelope per share into the App Group's ShareInbox folder; the
 //  app picks it up when it comes to the front and puts it in the composer of
 //  the chat it was meant for, where nothing is sent until the user sends it;
@@ -104,7 +104,7 @@ extension ShareDraftTarget: Codable {
 
 /// What the user asked Hermes to do with the share. Chat about it puts the
 /// draft in the composer and sends nothing; the other two send it, with
-/// their instruction, in a new chat once Conduit picks it up (Eric
+/// their instruction, in a new chat once Pandora picks it up (Eric
 /// 2026-11-13: they send on their own).
 enum ShareDraftAction: String, Codable, CaseIterable {
     /// The draft goes in the composer for the user's own question.

@@ -1,6 +1,6 @@
 //
 //  GeminiLiveSession.swift
-//  Conduit
+//  Pandora
 //
 //  One logical Gemini Live conversation over one or more WebSockets. Every
 //  connection gets a fresh single-use token from Hermes. A GoAway or a lost

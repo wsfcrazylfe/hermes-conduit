@@ -1,8 +1,8 @@
-# xcodegen project spec — Conduit (native SwiftUI)
+# xcodegen project spec — Pandora (native SwiftUI)
 # Generate with: xcodegen generate
-# Then open Conduit.xcodeproj in Xcode
+# Then open Pandora.xcodeproj in Xcode
 
-name: Conduit
+name: Pandora
 options:
   bundleIdPrefix: com.wsfcrazylfe
   deploymentTarget:
@@ -19,13 +19,13 @@ settings:
     MARKETING_VERSION: "0.1.16"
     CURRENT_PROJECT_VERSION: "174"
     # The push relay used when Settings is blank (Info.plist
-    # ConduitDefaultRelayURL). Empty means https://push.milim.dev; a build
+    # PandoraDefaultRelayURL). Empty means https://push.milim.dev; a build
     # signed for its own relay sets an https URL, e.g.
     # xcodebuild CONDUIT_DEFAULT_RELAY_URL=https://push.example.com
     CONDUIT_DEFAULT_RELAY_URL: "https://www.pandora.pub/conduit-push"
-    # The app's link scheme (Info.plist CFBundleURLSchemes, ConduitAppLink).
-    # Conduit Dev (scripts/mac-dev) registers its own, so conduit:// links
-    # keep opening the installed Conduit.
+    # The app's link scheme (Info.plist CFBundleURLSchemes, PandoraAppLink).
+    # Pandora Dev (scripts/mac-dev) registers its own, so conduit:// links
+    # keep opening the installed Pandora.
     CONDUIT_URL_SCHEME: conduit
     # Xcode's string extraction can't see which feature table an
     # AppLocalization.string call names (docs/LOCALIZATION.md), so it would
@@ -48,19 +48,19 @@ packages:
     exactVersion: 1.7.3
 # Each shipped target that calls a required-reason API keeps its
 # PrivacyInfo.xcprivacy at its folder's root; xcodegen bundles it with that
-# folder's sources (ConduitTests/PrivacyManifestTests.swift checks them).
+# folder's sources (PandoraTests/PrivacyManifestTests.swift checks them).
 targets:
-  Conduit:
+  Pandora:
     type: application
     platform: iOS
     deploymentTarget: "18.0"
     sources:
-      - path: Conduit
+      - path: Pandora
         excludes:
           - "Cards/card-runtime.js"
       # The card runtime the hidden web view's workers run (CardRuntime.swift):
       # a resource, never a source to compile.
-      - path: Conduit/Cards/card-runtime.js
+      - path: Pandora/Cards/card-runtime.js
         buildPhase: resources
       # End-to-end encrypted notifications (#431), shared with the
       # Notification Service Extension. Also the Apple Watch app's link
@@ -73,17 +73,14 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora
         PRODUCT_NAME: Pandora
-        # The Swift module keeps the target's name: the tests and extensions
-        # say `import Conduit`, and only the built product is renamed.
-        PRODUCT_MODULE_NAME: Conduit
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: Conduit/Info.plist
+        INFOPLIST_FILE: Pandora/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_IDENTITY: "Apple Distribution"
-        CODE_SIGN_ENTITLEMENTS: Conduit/Conduit.entitlements
+        CODE_SIGN_ENTITLEMENTS: Pandora/Pandora.entitlements
         # Regenerated with HealthKit and the Location Push Service Extension
         # capability (com.apple.developer.location.push).
-        PROVISIONING_PROFILE_SPECIFIER: "Hermes Conduit App Store"
+        PROVISIONING_PROFILE_SPECIFIER: "Hermes Pandora App Store"
         # The draft-stripping phase below deletes lprojs it can't declare
         # up front, which the user-script sandbox would refuse.
         ENABLE_USER_SCRIPT_SANDBOXING: NO
@@ -96,7 +93,7 @@ targets:
       - sdk: ImagePlayground.framework
         weak: true
       # Lock Screen progress (LiveTurnActivities.swift); weak, since macOS
-      # 14 has no ActivityKit for iPhone and iPad apps and Conduit didn't
+      # 14 has no ActivityKit for iPhone and iPad apps and Pandora didn't
       # launch there (issue 1877). Never touched on a Mac.
       - sdk: ActivityKit.framework
         weak: true
@@ -106,19 +103,19 @@ targets:
       # builds 297-300 didn't launch on a Mac. Never touched on a Mac.
       - sdk: ContactsUI.framework
         weak: true
-      - target: ConduitWatch
+      - target: PandoraWatch
       # Embedded as Pandora.app/PlugIns/PandoraNotificationService.appex.
-      - target: ConduitNotificationService
+      - target: PandoraNotificationService
       # The configured launcher widgets are embedded with the app.
-      - target: ConduitWidgets
-      # Answers the agent's on-demand locate while Conduit isn't running
+      - target: PandoraWidgets
+      # Answers the agent's on-demand locate while Pandora isn't running
       # (designs/location-awareness.md section 12).
-      - target: ConduitLocationPush
+      - target: PandoraLocationPush
       # Share text, links, pictures and files from other apps into a
-      # Conduit draft (#812).
-      - target: ConduitShareExtension
+      # Pandora draft (#812).
+      - target: PandoraShareExtension
     postBuildScripts:
-      # A draft language (Info.plist ConduitDraftLanguages) is compiled from
+      # A draft language (Info.plist PandoraDraftLanguages) is compiled from
       # the String Catalogs like any other; drop its lproj so it never ships.
       - name: Strip draft localizations
         basedOnDependencyAnalysis: false
@@ -139,20 +136,20 @@ targets:
   # (designs/apple-watch-voice-direct.md, apple-watch-gpt-live.md).
   # Embedded in the iPhone app; signed automatically so Xcode registers
   # its App ID on the first archive.
-  ConduitWatch:
+  PandoraWatch:
     type: application
     platform: watchOS
     deploymentTarget: "10.0"
     sources:
-      - path: ConduitWatch
-        # The widget extension's own code (ConduitWatchWidgets).
+      - path: PandoraWatch
+        # The widget extension's own code (PandoraWatchWidgets).
         excludes:
           - "Widgets/**"
       - path: Shared/WatchVoice
       # The ringtones a call from Hermes can ring with (issue 2445), which
       # CallKit takes from the app's own bundle: the iPhone app has them
       # with its folder.
-      - path: Conduit/Resources/Ringtones
+      - path: Pandora/Resources/Ringtones
         buildPhase: resources
       # Audio session interruptions read from whichever notifications the
       # running watchOS posts (issue 826).
@@ -174,21 +171,21 @@ targets:
       - path: Shared/DateOrder
       # GPT-Live's events, which the Watch reads and answers through the
       # host's audio bridge (designs/apple-watch-gpt-live.md).
-      - path: Conduit/Voice/GPTLive/GPTLiveProtocol.swift
+      - path: Pandora/Voice/GPTLive/GPTLiveProtocol.swift
       # Hermes' file tags, which job results and chats read into a call
       # name as files rather than paths.
-      - path: Conduit/Views/Components/GatewayMediaTags.swift
+      - path: Pandora/Views/Components/GatewayMediaTags.swift
       # Hermes Desktop's directives, which the same names read as a file
       # or a card for Hermes Desktop.
-      - path: Conduit/Views/Components/TranscriptDirectives.swift
+      - path: Pandora/Views/Components/TranscriptDirectives.swift
       # HTML a reply writes, which the same names read as a page.
-      - path: Conduit/Views/Components/ReplyHTML.swift
+      - path: Pandora/Views/Components/ReplyHTML.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.watchkitapp
         PRODUCT_NAME: PandoraWatch
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: ConduitWatch/Info.plist
+        INFOPLIST_FILE: PandoraWatch/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "4"
         SKIP_INSTALL: YES
@@ -199,40 +196,40 @@ targets:
         # on (designs/hermes-calls-watch.md). Automatic signing adds the
         # capability to the App ID. Production, as the iPhone's: the relay
         # sends only to production APNs.
-        CODE_SIGN_ENTITLEMENTS: ConduitWatch/ConduitWatch.entitlements
+        CODE_SIGN_ENTITLEMENTS: PandoraWatch/PandoraWatch.entitlements
     dependencies:
       # Embedded as PandoraWatch.app/PlugIns/PandoraWatchWidgets.appex.
-      - target: ConduitWatchWidgets
+      - target: PandoraWatchWidgets
   # The Watch's complication and its control for the Action button,
   # Control Center and the Smart Stack: both start a call
-  # (ConduitWatch/TalkToHermesIntent.swift). watchOS 26, where Watch apps
+  # (PandoraWatch/TalkToHermesIntent.swift). watchOS 26, where Watch apps
   # first get controls. Signed automatically, as the Watch app.
-  ConduitWatchWidgets:
+  PandoraWatchWidgets:
     type: app-extension
     platform: watchOS
     deploymentTarget: "26.0"
     sources:
-      - path: ConduitWatch/Widgets
+      - path: PandoraWatch/Widgets
         excludes:
           - "Info.plist"
       # The control's intent runs in the app, so both build it.
-      - path: ConduitWatch/TalkToHermesIntent.swift
+      - path: PandoraWatch/TalkToHermesIntent.swift
       - path: Shared/DateOrder
-      - path: ConduitWatch/Localizable.xcstrings
+      - path: PandoraWatch/Localizable.xcstrings
         buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.watchkitapp.widgets
         PRODUCT_NAME: PandoraWatchWidgets
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: ConduitWatch/Widgets/Info.plist
+        INFOPLIST_FILE: PandoraWatch/Widgets/Info.plist
         TARGETED_DEVICE_FAMILY: "4"
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_IDENTITY: "Apple Development"
         PROVISIONING_PROFILE_SPECIFIER: ""
-  ConduitNotificationService:
+  PandoraNotificationService:
     # Decrypts end-to-end encrypted notifications before iOS shows them
     # (#431). APNs still targets com.wsfcrazylfe.pandora; this App ID has no Push
     # capability of its own.
@@ -240,7 +237,7 @@ targets:
     platform: iOS
     deploymentTarget: "18.0"
     sources:
-      - path: ConduitNotificationService
+      - path: PandoraNotificationService
       - path: Shared
         # The Watch app's code, Gemini Live, Grok Live, Local Live and
         # location sharing, which the extension never uses.
@@ -256,35 +253,35 @@ targets:
           - "Markdown/**"
       # Notifications in the App Language (#1144): the app's catalog,
       # resolved through NotificationLocalization.swift.
-      - path: Conduit/Localizable.xcstrings
+      - path: Pandora/Localizable.xcstrings
         buildPhase: resources
       # The sound picked in Settings > Notifications (NotificationSound),
       # which the extension sets on each push it rewrites: the iPhone app
       # has the files with its folder too, for the relay's `sound`.
-      - path: Conduit/Resources/NotificationSounds
+      - path: Pandora/Resources/NotificationSounds
         buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.NotificationService
         PRODUCT_NAME: PandoraNotificationService
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: ConduitNotificationService/Info.plist
+        INFOPLIST_FILE: PandoraNotificationService/Info.plist
         CODE_SIGN_IDENTITY: "Apple Distribution"
-        CODE_SIGN_ENTITLEMENTS: ConduitNotificationService/ConduitNotificationService.entitlements
-        PROVISIONING_PROFILE_SPECIFIER: "Conduit Notification Service App Store"
+        CODE_SIGN_ENTITLEMENTS: PandoraNotificationService/PandoraNotificationService.entitlements
+        PROVISIONING_PROFILE_SPECIFIER: "Pandora Notification Service App Store"
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
         ENABLE_USER_SCRIPT_SANDBOXING: NO
     postBuildScripts:
-      # The app's draft languages (Conduit/Info.plist) never ship here either.
+      # The app's draft languages (Pandora/Info.plist) never ship here either.
       - name: Strip draft localizations
         basedOnDependencyAnalysis: false
         script: |
           python3 "$SRCROOT/scripts/strip-draft-localizations.py" \
-            --info-plist "$SRCROOT/Conduit/Info.plist" \
+            --info-plist "$SRCROOT/Pandora/Info.plist" \
             --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" \
             --development-language "$DEVELOPMENT_LANGUAGE"
-  ConduitLocationPush:
+  PandoraLocationPush:
     # The Location Push Service Extension: iOS launches it for a `location`
     # push (the agent's on-demand locate) and it posts one sealed fix
     # straight to the Hermes host. Reads the sharing binding, the device key
@@ -293,7 +290,7 @@ targets:
     platform: iOS
     deploymentTarget: "18.0"
     sources:
-      - path: ConduitLocationPush
+      - path: PandoraLocationPush
       - path: Shared
         excludes:
           - "WatchVoice/**"
@@ -315,23 +312,23 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.LocationPush
         PRODUCT_NAME: PandoraLocationPush
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: ConduitLocationPush/Info.plist
+        INFOPLIST_FILE: PandoraLocationPush/Info.plist
         CODE_SIGN_IDENTITY: "Apple Distribution"
-        CODE_SIGN_ENTITLEMENTS: ConduitLocationPush/ConduitLocationPush.entitlements
-        PROVISIONING_PROFILE_SPECIFIER: "Conduit Location Push App Store"
+        CODE_SIGN_ENTITLEMENTS: PandoraLocationPush/PandoraLocationPush.entitlements
+        PROVISIONING_PROFILE_SPECIFIER: "Pandora Location Push App Store"
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
-  ConduitWidgets:
+  PandoraWidgets:
     type: app-extension
     platform: iOS
     deploymentTarget: "18.0"
     sources:
-      - path: ConduitWidgets
+      - path: PandoraWidgets
         excludes:
           - "Info.plist"
-          - "ConduitWidgets.entitlements"
+          - "PandoraWidgets.entitlements"
           - "Resources/**"
-      - path: ConduitWidgets/Resources/Assets.xcassets
+      - path: PandoraWidgets/Resources/Assets.xcassets
         buildPhase: resources
       - path: Shared/Widgets
       # A Pulse card's lone ~ stays text (issue 3532).
@@ -349,17 +346,17 @@ targets:
       # A card the relay started opens its sealed details with the pairing
       # keys notifications use (issue 3605).
       - path: Shared/NotificationE2E.swift
-      - path: Conduit/Localizable.xcstrings
+      - path: Pandora/Localizable.xcstrings
         buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.widgets
         PRODUCT_NAME: PandoraWidgets
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: ConduitWidgets/Info.plist
+        INFOPLIST_FILE: PandoraWidgets/Info.plist
         CODE_SIGN_IDENTITY: "Apple Distribution"
-        CODE_SIGN_ENTITLEMENTS: ConduitWidgets/ConduitWidgets.entitlements
-        PROVISIONING_PROFILE_SPECIFIER: "Conduit Widgets App Store"
+        CODE_SIGN_ENTITLEMENTS: PandoraWidgets/PandoraWidgets.entitlements
+        PROVISIONING_PROFILE_SPECIFIER: "Pandora Widgets App Store"
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -374,11 +371,11 @@ targets:
         basedOnDependencyAnalysis: false
         script: |
           python3 "$SRCROOT/scripts/strip-draft-localizations.py" \
-            --info-plist "$SRCROOT/Conduit/Info.plist" \
+            --info-plist "$SRCROOT/Pandora/Info.plist" \
             --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" \
             --development-language "$DEVELOPMENT_LANGUAGE"
-  ConduitShareExtension:
-    # Conduit in the share sheet (#812): reads what another app shared and
+  PandoraShareExtension:
+    # Pandora in the share sheet (#812): reads what another app shared and
     # leaves it as a draft in the launcher App Group's ShareInbox folder,
     # with the chat it goes to, picked from the chat index the app keeps
     # there for its widgets. It never contacts Hermes and holds no
@@ -387,81 +384,81 @@ targets:
     platform: iOS
     deploymentTarget: "18.0"
     sources:
-      - path: ConduitShareExtension
+      - path: PandoraShareExtension
         excludes:
           - "Info.plist"
-          - "ConduitShareExtension.entitlements"
+          - "PandoraShareExtension.entitlements"
       - path: Shared/ShareDraft
       - path: Shared/DateOrder
       # The widgets' chat index, read only.
       - path: Shared/Widgets/WidgetSnapshot.swift
       - path: Shared/Widgets/WidgetSnapshotStore.swift
-      - path: Conduit/Localizable.xcstrings
+      - path: Pandora/Localizable.xcstrings
         buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wsfcrazylfe.pandora.ShareExtension
         PRODUCT_NAME: PandoraShareExtension
         GENERATE_INFOPLIST_FILE: NO
-        INFOPLIST_FILE: ConduitShareExtension/Info.plist
+        INFOPLIST_FILE: PandoraShareExtension/Info.plist
         CODE_SIGN_IDENTITY: "Apple Distribution"
-        CODE_SIGN_ENTITLEMENTS: ConduitShareExtension/ConduitShareExtension.entitlements
-        PROVISIONING_PROFILE_SPECIFIER: "Conduit Share Extension App Store"
+        CODE_SIGN_ENTITLEMENTS: PandoraShareExtension/PandoraShareExtension.entitlements
+        PROVISIONING_PROFILE_SPECIFIER: "Pandora Share Extension App Store"
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
         TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_USER_SCRIPT_SANDBOXING: NO
     postBuildScripts:
-      # The app's draft languages (Conduit/Info.plist) never ship here either.
+      # The app's draft languages (Pandora/Info.plist) never ship here either.
       - name: Strip draft localizations
         basedOnDependencyAnalysis: false
         script: |
           python3 "$SRCROOT/scripts/strip-draft-localizations.py" \
-            --info-plist "$SRCROOT/Conduit/Info.plist" \
+            --info-plist "$SRCROOT/Pandora/Info.plist" \
             --bundle "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH" \
             --development-language "$DEVELOPMENT_LANGUAGE"
-  ConduitTests:
+  PandoraTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: ConduitTests
+      - path: PandoraTests
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
         # Resets the App Language before every test (TestBundleObserver.swift).
-        INFOPLIST_KEY_NSPrincipalClass: ConduitTestBundleObserver
+        INFOPLIST_KEY_NSPrincipalClass: PandoraTestBundleObserver
     dependencies:
-      - target: Conduit
-  ConduitUITests:
+      - target: Pandora
+  PandoraUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - path: ConduitUITests
+      - path: PandoraUITests
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
-      - target: Conduit
+      - target: Pandora
   # App Store screenshots against the demo dashboard; run only by
   # .github/workflows/app-store-screenshots.yml (skips without CONDUIT_DEMO_URL).
-  ConduitScreenshots:
+  PandoraScreenshots:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - path: ConduitScreenshots
+      - path: PandoraScreenshots
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
-      - target: Conduit
+      - target: Pandora
 
 # Xcode Cloud builds this shared scheme; xcodegen writes it into
-# Conduit.xcodeproj/xcshareddata/xcschemes so it exists after ci_post_clone.sh.
+# Pandora.xcodeproj/xcshareddata/xcschemes so it exists after ci_post_clone.sh.
 schemes:
-  Conduit:
+  Pandora:
     build:
       targets:
-        Conduit: all
+        Pandora: all
     run:
       config: Debug
     profile:

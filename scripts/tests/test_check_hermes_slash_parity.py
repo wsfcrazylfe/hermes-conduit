@@ -61,7 +61,7 @@ class CheckHermesSlashParityTests(unittest.TestCase):
 
     def test_a_new_hermes_word_and_a_dropped_one_are_reported(self):
         problems = self.drift(fast={"normal", "fast", "turbo"})
-        self.assertEqual(problems, ["Conduit sends `/fast turbo`, which Hermes no longer offers."])
+        self.assertEqual(problems, ["Pandora sends `/fast turbo`, which Hermes no longer offers."])
         check.ACKNOWLEDGED_WORDS["fast"].discard("auto")
         try:
             self.assertIn("Hermes offers `/fast auto`", self.drift()[0])
@@ -72,7 +72,7 @@ class CheckHermesSlashParityTests(unittest.TestCase):
         self.assertEqual(check.parse_retired_commands(COMMANDS), {"snapshot", "set-home"})
         self.assertEqual(self.drift(hidden={"agents", "tasks", "snapshot", "set-home"}), [])
         problems = self.drift(hidden={"agents", "tasks", "battery"})
-        self.assertEqual(problems, ["`/battery` is no longer a Hermes command: drop it from `slashCommandsWithoutConduitRoute`."])
+        self.assertEqual(problems, ["`/battery` is no longer a Hermes command: drop it from `slashCommandsWithoutPandoraRoute`."])
 
     def test_a_hermes_without_retired_names_has_none(self):
         self.assertEqual(check.parse_retired_commands(COMMANDS.split("RETIRED_COMMANDS")[0]), set())
@@ -124,9 +124,9 @@ class CheckHermesSlashParityTests(unittest.TestCase):
         native = check.parse_native_routes(app_state)
         self.assertTrue({"steer", "queue", "stop", "new", "compress", "undo", "retry", "restart"} <= native)
         self.assertEqual(check.parse_swift_string_constant(app_state, "userSlashCommandsCategory"), "User commands")
-        self.assertIn("save", check.parse_swift_string_set(app_state, "slashCommandsWithoutConduitRoute"))
-        # Hidden and run by Conduit only where it runs some forms (`/reload mcp`, not bare `/reload`).
-        hidden = check.parse_swift_string_set(app_state, "slashCommandsWithoutConduitRoute")
+        self.assertIn("save", check.parse_swift_string_set(app_state, "slashCommandsWithoutPandoraRoute"))
+        # Hidden and run by Pandora only where it runs some forms (`/reload mcp`, not bare `/reload`).
+        hidden = check.parse_swift_string_set(app_state, "slashCommandsWithoutPandoraRoute")
         self.assertEqual(hidden & native, check.PARTIAL_ROUTES)
         self.assertEqual(check.find_drift({}, {}, hidden & native, native, {}, retired=hidden & native), [])
         self.assertEqual(check.parse_swift_enum_raw_values(picker, "ModelSpeed"), {"normal", "fast", "ultrafast"})

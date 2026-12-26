@@ -86,7 +86,7 @@
             {
               "delay": 0.2,
               "reasoning": "Friendly but short, one line per change, as agreed.",
-              "content": "**Conduit 2.4**\n\n- **Combined dashboards:** bots from all your Hermes servers on one Home.\n- **Rooms across servers:** put bots from different Hermes in one chat.\n- **Needs you** now shows waits from every dashboard.\n- Faster switching, and a lot of small fixes.\n\nWant me to post it to the subreddit too?"
+              "content": "**Pandora 2.4**\n\n- **Combined dashboards:** bots from all your Hermes servers on one Home.\n- **Rooms across servers:** put bots from different Hermes in one chat.\n- **Needs you** now shows waits from every dashboard.\n- Faster switching, and a lot of small fixes.\n\nWant me to post it to the subreddit too?"
             }
           ]
         },
@@ -116,7 +116,7 @@
           "steps": [
             {
               "delay": 0.12,
-              "content": "I'll take the words. Draft title: **\"Conduit 2.4: all your Hermes in one place\"**. Short intro, a GIF of the combined Bots Home, three bullets, and a link to TestFlight. Posting to the subreddit Friday at 9 AM Eastern, when most people are on."
+              "content": "I'll take the words. Draft title: **\"Pandora 2.4: all your Hermes in one place\"**. Short intro, a GIF of the combined Bots Home, three bullets, and a link to TestFlight. Posting to the subreddit Friday at 9 AM Eastern, when most people are on."
             }
           ]
         }

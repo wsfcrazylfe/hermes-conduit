@@ -36,11 +36,11 @@ import re
 import sys
 
 SOURCE_DIRS = (
-    "Conduit",
-    "ConduitWatch",
-    "ConduitWidgets",
-    "ConduitNotificationService",
-    "ConduitShareExtension",
+    "Pandora",
+    "PandoraWatch",
+    "PandoraWidgets",
+    "PandoraNotificationService",
+    "PandoraShareExtension",
     "Shared",
 )
 PRESENTATIONS = re.compile(r"\.(sheet|fullScreenCover|popover|sheetAboveAll)\s*\(")

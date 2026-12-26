@@ -1,6 +1,6 @@
 //
 //  ProviderQuota.swift
-//  Conduit
+//  Pandora
 //
 //  Each signed-in provider's subscription quota, as Hermes reports it on
 //  `model.options` rows (and their REST twin, `/api/model/options`): its

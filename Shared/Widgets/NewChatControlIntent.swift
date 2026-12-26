@@ -1,9 +1,9 @@
 //
 //  NewChatControlIntent.swift
-//  Conduit and its widgets
+//  Pandora and its widgets
 //
 //  The New Chat control's action (issue 2860): Control Center, the Lock
-//  Screen and the Action Button open Conduit on a new chat with the
+//  Screen and the Action Button open Pandora on a new chat with the
 //  keyboard up, as the New Chat shortcut does. Built into the app and the
 //  widget extension, as a control that opens its app needs: an
 //  `OpenIntent`, so `perform()` runs in the app, which sets the handler at

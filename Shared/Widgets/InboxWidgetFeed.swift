@@ -9,10 +9,10 @@ struct InboxWidgetSource: Codable, Equatable {
 
 /// What the Inbox widget reads with: the dashboard in use, the stores the
 /// Inbox reads on it (the profile in use, All's other profiles, each bot's)
-/// and a host pass for the dashboard, made as the Pulse widget's. Conduit
+/// and a host pass for the dashboard, made as the Pulse widget's. Pandora
 /// keeps it in the notifications App Group's Keychain while an Inbox widget
 /// is on the Home Screen and the plugin keeps feeds, and removes it
-/// otherwise, so the widget reads the unread reports itself without Conduit
+/// otherwise, so the widget reads the unread reports itself without Pandora
 /// running.
 struct InboxWidgetAccess: Codable, Equatable {
     /// The most stores one read asks, the profile in use first, the other
@@ -146,8 +146,8 @@ struct InboxWidgetSnapshot: Codable, Equatable {
     /// A store had more than it counted: the count reads "more than".
     let more: Bool
     let readAt: Date
-    /// The pass stopped working: Conduit must be opened to sign in again.
-    let needsConduit: Bool
+    /// The pass stopped working: Pandora must be opened to sign in again.
+    let needsPandora: Bool
     /// What each other combined dashboard gave (its rows are in `reports`,
     /// its count in `unread`); nil when none was read.
     var others: [InboxWidgetOtherRead]? = nil
@@ -157,7 +157,7 @@ struct InboxWidgetSnapshot: Codable, Equatable {
     var ownStoresMore: Bool? = nil
 
     init(dashboardID: UUID, sources: [InboxWidgetSource], appLanguage: String, reports: [InboxWidgetReport],
-         unread: Int, more: Bool, readAt: Date, needsConduit: Bool = false,
+         unread: Int, more: Bool, readAt: Date, needsPandora: Bool = false,
          others: [InboxWidgetOtherRead]? = nil, ownStoresMore: Bool? = nil) {
         schemaVersion = Self.currentSchemaVersion
         self.dashboardID = dashboardID
@@ -167,7 +167,7 @@ struct InboxWidgetSnapshot: Codable, Equatable {
         self.unread = unread
         self.more = more
         self.readAt = readAt
-        self.needsConduit = needsConduit
+        self.needsPandora = needsPandora
         self.others = others
         self.ownStoresMore = ownStoresMore
     }
@@ -204,16 +204,16 @@ struct InboxWidgetSnapshot: Codable, Equatable {
         return InboxWidgetSnapshot(dashboardID: dashboardID, sources: access.sources, appLanguage: appLanguage,
                                    reports: reports, unread: max(0, unread),
                                    more: gone.isEmpty ? more : (ownMore || kept.contains { $0.more }),
-                                   readAt: readAt, needsConduit: needsConduit, others: kept.isEmpty ? nil : kept,
+                                   readAt: readAt, needsPandora: needsPandora, others: kept.isEmpty ? nil : kept,
                                    ownStoresMore: ownStoresMore)
     }
 
     /// Whether the one in use's stores had more than they counted.
     private var ownMore: Bool { ownStoresMore ?? (more && !(others ?? []).contains { $0.more }) }
 
-    func with(needsConduit: Bool) -> InboxWidgetSnapshot {
+    func with(needsPandora: Bool) -> InboxWidgetSnapshot {
         InboxWidgetSnapshot(dashboardID: dashboardID, sources: sources, appLanguage: appLanguage, reports: reports,
-                            unread: unread, more: more, readAt: readAt, needsConduit: needsConduit, others: others,
+                            unread: unread, more: more, readAt: readAt, needsPandora: needsPandora, others: others,
                             ownStoresMore: ownStoresMore)
     }
 }
@@ -261,7 +261,7 @@ enum InboxWidgetFeed {
     }
 
     /// One dashboard's stores, read with its pass: a profile gone since
-    /// Conduit saved the list (404, not the first) has no reports.
+    /// Pandora saved the list (404, not the first) has no reports.
     static func pages(_ sources: [InboxWidgetSource], pass: LocationHostPass, dashboardID: UUID?,
                       request: (LocationHostPass, String) async throws -> [String: Any]) async throws
         -> [(reports: [InboxWidgetReport], more: Bool)] {
@@ -312,17 +312,17 @@ enum InboxWidgetFeed {
 
     /// The unread reports of every store the access names, read with its
     /// pass and kept as the last good read; that read when the host can't
-    /// be reached, and nothing when Conduit hasn't given the widget a pass.
+    /// be reached, and nothing when Pandora hasn't given the widget a pass.
     /// A store that can't be read leaves the read as the last one: a
     /// partial count would read as reports taken care of. A pass refused as
-    /// signed out after Conduit saved a renewed one is read once more with
+    /// signed out after Pandora saved a renewed one is read once more with
     /// the renewed pass (`retried`), as the Plan limits widget does.
     static func read(access: InboxWidgetAccess?, store: InboxWidgetStore?, language: String,
                      currentAccess: () -> InboxWidgetAccess?,
                      retried: Bool = false,
                      request: (LocationHostPass, String) async throws -> [String: Any]) async -> InboxWidgetSnapshot? {
         guard let access else {
-            // Conduit took the pass away: nothing of it stays on disk.
+            // Pandora took the pass away: nothing of it stays on disk.
             store?.remove()
             return nil
         }
@@ -337,14 +337,14 @@ enum InboxWidgetFeed {
                 return await read(access: current, store: store, language: language,
                                   currentAccess: currentAccess, retried: true, request: request)
             }
-            return previous?.relabeled(current).with(needsConduit: true)
+            return previous?.relabeled(current).with(needsPandora: true)
                 ?? InboxWidgetSnapshot(dashboardID: current.dashboardID, sources: current.sources, appLanguage: language,
-                                       reports: [], unread: 0, more: false, readAt: Date(), needsConduit: true)
+                                       reports: [], unread: 0, more: false, readAt: Date(), needsPandora: true)
         } catch {
             guard let current = currentAccess(), stillShows(access, current) else { return nil }
             return previous?.relabeled(current)
         }
-        // Conduit took the pass away, moved to another dashboard or changed
+        // Pandora took the pass away, moved to another dashboard or changed
         // the stores meanwhile: this answer is no longer the widget's to show.
         // A store renamed meanwhile shows its new name.
         let far = await readOthers(access, previous: previous, request: request)
@@ -364,7 +364,7 @@ enum InboxWidgetFeed {
         return snapshot
     }
 
-    /// Conduit still keeps a pass for the dashboard and stores a read was
+    /// Pandora still keeps a pass for the dashboard and stores a read was
     /// made for: one saved again for them (a renewed sign-in) leaves the
     /// read the widget's; another dashboard, other stores or none doesn't.
     /// Nor does another profile in use (the first store): only the others
@@ -384,7 +384,7 @@ enum InboxWidgetFeed {
 }
 
 /// The widget's last good read, in the launcher App Group. Only the widget
-/// writes it; Conduit removes it with the access item.
+/// writes it; Pandora removes it with the access item.
 struct InboxWidgetStore {
     static let filename = "inbox-v1.json"
     private let directory: URL

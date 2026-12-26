@@ -1,6 +1,6 @@
 //
 //  LocationModels.swift
-//  Conduit
+//  Pandora
 //
 //  Location for Hermes (designs/location-awareness.md, wire contract
 //  designs/location-v1-contract.md). Two opt-in layers: "while I'm talking
@@ -102,7 +102,7 @@ struct LocationSavedPlace: Codable, Equatable, Identifiable {
         case id, name, kind, isPrivate, latitude, longitude, radius
     }
 
-    /// Tolerates keys an older or newer Conduit didn't write. Only the
+    /// Tolerates keys an older or newer Pandora didn't write. Only the
     /// coordinate is required: a place without one can't be monitored.
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -205,10 +205,10 @@ struct LocationSharingSettings: Codable, Equatable {
 
 /// Why a fix was taken (`fix.source`).
 enum LocationFixSource: String, Codable {
-    /// Layer 1: a message sent from Conduit, a voice call.
+    /// Layer 1: a message sent from Pandora, a voice call.
     case message, call
     /// Layer 2: a visit, a saved place's arrive/leave, a significant move,
-    /// Conduit opened.
+    /// Pandora opened.
     case visit, place, significant, app
     /// The agent's on-demand request, answered by the extension.
     case locate
@@ -264,7 +264,7 @@ struct LocationSharedConfig: Codable, Equatable {
     /// Live voice modes the user lets read the shared location on a call
     /// (`LiveVoiceModeName.storageID`); nil is none. The phone's own calls
     /// check it here; each batch also tells the host (`sharing.voice_readers`)
-    /// so it can answer Conduit for desktop's calls for these modes alone.
+    /// so it can answer Pandora for desktop's calls for these modes alone.
     var voiceReaders: [String]?
 
     init(binding: LocationBinding? = nil, settings: LocationSharingSettings = LocationSharingSettings(),

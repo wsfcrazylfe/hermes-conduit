@@ -4,8 +4,8 @@
 Xcode logs one `SwiftCompile normal <arch> <file> (in target 'X' from
 project 'Y')` line per file, so counting them per target shows what a slow
 incremental build rebuilt (a hand-written `==` or an AppState member can
-recompile most of the app, docs/CI.md). Prints e.g. `412 Conduit, 351
-ConduitTests`, most first, or `none`.
+recompile most of the app, docs/CI.md). Prints e.g. `412 Pandora, 351
+PandoraTests`, most first, or `none`.
 """
 
 import re

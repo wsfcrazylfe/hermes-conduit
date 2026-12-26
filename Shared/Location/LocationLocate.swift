@@ -1,6 +1,6 @@
 //
 //  LocationLocate.swift
-//  Conduit
+//  Pandora
 //
 //  The agent's on-demand locate (designs/location-v1-contract.md section 5),
 //  as the Location Push extension receives it. The relay sends a `location`

@@ -2,7 +2,7 @@ import CryptoKit
 import Foundation
 import Security
 
-/// End-to-end encrypted notification content (#431), shared by Conduit and
+/// End-to-end encrypted notification content (#431), shared by Pandora and
 /// its Notification Service Extension.
 ///
 /// Each relay pairing gets a 32-byte root secret created on this iPhone and
@@ -164,7 +164,7 @@ enum NotificationE2E {
         /// stored_session_id, decision.
         let content: [String: Any]
 
-        /// The routing payload Conduit's push parser reads, built only from
+        /// The routing payload Pandora's push parser reads, built only from
         /// authenticated data: the decrypted content, the type bound in the
         /// associated data, and the gateway and dashboard this key was
         /// provisioned for (never the relay's routing stub).
@@ -625,7 +625,7 @@ enum NotificationSharedSettings {
 
     private static let notificationSoundKey = "conduit.notifications.sound"
 
-    /// The sound Conduit's notifications play, by NotificationSound's raw
+    /// The sound Pandora's notifications play, by NotificationSound's raw
     /// value ("default" for iOS's own), so the extension sets it on the
     /// pushes it rewrites and the app on the ones it posts. Kept as a name:
     /// the widgets and the location push extension compile this file
@@ -653,7 +653,7 @@ enum NotificationSharedSettings {
     private static let mainProfileNamesKey = "conduit.notifications.mainProfileNames"
     private static let activeDashboardIDKey = "conduit.notifications.activeDashboardID"
 
-    /// The main profile's Conduit name per dashboard (UUID string), so a
+    /// The main profile's Pandora name per dashboard (UUID string), so a
     /// push from it names it as the app does (NotificationCopy.named).
     static var mainProfileNames: [String: String] {
         get { defaults?.dictionary(forKey: mainProfileNamesKey) as? [String: String] ?? [:] }
@@ -725,7 +725,7 @@ enum NotificationSharedSettings {
 
 /// The chat a delivered push belongs to, noted on it by the extension once
 /// the push verified (#1579). A sealed push stops verifying a day after it
-/// was sent, so Conduit finds an older notification's chat by this note to
+/// was sent, so Pandora finds an older notification's chat by this note to
 /// clear it once that chat is read. It routes nothing: a tap still opens
 /// only what verifies.
 enum ReadChatHint {

@@ -1,5 +1,5 @@
 name: pr-desktop
-# Fails a PR whose description doesn't say what Conduit for desktop
+# Fails a PR whose description doesn't say what Pandora for desktop
 # (hermes-conduit-desktop) needs: the PR template's Desktop section, "Done"
 # with the desktop PR, "Not needed" and why, or "Follow-up" and where
 # (scripts/check-pr-desktop.py). It runs again when the description is

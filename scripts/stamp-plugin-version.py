@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Record the plugin version on notifier main in an archived Conduit.app.
+"""Record the plugin version on notifier main in an archived Pandora.app.
 
-Conduit asks the host to update the Conduit plugin only up to a stable
+Pandora asks the host to update the Pandora plugin only up to a stable
 version by default, not every version on main (NotifierPluginNoticeChannel).
 The archive is that stable version: whatever was on main when the build was
 cut is what it was tested against on TestFlight. This writes it to the built
-Info.plist as ConduitArchivedPluginVersion, so each build moves the
+Info.plist as PandoraArchivedPluginVersion, so each build moves the
 floor forward with nobody bumping it. `stable:` in the notifier's
 channels.yaml can still raise it between builds (for an urgent plugin fix).
 
@@ -30,7 +30,7 @@ import urllib.request
 
 PLUGIN_YAML_URL = (
     "https://raw.githubusercontent.com/kaishi00/hermes-conduit-notifier/main/plugin.yaml")
-KEY = "ConduitArchivedPluginVersion"
+KEY = "PandoraArchivedPluginVersion"
 # Leading spaces allowed, as NotifierPluginLatestVersion's parser does.
 YAML_VERSION_RE = re.compile(r'^[ \t]*version:\s*["\']?([0-9]+(?:\.[0-9]+)*)["\']?\s*(?:#.*)?$', re.MULTILINE)
 FETCH_ERRORS = (OSError, http.client.HTTPException, UnicodeDecodeError)

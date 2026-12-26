@@ -2,8 +2,8 @@ import ActivityKit
 import Foundation
 
 /// A running Hermes turn on the Lock Screen and in the Dynamic Island
-/// (#605). Conduit starts one when it sends a turn and updates it from the
-/// chat's stream while it runs; once Conduit is in the background the
+/// (#605). Pandora starts one when it sends a turn and updates it from the
+/// chat's stream while it runs; once Pandora is in the background the
 /// notifier plugin keeps it current through the relay
 /// (hermes-conduit-notifier `live_activity.py`, relay `live-activities.mjs`).
 ///
@@ -50,7 +50,7 @@ struct HermesTurnAttributes: ActivityAttributes {
     /// The chat's title when the turn started.
     var chatTitle: String
     var startedAt: Date
-    /// Conduit's UI language (`AppLanguageStore`), so the activity speaks
+    /// Pandora's UI language (`AppLanguageStore`), so the activity speaks
     /// the same language as the app.
     var language: String
     /// Opens the chat (`conduit://session/<id>?profile=<name>&dashboard=<uuid>`).
@@ -64,11 +64,11 @@ struct HermesTurnAttributes: ActivityAttributes {
     var profileName: String? = nil
     var glowHex: String? = nil
     /// The saved dashboard the turn ran on (`SavedDashboard.id`), so a
-    /// relaunched Conduit settles it only against that dashboard's live
+    /// relaunched Pandora settles it only against that dashboard's live
     /// sessions. Optional: activities started by an older build have none.
     var dashboardID: String? = nil
     /// The plugin's sealed card details, on a card the relay started for a
-    /// turn sent from the user's computer (#3605); nil on one Conduit
+    /// turn sent from the user's computer (#3605); nil on one Pandora
     /// started.
     var sealed: HermesTurnSealed? = nil
 
@@ -76,7 +76,7 @@ struct HermesTurnAttributes: ActivityAttributes {
         case chatTitle, startedAt, language, link, sessionIDs, profileName, glowHex, dashboardID, sealed
     }
 
-    /// What the card shows and where a tap goes: the attributes Conduit
+    /// What the card shows and where a tap goes: the attributes Pandora
     /// set, or for a card the relay started, what its sealed details say.
     var card: HermesTurnCard { HermesTurnCard(self) }
 
@@ -95,7 +95,7 @@ struct HermesTurnAttributes: ActivityAttributes {
 }
 
 extension HermesTurnAttributes {
-    /// Reads Conduit's own attributes and a start push's alike. A push
+    /// Reads Pandora's own attributes and a start push's alike. A push
     /// can't carry a `Date` in a form every decoder takes, so `startedAt`
     /// is read as seconds, since 1970 (the relay's) or since 2001 (Foundation's
     /// own), whichever the size says; a title or language a push leaves out
@@ -147,7 +147,7 @@ struct HermesTurnSealed: Codable, Hashable {
     }
 }
 
-/// What a card shows and where its tap goes. For a card Conduit started,
+/// What a card shows and where its tap goes. For a card Pandora started,
 /// its own attributes; for one the relay started (#3605), its sealed
 /// details, opened with this iPhone's pairing key: the chat's title, the
 /// bot's name, its profile (whose glow this iPhone keeps, `HermesTurnGlows`)
@@ -193,7 +193,7 @@ struct HermesTurnCard: Equatable {
 }
 
 /// The card's tap link, `conduit://session/<id>?profile=<name>&dashboard=<uuid>`,
-/// as Conduit's ConduitAppLink writes and reads it (the widget extension
+/// as Pandora's PandoraAppLink writes and reads it (the widget extension
 /// doesn't build that file).
 enum HermesTurnLink: Equatable {
     case session(id: String, profile: String?, dashboard: String?)
@@ -276,7 +276,7 @@ enum HermesToolCategory: String, Codable, CaseIterable {
 }
 
 /// The words the activity shows, in the app's language. Every key here is
-/// in Conduit/Localizable.xcstrings (the widget extension bundles it).
+/// in Pandora/Localizable.xcstrings (the widget extension bundles it).
 enum HermesTurnCopy {
     static func status(_ state: HermesTurnAttributes.ContentState, language: String) -> String {
         WidgetLocalization.string(statusKey(state), language: language)
@@ -336,7 +336,7 @@ enum HermesTurnCopy {
     }
 
     /// The widgets' rule (WidgetLocalization.locale): the language the
-    /// words resolved to, so a device language Conduit doesn't ship, or a
+    /// words resolved to, so a device language Pandora doesn't ship, or a
     /// pinned one no longer shipped, keeps numbers beside its words.
     static func locale(_ language: String) -> Locale {
         WidgetLocalization.locale(language: language)

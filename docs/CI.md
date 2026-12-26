@@ -22,7 +22,7 @@ per account, waiting for a runner had become the main cost.
 | `.github/workflows/ci-red-issues.yml` | each scheduled or dispatched CI or Nightly run on `main` that completes | `scripts/ci-red-issue.py`: a failed scheduled smoke run (its Smoke job ran and failed or hit its timeout, which GitHub reports as cancelled) or nightly run (not one lost only to unacquired jobs before its third attempt) opens a `smoke-red` or `nightly-red` issue naming the run, its failed jobs and the merges since the last pass, or comments on the open one; a passing run closes it | no |
 | `.github/workflows/nightly-rerun.yml` | a nightly Nightly run that failed: the cron's or the timer's "Nightly (overnight)" (never another dispatched one, so a release candidate's run keeps its result) | reruns the run's failed jobs when every one of them was cancelled without ever getting a runner (macOS capacity), at most twice; a run with a job that ran and failed is left alone | no |
 | `.github/workflows/ci-rerun.yml` | a CI run that failed, on a PR or a branch | reruns the run's failed jobs when the only ones lost were cancelled without ever getting a runner (macOS capacity; `CI Gate`, which fails with them, doesn't count), up to 12 attempts, about 3 hours; a run with another job that ran and failed, one a newer run replaced and a closed PR's are left alone. hermes-conduit-desktop carries the same file | no |
-| `.github/workflows/pr-desktop.yml` | a PR opened, pushed to, reopened, marked ready, or its description edited | fails when the description's Desktop section doesn't say what Conduit for desktop needs: Done with the desktop PR, Not needed with a reason, or Follow-up with more than a placeholder; it can't tell whether a reason holds or a follow-up is really tracked, which reviewers check (`scripts/check-pr-desktop.py`; the notifier runs the same check) | no: not a required check in branch protection (only `CI Gate` is), so a red run blocks a merge only by the merge rules (hosted CI green), until the owner adds `Desktop section` to the required checks |
+| `.github/workflows/pr-desktop.yml` | a PR opened, pushed to, reopened, marked ready, or its description edited | fails when the description's Desktop section doesn't say what Pandora for desktop needs: Done with the desktop PR, Not needed with a reason, or Follow-up with more than a placeholder; it can't tell whether a reason holds or a follow-up is really tracked, which reviewers check (`scripts/check-pr-desktop.py`; the notifier runs the same check) | no: not a required check in branch protection (only `CI Gate` is), so a red run blocks a merge only by the merge rules (hosted CI green), until the owner adds `Desktop section` to the required checks |
 | `.github/workflows/contributor-label.yml` | a push or PR comment by the author of a PR labeled `waiting on contributor`, and that label being added | swaps the label for `waiting on Eric` (and back); it only edits labels and checks nothing out | no |
 
 **Releases** have no workflow of their own: a release candidate is validated
@@ -49,7 +49,7 @@ Two additions ride in the same unit invocation. The **source contracts**
 manifest) are static scans that take seconds and that a PR breaks without
 touching them. The **change's own classes**: `plan-tests.py smoke
 --changed-from HEAD^1` adds every unit class declared or extended in a changed
-`ConduitTests/` file, and `<Stem>Tests` for a changed app file `<Stem>.swift`,
+`PandoraTests/` file, and `<Stem>Tests` for a changed app file `<Stem>.swift`,
 cheapest first within `changed_budget_s` of baseline time (a class with no
 baseline counts 3 s) and `changed_max_classes`. What budget is left goes to
 the stem's family, `<Stem><Topic>Tests`, also cheapest first: a change to
@@ -84,7 +84,7 @@ What gets compiled (2026-10-15, when builds had grown to 9-17 minutes):
   extensions, on every PR and push that builds (a docs-only one skips,
   see CI Gate). From 2026-10-15 to 10-29 a PR that
   didn't touch those targets built `project-tests.yml` instead, an xcodegen
-  overlay of `project.yml` whose only change is that the Conduit target no
+  overlay of `project.yml` whose only change is that the Pandora target no
   longer embeds the Watch app and the app extensions. But the only cache of
   that build is the one nightly unit shard 1 saves, so such a PR recompiled
   everything main had merged since the night: over 275 green Smoke runs from
@@ -120,7 +120,7 @@ What gets compiled (2026-10-15, when builds had grown to 9-17 minutes):
   from 2026-11-29 (#3565) to 12-05 Smoke saved it as `<key>-unfinished-<attempt>`,
   but a killed build leaves the Swift driver's dependency graph without its
   fingerprints, so the 26 green runs of 12-03 to 12-05 that restored one
-  compiled 881-895 Conduit files on 19, and, as the newest entry under main's
+  compiled 881-895 Pandora files on 19, and, as the newest entry under main's
   prefix, it outranked main's last finished build, so main's pushes ran out of
   their budget from it in turn (8 push runs failed that way). A PR's save costs about half a minute of upload
   per run and more churn under the repository's cache limit, where main's
@@ -141,7 +141,7 @@ What gets compiled (2026-10-15, when builds had grown to 9-17 minutes):
   no error in a source file is retried once from scratch. A build its budget
   stopped with no error in a source file goes on once from what it compiled,
   with 900 s more (`BUILD_RESUME_TIMEOUT_SECS`) and a warning naming the
-  budget: on 2026-11-25 a slow runner started the Conduit module 574 s into
+  budget: on 2026-11-25 a slow runner started the Pandora module 574 s into
   the build (27-349 s on the 31 runs before) and spent the 1500 s budget on a
   healthy compile (run 45615420344, TestFlight 283). A second stop fails the
   build. The build's notice
@@ -156,7 +156,7 @@ What gets compiled (2026-10-15, when builds had grown to 9-17 minutes):
   case: the slim cache was gone by the next night on every Nightly from 11-25
   to 12-01, and on 12-01 three of four clean app-only builds outran 1800 s.
   The resume after a budget stop doesn't save a clean build: on 12-01 it
-  compiled the Conduit module again from the start. Every macOS job selects the newest
+  compiled the Pandora module again from the start. Every macOS job selects the newest
   released Xcode on its image (`ci-select-xcode.sh`), not the image's default
   `Xcode.app`, which can lag it (27.1 beside 27.2 and its iOS 27.2 runtime). When the selected Xcode can't run `metal` (image 20261112.0361.1's
   Xcode 27.3 shipped without the Metal toolchain component, and every build
@@ -172,7 +172,7 @@ What gets compiled (2026-10-15, when builds had grown to 9-17 minutes):
   instead of the network; a package the cache lacks, such as one just added,
   leaves the flag off so the build fetches it. A new pinned version of a
   package already there fails that build, and the clean retry resolves it
-  from the network. `project-tests.yml` replaces the Conduit target's
+  from the network. `project-tests.yml` replaces the Pandora target's
   dependencies, so it lists every package again (a contract test checks it):
   without SwiftMath every nightly unit and timing build failed on 2026-11-30.
 - **A generic build destination, built before the boot.** With nothing to
@@ -217,9 +217,9 @@ What gets compiled (2026-10-15, when builds had grown to 9-17 minutes):
   for `BackgroundChat`, a new AppState property about 280, a body edit 1. One such change (#2665, `ConversationAgentIdentity`)
   sent the next PRs' Smoke builds to 1,500 s of compile from main's cache.
   So types let Swift synthesize `==` and wrap a field that compares another
-  way in `Conduit/Services/EquatableWrappers.swift`'s `@EqualityIgnored`,
+  way in `Pandora/Services/EquatableWrappers.swift`'s `@EqualityIgnored`,
   `@IdentityEquatable` or `@OptionalIdentityEquatable` (that file stays in
-  `Conduit/Services`: the same file in `Conduit/Models` brought the 719-file
+  `Pandora/Services`: the same file in `Pandora/Models` brought the 719-file
   rebuilds back for every type using a wrapper, for reasons the build log
   doesn't show);
   `check-hand-written-equality.py` fails a new hand-written `==` and lists
@@ -227,14 +227,14 @@ What gets compiled (2026-10-15, when builds had grown to 9-17 minutes):
   a removed or renamed Swift file turns incremental compilation off for its
   target ("inputs were used in the previous compilation but not in this
   one"), and any change to the app's interface recompiles every test file
-  that is built, since they `@testable import Conduit`.
+  that is built, since they `@testable import Pandora`.
 - **A PR builds only the tests it selects.** Every test file recompiled on
   about three in four PR runs (27 runs, 2026-12-02), though Smoke then ran a
   handful of classes (since #3956 a PR runs none; it compiles the pinned classes' files and
   its selected changed classes', up to `changed_max_classes`; a changed
   nightly-only class compiles first at night). So a PR's Smoke generates its project from an overlay
   (`ci-smoke-project.yml`, written by `scripts/smoke-test-sources.py`)
-  whose ConduitTests target holds only the files its selected classes need:
+  whose PandoraTests target holds only the files its selected classes need:
   every file of each class, the bundle's principal class, and, until
   nothing new comes in, the files declaring a name an included file uses
   (private ones excepted), a conformance of a type it uses, or a member an
@@ -271,8 +271,8 @@ with the current time after the cache is restored, and the Xcode and
 package modules built on them (`Build/Intermediates.noindex/SwiftExplicitPrecompiledModules`:
 WebRTC, XCTest, XCUIAutomation) with them; the cache key pins the Xcode
 build and runner image, so they still match their SDK. #3816's Smoke then
-compiled 1 Conduit file and built in 666 s (#3814's: 288 and 1266 s), and
-#3817's, with both directories stamped, compiled no Conduit file and rebuilt
+compiled 1 Pandora file and built in 666 s (#3814's: 288 and 1266 s), and
+#3817's, with both directories stamped, compiled no Pandora file and rebuilt
 no module; a restored build missing either directory warns. The notices
 find the next pattern to fix, each with a check like
 `check-hand-written-equality.py`.
@@ -707,7 +707,7 @@ suites.
 
 
 `scripts/plan-tests.py` discovers XCTestCase classes by scanning
-`ConduitTests/` and `ConduitUITests/` sources:
+`PandoraTests/` and `PandoraUITests/` sources:
 
 * A class is a **test class** if it directly inherits `XCTestCase` (repo
   convention) or is named `*Tests` and inherits `XCTestCase` transitively.
@@ -717,8 +717,8 @@ suites.
 * Classes that merely resolve to `XCTestCase` without the above (mocks such
   as `MockGateway`, `FakeSocket`) enumerate zero tests and are excluded from
   lanes - the same behavior as the old static shard guard.
-* Target membership comes from the **directory** (`ConduitTests/` vs
-  `ConduitUITests/`), never from the class name.
+* Target membership comes from the **directory** (`PandoraTests/` vs
+  `PandoraUITests/`), never from the class name.
 * Duplicates, and `*Tests`-named classes that do not resolve to
   `XCTestCase`, are hard errors. A new test class can never silently miss CI.
 
@@ -800,7 +800,7 @@ protection. It passes only when:
 
 A PR doesn't need the smoke job when it changes only what the build and the
 smoke tests never read (Markdown, `docs/`, `LICENSE`, `opencode.json`,
-`.coderabbit.yaml`, `.github/` other than `ci.yml`; a file under `Conduit*/` or
+`.coderabbit.yaml`, `.github/` other than `ci.yml`; a file under `Pandora*/` or
 `Shared/` always builds, and a rename counts by both names), or when its change is the
 same as at an earlier commit of it whose smoke job passed:
 `scripts/pr-change-id.py` hashes the PR's diff from its base without hunk

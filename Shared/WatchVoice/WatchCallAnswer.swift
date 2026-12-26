@@ -1,6 +1,6 @@
 //
 //  WatchCallAnswer.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  A call from Hermes about a question or an approval, answered on the
 //  Apple Watch (designs/hermes-call-clarify.md). The iPhone briefs the

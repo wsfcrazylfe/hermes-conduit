@@ -21,7 +21,7 @@ An approval Hermes can't go on without.
 **Desktop app:** has it, `desktop/src/renderer/src/components/NeedsYou.tsx`.
 
 **Code**
-- Chat card: `Conduit/Views/ChatView.swift` (ApprovalCard)
+- Chat card: `Pandora/Views/ChatView.swift` (ApprovalCard)
 - Notifier: `notifier/clarify_loop.py`
 
 **Rulings**
@@ -35,7 +35,7 @@ An approval Hermes can't go on without.
 
 
 class CheckFeatureMapTests(unittest.TestCase):
-    def run_check(self, text, files=("Conduit/Views/ChatView.swift",), notifier_files=("clarify_loop.py",),
+    def run_check(self, text, files=("Pandora/Views/ChatView.swift",), notifier_files=("clarify_loop.py",),
                   desktop_files=("src/renderer/src/components/NeedsYou.tsx",), extra=()):
         """main()'s exit code and output for a map in a repo holding `files`."""
         with tempfile.TemporaryDirectory() as repo, tempfile.TemporaryDirectory() as notifier, \
@@ -77,7 +77,7 @@ class CheckFeatureMapTests(unittest.TestCase):
     def test_a_missing_file_fails_on_its_line(self):
         code, out = self.run_check(ENTRY, files=())
         self.assertEqual(code, 1)
-        self.assertIn("line=10::Conduit/Views/ChatView.swift isn't in this repo", out)
+        self.assertIn("line=10::Pandora/Views/ChatView.swift isn't in this repo", out)
 
     def test_a_missing_notifier_file_fails(self):
         code, out = self.run_check(ENTRY, notifier_files=())
@@ -194,7 +194,7 @@ class CheckFeatureMapTests(unittest.TestCase):
                 check.main(["--repo-root", ROOT, *extra])
 
     def test_code_names_at_least_one_path(self):
-        code, out = self.run_check(ENTRY.replace("- Chat card: `Conduit/Views/ChatView.swift` (ApprovalCard)\n- Notifier: `notifier/clarify_loop.py`\n", "- Chat card: ApprovalCard\n"))
+        code, out = self.run_check(ENTRY.replace("- Chat card: `Pandora/Views/ChatView.swift` (ApprovalCard)\n- Notifier: `notifier/clarify_loop.py`\n", "- Chat card: ApprovalCard\n"))
         self.assertEqual(code, 1)
         self.assertIn("names no path under Code", out)
 
@@ -217,7 +217,7 @@ class CheckFeatureMapTests(unittest.TestCase):
         self.assertIn("::error::Couldn't read docs/FEATURE_MAP.md in", out.getvalue())
 
     def test_what_counts_as_a_path(self):
-        for span in ("Conduit/Voice/VoiceTypes.swift", "docs/", "notifier/events.py", "README.md", "project.yml",
+        for span in ("Pandora/Voice/VoiceTypes.swift", "docs/", "notifier/events.py", "README.md", "project.yml",
                      ".github/workflows/ci.yml", ".coderabbit.yaml", "notifier/.github/pull_request_template.md"):
             self.assertTrue(check.is_path(span), span)
         for span in ("session.steer", "answer_approval", "/voice-tools", ".interrupted", ".json",
@@ -231,7 +231,7 @@ class CheckFeatureMapTests(unittest.TestCase):
 
     def test_github_out_of_reach_warns_and_passes(self):
         with tempfile.TemporaryDirectory() as repo:
-            path = os.path.join(repo, "Conduit", "Views", "ChatView.swift")
+            path = os.path.join(repo, "Pandora", "Views", "ChatView.swift")
             os.makedirs(os.path.dirname(path))
             open(path, "w").close()
             os.makedirs(os.path.join(repo, "docs"))

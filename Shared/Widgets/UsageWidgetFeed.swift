@@ -2,9 +2,9 @@ import Foundation
 
 /// What the Plan limits widget reads with (issue 2796): the dashboard and
 /// profile in use and a host pass for the dashboard, made as the Pulse
-/// widget's. Conduit keeps it in the notifications App Group's Keychain
+/// widget's. Pandora keeps it in the notifications App Group's Keychain
 /// while a Plan limits widget is on the Home Screen, and removes it
-/// otherwise, so the widget reads Hermes' numbers itself without Conduit
+/// otherwise, so the widget reads Hermes' numbers itself without Pandora
 /// running.
 struct UsageWidgetAccess: Codable, Equatable {
     let dashboardID: UUID
@@ -193,27 +193,27 @@ struct UsageWidgetSnapshot: Codable, Equatable {
     let providers: [UsageWidgetProvider]
     /// When the widget read them from Hermes.
     let readAt: Date
-    /// The pass stopped working: Conduit must be opened to sign in again.
-    let needsConduit: Bool
+    /// The pass stopped working: Pandora must be opened to sign in again.
+    let needsPandora: Bool
 
     init(dashboardID: UUID, profile: String, appLanguage: String, providers: [UsageWidgetProvider],
-         readAt: Date, needsConduit: Bool = false) {
+         readAt: Date, needsPandora: Bool = false) {
         schemaVersion = Self.currentSchemaVersion
         self.dashboardID = dashboardID
         self.profile = profile
         self.appLanguage = appLanguage
         self.providers = Array(providers.prefix(Self.maximumProviders))
         self.readAt = readAt
-        self.needsConduit = needsConduit
+        self.needsPandora = needsPandora
     }
 
     func showing(_ access: UsageWidgetAccess) -> Bool {
         dashboardID == access.dashboardID && profile == access.profile
     }
 
-    func with(needsConduit: Bool) -> UsageWidgetSnapshot {
+    func with(needsPandora: Bool) -> UsageWidgetSnapshot {
         UsageWidgetSnapshot(dashboardID: dashboardID, profile: profile, appLanguage: appLanguage,
-                            providers: providers, readAt: readAt, needsConduit: needsConduit)
+                            providers: providers, readAt: readAt, needsPandora: needsPandora)
     }
 }
 
@@ -339,21 +339,21 @@ enum UsageWidgetFeed {
     }
 
     /// Hermes' plan limits for the profile in use, read with the pass
-    /// Conduit keeps for the widget and kept as the last good read; that
-    /// read when the host can't be reached, and nothing when Conduit hasn't
+    /// Pandora keeps for the widget and kept as the last good read; that
+    /// read when the host can't be reached, and nothing when Pandora hasn't
     /// given the widget a pass (not opened since the widget was added).
-    /// A pass refused as signed out after Conduit saved a renewed one is
+    /// A pass refused as signed out after Pandora saved a renewed one is
     /// read once more with the renewed pass (`retried`), so a token that
-    /// rotated during the read doesn't ask for Conduit; renewed again during
+    /// rotated during the read doesn't ask for Pandora; renewed again during
     /// that retry, the last read stays (with nothing read yet, the widget
-    /// says to open Conduit until its next read). `request` reads `path`
+    /// says to open Pandora until its next read). `request` reads `path`
     /// with a pass.
     static func read(access: UsageWidgetAccess?, store: UsageWidgetStore?, language: String,
                      currentAccess: () -> UsageWidgetAccess?,
                      retried: Bool = false,
                      request: (LocationHostPass, String) async throws -> [String: Any]) async -> UsageWidgetSnapshot? {
         guard let access else {
-            // Conduit took the pass away: nothing of it stays on disk.
+            // Pandora took the pass away: nothing of it stays on disk.
             store?.remove()
             return nil
         }
@@ -365,18 +365,18 @@ enum UsageWidgetFeed {
         } catch LocationHostError.signInRequired {
             let current = currentAccess()
             guard stillShows(access, current) else { return nil }
-            // Conduit gave the widget a new sign-in meanwhile (a native
+            // Pandora gave the widget a new sign-in meanwhile (a native
             // token rotated): the old pass's refusal isn't a reason to ask
-            // for Conduit, so it reads once more with the new one (once:
+            // for Pandora, so it reads once more with the new one (once:
             // a pass renewed again meanwhile keeps the last read).
             if let current, current.pass.headers != access.pass.headers {
                 guard !retried else { return previous }
                 return await read(access: current, store: store, language: language,
                                   currentAccess: currentAccess, retried: true, request: request)
             }
-            return previous?.with(needsConduit: true)
+            return previous?.with(needsPandora: true)
                 ?? UsageWidgetSnapshot(dashboardID: access.dashboardID, profile: access.profile, appLanguage: language,
-                                       providers: [], readAt: Date(), needsConduit: true)
+                                       providers: [], readAt: Date(), needsPandora: true)
         } catch LocationHostError.http(status: 404, detail: _) where previous == nil {
             // A Hermes without the route reports no plan limits to read. A
             // 404 after a good read (a proxy or a restart) keeps that read.
@@ -385,7 +385,7 @@ enum UsageWidgetFeed {
             guard stillShows(access, currentAccess()) else { return nil }
             return previous
         }
-        // Conduit took the pass away or moved to another dashboard or
+        // Pandora took the pass away or moved to another dashboard or
         // profile meanwhile: this answer is no longer the widget's to show.
         guard stillShows(access, currentAccess()) else { return nil }
         let snapshot = UsageWidgetSnapshot(dashboardID: access.dashboardID, profile: access.profile,
@@ -394,7 +394,7 @@ enum UsageWidgetFeed {
         return snapshot
     }
 
-    /// Conduit still keeps a pass for the dashboard and profile a read was
+    /// Pandora still keeps a pass for the dashboard and profile a read was
     /// made for: one saved again for them (each return to the screen stamps
     /// a new one) leaves the read the widget's; another dashboard, another
     /// profile or none doesn't.
@@ -412,7 +412,7 @@ enum UsageWidgetFeed {
 }
 
 /// The widget's last good read, in the launcher App Group. Only the widget
-/// writes it; Conduit removes it with the access item.
+/// writes it; Pandora removes it with the access item.
 struct UsageWidgetStore {
     static let filename = "usage-v1.json"
     private let directory: URL

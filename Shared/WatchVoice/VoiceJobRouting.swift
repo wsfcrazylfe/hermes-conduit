@@ -1,6 +1,6 @@
 //
 //  VoiceJobRouting.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  Which voice requests run as jobs of their own, on the phone and on the
 //  Watch: work the user asked for in the background or in a separate chat,

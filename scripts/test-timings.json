@@ -70,7 +70,7 @@
     "ComposerFullEditorTests": 0.419,
     "ComposerPasteTextViewTests": 4.457,
     "ComposerReturnKeyTests": 0.79,
-    "ConduitWindowClaimKeeperTests": 0.003,
+    "PandoraWindowClaimKeeperTests": 0.003,
     "ConfigFieldLocalizationTests": 0.197,
     "ConnectionCardTests": 0.245,
     "ConnectionFailureTests": 1.777,

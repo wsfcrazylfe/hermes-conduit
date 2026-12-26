@@ -206,7 +206,7 @@ jobs:
           # none, the usual case: the slim cache this job saves was gone by the
           # next night on every Nightly from 11-25 to 12-01, and those clean
           # builds took 1032-1968 s; on 12-01 three of four outran 1800 s, and
-          # the resume rebuilt the Conduit module from the start.
+          # the resume rebuilt the Pandora module from the start.
           BUILD_TIMEOUT_SECS: ${{ steps.cache.outputs.cache-matched-key && '1800' || '2700' }}
           # Named in the build's timing notice, to explain a clean build.
           BUILD_CACHE: ${{ steps.cache.outputs.cache-matched-key || format('none saved under {0}', steps.cache-key.outputs.prefix) }}
@@ -302,7 +302,7 @@ jobs:
             fi
             batch_args=()
             for cls in "$@"; do
-              batch_args+=("-only-testing:ConduitTests/${cls}")
+              batch_args+=("-only-testing:PandoraTests/${cls}")
             done
             batch_log="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/unit-batch-$batch_no.log"
             batch_start=$(date +%s)
@@ -425,7 +425,7 @@ jobs:
         run: sudo --preserve-env=GITHUB_ENV bash scripts/ci-select-xcode.sh
 
       - name: Pick the build cache
-        # The timing families are ConduitTests classes, so they build the
+        # The timing families are PandoraTests classes, so they build the
         # app-only project and restore the slim cache the unit shards save
         # (restore only: shard 1 saves it). A clean full build, Watch app
         # and extensions included, ran 1162-1590 s beside the unit shards
@@ -483,7 +483,7 @@ jobs:
           IFS=',' read -r -a CLASSES <<< "$TIMING_CLASSES"
           args=()
           for cls in "${CLASSES[@]}"; do
-            args+=("-only-testing:ConduitTests/${cls}")
+            args+=("-only-testing:PandoraTests/${cls}")
           done
           # Per-test allowance only, no wall-clock watchdog: a hang past the
           # allowance is killed by xcodebuild, and a wedged simulator ends at
@@ -583,7 +583,7 @@ jobs:
           IFS=',' read -r -a CLASSES <<< "$UI_CLASSES"
           args=()
           for cls in "${CLASSES[@]}"; do
-            args+=("-only-testing:ConduitUITests/${cls}")
+            args+=("-only-testing:PandoraUITests/${cls}")
           done
           ui_log="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/ui-shard.log"
           run_ui_once() {

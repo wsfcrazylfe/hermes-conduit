@@ -18,16 +18,16 @@
 
 ## File Map
 
-- Modify: `Conduit/Services/AppState.swift` — published top-scroll request and public request method.
-- Modify: `Conduit/Views/RootView.swift` — title button and accessibility label.
-- Modify: `Conduit/Views/ChatView.swift` — top anchor and request handler with cancellation/retry.
-- Create: `ConduitTests/ChatTitleScrollTests.swift` — monotonic request signal tests.
+- Modify: `Pandora/Services/AppState.swift` — published top-scroll request and public request method.
+- Modify: `Pandora/Views/RootView.swift` — title button and accessibility label.
+- Modify: `Pandora/Views/ChatView.swift` — top anchor and request handler with cancellation/retry.
+- Create: `PandoraTests/ChatTitleScrollTests.swift` — monotonic request signal tests.
 
 ### Task 1: Add the monotonic AppState command
 
 **Files:**
-- Create: `ConduitTests/ChatTitleScrollTests.swift`
-- Modify: `Conduit/Services/AppState.swift`
+- Create: `PandoraTests/ChatTitleScrollTests.swift`
+- Modify: `Pandora/Services/AppState.swift`
 
 **Interfaces:**
 - `AppState` adds `@Published private(set) var chatScrollToTopRequest = 0` beside `chatScrollRequest`.
@@ -56,9 +56,9 @@ Run:
 
 ```bash
 /Users/agrias/bin/bin/xcodegen generate
-xcodebuild test -project Conduit.xcodeproj -scheme Conduit \
+xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
-  -only-testing:ConduitTests/ChatTitleScrollTests CODE_SIGNING_ALLOWED=NO
+  -only-testing:PandoraTests/ChatTitleScrollTests CODE_SIGNING_ALLOWED=NO
 ```
 
 Expected: compilation failure for `chatScrollToTopRequest` or `requestChatScrollToTop`.
@@ -70,14 +70,14 @@ Place the property next to `chatScrollRequest` and the method next to `requestCh
 - [ ] **Step 4: Commit the AppState command**
 
 ```bash
-git add Conduit/Services/AppState.swift ConduitTests/ChatTitleScrollTests.swift
+git add Pandora/Services/AppState.swift PandoraTests/ChatTitleScrollTests.swift
 git commit -m "feat: add chat scroll-to-top request"
 ```
 
 ### Task 2: Turn the toolbar title into an accessible control
 
 **Files:**
-- Modify: `Conduit/Views/RootView.swift`
+- Modify: `Pandora/Views/RootView.swift`
 
 **Interfaces:**
 - The principal toolbar item remains the same title surface, but its root is `Button { appState.requestChatScrollToTop() } label: { ... }` with `.buttonStyle(.plain)`.
@@ -91,7 +91,7 @@ Move the existing `Text(appState.activeSessionTitle)` font, line limit, padding,
 Run:
 
 ```bash
-xcodebuild build -project Conduit.xcodeproj -scheme Conduit \
+xcodebuild build -project Pandora.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' CODE_SIGNING_ALLOWED=NO
 ```
 
@@ -100,15 +100,15 @@ Expected: build succeeds, the title retains its glass surface, and the button do
 - [ ] **Step 3: Commit the toolbar control**
 
 ```bash
-git add Conduit/Views/RootView.swift
+git add Pandora/Views/RootView.swift
 git commit -m "feat: make chat title scroll to top"
 ```
 
 ### Task 3: Add the lazy-layout top anchor and request handler
 
 **Files:**
-- Modify: `Conduit/Views/ChatView.swift`
-- Modify: `ConduitTests/ChatTitleScrollTests.swift`
+- Modify: `Pandora/Views/ChatView.swift`
+- Modify: `PandoraTests/ChatTitleScrollTests.swift`
 
 **Interfaces:**
 - `ChatView` adds a private `topAnchor` derived from the current `activeScrollSessionKey`, parallel to `bottomAnchor`.
@@ -145,14 +145,14 @@ After the scroll settles, allow `topVisibleChatID` changes to flow through the e
 
 ```bash
 /Users/agrias/bin/bin/xcodegen generate
-xcodebuild test -project Conduit.xcodeproj -scheme Conduit \
+xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
-  -only-testing:ConduitTests/ChatTitleScrollTests \
-  -only-testing:ConduitTests/ChatScrollStateTests \
-  -only-testing:ConduitTests/AppStateChatResumeTests \
+  -only-testing:PandoraTests/ChatTitleScrollTests \
+  -only-testing:PandoraTests/ChatScrollStateTests \
+  -only-testing:PandoraTests/AppStateChatResumeTests \
   CODE_SIGNING_ALLOWED=NO
 
-git add Conduit/Views/ChatView.swift ConduitTests/ChatTitleScrollTests.swift
+git add Pandora/Views/ChatView.swift PandoraTests/ChatTitleScrollTests.swift
 git commit -m "fix: scroll chat to top from the title"
 ```
 
@@ -164,7 +164,7 @@ git commit -m "fix: scroll chat to top from the title"
 - [ ] **Step 1: Run the full simulator test suite**
 
 ```bash
-xcodebuild test -project Conduit.xcodeproj -scheme Conduit \
+xcodebuild test -project Pandora.xcodeproj -scheme Pandora \
   -destination 'platform=iOS Simulator,id=6930ECCE-D36C-4E11-8AB5-EDEC4DEA8355' \
   CODE_SIGNING_ALLOWED=NO
 ```

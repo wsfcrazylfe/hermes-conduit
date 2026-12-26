@@ -1,6 +1,6 @@
 import Foundation
 
-/// The words on a Conduit notification, in the App Language (#1144).
+/// The words on a Pandora notification, in the App Language (#1144).
 ///
 /// The phone writes the chrome and the host sends the content: the title
 /// names what happened ("Approval needed"), from the event type or the
@@ -10,7 +10,7 @@ import Foundation
 /// `AppLocalization` over the app's String Catalog.
 enum NotificationCopy {
     /// The private fallback for a notification that shows no content: Show
-    /// previews off, or a push Conduit can't verify. Kept message for
+    /// previews off, or a push Pandora can't verify. Kept message for
     /// message with the relay's generic copy (`genericCopy` in
     /// hermes-conduit-notifier's relay/src/server.mjs), in the App Language:
     /// a change there belongs here too. `name`: the bot the push is from
@@ -54,7 +54,7 @@ enum NotificationCopy {
 
     /// The bot a push is from, as its call rings it (HermesCallerName.name,
     /// which the extension doesn't build: keep the two in step), run on the
-    /// content `named` gave, which holds the main bot's Conduit name: its
+    /// content `named` gave, which holds the main bot's Pandora name: its
     /// name, else its profile id capitalized, and Hermes for an unnamed main
     /// bot or a push that names no profile.
     static func botName(_ content: [String: Any]) -> String {
@@ -127,7 +127,7 @@ enum NotificationCopy {
     /// (a reply outside a named chat takes its bot's name instead) and the
     /// profile when the title doesn't already say it, and none of Hermes'
     /// words, so the body stays the
-    /// generic one. Only a title Conduit writes from the `title_label`
+    /// generic one. Only a title Pandora writes from the `title_label`
     /// counts, never the host's own title, which may quote a tool's prompt.
     static func chatNames(_ content: [String: Any]) -> (title: String?, subtitle: String?) {
         let label = nonEmpty(content["title_label"])
@@ -137,7 +137,7 @@ enum NotificationCopy {
     }
 
     /// The title a `title_label` gives, with the chat's title when the host
-    /// sent one: nil for a label Conduit doesn't know.
+    /// sent one: nil for a label Pandora doesn't know.
     private static func labelTitle(_ label: String, content: [String: Any]) -> String? {
         let sessionTitle = chatTitle(content)
         if label == "feed.report" {
@@ -172,9 +172,9 @@ enum NotificationCopy {
         return chat.lowercased().hasPrefix(place.lowercased()) ? chat : "\(place) · \(chat)"
     }
 
-    /// The push's content with the main bot named as Conduit names it
+    /// The push's content with the main bot named as Pandora names it
     /// (AppState.profileDisplayName, Eric 2026-10-28): the name given it in
-    /// Conduit, `mainName`, wins over its bot's name, and an unnamed one is
+    /// Pandora, `mainName`, wins over its bot's name, and an unnamed one is
     /// "Hermes", not "Default". The host titles a Bot Chat with the bot's
     /// name, so a chat title that is only that name is renamed with it.
     static let mainBotName = "Pandora"

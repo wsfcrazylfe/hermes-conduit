@@ -709,16 +709,16 @@ class RawDisplayParameterTests(unittest.TestCase):
         self.assertEqual(self.literals('homeSection("Profile", tint: .accent) { row }'),
                          [("homeSection", "_", "Profile")])
         self.assertEqual(self.literals(
-            'ConduitSettingsSection(\n    title: "Links",\n    symbol: "link",\n    tint: .accent\n) {}'),
-            [("ConduitSettingsSection", "title", "Links")])
+            'PandoraSettingsSection(\n    title: "Links",\n    symbol: "link",\n    tint: .accent\n) {}'),
+            [("PandoraSettingsSection", "title", "Links")])
         self.assertEqual(self.literals('self.appendSlashOutput("Too many aliases.", context: context)'),
                          [("appendSlashOutput", "_", "Too many aliases.")])
         self.assertEqual(self.literals('continueButton("Hi \\(name)") { go() }'),
                          [("continueButton", "_", "Hi %@")])
 
     def test_raw_and_multiline_literals_are_reported(self):
-        self.assertEqual(self.literals('ConduitSettingsSection(title: #"Say "hi""#, symbol: "x") {}'),
-                         [("ConduitSettingsSection", "title", 'Say "hi"')])
+        self.assertEqual(self.literals('PandoraSettingsSection(title: #"Say "hi""#, symbol: "x") {}'),
+                         [("PandoraSettingsSection", "title", 'Say "hi"')])
         self.assertEqual(self.literals('continueButton(#"Hi \\#(name)"#) { go() }'),
                          [("continueButton", "_", "Hi %@")])
         self.assertEqual(self.literals(
@@ -775,7 +775,7 @@ class RawDisplayParameterTests(unittest.TestCase):
         for source in (
             'SettingsMetricRow(label: AppLocalization.string("Readiness"), value: readiness)',
             'SettingsMetricRow(label: AppLocalization.string("Server"), value: server ?? "—")',
-            'ConduitSettingsSection(title: "Cloudflare Access", symbol: "shield", tint: .accent) {}',
+            'PandoraSettingsSection(title: "Cloudflare Access", symbol: "shield", tint: .accent) {}',
             'homeSection("Hermes", tint: .aura) {}',
             'GuardedSourceCard(title: "Mermaid", icon: "function", source: s, guardBytes: MarkdownLargeDocumentPolicy.mermaidGuardBytes)',
             'settingsLink(.profile, icon: "person.crop.circle", title: name, detail: AppLocalization.string("Prefs"), identifier: "settings.profile")',
@@ -860,15 +860,15 @@ class UsageDescriptionTests(unittest.TestCase):
     English whatever the language."""
 
     def test_a_prompt_missing_from_the_catalog_is_reported(self):
-        info = {"NSCameraUsageDescription": "Conduit uses the camera.",
-                "NSMicrophoneUsageDescription": "Conduit uses the microphone.",
-                "CFBundleName": "Conduit"}
+        info = {"NSCameraUsageDescription": "Pandora uses the camera.",
+                "NSMicrophoneUsageDescription": "Pandora uses the microphone.",
+                "CFBundleName": "Pandora"}
         catalog = {"strings": {"NSMicrophoneUsageDescription": {}}}
         self.assertEqual(check_l10n_coverage.usage_description_problems(info, catalog),
                          ["NSCameraUsageDescription"])
 
     def test_covered_prompts_and_other_keys_pass(self):
-        info = {"NSMicrophoneUsageDescription": "Conduit uses the microphone.",
+        info = {"NSMicrophoneUsageDescription": "Pandora uses the microphone.",
                 "UIBackgroundModes": ["audio"]}
         catalog = {"strings": {"NSMicrophoneUsageDescription": {}}}
         self.assertEqual(check_l10n_coverage.usage_description_problems(info, catalog), [])
@@ -990,7 +990,7 @@ class LanguagePlanTests(unittest.TestCase):
     def test_one_language_needs_one_spelling_across_catalogs(self):
         catalogs = catalogs_with({"Hello": {"zh-Hans": "你好"}})
         catalogs["InfoPlist.xcstrings"] = {"sourceLanguage": "en", "strings": {
-            "CFBundleName": {"localizations": {"zh_Hans": unit("Conduit")}}}}
+            "CFBundleName": {"localizations": {"zh_Hans": unit("Pandora")}}}}
         plan = self.plan(catalogs, [])
         self.assertEqual(plan.shipped, ["zh-Hans"])
         self.assertTrue(any("spelled ['zh-Hans', 'zh_Hans']" in p for p in plan.problems))
@@ -1047,7 +1047,7 @@ class CatalogFileTests(unittest.TestCase):
     def test_draft_languages_are_read_from_info_plist(self):
         import plistlib
         path = self.write("Info.plist", plistlib.dumps(
-            {"ConduitDraftLanguages": ["ja", "pt-BR"]}), mode="wb")
+            {"PandoraDraftLanguages": ["ja", "pt-BR"]}), mode="wb")
         self.assertEqual(check_l10n_coverage.read_draft_languages(path), ["ja", "pt-BR"])
 
     def test_a_missing_draft_list_means_no_drafts(self):
@@ -1060,7 +1060,7 @@ class CatalogFileTests(unittest.TestCase):
     def test_a_malformed_draft_list_is_rejected(self):
         import plistlib
         path = self.write("Info.plist", plistlib.dumps(
-            {"ConduitDraftLanguages": "ja"}), mode="wb")
+            {"PandoraDraftLanguages": "ja"}), mode="wb")
         with self.assertRaises(ValueError):
             check_l10n_coverage.read_draft_languages(path)
 
@@ -1077,17 +1077,17 @@ class CatalogFileTests(unittest.TestCase):
             "Bye": {"localizations": {"fr": unit("Au revoir")}}}}
         for key in check_l10n_coverage.REGRESSION_KEYS:
             catalog["strings"][key] = {"localizations": {"fr": unit(key)}}
-        self.write("Conduit/Localizable.xcstrings", json.dumps(catalog))
-        self.write("Conduit/Info.plist", plistlib.dumps(
-            {"ConduitDraftLanguages": drafts}), mode="wb")
-        self.write("Conduit/View.swift", 'Text("Hello")\nText("Bye")\n')
+        self.write("Pandora/Localizable.xcstrings", json.dumps(catalog))
+        self.write("Pandora/Info.plist", plistlib.dumps(
+            {"PandoraDraftLanguages": drafts}), mode="wb")
+        self.write("Pandora/View.swift", 'Text("Hello")\nText("Bye")\n')
 
     def test_a_corrupt_catalog_fails_the_check_cleanly(self):
         self.write_repo(drafts=[])
-        self.write("Conduit/Localizable.xcstrings", '{"strings": {\n<<<<<<< HEAD\n')
+        self.write("Pandora/Localizable.xcstrings", '{"strings": {\n<<<<<<< HEAD\n')
         with self.assertRaises(check_l10n_coverage.CatalogError) as caught:
             check_l10n_coverage.check(self.directory.name)
-        self.assertIn("Conduit/Localizable.xcstrings", str(caught.exception))
+        self.assertIn("Pandora/Localizable.xcstrings", str(caught.exception))
 
     def test_a_catalog_of_the_wrong_shape_fails_the_check_cleanly(self):
         for content in ("[]", '{"sourceLanguage": "en"}', '{"strings": []}',
@@ -1099,25 +1099,25 @@ class CatalogFileTests(unittest.TestCase):
                         '{"strings": {"%lld": {"localizations": {"fr": '
                         '{"variations": {"plural": {"other": "x"}}}}}}}'):
             self.write_repo(drafts=[])
-            self.write("Conduit/Localizable.xcstrings", content)
+            self.write("Pandora/Localizable.xcstrings", content)
             with self.assertRaises(check_l10n_coverage.CatalogError, msg=content) as caught:
                 check_l10n_coverage.check(self.directory.name)
             self.assertIn("not a String Catalog", str(caught.exception))
 
     def test_an_unreadable_swift_file_fails_the_check_cleanly(self):
         self.write_repo(drafts=[])
-        self.write("Conduit/Broken.swift", b"Text(\"\xff\")\n", mode="wb")
+        self.write("Pandora/Broken.swift", b"Text(\"\xff\")\n", mode="wb")
         _checked, _missing, key_problems, _plan = check_l10n_coverage.check(
             self.directory.name)
-        problems = key_problems[os.path.join("Conduit", "Broken.swift")]
+        problems = key_problems[os.path.join("Pandora", "Broken.swift")]
         self.assertIn("can't be read as UTF-8", problems[0])
 
     def test_an_unreadable_info_plist_fails_the_check_cleanly(self):
         self.write_repo(drafts=[])
-        self.write("Conduit/Info.plist", "not a plist")
+        self.write("Pandora/Info.plist", "not a plist")
         _checked, _missing, key_problems, _plan = check_l10n_coverage.check(
             self.directory.name)
-        self.assertIn("Conduit/Info.plist: ConduitDraftLanguages", key_problems)
+        self.assertIn("Pandora/Info.plist: PandoraDraftLanguages", key_problems)
 
     def test_a_new_partial_language_fails_until_marked_draft(self):
         self.write_repo(drafts=[])
@@ -1137,7 +1137,7 @@ class CatalogFileTests(unittest.TestCase):
 
 class FeatureTableTests(unittest.TestCase):
     """Feature String Catalogs (issue 823): LocalizationTable's cases, one
-    Conduit/Strings/<Name>.xcstrings each."""
+    Pandora/Strings/<Name>.xcstrings each."""
 
     ENUM = (
         "enum AppLocalization {}\n"
@@ -1163,11 +1163,11 @@ class FeatureTableTests(unittest.TestCase):
 
     def write_repo(self, swift, shared_keys=("Cancel",), voice=("Voice replies",),
                    watch_car_play=("Shortcut name",), enum=ENUM):
-        self.write("Conduit/Localizable.xcstrings",
+        self.write("Pandora/Localizable.xcstrings",
                    self.catalog(*shared_keys, *check_l10n_coverage.REGRESSION_KEYS))
-        self.write("Conduit/Services/AppLanguage.swift", enum)
-        self.write("Conduit/Strings/Voice.xcstrings", self.catalog(*voice))
-        self.write("Conduit/Strings/WatchCarPlay.xcstrings", self.catalog(*watch_car_play))
+        self.write("Pandora/Services/AppLanguage.swift", enum)
+        self.write("Pandora/Strings/Voice.xcstrings", self.catalog(*voice))
+        self.write("Pandora/Strings/WatchCarPlay.xcstrings", self.catalog(*watch_car_play))
         for name, source in swift.items():
             self.write(name, source)
 
@@ -1175,7 +1175,7 @@ class FeatureTableTests(unittest.TestCase):
         return check_l10n_coverage.check(self.directory.name)
 
     def test_a_call_resolves_in_the_table_it_names(self):
-        self.write_repo({"Conduit/Voice/View.swift":
+        self.write_repo({"Pandora/Voice/View.swift":
                          'AppLocalization.string("Voice replies", table: .voice)\n'
                          'AppLocalization.string("Cancel")\n'
                          'Text("Cancel")\n'})
@@ -1183,15 +1183,15 @@ class FeatureTableTests(unittest.TestCase):
         self.assertEqual((checked, missing, key_problems), (3, {}, {}))
 
     def test_a_call_naming_the_wrong_table_is_missing_with_a_hint(self):
-        self.write_repo({"Conduit/Voice/View.swift":
+        self.write_repo({"Pandora/Voice/View.swift":
                          'AppLocalization.string("Voice replies")\n'
                          'AppLocalization.string("Cancel", table: .voice)\n'})
         _checked, missing, _problems, _plan = self.check()
         self.assertEqual(missing["Voice replies"], [
-            os.path.join("Conduit", "Voice", "View.swift")
+            os.path.join("Pandora", "Voice", "View.swift")
             + ":1 (the key is in .voice: pass that table)"])
         self.assertEqual(missing["Cancel"], [
-            os.path.join("Conduit", "Voice", "View.swift")
+            os.path.join("Pandora", "Voice", "View.swift")
             + ":2 (the key is in no table (Localizable): pass that table)"])
 
     def test_a_key_lives_in_one_table(self):
@@ -1201,53 +1201,53 @@ class FeatureTableTests(unittest.TestCase):
                       key_problems["Voice replies"][0])
 
     def test_a_file_names_one_feature_table(self):
-        self.write_repo({"Conduit/Views/Mixed.swift":
+        self.write_repo({"Pandora/Views/Mixed.swift":
                          'AppLocalization.string("Voice replies", table: .voice)\n'
                          'AppLocalization.string("Shortcut name", table: .watchCarPlay)\n'
                          'AppLocalization.string("Cancel")\n'})
         _checked, missing, key_problems, _plan = self.check()
         self.assertEqual(missing, {})
         self.assertIn("names 2 feature tables (.voice, .watchCarPlay)",
-                      key_problems[os.path.join("Conduit", "Views", "Mixed.swift")][0])
+                      key_problems[os.path.join("Pandora", "Views", "Mixed.swift")][0])
 
     def test_shared_and_watch_sources_name_no_table(self):
         self.write_repo({
             "Shared/Widgets/Copy.swift": 'AppLocalization.string("Voice replies", table: .voice)\n',
-            "Conduit/Voice/GPTLive/GPTLiveProtocol.swift":
+            "Pandora/Voice/GPTLive/GPTLiveProtocol.swift":
                 'AppLocalization.string("Voice replies", table: .voice)\n'})
         _checked, _missing, key_problems, _plan = self.check()
         for rel in (os.path.join("Shared", "Widgets", "Copy.swift"),
-                    os.path.join("Conduit", "Voice", "GPTLive", "GPTLiveProtocol.swift")):
+                    os.path.join("Pandora", "Voice", "GPTLive", "GPTLiveProtocol.swift")):
             self.assertIn("carries only Localizable", key_problems[f"{rel}:1"][0], rel)
 
     def test_an_unknown_case_is_reported(self):
-        self.write_repo({"Conduit/Voice/View.swift":
+        self.write_repo({"Pandora/Voice/View.swift":
                          'AppLocalization.string("Voice replies", table: .speech)\n'})
         _checked, _missing, key_problems, _plan = self.check()
         self.assertIn("isn't a LocalizationTable case",
-                      key_problems[os.path.join("Conduit", "Voice", "View.swift") + ":1"][0])
+                      key_problems[os.path.join("Pandora", "Voice", "View.swift") + ":1"][0])
 
     def test_cases_and_catalogs_match(self):
         self.write_repo({}, enum=self.ENUM.replace('case watchCarPlay', 'case rooms = "Rooms"\n    case watchCarPlay'))
-        self.write("Conduit/Strings/Extra.xcstrings", self.catalog("Extra"))
+        self.write("Pandora/Strings/Extra.xcstrings", self.catalog("Extra"))
         _checked, _missing, key_problems, _plan = self.check()
         self.assertIn("the catalog doesn't exist",
-                      key_problems[os.path.join("Conduit", "Strings", "Rooms.xcstrings")][0])
+                      key_problems[os.path.join("Pandora", "Strings", "Rooms.xcstrings")][0])
         self.assertIn("no LocalizationTable case names it",
-                      key_problems[os.path.join("Conduit", "Strings", "Extra.xcstrings")][0])
+                      key_problems[os.path.join("Pandora", "Strings", "Extra.xcstrings")][0])
 
     def test_a_feature_table_is_held_to_the_language_rules(self):
         self.write_repo({})
-        self.write("Conduit/Strings/Voice.xcstrings", json.dumps({
+        self.write("Pandora/Strings/Voice.xcstrings", json.dumps({
             "sourceLanguage": "en", "strings": {
                 "Voice replies": {"localizations": {"fr": unit("")}}}}))
         _checked, _missing, key_problems, _plan = self.check()
-        self.assertIn("Conduit/Strings/Voice.xcstrings: Voice replies", key_problems)
+        self.assertIn("Pandora/Strings/Voice.xcstrings: Voice replies", key_problems)
 
     def test_extension_sources_keep_their_keys_in_localizable(self):
         self.write_repo({
             "Shared/Widgets/Copy.swift": 'static let note = "Voice replies"\n',
-            "ConduitWidgets/Widget.swift": 'string("Cancel", language: x)\n'})
+            "PandoraWidgets/Widget.swift": 'string("Cancel", language: x)\n'})
         _checked, _missing, key_problems, _plan = self.check()
         problems = key_problems[os.path.join("Shared", "Widgets", "Copy.swift") + ":1"]
         self.assertIn('spells "Voice replies", which lives in Voice.xcstrings', problems[0])
@@ -1278,7 +1278,7 @@ class CheckIntegrationTests(unittest.TestCase):
         self.assertIn(plan.source, ("en",))
         self.assertTrue(plan.shipped, "the repo ships at least one translation")
         catalog_path = os.path.join(os.path.dirname(SCRIPTS_DIR),
-                                    "Conduit", "Localizable.xcstrings")
+                                    "Pandora", "Localizable.xcstrings")
         with open(catalog_path, encoding="utf-8") as handle:
             catalog_keys = set(json.load(handle)["strings"])
         for key in check_l10n_coverage.REGRESSION_KEYS:

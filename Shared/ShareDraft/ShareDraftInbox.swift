@@ -1,6 +1,6 @@
 //
 //  ShareDraftInbox.swift
-//  Conduit
+//  Pandora
 //
 //  The folder shared drafts wait in (#812): `ShareInbox/` inside the
 //  launcher App Group, next to the widgets' chat index, which the share
@@ -35,11 +35,11 @@ struct ShareDraftInbox {
     /// A staging folder this old belongs to a share that never finished.
     static let abandonedStagingAge: TimeInterval = 60 * 60
     /// The Darwin notification the extension posts once a draft is in
-    /// place, so a Conduit already on screen (iPad, side by side) picks it
+    /// place, so a Pandora already on screen (iPad, side by side) picks it
     /// up without leaving the foreground. It carries nothing.
     static let stagedNotificationName = "com.milim.relay.share-draft-staged"
-    /// The local notification the extension posts, when Conduit may notify,
-    /// so the user can tap straight back into Conduit.
+    /// The local notification the extension posts, when Pandora may notify,
+    /// so the user can tap straight back into Pandora.
     static let notificationIdentifierPrefix = "conduit.share-draft."
 
     let directory: URL

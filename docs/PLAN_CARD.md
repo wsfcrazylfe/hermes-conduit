@@ -27,7 +27,7 @@ Hermes has one planning tool, `todo` (`tools/todo_tool.py`):
   full list. It also sends a `todo.updated` event with the same snapshot.
 - `session.resume` attaches `todo_state: {todos, revision}`. The gateway
   works it out from the latest `todo` result in the whole stored history,
-  not only the page Conduit loads.
+  not only the page Pandora loads.
 
 Other things named "plan" in Hermes (the `plan-mode` plugin, `/plan`
 prompts, billing plans) aren't task lists. Subagents keep their own
@@ -49,13 +49,13 @@ Each source below takes over from the one before it:
    walk. Since Hermes returns the full list every time, it usually stops at
    the first row.
 2. **`todo_state` on `session.resume`.** It covers a chat whose last plan
-   is older than the history page Conduit loaded.
+   is older than the history page Pandora loaded.
 
 The loaded page is the tail of the history, so a plan it shows is the
 newest one: the transcript wins whenever it has one. Otherwise the resume
 snapshot stands.
 
-**The plugin isn't needed.** Hermes 0.21 already gives Conduit the newest
+**The plugin isn't needed.** Hermes 0.21 already gives Pandora the newest
 plan when a chat opens, without working anything out on the phone. The
 conduit_push plugin doesn't change.
 

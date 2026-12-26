@@ -1,9 +1,9 @@
 //
 //  WatchCallLogBatch.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  The Watch's call-log lines on their way to the iPhone. Each queued
-//  WatchConnectivity transfer wakes both devices' radios and Conduit on
+//  WatchConnectivity transfer wakes both devices' radios and Pandora on
 //  the iPhone, and a call writes a line every few seconds, so the Watch
 //  sends them together: about `maxDelay` after the oldest, once enough
 //  have piled up, and whenever the call ends or the app leaves the

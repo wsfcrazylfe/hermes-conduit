@@ -15,7 +15,7 @@ LOG = """\
 2026-11-16T08:40:18.6Z \t Executed 268 tests, with 0 failures (0 unexpected) in 17.2 (17.487) seconds
 2026-11-16T08:40:30.0Z Test Suite 'PulseFeedTests' failed at 2026-11-16 08:40:30.000.
 2026-11-16T08:40:30.0Z \t Executed 73 tests, with 1 failure (0 unexpected) in 1.9 (1.987) seconds
-2026-11-16T08:40:30.1Z Test Suite 'ConduitTests.xctest' passed at 2026-11-16 08:40:30.100.
+2026-11-16T08:40:30.1Z Test Suite 'PandoraTests.xctest' passed at 2026-11-16 08:40:30.100.
 2026-11-16T08:40:30.1Z \t Executed 341 tests, with 1 failure (0 unexpected) in 19.1 (19.474) seconds
 2026-11-16T08:40:30.2Z Test Suite 'Selected tests' passed at 2026-11-16 08:40:30.200.
 2026-11-16T08:40:30.2Z \t Executed 341 tests, with 1 failure (0 unexpected) in 19.1 (19.5) seconds

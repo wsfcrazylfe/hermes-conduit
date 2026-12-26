@@ -108,7 +108,7 @@ class LostRuntimeRecoveryTests(unittest.TestCase):
 
     def test_another_devices_specifier_or_a_test_already_run_is_not_recovered(self):
         self.assertEqual(self.run_script(VANISHED % NEW).returncode, 1, "not the job's own device")
-        started = VANISHED % OWN + "Test Case '-[ConduitUITests.A testB]' started.\n"
+        started = VANISHED % OWN + "Test Case '-[PandoraUITests.A testB]' started.\n"
         self.assertEqual(self.run_script(started).returncode, 1, "a test already ran")
         self.assertEqual(self.run_script(VANISHED % OWN, SIMULATOR_UDID="").returncode, 1, "no device of its own")
         self.assertEqual(self.run_script("** TEST FAILED **\n").returncode, 1)

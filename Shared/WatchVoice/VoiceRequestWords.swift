@@ -9,7 +9,7 @@ import Foundation
 /// (WatchBridgeDelegation.contextMarker). Not UI copy.
 enum VoiceRequestWords {
     /// Starts the user's words, after the model's request. Hermes reads
-    /// it, and Conduit for desktop writes the same line
+    /// it, and Pandora for desktop writes the same line
     /// (desktop/src/renderer/src/state/requestWords.ts).
     static let marker = "\n\n[The user's own words on the call since their last request, as transcribed. The request above is the voice model's wording of them: where it adds steps, details or a go-ahead the user didn't say, go by the user's words.]\n"
 

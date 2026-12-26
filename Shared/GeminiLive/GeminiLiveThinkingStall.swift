@@ -1,6 +1,6 @@
 //
 //  GeminiLiveThinkingStall.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  Gemini 4 Live with a thinking level can stop calling functions: it
 //  says "checking…" again and again (a turnComplete each time while

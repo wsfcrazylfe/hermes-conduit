@@ -1,15 +1,15 @@
 import Foundation
 
 enum WidgetTitleCopy: Equatable {
-    case openConduit
-    case openConduitToRefresh
+    case openPandora
+    case openPandoraToRefresh
     case resumeChat
     case cached(String)
 
     var sourceValue: String {
         switch self {
-        case .openConduit: "Open Pandora"
-        case .openConduitToRefresh: "Open Pandora to refresh"
+        case .openPandora: "Open Pandora"
+        case .openPandoraToRefresh: "Open Pandora to refresh"
         case .resumeChat: "Resume chat"
         case let .cached(value): value
         }
@@ -84,7 +84,7 @@ enum WidgetSelection {
         if hasInvalidTarget {
             let recoveryWorkspace = selectedID.flatMap { $0.isValid ? $0 : nil }
             return WidgetEntryModel(
-                titleCopy: .openConduitToRefresh,
+                titleCopy: .openPandoraToRefresh,
                 dashboardLabel: "",
                 profileLabel: "",
                 resumeLink: scopedRecovery(workspace: recoveryWorkspace),
@@ -95,7 +95,7 @@ enum WidgetSelection {
 
         if hasMismatchedConversationOwner {
             return WidgetEntryModel(
-                titleCopy: .openConduitToRefresh,
+                titleCopy: .openPandoraToRefresh,
                 dashboardLabel: selected?.dashboardLabel ?? "",
                 profileLabel: selected?.profileLabel ?? "",
                 resumeLink: scopedRecovery(workspace: selectedID),
@@ -107,13 +107,13 @@ enum WidgetSelection {
         let hasMissingWorkspace = selectedID != nil && selected == nil
         let title: WidgetTitleCopy
         if hasMissingWorkspace || (reference != nil && choice == nil) {
-            title = .openConduitToRefresh
+            title = .openPandoraToRefresh
         } else if selectedID == nil || reference == nil {
-            title = .openConduit
+            title = .openPandora
         } else if hideTitle {
             title = .resumeChat
         } else {
-            title = choice.map { .cached($0.title) } ?? .openConduitToRefresh
+            title = choice.map { .cached($0.title) } ?? .openPandoraToRefresh
         }
 
         return WidgetEntryModel(
@@ -123,7 +123,7 @@ enum WidgetSelection {
             resumeLink: resumeCandidate ?? scopedRecovery(workspace: selectedID),
             newChatLink: selectedID.flatMap { WidgetLaunchLink(action: .newChat, workspace: $0, reference: nil) },
             talkLink: selectedID.flatMap { WidgetLaunchLink(action: .talk, workspace: $0, reference: nil) },
-            moreChats: hideTitle || title == .openConduitToRefresh ? [] : moreChats(in: selected, excluding: reference)
+            moreChats: hideTitle || title == .openPandoraToRefresh ? [] : moreChats(in: selected, excluding: reference)
         )
     }
 

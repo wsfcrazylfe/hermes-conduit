@@ -1,11 +1,11 @@
 //
 //  CustomAccentColor.swift
-//  Conduit
+//  Pandora
 //
 //  An accent colour of the user's own (Settings > Appearance), next to the
 //  presets. Shared with the Watch app, which draws the iPhone's pick.
 //
-//  The pick is only a starting point: each shade Conduit draws keeps the
+//  The pick is only a starting point: each shade Pandora draws keeps the
 //  pick's hue and saturation and moves its lightness just far enough to
 //  stay readable (WCAG AA, 4.5:1), as the presets are (AccentContrastTests).
 //  A pick that already reads well is drawn as picked.
@@ -71,9 +71,9 @@ struct CustomAccentColor: Hashable, Sendable {
 
     // MARK: Shades
 
-    /// `ConduitBackdrop.base` in dark mode, the Watch's backdrop too.
+    /// `PandoraBackdrop.base` in dark mode, the Watch's backdrop too.
     static let darkBackdrop = RGB(red: 0.045, green: 0.052, blue: 0.072)
-    /// `ConduitBackdrop.base` in light mode. White surfaces are lighter, so
+    /// `PandoraBackdrop.base` in light mode. White surfaces are lighter, so
     /// a shade readable here is readable there.
     static let lightBackdrop = RGB(red: 0.94, green: 0.95, blue: 0.98)
     static let white = RGB(red: 1, green: 1, blue: 1)

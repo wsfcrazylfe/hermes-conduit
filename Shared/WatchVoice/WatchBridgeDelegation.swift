@@ -1,6 +1,6 @@
 //
 //  WatchBridgeDelegation.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  GPT-Live's delegations in a Watch call (designs/apple-watch-gpt-live.md).
 //  GPT-Live has no tools of its own on the subscription: it hands real

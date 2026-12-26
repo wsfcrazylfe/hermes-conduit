@@ -1,6 +1,6 @@
 //
 //  GrokLiveSession.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  One Grok Live conversation through the Hermes host: the phone's relay
 //  socket on the dashboard, or the Watch's audio bridge through the push

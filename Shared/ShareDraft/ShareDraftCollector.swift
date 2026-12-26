@@ -1,6 +1,6 @@
 //
 //  ShareDraftCollector.swift
-//  Conduit
+//  Pandora
 //
 //  Reads what another app shared (#812) through the documented
 //  NSExtensionItem / NSItemProvider path: text, links, pictures, videos and

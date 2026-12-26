@@ -1,10 +1,10 @@
 //
 //  TalkControlIntents.swift
-//  Conduit and its widgets
+//  Pandora and its widgets
 //
 //  The Talk and Voice Message controls' actions (issue 3826): Control
 //  Center, the Lock Screen and the Action Button start a voice
-//  conversation, as Talk to Conduit does, or open Conduit on a new chat
+//  conversation, as Talk to Pandora does, or open Pandora on a new chat
 //  with a voice message already recording, as Start Voice Message does.
 //  Built into the app and the widget extension, as the New Chat control's
 //  is (NewChatControlIntent.swift): an `OpenIntent`, so `perform()` runs in
@@ -20,7 +20,7 @@ import Foundation
 struct OpenTalkIntent: OpenIntent {
     static let title: LocalizedStringResource = "Talk"
     static let description = IntentDescription("Open Pandora and start a voice conversation.")
-    /// Talk to Conduit is the one Shortcuts and Siri list.
+    /// Talk to Pandora is the one Shortcuts and Siri list.
     static let isDiscoverable: Bool = false
 
     @Parameter(title: "Talk")

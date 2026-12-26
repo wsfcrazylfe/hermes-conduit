@@ -1,9 +1,9 @@
 //
 //  HermesRingtones.swift
-//  Conduit
+//  Pandora
 //
 //  The sound a call from Hermes rings with (issue 2445): iOS's own
-//  ringtone, or one of the tones Conduit ships, for every bot or for one
+//  ringtone, or one of the tones Pandora ships, for every bot or for one
 //  bot alone, so a call can be told from a person's and one bot's from
 //  another's by ear. CallKit rings only with the system's default or a
 //  sound file in the app bundle: an app can't use the ringtones in iOS's

@@ -4,10 +4,10 @@ import Security
 /// What the Pulse widget reads Pulse with (issue 2190): the dashboard in
 /// use, a host pass for it (as the Location Push extension's, see
 /// LocationHostClient.swift) and the Pulse features its plugin serves.
-/// Conduit keeps it in the notifications App Group's Keychain while a Pulse
+/// Pandora keeps it in the notifications App Group's Keychain while a Pulse
 /// widget is on the Home Screen, and removes it otherwise, so the widget
 /// reloads with fresh cards (every Pulse push asks it to, and WidgetKit
-/// every so often) without Conduit running.
+/// every so often) without Pandora running.
 struct PulseWidgetAccess: Codable, Equatable {
     let dashboardID: UUID
     let pass: LocationHostPass
@@ -95,7 +95,7 @@ enum WidgetAccessKeychain {
 
 /// The widget's rows from Pulse's feed as the plugin answers it: the same
 /// cards the Pulse screen lists open, with the buttons it offers them
-/// (ConduitTests check this against PulseCard and AppState, which the
+/// (PandoraTests check this against PulseCard and AppState, which the
 /// screen uses).
 enum PulseWidgetFeed {
     static let base = "/api/plugins/conduit_push/pulse"

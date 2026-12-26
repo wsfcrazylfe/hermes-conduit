@@ -2,11 +2,11 @@ import Foundation
 
 /// Reply on a finished reply's push (issue 3607): the push's category
 /// carries a Reply button that takes text (and the keyboard's dictation).
-/// Sending opens Conduit at the push's chat and sends the words there, as
+/// Sending opens Pandora at the push's chat and sends the words there, as
 /// typed in its composer, so nothing is sent without the user's Send.
 /// Shared with the Notification Service Extension, which gives a verified
 /// reply push the category; the app registers it (NotificationCategories)
-/// and sends the words (ConduitApp, after the push's route opened its chat).
+/// and sends the words (PandoraApp, after the push's route opened its chat).
 enum ChatReplyNotifications {
     static let categoryIdentifier = "CHAT_REPLY"
     static let replyActionIdentifier = "CHAT_REPLY_SEND"

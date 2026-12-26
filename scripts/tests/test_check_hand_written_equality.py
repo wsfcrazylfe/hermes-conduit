@@ -32,9 +32,9 @@ struct Notice: Equatable {
 
 class HandWrittenEqualityTests(unittest.TestCase):
     def test_a_new_hand_written_equality_fails(self):
-        problems = check.find_problems({"Conduit/A.swift": HAND}, allowed={})
+        problems = check.find_problems({"Pandora/A.swift": HAND}, allowed={})
         self.assertEqual(len(problems), 1)
-        self.assertIn("Conduit/A.swift: 1 hand-written", problems[0])
+        self.assertIn("Pandora/A.swift: 1 hand-written", problems[0])
 
     def test_nonisolated_counts_too(self):
         self.assertEqual(check.count(NONISOLATED), 1)
@@ -69,15 +69,15 @@ class HandWrittenEqualityTests(unittest.TestCase):
         self.assertIn("expected 3", problems[0])
 
     def test_synthesized_and_commented_pass(self):
-        self.assertEqual(check.find_problems({"Conduit/A.swift": SYNTHESIZED}, allowed={}), [])
+        self.assertEqual(check.find_problems({"Pandora/A.swift": SYNTHESIZED}, allowed={}), [])
 
     def test_an_allowance_holds_and_only_shrinks(self):
-        self.assertEqual(check.find_problems({"Conduit/A.swift": HAND}, allowed={"Conduit/A.swift": 1}), [])
-        over = check.find_problems({"Conduit/A.swift": HAND + NONISOLATED}, allowed={"Conduit/A.swift": 1})
+        self.assertEqual(check.find_problems({"Pandora/A.swift": HAND}, allowed={"Pandora/A.swift": 1}), [])
+        over = check.find_problems({"Pandora/A.swift": HAND + NONISOLATED}, allowed={"Pandora/A.swift": 1})
         self.assertIn("allowed 1", over[0])
-        under = check.find_problems({"Conduit/A.swift": SYNTHESIZED}, allowed={"Conduit/A.swift": 1})
+        under = check.find_problems({"Pandora/A.swift": SYNTHESIZED}, allowed={"Pandora/A.swift": 1})
         self.assertIn("lower its entry", under[0])
-        gone = check.find_problems({}, allowed={"Conduit/A.swift": 1})
+        gone = check.find_problems({}, allowed={"Pandora/A.swift": 1})
         self.assertIn("not found", gone[0])
 
     def test_the_repository_passes(self):

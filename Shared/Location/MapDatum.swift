@@ -1,10 +1,10 @@
 //
 //  MapDatum.swift
-//  Conduit
+//  Pandora
 //
 //  Apple Maps in mainland China works in GCJ-02, the shifted datum Chinese
 //  law requires: its tiles, search results and routes sit a few hundred
-//  metres from the WGS-84 that Core Location measures (#1122). Conduit
+//  metres from the WGS-84 that Core Location measures (#1122). Pandora
 //  keeps saved places and fixes in WGS-84 and converts where MapKit is on
 //  the other side: what MapKit hands back is read with `fromMap`, what is
 //  drawn or routed in MapKit goes through `toMap`. Outside mainland China

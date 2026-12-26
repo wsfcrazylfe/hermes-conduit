@@ -34,7 +34,7 @@ class DiscoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             make_repo(root, ["AlphaTests"])
-            (root / "ConduitTests" / "CopyAlphaTests.swift").write_text(
+            (root / "PandoraTests" / "CopyAlphaTests.swift").write_text(
                 "final class AlphaTests: XCTestCase {}\n", encoding="utf-8")
             discovery = discovery_from_tree(root)
             self.assertTrue(any("duplicate" in e for e in discovery["errors"]))
@@ -43,17 +43,17 @@ class DiscoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             make_repo(root, [], [], extra_files={
-                "ConduitTests/BrokenTests.swift":
+                "PandoraTests/BrokenTests.swift":
                     "final class BrokenTests: SomeService {}\n"})
             discovery = discovery_from_tree(root)
             self.assertTrue(any("malformed" in e for e in discovery["errors"]))
 
     def test_transitive_test_class_is_planned(self):
         content = {
-            "ConduitTests/BaseTests.swift":
+            "PandoraTests/BaseTests.swift":
                 "import XCTest\nclass BaseTests: XCTestCase {\n"
                 "    func testBaseBehavior() {}\n}\n",
-            "ConduitTests/SubTests.swift":
+            "PandoraTests/SubTests.swift":
                 "final class SubTests: BaseTests {}\n",
         }
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,7 +63,7 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_helper_mock_is_not_planned(self):
         content = {
-            "ConduitTests/Support.swift":
+            "PandoraTests/Support.swift":
                 "import XCTest\nclass TestSupportBase: XCTestCase {}\n"
                 "final class MockGateway: TestSupportBase {}\n",
         }
@@ -122,7 +122,7 @@ class CliTests(unittest.TestCase):
     def test_validate_cli_fails_on_duplicate(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(make_repo(Path(tmp), ["AlphaTests"]))
-            (root / "ConduitTests" / "Again.swift").write_text(
+            (root / "PandoraTests" / "Again.swift").write_text(
                 "final class AlphaTests: XCTestCase {}\n", encoding="utf-8")
             proc = subprocess.run(
                 [sys.executable, str(Path(SCRIPTS_DIR) / "plan-tests.py"),
@@ -156,7 +156,7 @@ class XctestrunAuditTests(unittest.TestCase):
         import plistlib
         path = Path(tmp) / "test.xctestrun"
         with open(path, "wb") as fh:
-            plistlib.dump({"ConduitTests": {"TestHostPath": strings[0],
+            plistlib.dump({"PandoraTests": {"TestHostPath": strings[0],
                                             "TestBundlePath": strings[1]}}, fh)
         return str(path)
 

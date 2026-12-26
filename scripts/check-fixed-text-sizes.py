@@ -38,7 +38,7 @@ import os
 import re
 import sys
 
-SOURCE_DIRS = ("Conduit",)
+SOURCE_DIRS = ("Pandora",)
 TEXT_START = re.compile(r"\bText\s*\(")
 FIXED_SIZE = re.compile(r"\.system\(size:\s*\d")
 EXEMPTION = "// Fixed size:"

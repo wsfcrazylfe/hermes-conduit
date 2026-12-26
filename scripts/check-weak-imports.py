@@ -61,7 +61,7 @@ BANNED = {
     "_$s10Foundation4DateV2geoiySbAC_ACtFZ": "Date.>=, back-deployed before iOS/watchOS 27.2",
 }
 
-# Frameworks a supported OS lacks, so a strong link stops Conduit at launch
+# Frameworks a supported OS lacks, so a strong link stops Pandora at launch
 # there; project.yml weak-links each (`sdk: ... weak: true`).
 WEAK_FRAMEWORKS = {
     "ActivityKit": "macOS 14 has none for iPhone and iPad apps (issue 1877)",
@@ -612,7 +612,7 @@ def main():
     if problems:
         print("Foundation's back-deployed Date comparisons crash on early 27.2 betas "
               "(see Shared/DateOrder/DateOrder.swift), and a strongly linked framework "
-              "or symbol an OS lacks stops Conduit at launch there, a Mac included "
+              "or symbol an OS lacks stops Pandora at launch there, a Mac included "
               "(project.yml weak: true).")
         return 1
     print(f"check-weak-imports: {checked} OK")

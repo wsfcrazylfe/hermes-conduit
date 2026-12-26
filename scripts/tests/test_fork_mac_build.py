@@ -51,7 +51,7 @@ class ForkMacBuildTests(unittest.TestCase):
             env=dict(os.environ, PATH=self.tmp + os.pathsep + os.environ["PATH"], STUB=self.tmp,
                      GH_TOKEN="stub", **env))
 
-    def _smoke(self, changed="Conduit/App.swift", trusted="false", labels=(), event="pull_request"):
+    def _smoke(self, changed="Pandora/App.swift", trusted="false", labels=(), event="pull_request"):
         out, summary = os.path.join(self.tmp, "out"), os.path.join(self.tmp, "summary")
         for path in (out, summary):
             open(path, "w").close()

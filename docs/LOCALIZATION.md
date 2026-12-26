@@ -1,6 +1,6 @@
 # Localization
 
-Conduit's UI languages are data, not code. Adding a language means adding
+Pandora's UI languages are data, not code. Adding a language means adding
 its translations to the String Catalogs and passing CI; no Swift or tooling
 change is needed.
 
@@ -10,13 +10,13 @@ change is needed.
   development region. Catalog keys are the English source strings, and any
   key a language lacks falls back to them.
 - **Shipped languages**: every other language that appears in
-  `Conduit/Localizable.xcstrings`, a feature table in `Conduit/Strings/`,
+  `Pandora/Localizable.xcstrings`, a feature table in `Pandora/Strings/`,
   `AppShortcuts.xcstrings` or `InfoPlist.xcstrings`, except drafts. At runtime `AppLocalizations` reads
   them from the built app's lproj folders, and the App language picker
   offers System Default plus each one, labelled by its own translation of
   the `Name of this language` entry.
-- **Draft languages**: identifiers listed in `Conduit/Info.plist` under
-  `ConduitDraftLanguages`. A draft can be partial. The last build phase
+- **Draft languages**: identifiers listed in `Pandora/Info.plist` under
+  `PandoraDraftLanguages`. A draft can be partial. The last build phase
   (`scripts/strip-draft-localizations.py`) removes its lproj from the app,
   so it is not listed on the App Store, not offered in iOS Settings or the
   picker, and never shown under System Default.
@@ -27,7 +27,7 @@ change is needed.
    Use the identifier Xcode offers: the bare language code (`ja`, `fr`)
    unless a regional or script variant is deliberate (`pt-BR`, `zh-Hant`).
 2. While the translation is incomplete, add the identifier to
-   `ConduitDraftLanguages`. Drafts can land on `main` in small pieces.
+   `PandoraDraftLanguages`. Drafts can land on `main` in small pieces.
 3. Translate every entry in every catalog (Localizable, the feature
    tables, AppShortcuts and InfoPlist). Translate
    `Name of this language` as the language's own name (for example 日本語).
@@ -37,11 +37,11 @@ change is needed.
    (English: `stop|stop talking|be quiet`).
 4. Run `python3 scripts/check-l10n-coverage.py --repo-root .`. It lists
    what is missing or malformed and says when a draft is complete.
-5. Remove the identifier from `ConduitDraftLanguages`. The language now
+5. Remove the identifier from `PandoraDraftLanguages`. The language now
    ships. If a local build doesn't show it in the picker, clean the build
    folder once: the strip phase deleted its lproj from the earlier build.
 
-To preview a draft in the simulator, remove it from `ConduitDraftLanguages`
+To preview a draft in the simulator, remove it from `PandoraDraftLanguages`
 in your working copy only.
 
 ## Feature tables
@@ -52,10 +52,10 @@ conflicting in one huge catalog:
 
 | Table | Holds the strings of |
 |---|---|
-| `Conduit/Strings/Bots.xcstrings` | Bots, Bot Chat, delegation, capabilities, skills, tools and plugins pages, helper models |
+| `Pandora/Strings/Bots.xcstrings` | Bots, Bot Chat, delegation, capabilities, skills, tools and plugins pages, helper models |
 | `Chat.xcstrings` | Chats list, the chat screen, composer, transcript, cards, sidebar, workspace and artifacts |
 | `Connection.xcstrings` | sign-in, connection setup and repair, dashboards, gateway restart, credentials, custom headers, certificates |
-| `Notifications.xcstrings` | the Conduit plugin, push notifications, reply sources, crash reports |
+| `Notifications.xcstrings` | the Pandora plugin, push notifications, reply sources, crash reports |
 | `Phone.xcstrings` | phone sync, Health, location, Shortcuts and App Intents, Ask Hermes about the screen |
 | `Pulse.xcstrings` | Pulse, its settings and looks |
 | `Rooms.xcstrings` | rooms, group chats, Multiplayer people, links and invites |
@@ -63,9 +63,9 @@ conflicting in one huge catalog:
 | `Tasks.xcstrings` | Kanban and scheduled jobs |
 | `Voice.xcstrings` | voice modes, live calls, dictation, read aloud, wake phrase |
 | `WatchCarPlay.xcstrings` | the iPhone side of the Apple Watch and CarPlay |
-| `Conduit/Localizable.xcstrings` | the shared table: keys more than one feature uses, SwiftUI literal keys, and everything Shared/ and the extensions read |
+| `Pandora/Localizable.xcstrings` | the shared table: keys more than one feature uses, SwiftUI literal keys, and everything Shared/ and the extensions read |
 
-`LocalizationTable` (`Conduit/Services/AppLanguage.swift`) has a case for
+`LocalizationTable` (`Pandora/Services/AppLanguage.swift`) has a case for
 each, and a call names one:
 
 ```swift
@@ -78,14 +78,14 @@ AppLocalization.string("Cancel")   // no table: Localizable
   calls go; a new file takes its feature's table.
 - **A key lives in one table.** When a second feature starts using a key,
   move it to Localizable and drop `table:` from its calls:
-  `python3 scripts/l10n.py move "Voice replies" --catalog Conduit/Strings/Voice.xcstrings --to Conduit/Localizable.xcstrings`.
+  `python3 scripts/l10n.py move "Voice replies" --catalog Pandora/Strings/Voice.xcstrings --to Pandora/Localizable.xcstrings`.
   The checker names the table a key is in when a call looks in the wrong one.
 - **Only the app's own sources name a table.** `Shared/`, the extensions
   and the files the Watch compiles too carry only Localizable, so their
   keys stay there. So do SwiftUI literal keys (`Text("…")`,
   `Button("…")`), which always look in Localizable.
 - A new feature table is a new `LocalizationTable` case and its catalog
-  in `Conduit/Strings/`, in the same change.
+  in `Pandora/Strings/`, in the same change.
 
 Xcode's string extraction stays off (`SWIFT_EMIT_LOC_STRINGS: NO` in
 `project.yml`): the compiler can't see which table a call names, so it
@@ -140,7 +140,7 @@ put both forms in the catalog. The checker reads an interpolation as an
 write counts that way; a plain `\(remaining)` is read as `%@` and never
 finds its key at runtime.
 
-Durations and lists Conduit formats itself use
+Durations and lists Pandora formats itself use
 `AppLocalization.formattingLocale`, so they follow the UI language
 (`DateComponentsFormatter`, `.formatted(.list(…))`).
 
@@ -174,7 +174,7 @@ availability`, not `availability.title == "Ready"`).
 
 The Notification Service Extension writes every encrypted push's words in
 the App Language (#1144), from the app's catalog (`NotificationCopy`,
-`ConduitNotificationService/NotificationLocalization.swift`). The app
+`PandoraNotificationService/NotificationLocalization.swift`). The app
 mirrors its App Language into the notifications App Group for it. The
 phone writes the chrome and the host sends the content: the title comes
 from the event type, or from the `title_label` the notifier plugin sends,
@@ -183,7 +183,7 @@ joined with the chat's `session_title` and where the chat lives
 as written), and the subtitle names the profile. How much of that shows is Show in notifications (Chat names for a new
 registration): Generic keeps
 the generic title and body for the type; Chat names shows the title
-Conduit writes and the profile over the generic body; Full previews adds
+Pandora writes and the profile over the generic body; Full previews adds
 the host's own text as the body. A plaintext
 push from a pairing without encryption still shows the relay's English
 copy.
@@ -192,8 +192,8 @@ copy.
 
 Hermes writes an approval's explanation in English. The texts it is known
 to write (a flagged command's pattern, the protected-file warning, the
-consent prompts) are keys in both `Conduit/Localizable.xcstrings` and
-`ConduitWatch/Localizable.xcstrings`, and `HermesApprovalText`
+consent prompts) are keys in both `Pandora/Localizable.xcstrings` and
+`PandoraWatch/Localizable.xcstrings`, and `HermesApprovalText`
 (`Shared/Approvals/`) shows them in the App Language on every card, voice
 line, notification and the Watch (#1589). A text it doesn't know shows as
 Hermes sent it. When Hermes adds or rewords one, add its English as Hermes
@@ -206,10 +206,10 @@ writes it to `HermesApprovalText` and translate it in both catalogs.
 - every localizable call site resolves to a key in the table it names
   (Localizable when it names none) whose placeholder types (`%@` vs
   `%lld`) match what the code passes;
-- each `LocalizationTable` case has its catalog in `Conduit/Strings/` and
+- each `LocalizationTable` case has its catalog in `Pandora/Strings/` and
   each catalog there its case; a key lives in one of the app's tables; a
   Swift file names at most one feature table; only the app's own
-  sources under `Conduit/` name one; and no feature-table key is spelled
+  sources under `Pandora/` name one; and no feature-table key is spelled
   as a literal in `Shared/` or an extension, whose own lookup helpers
   (`WidgetLocalization`) read only Localizable;
 - every shipped language translates every key in every catalog, with
@@ -218,9 +218,9 @@ writes it to `HermesApprovalText` and translate it in both catalogs.
   key (labels excepted, see above), and no count is passed as
   `String(count)` in front of a plural noun;
 - no SwiftUI title gets a raw string literal as a ternary branch;
-- no raw string literal reaches one of Conduit's own String display
+- no raw string literal reaches one of Pandora's own String display
   parameters (`STRING_DISPLAY_PARAMETERS` in the checker:
-  `SettingsMetricRow(label:value:)`, `ConduitSettingsSection(title:)`,
+  `SettingsMetricRow(label:value:)`, `PandoraSettingsSection(title:)`,
   `homeSection(_:)` and other views and helpers that show a `String` with
   `Text(title)`), directly, as a ternary branch, as an operand of a `??`
   chain or in an array; no display property (`STRING_DISPLAY_PROPERTIES`:

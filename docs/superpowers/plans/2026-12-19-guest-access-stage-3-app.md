@@ -74,10 +74,10 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
 ### Task 1: Protocol v3 in Swift, checked against the plugin's vectors
 
 **Files:**
-- Modify: `Conduit/Services/Guests/GuestSession.swift` (bodies for upload, attach, file, push; send with files and voice), `Conduit/Services/Guests/GuestAccessStore.swift` (`GuestBot.avatar`, `GuestAccess.features`, `GuestAccess.pushDashboardID`, `GuestAccess.pushKid`), `Conduit/Services/Guests/GuestJoin.swift` (welcome `features` and avatars)
-- Create: `Conduit/Services/Guests/GuestFilesProtocol.swift`
-- Modify: `ConduitTests/Fixtures/guest_vectors.json` (copied from notifier main)
-- Test: `ConduitTests/GuestAccessTests+Files.swift`
+- Modify: `Pandora/Services/Guests/GuestSession.swift` (bodies for upload, attach, file, push; send with files and voice), `Pandora/Services/Guests/GuestAccessStore.swift` (`GuestBot.avatar`, `GuestAccess.features`, `GuestAccess.pushDashboardID`, `GuestAccess.pushKid`), `Pandora/Services/Guests/GuestJoin.swift` (welcome `features` and avatars)
+- Create: `Pandora/Services/Guests/GuestFilesProtocol.swift`
+- Modify: `PandoraTests/Fixtures/guest_vectors.json` (copied from notifier main)
+- Test: `PandoraTests/GuestAccessTests+Files.swift`
 
 **Interfaces:**
 - Produces:
@@ -108,7 +108,7 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
   - `testUploadIDShape`: matches `^\d{8}-[0-9a-f]{32}$` for a fixed date in UTC.
   - `testChunkCount`: `chunkCount(98_304) == 1` and `chunkCount(98_305) == 2`. `chunkCount(0) == 1` (the plugin's `max(1, ceil(size / CHUNK_BYTES))`).
   - `testStageTwoRecordsStillDecode`: a stage 2 `GuestAccess` JSON without the new keys decodes with `features == []`.
-- [ ] **Step 2:** Copy the fixture: `curl -sf https://raw.githubusercontent.com/kaishi00/hermes-conduit-notifier/main/tests/fixtures/guest_vectors.json -o ConduitTests/Fixtures/guest_vectors.json`. Run `GuestAccessTests` on the Mac over RC. Expected: the new tests FAIL to compile or fail.
+- [ ] **Step 2:** Copy the fixture: `curl -sf https://raw.githubusercontent.com/kaishi00/hermes-conduit-notifier/main/tests/fixtures/guest_vectors.json -o PandoraTests/Fixtures/guest_vectors.json`. Run `GuestAccessTests` on the Mac over RC. Expected: the new tests FAIL to compile or fail.
 - [ ] **Step 3:** Implement. `GuestJSON` keeps member order, so build each body in the plugin's key order. Read the order from the vector, not from memory. `features` comes from the welcome (`GuestJoin`) and from every `guest.bots` reply (`refreshBots`).
 - [ ] **Step 4:** Run `GuestAccessTests`. Expected: PASS.
 - [ ] **Step 5:** Commit "Guest access: protocol v3 bodies for files, cards and notifications".
@@ -116,8 +116,8 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
 ### Task 2: `GuestUploads`: picked files to the owner, resumable
 
 **Files:**
-- Create: `Conduit/Services/Guests/GuestUploads.swift`
-- Test: `ConduitTests/GuestAccessTests+Uploads.swift`
+- Create: `Pandora/Services/Guests/GuestUploads.swift`
+- Test: `PandoraTests/GuestAccessTests+Uploads.swift`
 
 **Interfaces:**
 - Consumes: Task 1's `uploadChunk`, `attach` and `GuestFilesProtocol`.
@@ -146,8 +146,8 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
 ### Task 3: `GuestDownloads`: offers to files on disk
 
 **Files:**
-- Create: `Conduit/Services/Guests/GuestDownloads.swift`
-- Test: `ConduitTests/GuestAccessTests+Downloads.swift`
+- Create: `Pandora/Services/Guests/GuestDownloads.swift`
+- Test: `PandoraTests/GuestAccessTests+Downloads.swift`
 
 **Interfaces:**
 - Consumes: Task 1's `fileWindow`.
@@ -174,8 +174,8 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
 ### Task 4: Messages carry files, cards and pictures, and a send carries files and a voice message
 
 **Files:**
-- Modify: `Conduit/Services/Guests/GuestSession.swift` (`GuestMessage` gains `files: [GuestFile]`, `cards: GuestCards?` and `missingPictures: Int`; the page parse; `send` with files), `Conduit/Services/Guests/GuestTranscript.swift` (`State.done` keeps `files` and `cards` from the last part), `Conduit/Views/Guests/GuestChatModel.swift` (`Reply.done(text:files:cards:)`; `send(text:files:voice:)` calls `storeAll`, then `session.send`, then `finished`)
-- Test: `ConduitTests/GuestAccessTests+Transcript.swift`, `ConduitTests/GuestAccessTests+Session.swift`
+- Modify: `Pandora/Services/Guests/GuestSession.swift` (`GuestMessage` gains `files: [GuestFile]`, `cards: GuestCards?` and `missingPictures: Int`; the page parse; `send` with files), `Pandora/Services/Guests/GuestTranscript.swift` (`State.done` keeps `files` and `cards` from the last part), `Pandora/Views/Guests/GuestChatModel.swift` (`Reply.done(text:files:cards:)`; `send(text:files:voice:)` calls `storeAll`, then `session.send`, then `finished`)
+- Test: `PandoraTests/GuestAccessTests+Transcript.swift`, `PandoraTests/GuestAccessTests+Session.swift`
 
 **Interfaces:**
 - Consumes: Tasks 1 to 3.
@@ -201,8 +201,8 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
 ### Task 5: Bot pictures
 
 **Files:**
-- Modify: `Conduit/Views/Guests/GuestJoinView.swift` (`GuestBotAvatar` draws the cached picture, else the starter face), `Conduit/Services/Guests/GuestApp.swift` (one `GuestDownloads` per owner, shared with the chats)
-- Test: `ConduitTests/GuestAccessTests+Views.swift`
+- Modify: `Pandora/Views/Guests/GuestJoinView.swift` (`GuestBotAvatar` draws the cached picture, else the starter face), `Pandora/Services/Guests/GuestApp.swift` (one `GuestDownloads` per owner, shared with the chats)
+- Test: `PandoraTests/GuestAccessTests+Views.swift`
 
 **Interfaces:**
 - Consumes: Task 1's `GuestBot.avatar` and Task 3's `GuestDownloads`.
@@ -217,10 +217,10 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
 ### Task 6: The chat and the composer
 
 **Files:**
-- Create: `Conduit/Views/Guests/GuestMessageMedia.swift`, which holds `GuestFilesView` (pictures in a `PictureGridLayout`, audio in `InlineAudioClipView`, other files as rows), `GuestCardsView` (`RichCardsView` with a `RichCardActionContext`) and `GuestMissingPicturesTile`
-- Create: `Conduit/Views/Guests/GuestComposer.swift`. It holds the text field and Send/Stop moved out of `GuestChatView`, the + menu (Photos, Camera, File), the strip of staged items with a remove ✕ each, and the hold-to-record mic. The mic uses `VoiceMessageRecorder.shared`, and `Recording.transcript` goes as `words` when `transcriptIsComplete`.
-- Modify: `Conduit/Views/Guests/GuestChatView.swift`
-- Test: `ConduitTests/GuestAccessTests+Views.swift`
+- Create: `Pandora/Views/Guests/GuestMessageMedia.swift`, which holds `GuestFilesView` (pictures in a `PictureGridLayout`, audio in `InlineAudioClipView`, other files as rows), `GuestCardsView` (`RichCardsView` with a `RichCardActionContext`) and `GuestMissingPicturesTile`
+- Create: `Pandora/Views/Guests/GuestComposer.swift`. It holds the text field and Send/Stop moved out of `GuestChatView`, the + menu (Photos, Camera, File), the strip of staged items with a remove ✕ each, and the hold-to-record mic. The mic uses `VoiceMessageRecorder.shared`, and `Recording.transcript` goes as `words` when `transcriptIsComplete`.
+- Modify: `Pandora/Views/Guests/GuestChatView.swift`
+- Test: `PandoraTests/GuestAccessTests+Views.swift`
 
 **Interfaces:**
 - Consumes: Tasks 2 to 5.
@@ -250,10 +250,10 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
 ### Task 7: Notifications
 
 **Files:**
-- Modify: `Conduit/Services/PushNotificationService.swift`. Add `func guestPairing(dashboardID: UUID) async throws -> (code: String, relayURL: URL, installationID: String)`, which wraps `requestPairingCode` and first runs `enable()` when the device has no registration. Add `func saveGuestKey(kid: String, secret: Data, gatewayID: String, dashboardID: UUID) -> Bool` and `func removeGuestKey(kid: String)`, both over the shared `E2EKeyStoring`.
-- Create: `Conduit/Services/Guests/GuestNotifications.swift`. It holds `turnOn(owner:)`, `turnOff(owner:)` and `static func route(_ payload: [String: Any]) -> GuestRoute?`, where `struct GuestRoute { let owner: String; let bot: String?; let chat: String? }`.
-- Modify: `Conduit/ConduitApp.swift` (`didReceive`: a payload whose routing has `guest` goes to `GuestApp.open(route)` before any dashboard handling, and skips `releaseLaunchDashboardChoice`), `Conduit/Services/Guests/GuestApp.swift` (`open(_:)`; Leave and revoke call `turnOff` and `GuestDownloads.wipe`), `Conduit/Views/Guests/GuestSettingsView.swift` (a Notifications toggle per owner with `"push"`)
-- Test: `ConduitTests/GuestAccessTests+Notifications.swift`
+- Modify: `Pandora/Services/PushNotificationService.swift`. Add `func guestPairing(dashboardID: UUID) async throws -> (code: String, relayURL: URL, installationID: String)`, which wraps `requestPairingCode` and first runs `enable()` when the device has no registration. Add `func saveGuestKey(kid: String, secret: Data, gatewayID: String, dashboardID: UUID) -> Bool` and `func removeGuestKey(kid: String)`, both over the shared `E2EKeyStoring`.
+- Create: `Pandora/Services/Guests/GuestNotifications.swift`. It holds `turnOn(owner:)`, `turnOff(owner:)` and `static func route(_ payload: [String: Any]) -> GuestRoute?`, where `struct GuestRoute { let owner: String; let bot: String?; let chat: String? }`.
+- Modify: `Pandora/PandoraApp.swift` (`didReceive`: a payload whose routing has `guest` goes to `GuestApp.open(route)` before any dashboard handling, and skips `releaseLaunchDashboardChoice`), `Pandora/Services/Guests/GuestApp.swift` (`open(_:)`; Leave and revoke call `turnOff` and `GuestDownloads.wipe`), `Pandora/Views/Guests/GuestSettingsView.swift` (a Notifications toggle per owner with `"push"`)
+- Test: `PandoraTests/GuestAccessTests+Notifications.swift`
 
 **Interfaces:**
 - Consumes: Task 1's `registerPush`, `GuestAccess.pushDashboardID` and `pushKid`.
@@ -285,7 +285,7 @@ The wire protocol is the merged plugin: notifier `guest_protocol.py` (v3 bodies,
 ### Task 8: Strings
 
 **Files:**
-- Modify: `Conduit/Localizable.xcstrings` (via `scripts/l10n.py import FILE --create`)
+- Modify: `Pandora/Localizable.xcstrings` (via `scripts/l10n.py import FILE --create`)
 
 - [ ] **Step 1:** Collect every new string from Tasks 4 to 7 and translate it into all 14 languages, gender-neutral.
 - [ ] **Step 2:** Run `python3 scripts/check-l10n-coverage.py --repo-root .`. Expected: exit 0.

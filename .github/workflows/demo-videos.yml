@@ -1,6 +1,6 @@
 name: Demo videos
 
-# Manual: records the demo video scenes (ConduitScreenshots/DemoVideoTests.swift)
+# Manual: records the demo video scenes (PandoraScreenshots/DemoVideoTests.swift)
 # on a simulator against two demo Hermes dashboards on the same runner, Home
 # and Studio (scripts/app-store/videos/), linked as one owner's own so rooms
 # can hold bots from both, and cuts one MP4 per scene. Never part of the
@@ -147,8 +147,8 @@ jobs:
             set +e
             # Only the UI test target: the unit tests alone outlast the build's time.
             perl -e 'alarm shift; exec @ARGV' 2400 xcodebuild build-for-testing \
-              -project Conduit.xcodeproj -scheme Conduit -destination "id=$udid" -derivedDataPath dd \
-              -only-testing:ConduitScreenshots \
+              -project Pandora.xcodeproj -scheme Pandora -destination "id=$udid" -derivedDataPath dd \
+              -only-testing:PandoraScreenshots \
               -enableCodeCoverage NO COMPILER_INDEX_STORE_ENABLE=NO \
               CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
               DEVELOPMENT_TEAM="" PROVISIONING_PROFILE_SPECIFIER="" > "build-$slug.log" 2>&1
@@ -173,8 +173,8 @@ jobs:
             TEST_RUNNER_CONDUIT_DEMO_DIRECTOR=http://127.0.0.1:8780 \
             TEST_RUNNER_CONDUIT_DEMO_SCENES="$SCENES" \
             perl -e 'alarm shift; exec @ARGV' 2700 xcodebuild test-without-building \
-              -project Conduit.xcodeproj -scheme Conduit -destination "id=$udid" -derivedDataPath dd \
-              -only-testing:ConduitScreenshots/DemoVideoTests/testRecordDemoScenes \
+              -project Pandora.xcodeproj -scheme Pandora -destination "id=$udid" -derivedDataPath dd \
+              -only-testing:PandoraScreenshots/DemoVideoTests/testRecordDemoScenes \
               -resultBundlePath "results/$slug.xcresult" > "results-$slug.log" 2>&1
             trc=$?
             kill -INT "$recorder" 2>/dev/null || true  # already stopped by the test, normally

@@ -1,4 +1,4 @@
-"""Conduit branding follows the system appearance through the AppIcon assets."""
+"""Pandora branding follows the system appearance through the AppIcon assets."""
 import json
 from pathlib import Path
 import re
@@ -20,7 +20,7 @@ class AppIconSurfaceTests(unittest.TestCase):
         self.assertIn("https://example.com", code(source))
 
     def test_login_and_empty_chat_use_the_adaptive_icon(self):
-        views = ROOT / "Conduit/Views"
+        views = ROOT / "Pandora/Views"
         login = code((views / "Login/LoginScreens.swift").read_text(encoding="utf-8"))
         chat = code((views / "ChatView.swift").read_text(encoding="utf-8"))
         for style in ("firstLaunch", "welcomeBack"):
@@ -28,10 +28,10 @@ class AppIconSurfaceTests(unittest.TestCase):
         for source, view in ((login, "LoginHeader"), (chat, "EmptyChatState")):
             with self.subTest(view=view):
                 body = source.split(f"struct {view}: View {{", 1)[1].split("\n}", 1)[0]
-                self.assertRegex(body, r'ConduitAppIconArtwork\(\s*assetName: "AppIconPreview",')
+                self.assertRegex(body, r'PandoraAppIconArtwork\(\s*assetName: "AppIconPreview",')
 
     def test_icon_assets_carry_a_dark_appearance(self):
-        assets = ROOT / "Conduit/Resources/Assets.xcassets"
+        assets = ROOT / "Pandora/Resources/Assets.xcassets"
         for name in ("AppIcon.appiconset", "AppIconPreview.imageset"):
             with self.subTest(asset=name):
                 folder = assets / name
@@ -44,7 +44,7 @@ class AppIconSurfaceTests(unittest.TestCase):
                 self.assertTrue((folder / dark[0]["filename"]).is_file())
 
     def test_widget_mark_carries_a_dark_appearance(self):
-        folder = ROOT / "ConduitWidgets/Resources/Assets.xcassets/WidgetMark.imageset"
+        folder = ROOT / "PandoraWidgets/Resources/Assets.xcassets/WidgetMark.imageset"
         contents = json.loads((folder / "Contents.json").read_text(encoding="utf-8"))
         dark = [
             image for image in contents["images"]

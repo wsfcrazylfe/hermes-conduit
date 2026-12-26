@@ -33,7 +33,7 @@ speaks). Calls go to
 `qwen-audio` realtime model). That model speaks the plan's own voices
 (`longanqian` by default; `longanlingxin`, `longanlingxi`, `longanxiaoxin`,
 `longanlufeng`, or a cloned voice id in `CONDUIT_QWEN_LIVE_VOICE`), so a voice
-typed in Conduit that isn't a `longan` one gives way to the host's. It takes
+typed in Pandora that isn't a `longan` one gives way to the host's. It takes
 voice only: the call screen shows no Camera.
 
 The host asks the plan for a temporary key first. Alibaba documents those for
@@ -41,7 +41,7 @@ pay-as-you-go keys only, so when the plan refuses, the device gets the plan
 key for the call, for the plan's host alone (Eric's ruling, 2026-12-16).
 
 Use the same region for the workspace and key; Singapore is
-`ap-southeast-1`. The host voice is a default. In Conduit's Qwen Live
+`ap-southeast-1`. The host voice is a default. In Pandora's Qwen Live
 settings, enter another supported voice to override it on this device.
 Gemini voice, memory and personality preferences are unaffected.
 `GEMINI_API_KEY` / `GOOGLE_API_KEY` continue to configure Gemini normally.

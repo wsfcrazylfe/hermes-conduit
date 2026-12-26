@@ -22,8 +22,8 @@ workflows:
           set -o pipefail
           mkdir -p ci-logs
           xcodebuild build \
-            -project Conduit.xcodeproj \
-            -scheme Conduit \
+            -project Pandora.xcodeproj \
+            -scheme Pandora \
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath ci-derived-data \
@@ -75,7 +75,7 @@ workflows:
       - name: Build IPA
         script: |
           set -euo pipefail
-          xcode-project build-ipa --project Conduit.xcodeproj --scheme Conduit
+          xcode-project build-ipa --project Pandora.xcodeproj --scheme Pandora
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log

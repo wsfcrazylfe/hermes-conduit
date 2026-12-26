@@ -21,7 +21,7 @@ JSON to http://127.0.0.1:$DIRECTOR_PORT/<action>:
   room the app invited them to, found by name on their invites, and it
   returns once their copy says it started.
 - room-say {"dashboard", "room", "text"}: posts text as that dashboard's
-  person in a room someone else hosts, the way their Conduit does
+  person in a room someone else hosts, the way their Pandora does
   (POST /rooms/copies/messages).
 - stop-recording {}: stops `simctl io recordVideo` (its pid is in the file
   DEMO_RECORDER_PID_FILE names) and returns once the video is written, so the

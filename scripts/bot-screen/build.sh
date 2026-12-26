@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Builds Conduit/Resources/BotScreen/BotScreenViewer.html, the page that draws a bot's
+# Builds Pandora/Resources/BotScreen/BotScreenViewer.html, the page that draws a bot's
 # screen (Bot Screen): noVNC's RFB client (MPL-2.0, the version Hermes Desktop
 # ships) and viewer.js, bundled into one module inlined in the page. The app
-# feeds it the stream (Conduit/Services/BotScreen.swift).
+# feeds it the stream (Pandora/Services/BotScreen.swift).
 #
 #   scripts/bot-screen/build.sh
 set -euo pipefail
@@ -17,12 +17,12 @@ trap 'rm -rf "$work"' EXIT
 cp "$here/viewer.js" "$work/viewer.js"
 (cd "$work" && npx --yes "esbuild@$ESBUILD" viewer.js --bundle --format=esm --minify --target=safari17 \
   --legal-comments=eof --log-level=warning --outfile=bundle.js)
-out="$root/Conduit/Resources/BotScreen/BotScreenViewer.html"
+out="$root/Pandora/Resources/BotScreen/BotScreenViewer.html"
 mkdir -p "$(dirname "$out")"
 {
   cat <<HTML
 <!doctype html>
-<!-- Conduit's Bot Screen viewer. Built by scripts/bot-screen/build.sh from
+<!-- Pandora's Bot Screen viewer. Built by scripts/bot-screen/build.sh from
      scripts/bot-screen/viewer.js and noVNC $NOVNC (https://github.com/novnc/noVNC,
      MPL-2.0; source: https://registry.npmjs.org/@novnc/novnc/-/novnc-$NOVNC.tgz). Don't edit by hand. -->
 <html>

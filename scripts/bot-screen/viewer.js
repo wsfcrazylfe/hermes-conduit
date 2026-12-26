@@ -1,4 +1,4 @@
-// Conduit's Bot Screen viewer: noVNC's RFB client, fed by the app.
+// Pandora's Bot Screen viewer: noVNC's RFB client, fed by the app.
 // The app opens /api/display/ws itself (with the connection's own headers)
 // and passes the bytes through; this page only draws and sends input.
 import RFB from '@novnc/novnc';

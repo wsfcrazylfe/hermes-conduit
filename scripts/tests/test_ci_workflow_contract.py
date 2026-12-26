@@ -584,18 +584,18 @@ class WorkflowContractTests(unittest.TestCase):
         # The same-change skip builds for Markdown in an app or test folder,
         # since the change id counts Markdown only by its words.
         # core.quotePath=false keeps a non-ASCII name unquoted, so it matches.
-        for path in ("Conduit/Resources/Help.md", "ConduitTests/x.md", "Shared/a/b.md",
-                     "Conduit/Resources/日本語.md", '"Conduit/a\\"b.md"'):
+        for path in ("Pandora/Resources/Help.md", "PandoraTests/x.md", "Shared/a/b.md",
+                     "Pandora/Resources/日本語.md", '"Pandora/a\\"b.md"'):
             self.assertTrue(app_markdown.search(path), path)
-        for path in ("docs/FEATURE_MAP.md", "README.md", "Conduit/App.swift"):
+        for path in ("docs/FEATURE_MAP.md", "README.md", "Pandora/App.swift"):
             self.assertFalse(app_markdown.search(path), path)
         # The review plan counts the same Markdown as code (both reviewers).
         review = _read(os.path.join(REPO_ROOT, ".github", "workflows", "opencode-review.yml"))
         code_config = re.search(r"code_config='([^']+)'", review).group(1)
-        self.assertIn("|^(Conduit[^/]*|Shared)/.*\\.md$|", code_config)
+        self.assertIn("|^(Pandora[^/]*|Shared)/.*\\.md$|", code_config)
         # ...and the same-change branch is gated on it and on a non-empty diff.
         self.assertIn("&& changed=$(git -c core.quotePath=false diff --no-renames --name-only HEAD^1 HEAD) && [ -n \"$changed\" ] \\\n"
-                      "            && ! printf '%s\\n' \"$changed\" | grep -E '^\"?(Conduit[^/]*|Shared)/.*\\.md\"?$' >/dev/null; then\n"
+                      "            && ! printf '%s\\n' \"$changed\" | grep -E '^\"?(Pandora[^/]*|Shared)/.*\\.md\"?$' >/dev/null; then\n"
                       "            repo=", step)
         # The lookup takes only a passing Smoke job on another of the PR's
         # commits, built as this PR's merge commit, with a non-empty id.
@@ -609,12 +609,12 @@ class WorkflowContractTests(unittest.TestCase):
 
         self.assertTrue(skips("README.md", "docs/FEATURE_MAP.md", "designs/x.md", "LICENSE",
                               "opencode.json", ".coderabbit.yaml", ".github/workflows/opencode-review.yml"))
-        for path in (".github/workflows/ci.yml", "Conduit/Resources/Help.md", "Shared/notes.md",
-                     "ConduitWatch/README.md", "ConduitTests/fixture.md", "scripts/ci-gate.py",
-                     "project.yml", "Conduit/App.swift"):
+        for path in (".github/workflows/ci.yml", "Pandora/Resources/Help.md", "Shared/notes.md",
+                     "PandoraWatch/README.md", "PandoraTests/fixture.md", "scripts/ci-gate.py",
+                     "project.yml", "Pandora/App.swift"):
             self.assertFalse(skips("README.md", path), path)
         # A Swift file moved to docs/ lists its old name too, so it builds.
-        self.assertFalse(skips("Conduit/X.swift", "docs/X.md"))
+        self.assertFalse(skips("Pandora/X.swift", "docs/X.md"))
 
     def _needs_build_script(self):
         step = _step_text(self._job_text("plan"), "Does the change need the macOS build")
@@ -895,8 +895,8 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertEqual(smoke_for([".github/workflows/nightly.yml"]), "smoke=false")
         # Any passing run of the previous commit counts, beside failed reruns.
         self.assertEqual(smoke_for(["docs/x.md"], before_runs=("failure", "success")), "smoke=false")
-        for paths in (["Conduit/App.swift"], ["docs/x.md", "scripts/ci-gate.py"],
-                      [".github/workflows/ci.yml"], ["Conduit/Resources/Help.md"]):
+        for paths in (["Pandora/App.swift"], ["docs/x.md", "scripts/ci-gate.py"],
+                      [".github/workflows/ci.yml"], ["Pandora/Resources/Help.md"]):
             self.assertEqual(smoke_for(paths), "smoke=true", paths)
         # The previous commit's push run was cancelled while it waited (no
         # passing run), failed, or GitHub can't say: that commit was never built.
@@ -907,7 +907,7 @@ class WorkflowContractTests(unittest.TestCase):
         # A merge commit into linked-rooms or all-live reads everything it
         # brings in: docs only skips, code from the second parent builds.
         self.assertEqual(smoke_for(["docs/x.md"], shape="merge"), "smoke=false")
-        self.assertEqual(smoke_for(["Conduit/App.swift"], shape="merge"), "smoke=true")
+        self.assertEqual(smoke_for(["Pandora/App.swift"], shape="merge"), "smoke=true")
         # Several commits pushed at once (even all docs), or a new branch, build.
         self.assertEqual(smoke_for(["docs/x.md"], shape="two"), "smoke=true")
         self.assertEqual(smoke_for(["docs/x.md"], before="other"), "smoke=true")
@@ -944,7 +944,7 @@ class WorkflowContractTests(unittest.TestCase):
             ''')
         script = fixtures + self._needs_build_script()
         for path, reason in (("docs/guide.md", "only docs and config"),
-                             ("Conduit/App.swift", "same as at previous")):
+                             ("Pandora/App.swift", "same as at previous")):
             with self.subTest(path=path), tempfile.TemporaryDirectory() as tmp:
                 output = os.path.join(tmp, "out")
                 summary = os.path.join(tmp, "summary")
@@ -1042,7 +1042,7 @@ class WorkflowContractTests(unittest.TestCase):
     def test_unit_smoke_step_runs_the_curated_classes_once_and_retries_no_test(self):
         unit = _step_text(self._job_text("smoke"), "Run the curated unit smoke classes")
         self.assertIn('UNIT_CLASSES: "${{ needs.plan.outputs.unit-csv }}"', unit)
-        self.assertIn("-only-testing:ConduitTests/", unit)
+        self.assertIn("-only-testing:PandoraTests/", unit)
         self.assertEqual(1, unit.count("xcodebuild test-without-building"),
                          "the curated unit classes are ONE invocation")
         for flag in ("-parallel-testing-enabled NO",
@@ -1063,7 +1063,7 @@ class WorkflowContractTests(unittest.TestCase):
                       "the failing cases must reach an annotation")
 
     def test_a_pr_smoke_builds_only_its_selected_tests(self):
-        """A PR's Smoke builds the ConduitTests files its selected classes need
+        """A PR's Smoke builds the PandoraTests files its selected classes need
         (smoke-test-sources.py): every test file recompiled on about three in
         four PR runs (2026-12-02). Pushes build every test, and a PR whose
         selection misses a helper builds every test from project.yml."""
@@ -1099,21 +1099,21 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertNotIn("- target:", overlay)
 
     def test_app_only_overlay_keeps_every_package(self):
-        """project-tests.yml REPLACEs the Conduit target's dependencies, so it
-        lists every package project.yml's Conduit target uses again: missing
+        """project-tests.yml REPLACEs the Pandora target's dependencies, so it
+        lists every package project.yml's Pandora target uses again: missing
         SwiftMath (#3580) failed every nightly unit and timing build on
         2026-11-30 with "Unable to resolve module dependency"."""
         def conduit_packages(path, key):
-            # The Conduit target's own list under `key`, and nothing from any
+            # The Pandora target's own list under `key`, and nothing from any
             # other target: its block runs to the next target, the list to the
             # next key of the target (no PyYAML on the CI image).
             spec = _read(os.path.join(REPO_ROOT, path))
             targets = spec.split("\ntargets:\n", 1)[1]
-            block = re.search(r"^  Conduit:\n(.*?)(?=^  \S|\Z)", targets, re.M | re.S)
-            self.assertIsNotNone(block, f"{path} has a Conduit target")
+            block = re.search(r"^  Pandora:\n(.*?)(?=^  \S|\Z)", targets, re.M | re.S)
+            self.assertIsNotNone(block, f"{path} has a Pandora target")
             listed = re.search(r"^    " + re.escape(key) + r":\n((?:      .*\n|[ \t]*\n)*)",
                                block.group(1), re.M)
-            self.assertIsNotNone(listed, f"{path}'s Conduit target has {key}")
+            self.assertIsNotNone(listed, f"{path}'s Pandora target has {key}")
             return set(re.findall(r"^      - package: (\S+)", listed.group(1), re.M))
 
         app_packages = conduit_packages("project.yml", "dependencies")
@@ -1204,7 +1204,7 @@ class WorkflowContractTests(unittest.TestCase):
     def test_ui_smoke_step_runs_the_curated_classes(self):
         ui = _step_text(self._job_text("smoke"), "Run the curated UI smoke suite")
         self.assertIn('UI_CLASSES: "${{ needs.plan.outputs.ui-csv }}"', ui)
-        self.assertIn("-only-testing:ConduitUITests/", ui)
+        self.assertIn("-only-testing:PandoraUITests/", ui)
         self.assertNotIn("-test-iterations", ui)
         self.assertNotIn("-retry-tests-on-failure", ui)
         self.assertIn("one targeted retry", ui,
@@ -1352,7 +1352,7 @@ class NightlyWorkflowTests(unittest.TestCase):
                       "one failing shard must not cancel the other")
         self.assertIn('UNIT_CLASSES: "${{ matrix.classes }}"', unit)
         self.assertIn("UNIT_BATCH_SIZE", unit)
-        self.assertIn("-only-testing:ConduitTests/", unit)
+        self.assertIn("-only-testing:PandoraTests/", unit)
         self.assertIn("-test-timeouts-enabled YES", unit,
                       "a hung unit test must be killed, not burn the job ceiling")
         self.assertIn('-destination "$DESTINATION"', unit)
@@ -1362,7 +1362,7 @@ class NightlyWorkflowTests(unittest.TestCase):
         self.assertIn("xcodegen generate --spec project-tests.yml", unit)
 
     def test_timing_repeats_build_slim_and_only_restore_the_cache(self):
-        """The timing families are ConduitTests classes: they build the
+        """The timing families are PandoraTests classes: they build the
         app-only project from the slim cache the unit shards save, and never
         save it themselves. A clean full build outran the 1200 s budget
         beside the unit shards (2026-11-09 and 11-11)."""
@@ -1669,7 +1669,7 @@ class SmokeSelectionTests(unittest.TestCase):
         with open(os.path.join(SCRIPTS_DIR, "hosted-suite.json"), encoding="utf-8") as fh:
             family = json.load(fh)["nightly_only_unit"][0]
         method = None
-        for dirpath, _, files in os.walk(os.path.join(REPO_ROOT, "ConduitTests")):
+        for dirpath, _, files in os.walk(os.path.join(REPO_ROOT, "PandoraTests")):
             for f in files:
                 with open(os.path.join(dirpath, f), encoding="utf-8", errors="replace") as fh:
                     text = fh.read()
@@ -1707,7 +1707,7 @@ class SmokeSelectionTests(unittest.TestCase):
 
     def test_a_class_in_the_wrong_target_fails_the_selection(self):
         # Validating against the union of both inventories would let a class
-        # moved between ConduitTests/ and ConduitUITests/ through, and the smoke
+        # moved between PandoraTests/ and PandoraUITests/ through, and the smoke
         # job would then filter it against the wrong bundle - running zero tests
         # for it while the plan job reported success.
         def mutate(suite):
@@ -1888,7 +1888,7 @@ class SmokeSelectionTests(unittest.TestCase):
         self.assertEqual(doc["changed_unit"], [])
 
     def test_a_changed_test_file_adds_its_classes(self):
-        proc, doc = self._changed_selection(["ConduitTests/SessionPresentationCacheTests.swift"])
+        proc, doc = self._changed_selection(["PandoraTests/SessionPresentationCacheTests.swift"])
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("SessionPresentationCacheTests", doc["changed_unit"])
         self.assertEqual(doc["unit_csv"].split(","), doc["unit"])
@@ -1896,7 +1896,7 @@ class SmokeSelectionTests(unittest.TestCase):
                          doc["inventory_unit"])
 
     def test_a_changed_pinned_class_runs_whole_instead_of_its_pinned_tests(self):
-        proc, doc = self._changed_selection(["ConduitTests/BotModeTests.swift"])
+        proc, doc = self._changed_selection(["PandoraTests/BotModeTests.swift"])
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("BotModeTests", doc["changed_unit"])
         self.assertIn("BotModeTests", doc["unit"])
@@ -1907,15 +1907,15 @@ class SmokeSelectionTests(unittest.TestCase):
 
     def test_a_changed_app_file_adds_its_namesake_tests(self):
         proc, doc = self._changed_selection(
-            ["Conduit/Services/ServerSignOut.swift", "README.md",
-             "ConduitUITests/ConnectionSetupUITests.swift"])
+            ["Pandora/Services/ServerSignOut.swift", "README.md",
+             "PandoraUITests/ConnectionSetupUITests.swift"])
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(doc["changed_unit"], ["ServerSignOutTests"])
         self.assertNotIn("ConnectionSetupUITests", doc["unit"])
 
     def test_a_changed_app_file_adds_its_stems_family(self):
         proc, doc = self._changed_selection(
-            ["Conduit/Services/AppState+PendingSend.swift"])
+            ["Pandora/Services/AppState+PendingSend.swift"])
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         # #1154 changed AppState.swift and broke an AppState class, which
         # then failed only at night: an AppState extension brings in its
@@ -1937,8 +1937,8 @@ class SmokeSelectionTests(unittest.TestCase):
         def mutate(suite):
             suite["changed_max_classes"] = 1
         proc, doc = self._changed_selection(
-            ["Conduit/Services/AppState.swift",
-             "ConduitTests/SessionPresentationCacheTests.swift"], mutate)
+            ["Pandora/Services/AppState.swift",
+             "PandoraTests/SessionPresentationCacheTests.swift"], mutate)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(doc["changed_unit"], ["SessionPresentationCacheTests"])
         self.assertIn("AppStateChatResumeTests", doc["changed_skipped"])
@@ -1947,8 +1947,8 @@ class SmokeSelectionTests(unittest.TestCase):
         def mutate(suite):
             suite["changed_budget_s"] = 0.5
         proc, doc = self._changed_selection(
-            ["Conduit/Services/AppState.swift",
-             "ConduitTests/DashboardTicketBridgeTests.swift"], mutate)
+            ["Pandora/Services/AppState.swift",
+             "PandoraTests/DashboardTicketBridgeTests.swift"], mutate)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("DashboardTicketBridgeTests", doc["changed_unit"])
         self.assertIn("runs anyway", proc.stdout)
@@ -1957,14 +1957,14 @@ class SmokeSelectionTests(unittest.TestCase):
         def mutate(suite):
             suite["changed_budget_s"] = 0
         proc, doc = self._changed_selection(
-            ["Conduit/Services/AppState.swift"], mutate)
+            ["Pandora/Services/AppState.swift"], mutate)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(len(doc["changed_unit"]), 1)
         self.assertTrue(doc["changed_unit"][0].startswith("AppState"))
 
     def test_a_changed_timing_family_stays_nightly_only(self):
         proc, doc = self._changed_selection(
-            ["ConduitTests/LongContextScalingFixtureTests.swift"])
+            ["PandoraTests/LongContextScalingFixtureTests.swift"])
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertNotIn("LongContextScalingFixtureTests", doc["unit"])
 
@@ -1972,8 +1972,8 @@ class SmokeSelectionTests(unittest.TestCase):
         def mutate(suite):
             suite["changed_budget_s"] = 0
         proc, doc = self._changed_selection(
-            ["ConduitTests/SessionPresentationCacheTests.swift",
-             "ConduitTests/DashboardTicketBridgeTests.swift"], mutate)
+            ["PandoraTests/SessionPresentationCacheTests.swift",
+             "PandoraTests/DashboardTicketBridgeTests.swift"], mutate)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         # The cheapest still runs, so a change always gets one of its own.
         self.assertEqual(doc["changed_unit"], ["SessionPresentationCacheTests"])
@@ -1986,8 +1986,8 @@ class SmokeSelectionTests(unittest.TestCase):
         def mutate(suite):
             suite["changed_budget_s"] = 0
         proc, doc = self._changed_selection(
-            ["ConduitTests/GuestAccessTests.swift",
-             "ConduitTests/SessionPresentationCacheTests.swift"], mutate,
+            ["PandoraTests/GuestAccessTests.swift",
+             "PandoraTests/SessionPresentationCacheTests.swift"], mutate,
             ("--always", "GuestAccessTests"))
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(doc["always_unit"], ["GuestAccessTests"])
@@ -2005,8 +2005,8 @@ class SmokeSelectionTests(unittest.TestCase):
         def mutate(suite):
             suite["changed_max_classes"] = 1
         proc, doc = self._changed_selection(
-            ["ConduitTests/SessionPresentationCacheTests.swift",
-             "Conduit/Services/ServerSignOut.swift"], mutate)
+            ["PandoraTests/SessionPresentationCacheTests.swift",
+             "Pandora/Services/ServerSignOut.swift"], mutate)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertEqual(len(doc["changed_unit"]), 1)
         self.assertEqual(len(doc["changed_skipped"]), 1)
@@ -2025,7 +2025,7 @@ class SmokeSelectionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             listing = os.path.join(tmp, "changed.txt")
             with open(listing, "w", encoding="utf-8") as fh:
-                fh.write("ConduitTests/LongContextScalingFixtureTests.swift\n")
+                fh.write("PandoraTests/LongContextScalingFixtureTests.swift\n")
             proc = subprocess.run(
                 [sys.executable, os.path.join(SCRIPTS_DIR, "plan-tests.py"),
                  "smoke", "--repo-root", REPO_ROOT, "--suite", SMOKE_SUITE,

@@ -1,15 +1,15 @@
 import Foundation
 
-/// The number on Conduit's app icon (issue 3458): how many chats wait on the
+/// The number on Pandora's app icon (issue 3458): how many chats wait on the
 /// user, each counted once. Shared with the Notification Service Extension,
-/// which counts a push in as it arrives so the number moves while Conduit
-/// isn't running; Conduit counts again whenever what it knows changes.
+/// which counts a push in as it arrives so the number moves while Pandora
+/// isn't running; Pandora counts again whenever what it knows changes.
 ///
 /// A chat counts when it has a reply the user hasn't seen or an approval or
-/// question waiting (Needs you). What Conduit knows (what its Chats list's
+/// question waiting (Needs you). What Pandora knows (what its Chats list's
 /// Unread and Needs you list, nothing else, issue 4295) and the
 /// notifications still in Notification Center are both counted, a chat
-/// named by both once. A notification for a chat Conduit knows is read, or
+/// named by both once. A notification for a chat Pandora knows is read, or
 /// a wait it knows was answered, is left out (`cleared`), since a chat read
 /// on another device keeps its notification here.
 enum AppIconBadge {
@@ -51,11 +51,11 @@ enum AppIconBadge {
         return !its.isEmpty && !its.contains { $0.unread }
     }
 
-    /// What Conduit last counted, for the extension to count a push in.
+    /// What Pandora last counted, for the extension to count a push in.
     struct Ledger: Codable, Equatable {
-        /// The chats Conduit knows wait on the user.
+        /// The chats Pandora knows wait on the user.
         var known: [Chat] = []
-        /// Notifications' chats Conduit knows are read or answered.
+        /// Notifications' chats Pandora knows are read or answered.
         var cleared: [[String]] = []
     }
 

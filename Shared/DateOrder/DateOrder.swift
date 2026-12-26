@@ -12,7 +12,7 @@ import Foundation
 // comparison of two Dates calls them and the build imports neither symbol.
 //
 // Every shipped target compiles this file (project.yml). It's disfavored so a
-// target that sees another's internals (`@testable import Conduit`) still
+// target that sees another's internals (`@testable import Pandora`) still
 // compiles: there Foundation's wins, which is fine for a test bundle. CI checks
 // that no shipped binary imports the two symbols (scripts/check-weak-imports.py).
 extension Date {

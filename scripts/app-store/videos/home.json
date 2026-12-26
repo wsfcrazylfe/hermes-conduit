@@ -2,7 +2,7 @@
   "fallback": "Done. Anything else?",
   "stream_delay": 0.0,
   "default_bot": {
-    "title": "Conduit-chan",
+    "title": "Pandora-chan",
     "avatar": "conduit-chan",
     "color": "yellow",
     "turns": [
@@ -113,7 +113,7 @@
                 {
                   "name": "terminal",
                   "arguments": {
-                    "command": "rm -rf blog/.preview && mkdir -p blog/posts && echo 'Conduit 2.4' > blog/posts/conduit-2-4.md"
+                    "command": "rm -rf blog/.preview && mkdir -p blog/posts && echo 'Pandora 2.4' > blog/posts/conduit-2-4.md"
                   }
                 }
               ]

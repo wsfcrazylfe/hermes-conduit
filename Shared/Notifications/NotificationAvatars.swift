@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 extension NotificationAvatars {
     /// Writes the still copy of `source` (PNG, JPEG, WebP or APNG).
     /// Returns false when the bytes aren't an image or the folder can't be
-    /// written; the push then shows Conduit's icon, as before.
+    /// written; the push then shows Pandora's icon, as before.
     @discardableResult
     static func store(_ source: Data, profile: String?, dashboardID: String?, root: URL? = sharedRoot) -> Bool {
         guard let url = url(profile: profile, dashboardID: dashboardID, root: root),
@@ -84,7 +84,7 @@ extension NotificationAvatars {
     /// the bot, with its face, in a conversation per chat. `groupName` is
     /// the notification's own title ("Response ready", a chat's title),
     /// so the push keeps the title it had above the bot's name (the
-    /// subtitle Conduit already wrote), instead of iOS replacing it with
+    /// subtitle Pandora already wrote), instead of iOS replacing it with
     /// the sender's name; nil when the title is only the bot's name.
     struct Sender: Equatable {
         let handle: String

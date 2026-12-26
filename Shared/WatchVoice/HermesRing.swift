@@ -1,6 +1,6 @@
 //
 //  HermesRing.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  A call from Hermes that rings on the iPhone and the Apple Watch alike
 //  (relay 0.10+, designs/hermes-calls-watch.md). iOS doesn't pass a calling
@@ -37,9 +37,9 @@ struct HermesRing: Equatable {
 }
 
 /// Who a call from Hermes says is calling, the only text CallKit shows on
-/// the iPhone and the Watch alike: the calling profile by the name Conduit
+/// the iPhone and the Watch alike: the calling profile by the name Pandora
 /// gives it, with the job's title when the call carries one. The main
-/// ("default") profile goes by the name the user gave it in Conduit, never
+/// ("default") profile goes by the name the user gave it in Pandora, never
 /// Hermes' own "Default", else by its bot's name; "Hermes" when nothing
 /// names the caller. Another bot goes by its name in Hermes, else its
 /// capitalized profile id.
@@ -75,13 +75,13 @@ enum HermesCallerName {
         let given = oneLine(profileName)
         let named = given.lowercased() == id.lowercased() ? "" : given
         guard id.lowercased() != "default" else {
-            // The name set in Conduit wins; one never set reads "Hermes"
+            // The name set in Pandora wins; one never set reads "Hermes"
             // (as does one set to "Hermes"), where the bot's own name says more.
             let main = oneLine(mainName)
             let shown = main.isEmpty || main == fallback ? (named.isEmpty ? fallback : named) : main
             return String(shown.prefix(maximumNameCharacters))
         }
-        // The bot's name, else the profile as Conduit shows one with no
+        // The bot's name, else the profile as Pandora shows one with no
         // name (AppState.profileDisplayName), on one line: CallKit shows a
         // caller name on one.
         let shown = named.isEmpty ? String(id.prefix(1)).uppercased() + String(id.dropFirst()) : named
@@ -314,7 +314,7 @@ struct HermesRingAnswer: Equatable {
 /// (designs/hermes-calls-watch.md, "Starting an answered call through the
 /// relay"). The Watch app stays in the background under the system call
 /// screen, where its WatchConnectivity link to the iPhone is down, so it
-/// can't ask Conduit there for the call's session. Instead its settle
+/// can't ask Pandora there for the call's session. Instead its settle
 /// carries its start message, sealed, which the relay forwards in the
 /// iPhone's stop push; the iPhone answers it as if it had come over the
 /// link and stores the answer at the relay, sealed, for the Watch to fetch

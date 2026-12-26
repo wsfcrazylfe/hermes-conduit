@@ -13,7 +13,7 @@ def view(source, name):
 
 class ReplyActionContractTests(unittest.TestCase):
     def setUp(self):
-        self.source = (ROOT / "Conduit/Views/ChatView.swift").read_text()
+        self.source = (ROOT / "Pandora/Views/ChatView.swift").read_text()
 
     def test_reply_targets_reserve_their_full_size(self):
         for name in ("AssistantMessageActions", "ReadAloudButton", "AssistantMessageMoreMenu"):

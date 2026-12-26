@@ -88,12 +88,12 @@ class SplitAppStateTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.repo = Path(self.tmp.name)
-        (self.repo / "Conduit/Services").mkdir(parents=True)
+        (self.repo / "Pandora/Services").mkdir(parents=True)
         (self.repo / "Shared").mkdir()
         (self.repo / "docs").mkdir()
         (self.repo / split.APP_STATE).write_text(SOURCE)
         (self.repo / split.MAP).write_text(
-            "## Connecting\n\n- State: `Conduit/Services/AppState.swift` (connect, openChat)\n\n"
+            "## Connecting\n\n- State: `Pandora/Services/AppState.swift` (connect, openChat)\n\n"
             "**Checked:** 2026-11-01, #1.\n")
         self.saved = split.STEPS
         split.STEPS = STEPS
@@ -103,7 +103,7 @@ class SplitAppStateTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def read(self, name):
-        return (self.repo / "Conduit/Services" / name).read_text()
+        return (self.repo / "Pandora/Services" / name).read_text()
 
     def test_moves_code_and_keeps_stored_properties(self):
         split.run(self.repo, 1, True, pr=42, today="2026-11-12")
@@ -141,21 +141,21 @@ class SplitAppStateTests(unittest.TestCase):
         self.assertIn("first\n\n\n        after two blank lines", self.read("AppState.swift"))
 
     def test_refuses_before_writing_anything(self):
-        (self.repo / "Conduit/Services/HelperType.swift").write_text("// already here\n")
+        (self.repo / "Pandora/Services/HelperType.swift").write_text("// already here\n")
         with self.assertRaises(SystemExit):
             split.run(self.repo, 1, True, pr=42, today="2026-11-12")
-        self.assertFalse((self.repo / "Conduit/Services/AppState+Connection.swift").exists())
+        self.assertFalse((self.repo / "Pandora/Services/AppState+Connection.swift").exists())
         self.assertEqual((self.repo / split.APP_STATE).read_text(), SOURCE)
 
     def test_a_map_it_cant_read_stops_it_before_any_file_is_written(self):
         (self.repo / split.MAP).unlink()
         with self.assertRaises(FileNotFoundError):
             split.run(self.repo, 1, True, pr=42, today="2026-11-12")
-        self.assertFalse((self.repo / "Conduit/Services/AppState+Connection.swift").exists())
+        self.assertFalse((self.repo / "Pandora/Services/AppState+Connection.swift").exists())
         self.assertEqual((self.repo / split.APP_STATE).read_text(), SOURCE)
 
     def test_appends_to_an_existing_extension_file(self):
-        (self.repo / "Conduit/Services/AppState+Connection.swift").write_text(
+        (self.repo / "Pandora/Services/AppState+Connection.swift").write_text(
             "import SwiftUI\n\nextension AppState {\n    func old() {}\n}\n")
         split.run(self.repo, 1, True, pr=42, today="2026-11-12")
         text = self.read("AppState+Connection.swift")
@@ -165,7 +165,7 @@ class SplitAppStateTests(unittest.TestCase):
             split.run(self.repo, 1, True, pr=42, today="2026-11-12")
 
     def test_appending_under_a_title_the_file_has_keeps_one_mark(self):
-        (self.repo / "Conduit/Services/AppState+Connection.swift").write_text(
+        (self.repo / "Pandora/Services/AppState+Connection.swift").write_text(
             "import SwiftUI\n\nextension AppState {\n    // MARK: - Connecting\n\n    func old() {}\n}\n")
         saved, split.MARK_TITLES = split.MARK_TITLES, {"AppState+Connection.swift": "Connecting"}
         try:
@@ -178,7 +178,7 @@ class SplitAppStateTests(unittest.TestCase):
         self.assertIn("func connect()", text)
 
     def test_appending_brings_the_imports_the_code_used(self):
-        (self.repo / "Conduit/Services/AppState+Connection.swift").write_text(
+        (self.repo / "Pandora/Services/AppState+Connection.swift").write_text(
             "//\n//  AppState+Connection.swift\n//\n\nimport Foundation\n\nextension AppState {\n    func old() {}\n}\n")
         split.run(self.repo, 1, True, pr=42, today="2026-11-12")
         text = self.read("AppState+Connection.swift")
@@ -384,8 +384,8 @@ final class AppState: ObservableObject {
     def test_points_the_map_at_the_new_file(self):
         split.run(self.repo, 1, True, pr=42, today="2026-11-12")
         text = (self.repo / split.MAP).read_text()
-        self.assertIn("`Conduit/Services/AppState+Connection.swift` (connect), "
-                      "`Conduit/Services/AppState.swift` (openChat)", text)
+        self.assertIn("`Pandora/Services/AppState+Connection.swift` (connect), "
+                      "`Pandora/Services/AppState.swift` (openChat)", text)
         self.assertIn("**Checked:** 2026-11-12, #42 (the code it lists moved out of AppState.swift, "
                       "issue 828); 2026-11-01, #1.", text)
 

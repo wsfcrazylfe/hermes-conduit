@@ -35,9 +35,9 @@
 - delete=true -> shutil.rmtree (hard delete). V3B exposes ARCHIVE ONLY; never sends delete=true.
 - Restrictions surfaced as ValueError -> HTTP 400 (detail text preserved): the "default" board cannot be removed; unknown slug -> "board does not exist"; archiving the CURRENT board clears the server pointer back to default (backend handles); an already-archived slug no longer exists under its active name -> 400.
 - Response: {result: {slug, action, new_path}, current}.
-- NOTE: Desktop has NO archive UI (api.ts has no deleteBoard) — Conduit's Archive Board… is a mobile-native feature on the exact backend contract.
+- NOTE: Desktop has NO archive UI (api.ts has no deleteBoard) — Pandora's Archive Board… is a mobile-native feature on the exact backend contract.
 
-### POST /boards/{slug}/switch (plugin_api.py:2588) — persists the server-wide current pointer; the Desktop switcher never calls it (client-side localStorage selection). Conduit likewise NEVER calls it.
+### POST /boards/{slug}/switch (plugin_api.py:2588) — persists the server-wide current pointer; the Desktop switcher never calls it (client-side localStorage selection). Pandora likewise NEVER calls it.
 
 ## Desktop product semantics
 
@@ -58,9 +58,9 @@
 
 ### default_workspace_kind (plugin_api.py:2423): no workdir -> "scratch"; workdir inside a git repo -> "worktree"; else "dir".
 
-## Conduit-adapted differences (documented)
-1. Slug derivation mirrors Desktop byte-for-byte (ASCII); Conduit shows the generated slug and offers manual editing as an advanced option, validated against the upstream regex before POST.
-2. Conduit sends switch: false explicitly (deterministic test; never true). Selection after create is local-only.
+## Pandora-adapted differences (documented)
+1. Slug derivation mirrors Desktop byte-for-byte (ASCII); Pandora shows the generated slug and offers manual editing as an advanced option, validated against the upstream regex before POST.
+2. Pandora sends switch: false explicitly (deterministic test; never true). Selection after create is local-only.
 3. Board Settings extends Desktop's name+project dialog with description + default-workdir controls (backend fields; required by the V3B spec).
-4. Archive Board… is Conduit-native (no Desktop counterpart), staging-by-value + fail-closed like card Delete.
-5. Filters live in a native sheet rather than a dropdown; the predicate is extracted as a pure policy with the same semantics (search over title/body/id per upstream; Conduit deliberately keeps its V2-preserved extra matches — latest summary and assignee — in the search set).
+4. Archive Board… is Pandora-native (no Desktop counterpart), staging-by-value + fail-closed like card Delete.
+5. Filters live in a native sheet rather than a dropdown; the predicate is extracted as a pure policy with the same semantics (search over title/body/id per upstream; Pandora deliberately keeps its V2-preserved extra matches — latest summary and assignee — in the search set).

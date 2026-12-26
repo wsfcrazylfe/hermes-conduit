@@ -1,10 +1,10 @@
 //
 //  LocationHostClient.swift
-//  Conduit
+//  Pandora
 //
 //  Dashboard requests without the app: the Location Push extension answers
-//  a locate while Conduit isn't running, and a background wake may come
-//  before Conduit has reconnected. Both send with a host pass the app keeps
+//  a locate while Pandora isn't running, and a background wake may come
+//  before Pandora has reconnected. Both send with a host pass the app keeps
 //  up to date in the App Group Keychain whenever it has a working
 //  connection to the bound dashboard: the dashboard's address and the
 //  headers its own requests carry there (the session cookies, or a native

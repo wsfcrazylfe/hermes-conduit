@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Test inventory and selection for Hermes Conduit's hosted CI.
+"""Test inventory and selection for Hermes Pandora's hosted CI.
 
-  * discovers every XCTestCase class under ConduitTests/ and ConduitUITests/
+  * discovers every XCTestCase class under PandoraTests/ and PandoraUITests/
     directly from the Swift sources (no Xcode runtime discovery needed);
   * validates a complete, duplicate-free inventory (a new test class cannot
     silently miss CI);
@@ -37,8 +37,8 @@ import subprocess
 import sys
 
 DEFAULT_ESTIMATE_S = 20.0          # unseen/new classes: conservative, not sticky
-UNIT_TARGET = "ConduitTests"
-UI_TARGET = "ConduitUITests"
+UNIT_TARGET = "PandoraTests"
+UI_TARGET = "PandoraUITests"
 
 # A class declaration line: attributes, optional access level, optional final,
 # then "class Name: InheritanceClause". Single-line inheritance is the repo
@@ -85,7 +85,7 @@ def _parse_decl(line: str):
 
 def discover_test_classes(repo_root: str) -> dict:
     """Discover XCTest classes per target directory. Directory membership (not
-    class-name suffix) decides ConduitTests vs ConduitUITests."""
+    class-name suffix) decides PandoraTests vs PandoraUITests."""
     result = {
         "unit": [], "ui": [],            # [{"name","file","line"}]
         "helpers": [],                   # [{"name","file","line"}]
@@ -443,7 +443,7 @@ def changed_files_since(repo_root: str, ref: str) -> list:
 
 def unit_classes_for_changes(repo_root: str, changed: list, unit_entries: list) -> tuple:
     """Unit classes a change touches, as (direct, related), each in a stable
-    order. Direct: classes declared or extended in a changed ConduitTests
+    order. Direct: classes declared or extended in a changed PandoraTests
     file, and `<Stem>Tests` for a changed app source file `<Stem>.swift`.
     Related: the rest of that stem's family, `<Stem><Topic>Tests` (a change
     to AppState.swift reaches AppStateChatResumeTests). These classes
@@ -558,7 +558,7 @@ def cmd_smoke(args) -> int:
 
     problems = []
     # Validated per TARGET, never against the union of both: a class moved
-    # between ConduitTests/ and ConduitUITests/ would otherwise still validate
+    # between PandoraTests/ and PandoraUITests/ would otherwise still validate
     # while the smoke job filters it against the wrong bundle - which runs zero
     # tests for it and silently shrinks hosted coverage. A renamed or deleted
     # test fails the same way.

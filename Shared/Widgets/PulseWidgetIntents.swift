@@ -13,7 +13,7 @@ enum PulseWidgetAction: String, Codable {
 }
 
 /// Done on a card in the Pulse widget: the widget tells the host itself,
-/// with the pass Conduit keeps for it (PulseWidgetAccess).
+/// with the pass Pandora keeps for it (PulseWidgetAccess).
 struct PulseWidgetDoneIntent: AppIntent {
     static let title: LocalizedStringResource = "Done"
     static let isDiscoverable = false
@@ -55,8 +55,8 @@ struct PulseWidgetLaterIntent: AppIntent {
     }
 }
 
-/// Do it on a card in the Pulse widget. Sending to a chat takes Conduit's
-/// own connection, so this one runs in Conduit's process: iOS performs a
+/// Do it on a card in the Pulse widget. Sending to a chat takes Pandora's
+/// own connection, so this one runs in Pandora's process: iOS performs a
 /// LiveActivityIntent in the app, starting it in the background when it
 /// isn't running. `PulseWidgetRunner` is the app's (AppState+PulseWidget);
 /// the widget's own is a stand-in that is never called.
@@ -92,7 +92,7 @@ enum PulseWidgetHostActions {
         let kept = store?.read()
         let language = kept?.appLanguage ?? "system"
         guard let access, access.dashboardID == dashboardID else {
-            note(WidgetLocalization.string(PulseWidgetNote.openConduit, language: language), dashboardID: dashboardID, store: store)
+            note(WidgetLocalization.string(PulseWidgetNote.openPandora, language: language), dashboardID: dashboardID, store: store)
             return
         }
         let path: String
@@ -117,7 +117,7 @@ enum PulseWidgetHostActions {
                 return kept.with(cards: kept.cards.filter { $0.id != card }, note: .some(nil))
             }
         } catch LocationHostError.signInRequired {
-            note(WidgetLocalization.string(PulseWidgetNote.openConduit, language: language), dashboardID: dashboardID, store: store)
+            note(WidgetLocalization.string(PulseWidgetNote.openPandora, language: language), dashboardID: dashboardID, store: store)
         } catch {
             note(WidgetLocalization.string(PulseWidgetNote.unreachable, language: language), dashboardID: dashboardID, store: store)
         }

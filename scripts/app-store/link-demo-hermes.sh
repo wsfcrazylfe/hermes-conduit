@@ -77,7 +77,7 @@ case "${1:-}" in
       list "$a"; list "$b"
     fi
     # With A's dashboard given, wait until it lists B's bots as ready to join
-    # a room (B set up for rooms, DEMO_ROOM_GUEST), as Conduit reads them.
+    # a room (B set up for rooms, DEMO_ROOM_GUEST), as Pandora reads them.
     if [ -n "${DASHBOARD_A:-}" ]; then
       own_bots() { curl -s -b "${COOKIES_A:?}" "$DASHBOARD_A/api/plugins/conduit_push/rooms/own-bots" || true; }
       for _ in $(seq 1 60); do

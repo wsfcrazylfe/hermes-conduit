@@ -1,11 +1,11 @@
 import Foundation
 
-/// The details the Conduit plugin sealed for a card the relay started, for
+/// The details the Pandora plugin sealed for a card the relay started, for
 /// a turn sent from the user's computer (#3605): the chat's title, the bot's
 /// name and profile, and the session they belong to. iOS draws that card
 /// from what the relay sent, so they ride in its attributes sealed with the
 /// pairing's push key (hermes-conduit-notifier `e2e.seal_live_activity`),
-/// and the widget extension and Conduit open them here. The key's record
+/// and the widget extension and Pandora open them here. The key's record
 /// says which dashboard the card belongs to.
 struct HermesTurnSealedCard: Equatable {
     let title: String
@@ -74,8 +74,8 @@ struct HermesTurnSealedCard: Equatable {
 }
 
 /// Each profile's backdrop glow, by dashboard, kept in the App Group so a
-/// card the relay started wears its bot's color as Conduit's own cards do
-/// (#3605). Conduit writes it as it works the colors out
+/// card the relay started wears its bot's color as Pandora's own cards do
+/// (#3605). Pandora writes it as it works the colors out
 /// (`AppState.profileGlowColors`); the widget extension reads it. A file,
 /// not defaults: the widget extension declares no defaults use.
 enum HermesTurnGlows {

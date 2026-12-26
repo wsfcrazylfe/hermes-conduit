@@ -1,6 +1,6 @@
 //
 //  WatchJobRelay.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  A Watch call's Hermes jobs through the push relay, wrist up or down
 //  (designs/apple-watch-voice-direct.md, "Wrist-down jobs through the
@@ -9,7 +9,7 @@
 //  each job as an ordinary Hermes chat. The Watch app itself asks for job
 //  news (finished jobs, approval requests) while jobs run, and answers an
 //  approval with Approve or Deny on its screen, or by voice when the user
-//  turned that on in Conduit.
+//  turned that on in Pandora.
 //
 //  What the model hears mirrors the iPhone's tool bridge and job
 //  supervisor for the same outcome, checked by parity tests. Written for

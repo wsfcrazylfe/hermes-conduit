@@ -1,0 +1,281 @@
+//
+//  AuthorityQueue.swift
+//  Pandora
+//
+//  A chat's queue on the gateway's own listener (the Webapp, `hermes
+//  webapp`): every send joins it, a send into a running turn waits there as
+//  `queued`, and a turn a gateway restart cut off is `unknown` and holds
+//  every later message until someone discards it. Hermes lists it as the
+//  chat's `pending` (in `session.resume` and in the `session.info` it pushes
+//  on every change); `hermes dashboard` has no such list.
+//
+
+import Combine
+import Foundation
+
+/// One row of a chat's `pending` list (Hermes' PendingAdmission).
+struct QueuedPrompt: Equatable, Identifiable {
+    enum Status: String {
+        /// Waiting its turn.
+        case queued
+        /// Its turn runs now (or it went into the running turn).
+        case started
+        /// Its turn was cut off by a gateway restart: nothing after it runs
+        /// until it is discarded.
+        case unknown
+        /// Settled.
+        case terminal
+    }
+
+    /// Hermes' id for the admission, which the queue verbs name.
+    let admissionID: String
+    /// The id the send went with (Pandora's `submission_id`).
+    let inputID: String
+    let text: String
+    let status: Status
+    /// The turn it ran as; a lost turn's discard names it.
+    let executionGeneration: Int?
+    /// Place in line.
+    let sequence: Int
+    /// `prompt.steer_queued` (Send now) is served for it.
+    let canSendNow: Bool
+    /// `prompt.replace_queued` (Edit) is served for it.
+    let canEdit: Bool
+    /// On its way into the running turn.
+    let steering: Bool
+    /// The gateway queued it, not a person: a standing goal's next turn, a
+    /// background process's results, a plugin's or bot's wake. Hermes says
+    /// so (`automation`, or a `hidden` row no client shows as the user's,
+    /// v0.23.6+); before that, a goal's continuation is told by its words.
+    let automated: Bool
+
+    var id: String { admissionID }
+
+    /// The words Hermes opens a standing goal's next turn with
+    /// (hermes_cli/goals.py, CONTINUATION_PROMPT_TEMPLATE and its kin).
+    static let goalContinuationPrefix = "[Continuing toward your standing goal"
+
+    init(
+        admissionID: String, inputID: String = "", text: String, status: Status,
+        executionGeneration: Int? = nil, sequence: Int = 0,
+        canSendNow: Bool = false, canEdit: Bool = false, steering: Bool = false,
+        automated: Bool? = nil
+    ) {
+        self.admissionID = admissionID
+        self.inputID = inputID
+        self.text = text
+        self.status = status
+        self.executionGeneration = executionGeneration
+        self.sequence = sequence
+        self.canSendNow = canSendNow
+        self.canEdit = canEdit
+        self.steering = steering
+        self.automated = automated ?? text.hasPrefix(Self.goalContinuationPrefix)
+    }
+
+    init?(object: [String: AnyCodable]) {
+        guard let admissionID = object["admission_id"]?.stringValue, !admissionID.isEmpty,
+              let status = object["status"]?.stringValue.flatMap(Status.init(rawValue:)) else { return nil }
+        let controls = Set((object["controls"]?.arrayValue ?? []).compactMap(\.stringValue))
+        self.init(
+            admissionID: admissionID,
+            inputID: object["input_id"]?.stringValue ?? "",
+            text: object["text"]?.stringValue ?? "",
+            status: status,
+            executionGeneration: HermesClient.exactIntValue(object["execution_generation"]),
+            sequence: HermesClient.exactIntValue(object["sequence"]) ?? 0,
+            canSendNow: controls.contains("steer"),
+            canEdit: controls.contains("replace"),
+            steering: object["steering"]?.boolValue == true,
+            // Hermes' own word wins, false included; the goal's prefix
+            // only speaks for a Hermes that says nothing.
+            automated: object["display_kind"]?.stringValue == "hidden" ? true : object["automation"]?.boolValue
+        )
+    }
+
+    /// The rows a snapshot that says nothing runs and nothing holds the
+    /// queue is about to start: its waiting rows, when no turn has
+    /// started and none was cut off. Hermes admits every send as queued,
+    /// publishes the queue, then starts its head and publishes again
+    /// (gateway/session_authority.py `_admitted`, `_schedule`), so a send
+    /// into an idle chat is listed waiting for a moment first.
+    static func startingRows(in rows: [QueuedPrompt]) -> [QueuedPrompt] {
+        guard !rows.contains(where: { $0.status == .started || $0.status == .unknown }) else { return [] }
+        return rows.filter { $0.status == .queued && !$0.steering }
+    }
+
+    /// The chat's queue from a snapshot's `pending`, oldest first; nil when
+    /// the snapshot has no such list (the dashboard's, or a `session.info`
+    /// that isn't about the queue), which says nothing about it.
+    static func list(from value: AnyCodable?) -> [QueuedPrompt]? {
+        guard let rows = value?.arrayValue else { return nil }
+        return rows.compactMap { $0.objectValue.flatMap(QueuedPrompt.init(object:)) }
+            .sorted { $0.sequence < $1.sequence }
+    }
+}
+
+/// The queue as the dock draws it: in line order, a run of automated rows
+/// with the same words folds into one entry with its count (a standing
+/// goal's continuations, a background result repeated), every row kept in
+/// it and in its place. The user's own rows never fold, even when they
+/// repeat, since each is something the user chose to send.
+struct QueuedPromptGroup: Equatable, Identifiable {
+    let rows: [QueuedPrompt]
+
+    var id: String { rows.first?.admissionID ?? "" }
+    var first: QueuedPrompt { rows[0] }
+    var count: Int { rows.count }
+    var automated: Bool { first.automated }
+
+    static func grouped(_ rows: [QueuedPrompt]) -> [QueuedPromptGroup] {
+        var groups: [[QueuedPrompt]] = []
+        for row in rows {
+            if row.automated, let last = groups.last?.last, last.automated, last.text == row.text {
+                groups[groups.count - 1].append(row)
+            } else {
+                groups.append([row])
+            }
+        }
+        return groups.map(QueuedPromptGroup.init(rows:))
+    }
+}
+
+/// What a queue verb's receipt says (Hermes' AdmissionReceipt).
+struct QueuedPromptReceipt: Equatable {
+    let admissionID: String
+    let status: QueuedPrompt.Status?
+    /// `cancelled`, `interrupted`, … once settled.
+    let outcome: String?
+
+    init(object: [String: AnyCodable]) {
+        admissionID = object["admission_id"]?.stringValue ?? ""
+        status = object["status"]?.stringValue.flatMap(QueuedPrompt.Status.init(rawValue:))
+        outcome = object["outcome"]?.stringValue
+    }
+}
+
+/// The open chat's queue, for the dock above the composer. Kept apart from
+/// AppState so a queue change redraws the dock, not the chat.
+@MainActor
+final class AuthorityQueueStore: ObservableObject {
+    /// The chat the rows belong to (its runtime id).
+    @Published private(set) var sessionID: String?
+    /// Every row Hermes listed, oldest first.
+    @Published private(set) var rows: [QueuedPrompt] = []
+    /// Rows with an action on its way: their buttons wait.
+    @Published private(set) var working: Set<String> = []
+    /// Why the last action didn't go, until the next action or another chat.
+    @Published var notice: String?
+    /// The rows come from the notifier plugin's read of the gateway's queue
+    /// on `hermes dashboard` (ChatLiveWork), which serves none of the
+    /// queue's verbs: they show, with nothing to do on them (Eric, 2026-11-27).
+    @Published private(set) var readOnly = false
+
+    /// Rows about to start (`QueuedPrompt.startingRows`): they aren't
+    /// shown waiting, and a send of the user's among them stays in the
+    /// transcript, until they've waited `startingGrace`.
+    @Published private(set) var starting: Set<String> = []
+    /// Counts applies, so a grace that lapses after a newer one changes nothing.
+    private(set) var applyGeneration = 0
+    /// Rows whose grace lapsed: they wait, and a later push that would
+    /// start them doesn't hide them again.
+    private var waitedPastGrace: Set<String> = []
+
+    /// How long a starting row may wait before it shows as waiting.
+    static let startingGrace: Duration = .seconds(1)
+
+    /// Messages waiting their turn.
+    var queued: [QueuedPrompt] {
+        rows.filter { $0.status == .queued && !$0.steering && !starting.contains($0.admissionID) }
+    }
+    /// Turns a restart cut off.
+    var lost: [QueuedPrompt] { rows.filter { $0.status == .unknown } }
+    var isEmpty: Bool { queued.isEmpty && lost.isEmpty }
+
+    /// `starting`: the rows came in a snapshot that starts them
+    /// (`SessionRuntimeSnapshot.startsQueuedPrompts`).
+    func apply(_ rows: [QueuedPrompt], for sessionID: String, readOnly: Bool = false, starting: Bool = false) {
+        applyGeneration &+= 1
+        if self.sessionID != sessionID {
+            self.sessionID = sessionID
+            working = []
+            notice = nil
+            waitedPastGrace = []
+        }
+        if self.readOnly != readOnly { self.readOnly = readOnly }
+        waitedPastGrace.formIntersection(Set(rows.map(\.admissionID)))
+        let startingIDs = starting
+            ? Set(QueuedPrompt.startingRows(in: rows).map(\.admissionID)).subtracting(waitedPastGrace)
+            : []
+        if self.starting != startingIDs { self.starting = startingIDs }
+        guard self.rows != rows else { return }
+        self.rows = rows
+        // A row Hermes no longer lists has nothing left to wait for.
+        working.formIntersection(Set(rows.map(\.admissionID)))
+    }
+
+    /// Another chat opened, or the socket isn't the authority's.
+    func clear() {
+        applyGeneration &+= 1
+        guard sessionID != nil || !rows.isEmpty || notice != nil || readOnly || !starting.isEmpty else { return }
+        sessionID = nil
+        rows = []
+        working = []
+        notice = nil
+        readOnly = false
+        starting = []
+        waitedPastGrace = []
+    }
+
+    /// The rows of the apply numbered `generation` were starting and no
+    /// newer apply came: they wait after all, and show as waiting. True
+    /// when they did.
+    func startingGraceLapsed(generation: Int) -> Bool {
+        guard generation == applyGeneration, !starting.isEmpty else { return false }
+        waitedPastGrace.formUnion(starting)
+        starting = []
+        return true
+    }
+
+    func row(_ admissionID: String) -> QueuedPrompt? {
+        rows.first { $0.admissionID == admissionID }
+    }
+
+    func setWorking(_ admissionID: String, _ isWorking: Bool) {
+        if isWorking { working.insert(admissionID) } else { working.remove(admissionID) }
+    }
+
+    /// A row the user just acted on leaves the dock at once; the next push
+    /// from Hermes is the truth either way.
+    func drop(_ admissionID: String) {
+        rows.removeAll { $0.admissionID == admissionID }
+        working.remove(admissionID)
+        // Withdrawn: its grace has nothing left to decide. The rest keep theirs.
+        if starting.contains(admissionID) { starting.remove(admissionID) }
+    }
+
+    /// A row whose turn started leaves the queue. Had it been about to
+    /// start, the rest no longer start now: they wait behind its turn, and
+    /// their grace ends. True when it did.
+    @discardableResult
+    func started(_ admissionID: String) -> Bool {
+        let endsGrace = starting.contains(admissionID)
+        drop(admissionID)
+        guard endsGrace else { return false }
+        waitedPastGrace.formUnion(starting)
+        starting = []
+        return true
+    }
+
+    /// `other`'s queue as it stands, its rows about to start and those
+    /// whose grace lapsed included (a chat leaving the screen).
+    func take(from other: AuthorityQueueStore) {
+        guard let sessionID = other.sessionID else { return }
+        apply(other.rows, for: sessionID, readOnly: other.readOnly)
+        waitedPastGrace = other.waitedPastGrace
+        starting = other.starting
+        // Not `working`: an action in flight finishes on the store it began
+        // on, so a copy here would never clear.
+        notice = other.notice
+    }
+}

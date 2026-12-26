@@ -1,6 +1,6 @@
 //
 //  LocationCrypto.swift
-//  Conduit
+//  Pandora
 //
 //  End-to-end sealing of location uploads, the health scheme with its own
 //  labels (designs/location-v1-contract.md section 1). The phone and the

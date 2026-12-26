@@ -7,12 +7,12 @@ never in this repo.
 
 ## Guest access
 
-A guest uses Conduit without a Hermes of their own: someone who runs Hermes
+A guest uses Pandora without a Hermes of their own: someone who runs Hermes
 shares one or more bots with them (docs/FEATURE_MAP.md, Guest access).
 
 - **No account.** A guest makes no account and gives no email or password.
   Joining saves a key set for that one owner in the Keychain (iOS keeps it
-  across reinstalling Conduit unless the device is erased); Settings > Leave
+  across reinstalling Pandora unless the device is erased); Settings > Leave
   removes it from the device and tells the owner's Hermes, and the owner's
   Revoke does the same from their side. If the saved sign-in can't be read
   (damaged, or a failed Keychain read), Join as guest offers Reset guest
@@ -32,8 +32,8 @@ shares one or more bots with them (docs/FEATURE_MAP.md, Guest access).
 - **Pictures, files and voice messages.** A guest can send pictures,
   documents and voice messages (up to 10 a message, 16 MB each) and see what
   the bot sends back. Everything goes to the owner's own Hermes through its
-  plugin, end to end encrypted over the rooms mailbox; Conduit keeps no copy
-  on a server. Conduit's copies of files a guest picked expire after a day
+  plugin, end to end encrypted over the rooms mailbox; Pandora keeps no copy
+  on a server. Pandora's copies of files a guest picked expire after a day
   and are deleted the next time the app starts (the originals in Photos or
   Files are never touched), and everything is deleted on Leave or Revoke.
 - **Notifications.** Off until the guest turns them on in Settings >
@@ -42,7 +42,7 @@ shares one or more bots with them (docs/FEATURE_MAP.md, Guest access).
   no standing code to put here. When a build that changes guest access goes
   to review, make an invite on `dshtest` (Bots > a bot's menu > Share with a
   guest, or Settings > Multiplayer > Guests) and put its link in the review
-  notes with these steps: delete Conduit if it's installed, open it, and
+  notes with these steps: delete Pandora if it's installed, open it, and
   open the invite link (or tap Join as guest on the first screen, or in
   Settings > Multiplayer > Shared with you, and paste it; the Camera scans
   the QR code). Check the card names the bots and tap Join.

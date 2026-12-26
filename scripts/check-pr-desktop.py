@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fail a pull request whose description doesn't say what Conduit for desktop
+"""Fail a pull request whose description doesn't say what Pandora for desktop
 needs.
 
-Conduit for desktop (hermes-conduit-desktop) draws most of what the phone
+Pandora for desktop (hermes-conduit-desktop) draws most of what the phone
 does, from the same Hermes and the same plugin, so a change here may need
 the same change there. The PR template's Desktop section says which, in one
 of three ways:
@@ -123,7 +123,7 @@ def main():
     if found:
         print(f"::error::{found}")
         return 1
-    print("The Desktop section says what Conduit for desktop needs.")
+    print("The Desktop section says what Pandora for desktop needs.")
     return 0
 
 

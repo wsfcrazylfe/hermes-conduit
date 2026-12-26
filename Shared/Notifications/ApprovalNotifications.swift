@@ -5,7 +5,7 @@ import Foundation
 /// the Notification Service Extension, which gives an approval push its
 /// category and, for Approve, shows the command; the app registers the
 /// categories (NotificationCategories), answers in the background
-/// (ConduitAppDelegate) through the host's plugin (`POST /waiting/approval`),
+/// (PandoraAppDelegate) through the host's plugin (`POST /waiting/approval`),
 /// and says so when it couldn't.
 ///
 /// Approve needs the command shown first (Eric, 2026-11-30: never approve
@@ -26,7 +26,7 @@ enum ApprovalNotifications {
     static let reviewActionIdentifier = "HERMES_APPROVAL_REVIEW"
     /// The host's route, profile-scoped.
     static let answerPath = "/api/plugins/conduit_push/waiting/approval"
-    /// The notification Conduit posts when an answer didn't go: one per
+    /// The notification Pandora posts when an answer didn't go: one per
     /// chat, so a second failure there replaces the first.
     static let notSentIdentifierPrefix = "approval-not-sent-"
     /// Where that notification keeps the push it came from, whose tap opens

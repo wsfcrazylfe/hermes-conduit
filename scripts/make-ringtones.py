@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Writes the ringtones and notification sounds Conduit ships.
+"""Writes the ringtones and notification sounds Pandora ships.
 
 Ringtones are for calls from Hermes (issue 2445): CallKit rings with a sound
 file from the app bundle and loops it, so each tone is a short phrase played
-twice followed by a rest. Notification sounds are for Conduit's notifications
+twice followed by a rest. Notification sounds are for Pandora's notifications
 (an App Store review, 2026-12-12): the same phrase once, so a notification
-from Conduit sounds like its calls, only shorter. Both are synthesized here
+from Pandora sounds like its calls, only shorter. Both are synthesized here
 from plain sine partials, so the app ships no recorded or licensed audio, and
 a tone can be changed by editing its notes and running this again:
 
     python3 scripts/make-ringtones.py
 
-Conduit for desktop plays the same notification sounds: copy them to
+Pandora for desktop plays the same notification sounds: copy them to
 hermes-conduit-desktop's src/renderer/src/assets/notification-sounds/ with
 --sounds-out there.
 
@@ -153,8 +153,8 @@ def write(path, frames):
 def main():
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out", default=str(root / "Conduit/Resources/Ringtones"))
-    parser.add_argument("--sounds-out", default=str(root / "Conduit/Resources/NotificationSounds"))
+    parser.add_argument("--out", default=str(root / "Pandora/Resources/Ringtones"))
+    parser.add_argument("--sounds-out", default=str(root / "Pandora/Resources/NotificationSounds"))
     args = parser.parse_args()
     out = Path(args.out)
     sounds = Path(args.sounds_out)

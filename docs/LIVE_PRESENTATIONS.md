@@ -26,8 +26,8 @@ Publish through the existing Live Pages tool. Start with a standard HTML doctype
 </html>
 ```
 
-Style the content as responsive HTML and keep slide sections direct children of the deck. Conduit supplies slide navigation only in presentation mode. Ordinary Live Pages are unchanged. Present mode uses the existing isolated web preview without the host storage bridge. It does not add a canvas editor, speaker notes, or PowerPoint export.
+Style the content as responsive HTML and keep slide sections direct children of the deck. Pandora supplies slide navigation only in presentation mode. Ordinary Live Pages are unchanged. Present mode uses the existing isolated web preview without the host storage bridge. It does not add a canvas editor, speaker notes, or PowerPoint export.
 
-Conduit for desktop has both too: Create presentation in the Live Pages header and Present slides in a page's full screen view. The notifier, widget, search, and share routes are unchanged.
+Pandora for desktop has both too: Create presentation in the Live Pages header and Present slides in a page's full screen view. The notifier, widget, search, and share routes are unchanged.
 
 The Artifacts chip and the per-bot overview keep their existing lists; they still open marked decks in the regular viewer, where **Present slides** is available. Starting a new deck is only offered in the main Live Pages list.

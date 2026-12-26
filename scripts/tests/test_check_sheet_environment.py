@@ -453,7 +453,7 @@ class SheetEnvironmentTests(unittest.TestCase):
         """), [])
 
     def test_share_extension_is_in_source_dirs(self):
-        self.assertIn("ConduitShareExtension", check_sheet_environment.SOURCE_DIRS)
+        self.assertIn("PandoraShareExtension", check_sheet_environment.SOURCE_DIRS)
 
 
 class CommandLineTests(unittest.TestCase):

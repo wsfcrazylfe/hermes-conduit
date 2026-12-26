@@ -15,7 +15,7 @@
      Checked line. -->
 
 ## Desktop
-<!-- Does Conduit for desktop (hermes-conduit-desktop) need this change? CI
+<!-- Does Pandora for desktop (hermes-conduit-desktop) need this change? CI
      fails the PR until this says one of:
      Done: desktop#58 (the desktop PR).
      Not needed: why (desktop doesn't have the feature, Watch or CarPlay

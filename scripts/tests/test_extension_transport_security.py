@@ -16,12 +16,12 @@ ROOT = Path(__file__).resolve().parents[2]
 # here. The Watch app isn't one: it opens only wss sockets, never the dashboard
 # over http.
 EXTENSIONS = {
-    "ConduitLocationPush": "ConduitLocationPush",
-    "ConduitNotificationService": "ConduitNotificationService",
-    "ConduitShareExtension": "ConduitShareExtension",
-    "ConduitWidgets": "ConduitWidgets",
+    "PandoraLocationPush": "PandoraLocationPush",
+    "PandoraNotificationService": "PandoraNotificationService",
+    "PandoraShareExtension": "PandoraShareExtension",
+    "PandoraWidgets": "PandoraWidgets",
     # No requests of its own.
-    "ConduitWatchWidgets": "ConduitWatch/Widgets",
+    "PandoraWatchWidgets": "PandoraWatch/Widgets",
 }
 # What sends a request to the dashboard. Only the target's own directory is
 # scanned; a Shared/ file it compiles (LocationHostClient) is named here.
@@ -42,8 +42,8 @@ def reaches_host(directory):
 
 class ExtensionTransportSecurityTests(unittest.TestCase):
     def test_extensions_that_reach_the_dashboard_allow_what_the_app_allows(self):
-        app = info("Conduit")["NSAppTransportSecurity"]
-        self.assertTrue(reaches_host("ConduitLocationPush"))
+        app = info("Pandora")["NSAppTransportSecurity"]
+        self.assertTrue(reaches_host("PandoraLocationPush"))
         for target, directory in EXTENSIONS.items():
             if not reaches_host(directory):
                 continue

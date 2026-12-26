@@ -1,6 +1,6 @@
 """Settings search's index (docs/FEATURE_MAP.md, Settings search).
 
-Conduit/Views/SettingsSearchIndex.swift is read from the Settings pages'
+Pandora/Views/SettingsSearchIndex.swift is read from the Settings pages'
 sources by scripts/settings_search_index.py, so it can't drift from the
 cards they draw: these fail while it's behind them, or names a key its
 table doesn't have. They read source, not a running app: landing on a card
@@ -67,8 +67,8 @@ class SettingsSearchIndexTests(unittest.TestCase):
         self.assertFalse([c for c in self.cards if c[0] == "capabilities"])
 
     def test_string_titles_are_shown_as_written(self):
-        # ConduitSettingsSection takes a String: a bare literal isn't a key.
-        _page, title, _within, _rows, _choices = self.card("about", "Hermes Conduit")
+        # PandoraSettingsSection takes a String: a bare literal isn't a key.
+        _page, title, _within, _rows, _choices = self.card("about", "Hermes Pandora")
         self.assertEqual(title[1], self.index.VERBATIM)
 
     def test_rows_in_helpers_menu_pickers_and_choices_are_found(self):
@@ -88,13 +88,13 @@ class SettingsSearchIndexTests(unittest.TestCase):
         source = '''
 struct Page: View {
     var body: some View {
-        ConduitSettingsSection(title: "Card", symbol: "a", tint: .red) {
+        PandoraSettingsSection(title: "Card", symbol: "a", tint: .red) {
             Picker("Look", selection: $look) { Text("Dark").tag(1); Text(verbatim: "Plain").tag(2) }
             extraRow
         }
     }
     private var extraRow: some View {
-        ConduitMenuPicker(value: v, choices: [(id: 1, title: AppLocalization.string("First", table: .voice))], onSelect: { _ in }) {
+        PandoraMenuPicker(value: v, choices: [(id: 1, title: AppLocalization.string("First", table: .voice))], onSelect: { _ in }) {
             Text(verbatim: AppLocalization.string("Menu row", table: .voice))
         }
     }
@@ -126,7 +126,7 @@ struct Page: View {
         # Landing on Advanced would hold another voice mode's card there
         # instead of falling back to Voice mode (the page opens it instead).
         for (struct, _helper), (title, _table) in self.index.DISCLOSURES.items():
-            for path in (ROOT / "Conduit").rglob("*.swift"):
+            for path in (ROOT / "Pandora").rglob("*.swift"):
                 source = path.read_text(encoding="utf-8")
                 for anchor in (f'settingsSearchAnchor("{title}"', f'settingsSearchAnchor(AppLocalization.string("{title}")'):
                     self.assertNotIn(anchor, source, f"{path.name} lands on {struct}'s {title}")
@@ -135,7 +135,7 @@ struct Page: View {
         source = '''
 struct Page: View {
     var body: some View {
-        ConduitSettingsSection(title: AppLocalization.string("Outer", table: .settings), symbol: "a", tint: .red) {
+        PandoraSettingsSection(title: AppLocalization.string("Outer", table: .settings), symbol: "a", tint: .red) {
             Toggle("Row one", isOn: $one)
             NavigationLink { Sub() } label: { SettingsLinkRow(title: "Open sub") }
         }
@@ -145,13 +145,13 @@ struct Page: View {
 }
 struct Sub: View {
     var body: some View {
-        ConduitSettingsSection(title: "Inner", symbol: "b", tint: .red) {
+        PandoraSettingsSection(title: "Inner", symbol: "b", tint: .red) {
             Toggle(isOn: $two) { Text("Row two") }
         }
     }
 }
-struct Lost: View { var body: some View { ConduitSettingsSection(title: "Lost", symbol: "c", tint: .red) {} } }
-struct Presented: View { var body: some View { ConduitSettingsSection(title: "Presented", symbol: "c", tint: .red) {} } }
+struct Lost: View { var body: some View { PandoraSettingsSection(title: "Lost", symbol: "c", tint: .red) {} } }
+struct Presented: View { var body: some View { PandoraSettingsSection(title: "Presented", symbol: "c", tint: .red) {} } }
 '''
         i = self.index
         sections = i.sections_in(source, 0, len(source))

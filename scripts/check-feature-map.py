@@ -5,14 +5,14 @@ is missing a part.
 The feature map lists, for each feature with siblings, where each sibling's
 code lives, so a thread changing one finds the rest. A path that no longer
 exists sends that thread to the wrong place, so every path in backticks is
-checked: Conduit's in this checkout, those starting notifier/ on
+checked: Pandora's in this checkout, those starting notifier/ on
 hermes-conduit-notifier main, and those starting desktop/ on
 hermes-conduit-desktop main. Every entry (a `## ` section) has its parts in
 one order, so each reads the same: Siblings (listed on that line), Desktop
 app, Code (naming at least one path), Rulings, Open gaps, and a Checked line
 with the date and the PR or commit it was checked at.
 
-The Desktop app line says whether Conduit for desktop (hermes-conduit-desktop,
+The Desktop app line says whether Pandora for desktop (hermes-conduit-desktop,
 not Hermes Desktop) has the feature: "has it" or "partly", naming where (a
 desktop/ path or a desktop PR, desktop#47), "not applicable" or "gap", saying
 why or what's missing, or "unchecked" (nobody has looked yet), saying what to
@@ -78,7 +78,7 @@ class Unreachable(Exception):
 
 def is_path(span):
     """Whether a code span names a file or directory rather than a symbol, a
-    method or a route: `Conduit/Voice/VoiceTypes.swift`, `docs/`,
+    method or a route: `Pandora/Voice/VoiceTypes.swift`, `docs/`,
     `.github/workflows/ci.yml`, `.coderabbit.yaml` and `notifier/events.py`
     are paths; `session.steer`, `answer_approval`, `.interrupted` and
     `/voice-tools` are not."""
@@ -122,7 +122,7 @@ def desktop_problem(desktop):
     if not status:
         return ("the Desktop app line starts with has it, partly, not applicable, gap or "
                 "unchecked "
-                "(Conduit for desktop, hermes-conduit-desktop).")
+                "(Pandora for desktop, hermes-conduit-desktop).")
     said = status.group(1).lower()
     rest = desktop[status.end():].strip()
     if said in ("has it", "partly") and not NAMES_DESKTOP.search(desktop):

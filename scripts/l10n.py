@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Move translations in and out of Conduit's String Catalogs.
+"""Move translations in and out of Pandora's String Catalogs.
 
 The catalogs are large JSON files that Xcode also edits, so hand-editing
 them for one language at a time is slow and easy to get wrong. This tool
@@ -29,11 +29,11 @@ only the translation.
 
   move KEY [KEY ...] --to PATH [--catalog PATH]
       Move keys to another of the app's tables with their translations:
-      into a feature table (Conduit/Strings/Voice.xcstrings) for keys only
+      into a feature table (Pandora/Strings/Voice.xcstrings) for keys only
       that feature uses, or back into Localizable once a second feature
       uses one. Change the call sites' `table:` to match.
 
---catalog defaults to Conduit/Localizable.xcstrings, the shared table.
+--catalog defaults to Pandora/Localizable.xcstrings, the shared table.
 
 After any change, run scripts/check-l10n-coverage.py. See
 docs/LOCALIZATION.md.
@@ -50,23 +50,23 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Every catalog the app and its targets ship, in the order worksheets list
-# them. The app's feature tables (Conduit/Strings, issue 823) follow
+# them. The app's feature tables (Pandora/Strings, issue 823) follow
 # Localizable: see catalogs().
 CATALOGS = (
-    "Conduit/Localizable.xcstrings",
-    "Conduit/AppShortcuts.xcstrings",
-    "Conduit/InfoPlist.xcstrings",
-    "ConduitWatch/Localizable.xcstrings",
-    "ConduitWatch/AppShortcuts.xcstrings",
-    "ConduitWatch/InfoPlist.xcstrings",
+    "Pandora/Localizable.xcstrings",
+    "Pandora/AppShortcuts.xcstrings",
+    "Pandora/InfoPlist.xcstrings",
+    "PandoraWatch/Localizable.xcstrings",
+    "PandoraWatch/AppShortcuts.xcstrings",
+    "PandoraWatch/InfoPlist.xcstrings",
 )
-TABLES_DIRECTORY = "Conduit/Strings"
+TABLES_DIRECTORY = "Pandora/Strings"
 
 # The Swift sources whose call sites each Localizable catalog serves, for
 # the worksheet's "where" hints.
 SITE_ROOTS = {
-    "Conduit/Localizable.xcstrings": ("Conduit", "Shared", "ConduitShareExtension"),
-    "ConduitWatch/Localizable.xcstrings": ("ConduitWatch", "Shared"),
+    "Pandora/Localizable.xcstrings": ("Pandora", "Shared", "PandoraShareExtension"),
+    "PandoraWatch/Localizable.xcstrings": ("PandoraWatch", "Shared"),
 }
 
 
@@ -82,7 +82,7 @@ CHECKER = _checker()
 
 
 def table_catalogs() -> list:
-    """The app's feature tables, Conduit/Strings/<Name>.xcstrings."""
+    """The app's feature tables, Pandora/Strings/<Name>.xcstrings."""
     directory = os.path.join(REPO_ROOT, TABLES_DIRECTORY)
     if not os.path.isdir(directory):
         return []
@@ -174,7 +174,7 @@ def call_sites(catalog_path: str) -> dict:
         name = os.path.basename(catalog_path)[:-len(".xcstrings")]
         cases = CHECKER.read_table_cases(REPO_ROOT)
         table = next((case for case, table_name in cases.items() if table_name == name), "")
-        roots = ("Conduit",)
+        roots = ("Pandora",)
     for root in roots:
         for dirpath, _dirnames, filenames in os.walk(os.path.join(REPO_ROOT, root)):
             for name in sorted(filenames):
@@ -387,7 +387,7 @@ def main(argv=None) -> int:
     remove_parser.add_argument("--catalog", default=CATALOGS[0])
     move_parser = commands.add_parser("move", help="move keys to another of the app's tables")
     move_parser.add_argument("keys", nargs="+")
-    move_parser.add_argument("--to", required=True, help="destination table, e.g. Conduit/Strings/Voice.xcstrings")
+    move_parser.add_argument("--to", required=True, help="destination table, e.g. Pandora/Strings/Voice.xcstrings")
     move_parser.add_argument("--catalog", default=CATALOGS[0], help="the table they're in now")
     args = parser.parse_args(argv)
 

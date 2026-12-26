@@ -8,7 +8,7 @@ than kept by hand, so the index can't drift from the pages:
 
 - Each `case .page:` of SettingsView's destinationView is a page, and every
   view it draws is walked, the views those draw too, to the leaves.
-- Each `ConduitSettingsSection(title: "…")` met on the way is a card, found
+- Each `PandoraSettingsSection(title: "…")` met on the way is a card, found
   by its title. A card drawn inside another card (or on a page a row of that
   card opens, or in its sheet) also names the cards around it: when it isn't
   on screen, opening it lands on the outermost of them that is.
@@ -35,11 +35,11 @@ import re
 import sys
 from collections import deque
 
-VIEWS = os.path.join("Conduit", "Views")
+VIEWS = os.path.join("Pandora", "Views")
 SETTINGS_FILE = os.path.join(VIEWS, "AuxiliaryViews.swift")
 OUTPUT = os.path.join(VIEWS, "SettingsSearchIndex.swift")
-STRINGS = os.path.join("Conduit", "Strings")
-LOCALIZABLE = os.path.join("Conduit", "Localizable.xcstrings")
+STRINGS = os.path.join("Pandora", "Strings")
+LOCALIZABLE = os.path.join("Pandora", "Localizable.xcstrings")
 
 # Views a Settings page draws that are screens of their own, not part of the
 # page (a chat, the Bots list): walking into them would index cards that
@@ -50,10 +50,10 @@ NOT_SETTINGS = {
 }
 
 CONTROL_RE = re.compile(
-    r"\b(Toggle|Picker|ConduitMenuPicker|Stepper|SettingsLinkRow|SettingsFoldRow|LabeledContent)\s*\(\s*(?:title:\s*)?")
-# A card is a ConduitSettingsSection, or a section drawn its own way that
+    r"\b(Toggle|Picker|PandoraMenuPicker|Stepper|SettingsLinkRow|SettingsFoldRow|LabeledContent)\s*\(\s*(?:title:\s*)?")
+# A card is a PandoraSettingsSection, or a section drawn its own way that
 # anchors its title the same way (the Model page's Pinned and recent tiles).
-SECTION_RE = re.compile(r"\b(?:ConduitSettingsSection|ModelQuickPickGrid)\s*\(")
+SECTION_RE = re.compile(r"\b(?:PandoraSettingsSection|ModelQuickPickGrid)\s*\(")
 STRUCT_RE = re.compile(r"^[ \t]*(?:@\w+\s+)*(?:(?:private|fileprivate|public|internal)\s+)?struct\s+(\w+)[^{\n]*", re.M)
 REF_RE = re.compile(r"\b([A-Z]\w*)\s*(?:<[^<>(){}]*>)?\s*[({]")
 CASE_RE = re.compile(r"^\s*case\s+\.(\w+)\s*:", re.M)
@@ -170,7 +170,7 @@ def read_views(root: str):
     structs = {}
     # Voice's own cards (Microphone and output) live beside its code, and
     # CarPlay & Watch's Apple Watch card beside the Watch's.
-    for dirpath, _dirs, files in (w for d in (VIEWS, os.path.join("Conduit", "Voice"), os.path.join("Conduit", "Watch")) for w in os.walk(os.path.join(root, d))):
+    for dirpath, _dirs, files in (w for d in (VIEWS, os.path.join("Pandora", "Voice"), os.path.join("Pandora", "Watch")) for w in os.walk(os.path.join(root, d))):
         for name in sorted(files):
             if not name.endswith(".swift") or name == os.path.basename(OUTPUT):
                 continue
@@ -235,8 +235,8 @@ def _control_calls(text: str, start: int, end: int):
         close = _match(text, paren, "(", ")")
         # The Settings rows take a String; SwiftUI's controls a key.
         label = _literal(text, m.end(), VERBATIM if kind.startswith("Settings") else None)
-        if label is None and kind in ("Toggle", "ConduitMenuPicker"):
-            # Toggle(isOn:) { Text("…") }, ConduitMenuPicker(…) { Text("…") }
+        if label is None and kind in ("Toggle", "PandoraMenuPicker"):
+            # Toggle(isOn:) { Text("…") }, PandoraMenuPicker(…) { Text("…") }
             label = _label_closure(text, close)
         choices = []
         if kind == "Picker":
@@ -246,7 +246,7 @@ def _control_calls(text: str, start: int, end: int):
                 j += 1
             if j < len(text) and text[j] == "{":
                 choices = _texts(text, j, _match(text, j, "{", "}"))
-        elif kind == "ConduitMenuPicker":
+        elif kind == "PandoraMenuPicker":
             # choices: [(id: a, title: "A")], a String each.
             for c in re.finditer(r"\btitle:\s*", text[:close]):
                 if c.start() < paren:

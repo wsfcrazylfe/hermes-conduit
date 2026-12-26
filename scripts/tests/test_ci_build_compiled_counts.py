@@ -11,22 +11,22 @@ from _util import load_module
 compiled = load_module("ci_build_compiled_counts", "ci-build-compiled-counts.py")
 
 LOG = """\
-SwiftCompile normal arm64 /src/A.swift (in target 'Conduit' from project 'Conduit')
-SwiftCompile normal arm64 /src/B.swift (in target 'Conduit' from project 'Conduit')
-SwiftCompile normal arm64 /src/T.swift (in target 'ConduitTests' from project 'Conduit')
-SwiftCompile normal arm64 /src/W.swift (in target 'Conduit Watch App' from project 'Conduit')
-    cd /src && swiftc -c /src/A.swift (in target 'Conduit' from project 'Conduit')
-SwiftEmitModule normal arm64 Emitting\\ module\\ for\\ Conduit (in target 'Conduit' from project 'Conduit')
+SwiftCompile normal arm64 /src/A.swift (in target 'Pandora' from project 'Pandora')
+SwiftCompile normal arm64 /src/B.swift (in target 'Pandora' from project 'Pandora')
+SwiftCompile normal arm64 /src/T.swift (in target 'PandoraTests' from project 'Pandora')
+SwiftCompile normal arm64 /src/W.swift (in target 'Pandora Watch App' from project 'Pandora')
+    cd /src && swiftc -c /src/A.swift (in target 'Pandora' from project 'Pandora')
+SwiftEmitModule normal arm64 Emitting\\ module\\ for\\ Pandora (in target 'Pandora' from project 'Pandora')
 """
 
 
 class CompiledCountTests(unittest.TestCase):
     def test_counts_per_target_most_first_with_spaces_in_names(self):
-        self.assertEqual("2 Conduit, 1 Conduit Watch App, 1 ConduitTests",
+        self.assertEqual("2 Pandora, 1 Pandora Watch App, 1 PandoraTests",
                          compiled.describe(compiled.counts(LOG.splitlines())))
 
     def test_nothing_compiled_says_none(self):
-        self.assertEqual("none", compiled.describe(compiled.counts(["Ld Conduit"])))
+        self.assertEqual("none", compiled.describe(compiled.counts(["Ld Pandora"])))
 
     def test_an_unreadable_log_fails_so_the_build_warns(self):
         out, err = io.StringIO(), io.StringIO()
@@ -52,7 +52,7 @@ class CompiledCountTests(unittest.TestCase):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 compiled.main([str(log)])
-            self.assertTrue(out.getvalue().startswith("2 Conduit, "))
+            self.assertTrue(out.getvalue().startswith("2 Pandora, "))
 
 
 if __name__ == "__main__":

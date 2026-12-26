@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds Conduit Dev from this checkout and installs it on this Mac, with no
+# Builds Pandora Dev from this checkout and installs it on this Mac, with no
 # TestFlight round trip. It runs as a "Designed for iPad" app beside the
-# TestFlight Conduit (its own bundle id, com.milim.relay.dev), so a branch can
+# TestFlight Pandora (its own bundle id, com.milim.relay.dev), so a branch can
 # be tried, profiled or sampled on the Mac right away.
 #
 # Why an .ipa: an app xcodebuild launches directly on a Mac is refused by
@@ -9,12 +9,12 @@
 # Installer installs to /Applications and launches normally.
 #
 # Usage: scripts/mac-dev-build.sh [--no-install]
-#   --no-install  build the .ipa only (build/mac-dev/export/Conduit Dev.ipa)
+#   --no-install  build the .ipa only (build/mac-dev/export/Pandora Dev.ipa)
 #
-# Conduit Dev keeps its own sign-in, settings and keychain: sign in to Hermes
+# Pandora Dev keeps its own sign-in, settings and keychain: sign in to Hermes
 # once in it. It has no widgets, share extension, notification service,
 # push notifications, CarPlay voice or location push, and conduit:// links
-# keep opening the TestFlight Conduit (scripts/mac-dev/project.yml).
+# keep opening the TestFlight Pandora (scripts/mac-dev/project.yml).
 set -euo pipefail
 
 install=1
@@ -28,7 +28,7 @@ done
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/build/mac-dev"
-archive="$out/ConduitDev.xcarchive"
+archive="$out/PandoraDev.xcarchive"
 cd "$root"
 
 command -v xcodegen >/dev/null || { echo "xcodegen is required (brew install xcodegen)" >&2; exit 1; }
@@ -42,10 +42,10 @@ xcodegen generate --quiet --spec scripts/mac-dev/project.yml --project-root . --
 # so each build numbers itself by the minute it was made.
 build_number="$(date +%Y%m%d%H%M)"
 
-echo "Archiving Conduit Dev $build_number (log: $out/archive.log)..."
+echo "Archiving Pandora Dev $build_number (log: $out/archive.log)..."
 if ! xcodebuild archive \
-    -project ConduitDev.xcodeproj \
-    -scheme Conduit \
+    -project PandoraDev.xcodeproj \
+    -scheme Pandora \
     -configuration Debug \
     -destination 'generic/platform=iOS' \
     -archivePath "$archive" \
@@ -75,12 +75,12 @@ ipa="$(find "$out/export" -maxdepth 1 -name '*.ipa' | head -1)"
 echo "Built $ipa"
 
 if [ "$install" = 1 ]; then
-  if pgrep -f "Wrapper/Conduit Dev.app/Conduit Dev" >/dev/null; then
+  if pgrep -f "Wrapper/Pandora Dev.app/Pandora Dev" >/dev/null; then
     osascript -e 'tell application id "com.milim.relay.dev" to quit' >/dev/null 2>&1 \
-      || echo "warning: couldn't quit Conduit Dev; quit it before opening the new build" >&2
+      || echo "warning: couldn't quit Pandora Dev; quit it before opening the new build" >&2
   fi
   # iOS App Installer never replaces an installed copy: it adds
-  # "Conduit Dev 2.app" beside it. The installed app is owned by root, so
+  # "Pandora Dev 2.app" beside it. The installed app is owned by root, so
   # Finder moves the old copies to the Trash (it asks for an admin password).
   old=()
   for app in /Applications/*.app; do
@@ -88,7 +88,7 @@ if [ "$install" = 1 ]; then
     if [ "$id" = com.milim.relay.dev ]; then old+=("$app"); fi
   done
   if [ "${#old[@]}" -gt 0 ]; then
-    echo "Moving the installed Conduit Dev to the Trash (Finder may ask for your password)..."
+    echo "Moving the installed Pandora Dev to the Trash (Finder may ask for your password)..."
     for app in "${old[@]}"; do
       if ! osascript -e "tell application \"Finder\" to delete (POSIX file \"$app\" as alias)" >/dev/null 2>&1; then
         echo "Couldn't move $app to the Trash (password prompt cancelled?)." >&2
@@ -98,5 +98,5 @@ if [ "$install" = 1 ]; then
     done
   fi
   open "$ipa"
-  echo "iOS App Installer is installing Conduit Dev to /Applications."
+  echo "iOS App Installer is installing Pandora Dev to /Applications."
 fi

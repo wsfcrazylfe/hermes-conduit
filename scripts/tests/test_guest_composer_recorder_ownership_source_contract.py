@@ -10,7 +10,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-COMPOSER = ROOT / "Conduit/Views/Guests/GuestComposer.swift"
+COMPOSER = ROOT / "Pandora/Views/Guests/GuestComposer.swift"
 
 
 class GuestComposerRecorderOwnership(unittest.TestCase):

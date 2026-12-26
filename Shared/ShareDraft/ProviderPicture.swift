@@ -1,6 +1,6 @@
 //
 //  ProviderPicture.swift
-//  Conduit
+//  Pandora
 //
 //  A picture another app hands over as an image object rather than a file
 //  (the screenshot editor's Share, a paste, a drag): read as a UIImage and

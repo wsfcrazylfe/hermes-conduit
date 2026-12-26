@@ -21,8 +21,8 @@ class WorksheetTests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
         self.addCleanup(setattr, l10n, "REPO_ROOT", l10n.REPO_ROOT)
         l10n.REPO_ROOT = self.root
-        os.makedirs(os.path.join(self.root, "Conduit"))
-        self.catalog_path = os.path.join(self.root, "Conduit", "Localizable.xcstrings")
+        os.makedirs(os.path.join(self.root, "Pandora"))
+        self.catalog_path = os.path.join(self.root, "Pandora", "Localizable.xcstrings")
         self.write({
             "sourceLanguage": "en",
             "version": "1.0",
@@ -59,10 +59,10 @@ class WorksheetTests(unittest.TestCase):
 
     def test_call_sites_report_the_file_line(self):
         os.makedirs(os.path.join(self.root, "Shared"))
-        with open(os.path.join(self.root, "Conduit", "View.swift"), "w", encoding="utf-8") as handle:
+        with open(os.path.join(self.root, "Pandora", "View.swift"), "w", encoding="utf-8") as handle:
             handle.write('// one\n// two\nlet a = 1\nText("Hello")\n')
-        sites = l10n.call_sites("Conduit/Localizable.xcstrings")
-        self.assertEqual(sites["Hello"], ["Conduit/View.swift:4"])
+        sites = l10n.call_sites("Pandora/Localizable.xcstrings")
+        self.assertEqual(sites["Hello"], ["Pandora/View.swift:4"])
 
     def test_export_all_includes_current_translations(self):
         entries = self.entries(l10n.export("ja", include_all=True))
@@ -71,9 +71,9 @@ class WorksheetTests(unittest.TestCase):
 
     def test_import_writes_values_and_plurals_in_language_order(self):
         worksheet = {"language": "fr", "entries": [
-            {"catalog": "Conduit/Localizable.xcstrings", "key": "Hello", "translation": "Bonjour"},
-            {"catalog": "Conduit/Localizable.xcstrings", "key": "Goodbye", "translation": None},
-            {"catalog": "Conduit/Localizable.xcstrings", "key": "%lld files", "translation": {
+            {"catalog": "Pandora/Localizable.xcstrings", "key": "Hello", "translation": "Bonjour"},
+            {"catalog": "Pandora/Localizable.xcstrings", "key": "Goodbye", "translation": None},
+            {"catalog": "Pandora/Localizable.xcstrings", "key": "%lld files", "translation": {
                 "other": "%lld fichiers", "one": "%lld fichier", "many": "%lld de fichiers"}},
         ]}
         path = os.path.join(self.root, "fr.json")
@@ -89,7 +89,7 @@ class WorksheetTests(unittest.TestCase):
 
     def test_import_creates_new_keys_only_when_asked(self):
         worksheet = {"language": "ja", "entries": [
-            {"catalog": "Conduit/Localizable.xcstrings", "key": "New string", "translation": "新しい文字列"}]}
+            {"catalog": "Pandora/Localizable.xcstrings", "key": "New string", "translation": "新しい文字列"}]}
         path = os.path.join(self.root, "ja.json")
         with open(path, "w", encoding="utf-8") as handle:
             json.dump(worksheet, handle)
@@ -109,7 +109,7 @@ class WorksheetTests(unittest.TestCase):
             catalog_before = handle.read()
         for catalog in (os.path.relpath(victim, self.root), victim):
             worksheet = {"language": "fr", "entries": [
-                {"catalog": "Conduit/Localizable.xcstrings", "key": "Hello", "translation": "Bonjour"},
+                {"catalog": "Pandora/Localizable.xcstrings", "key": "Hello", "translation": "Bonjour"},
                 {"catalog": catalog, "key": "Hello", "translation": "Bonjour"}]}
             path = os.path.join(self.root, "fr.json")
             with open(path, "w", encoding="utf-8") as handle:
@@ -133,7 +133,7 @@ class WorksheetTests(unittest.TestCase):
         catalog["strings"]["Show %lld of %lld"] = {"localizations": {
             "ja": unit("%2$lld件中%1$lld件"), "de": unit("%lld von %lld 100%ig")}}
         self.write(catalog)
-        l10n.rename("Show %lld of %lld", "Show %lld of %@", "Conduit/Localizable.xcstrings")
+        l10n.rename("Show %lld of %lld", "Show %lld of %@", "Pandora/Localizable.xcstrings")
         strings = self.read()["strings"]
         self.assertNotIn("Show %lld of %lld", strings)
         localizations = strings["Show %lld of %@"]["localizations"]
@@ -142,17 +142,17 @@ class WorksheetTests(unittest.TestCase):
 
     def test_rename_refuses_a_different_argument_count(self):
         with self.assertRaises(ValueError):
-            l10n.rename("%lld files", "%lld files in %@", "Conduit/Localizable.xcstrings")
+            l10n.rename("%lld files", "%lld files in %@", "Pandora/Localizable.xcstrings")
 
     def test_remove_deletes_keys(self):
-        l10n.remove(["Goodbye"], "Conduit/Localizable.xcstrings")
+        l10n.remove(["Goodbye"], "Pandora/Localizable.xcstrings")
         self.assertNotIn("Goodbye", self.read()["strings"])
         with self.assertRaises(KeyError):
-            l10n.remove(["Goodbye"], "Conduit/Localizable.xcstrings")
+            l10n.remove(["Goodbye"], "Pandora/Localizable.xcstrings")
 
 
 class FeatureTableTests(unittest.TestCase):
-    """The app's feature tables, Conduit/Strings/<Name>.xcstrings (issue 823)."""
+    """The app's feature tables, Pandora/Strings/<Name>.xcstrings (issue 823)."""
 
     write = WorksheetTests.write
     read = WorksheetTests.read
@@ -160,12 +160,12 @@ class FeatureTableTests(unittest.TestCase):
 
     def setUp(self):
         WorksheetTests.setUp(self)
-        os.makedirs(os.path.join(self.root, "Conduit", "Strings"))
-        os.makedirs(os.path.join(self.root, "Conduit", "Services"))
-        self.voice_path = os.path.join(self.root, "Conduit", "Strings", "Voice.xcstrings")
+        os.makedirs(os.path.join(self.root, "Pandora", "Strings"))
+        os.makedirs(os.path.join(self.root, "Pandora", "Services"))
+        self.voice_path = os.path.join(self.root, "Pandora", "Strings", "Voice.xcstrings")
         l10n.save(self.voice_path, {"sourceLanguage": "en", "version": "1.0", "strings": {
             "Voice replies": {"localizations": {"ja": unit("音声の返信")}}}})
-        with open(os.path.join(self.root, "Conduit", "Services", "AppLanguage.swift"), "w",
+        with open(os.path.join(self.root, "Pandora", "Services", "AppLanguage.swift"), "w",
                   encoding="utf-8") as handle:
             handle.write('enum LocalizationTable: String {\n    case voice = "Voice"\n}\n')
 
@@ -174,22 +174,22 @@ class FeatureTableTests(unittest.TestCase):
 
     def test_tables_follow_localizable(self):
         self.assertEqual(l10n.catalogs()[:2], [
-            "Conduit/Localizable.xcstrings", "Conduit/Strings/Voice.xcstrings"])
+            "Pandora/Localizable.xcstrings", "Pandora/Strings/Voice.xcstrings"])
         entries = self.entries(l10n.export("ru", include_all=False))
-        self.assertEqual(entries["Voice replies"]["catalog"], "Conduit/Strings/Voice.xcstrings")
+        self.assertEqual(entries["Voice replies"]["catalog"], "Pandora/Strings/Voice.xcstrings")
 
     def test_call_sites_follow_the_table_a_call_names(self):
-        with open(os.path.join(self.root, "Conduit", "View.swift"), "w", encoding="utf-8") as handle:
+        with open(os.path.join(self.root, "Pandora", "View.swift"), "w", encoding="utf-8") as handle:
             handle.write('AppLocalization.string("Voice replies", table: .voice)\n'
                          'AppLocalization.string("Hello")\n')
-        self.assertEqual(l10n.call_sites("Conduit/Strings/Voice.xcstrings"),
-                         {"Voice replies": ["Conduit/View.swift:1"]})
-        self.assertEqual(l10n.call_sites("Conduit/Localizable.xcstrings"),
-                         {"Hello": ["Conduit/View.swift:2"]})
+        self.assertEqual(l10n.call_sites("Pandora/Strings/Voice.xcstrings"),
+                         {"Voice replies": ["Pandora/View.swift:1"]})
+        self.assertEqual(l10n.call_sites("Pandora/Localizable.xcstrings"),
+                         {"Hello": ["Pandora/View.swift:2"]})
 
     def test_import_writes_a_feature_table(self):
         worksheet = {"language": "fr", "entries": [
-            {"catalog": "Conduit/Strings/Voice.xcstrings", "key": "Voice replies",
+            {"catalog": "Pandora/Strings/Voice.xcstrings", "key": "Voice replies",
              "translation": "Réponses vocales"}]}
         path = os.path.join(self.root, "fr.json")
         with open(path, "w", encoding="utf-8") as handle:
@@ -198,12 +198,12 @@ class FeatureTableTests(unittest.TestCase):
         self.assertEqual(self.voice()["Voice replies"]["localizations"]["fr"], unit("Réponses vocales"))
 
     def test_move_carries_translations_between_tables(self):
-        l10n.move(["Voice replies"], "Conduit/Strings/Voice.xcstrings", "Conduit/Localizable.xcstrings")
+        l10n.move(["Voice replies"], "Pandora/Strings/Voice.xcstrings", "Pandora/Localizable.xcstrings")
         self.assertNotIn("Voice replies", self.voice())
         self.assertEqual(self.read()["strings"]["Voice replies"]["localizations"]["ja"],
                          unit("音声の返信"))
-        l10n.move(["Voice replies", "Hello"], "Conduit/Localizable.xcstrings",
-                  "Conduit/Strings/Voice.xcstrings")
+        l10n.move(["Voice replies", "Hello"], "Pandora/Localizable.xcstrings",
+                  "Pandora/Strings/Voice.xcstrings")
         self.assertEqual(list(self.voice()), ["Voice replies", "Hello"])
 
     def test_a_failed_move_keeps_the_keys_in_the_source(self):
@@ -217,19 +217,19 @@ class FeatureTableTests(unittest.TestCase):
         l10n.save = failing_save
         self.addCleanup(setattr, l10n, "save", real_save)
         with self.assertRaises(OSError):
-            l10n.move(["Hello"], "Conduit/Localizable.xcstrings", "Conduit/Strings/Voice.xcstrings")
+            l10n.move(["Hello"], "Pandora/Localizable.xcstrings", "Pandora/Strings/Voice.xcstrings")
         self.assertIn("Hello", self.read()["strings"])
 
     def test_move_refuses_a_clash_and_other_catalogs(self):
         l10n.save(self.voice_path, {"sourceLanguage": "en", "strings": {
             "Hello": {"localizations": {}}}})
         with self.assertRaises(KeyError):
-            l10n.move(["Hello"], "Conduit/Localizable.xcstrings", "Conduit/Strings/Voice.xcstrings")
+            l10n.move(["Hello"], "Pandora/Localizable.xcstrings", "Pandora/Strings/Voice.xcstrings")
         self.assertIn("Hello", self.read()["strings"])
         with self.assertRaises(ValueError):
-            l10n.move(["Hello"], "Conduit/Localizable.xcstrings", "ConduitWatch/Localizable.xcstrings")
+            l10n.move(["Hello"], "Pandora/Localizable.xcstrings", "PandoraWatch/Localizable.xcstrings")
         with self.assertRaises(ValueError):
-            l10n.remove(["Hello"], "Conduit/Strings/Rooms.xcstrings")
+            l10n.remove(["Hello"], "Pandora/Strings/Rooms.xcstrings")
 
 
 if __name__ == "__main__":

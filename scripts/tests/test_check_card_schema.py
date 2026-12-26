@@ -59,14 +59,14 @@ class CheckCardSchemaTests(unittest.TestCase):
         self.assertEqual(self.run_check(files), 1)
         later = {"cards/card-schema.json": files["cards/card-schema.json"] + b" "}
         self.assertEqual(self.run_check(files, later), 1)
-        self.assertIn("::error file=Conduit/Cards/card-schema.json::", self.output.getvalue())
+        self.assertIn("::error file=Pandora/Cards/card-schema.json::", self.output.getvalue())
         self.assertIn("matches no version of cards/card-schema.json", self.output.getvalue())
 
     def test_a_copy_that_is_only_behind_warns_and_passes(self):
         files = self.copies()
         changes = [{RUNTIME: files[RUNTIME] + b"// 1"}, {RUNTIME: files[RUNTIME] + b"// 2"}]
         self.assertEqual(self.run_check(files, *changes), 0)
-        self.assertIn("::warning file=Conduit/Cards/card-runtime.js::", self.output.getvalue())
+        self.assertIn("::warning file=Pandora/Cards/card-runtime.js::", self.output.getvalue())
         self.assertIn("changes to copy: 2", self.output.getvalue())
         self.assertNotIn("::error", self.output.getvalue())
 
@@ -107,7 +107,7 @@ class CheckCardSchemaTests(unittest.TestCase):
     def test_github_history_tells_behind_from_edited(self):
         ours = self.copies()[RUNTIME]
         self.assertEqual(self.github(b"new", [b"new", None, ours]), 0)
-        self.assertIn("::warning file=Conduit/Cards/card-runtime.js::", self.output.getvalue())
+        self.assertIn("::warning file=Pandora/Cards/card-runtime.js::", self.output.getvalue())
         self.assertEqual(self.github(b"new", [b"new", b"old"]), 1)
 
     def test_a_copy_newer_than_githubs_cached_main_matches(self):

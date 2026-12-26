@@ -14,7 +14,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE_DIRS = ["Conduit", "Shared", "ConduitWatch", "ConduitWidgets", "ConduitNotificationService", "ConduitShareExtension"]
+SOURCE_DIRS = ["Pandora", "Shared", "PandoraWatch", "PandoraWidgets", "PandoraNotificationService", "PandoraShareExtension"]
 UNWRAP = re.compile(r"\bBinding\(\s*\$")
 
 
@@ -42,7 +42,7 @@ class OptionalBindingUnwrapSourceContract(unittest.TestCase):
         )
 
     def test_document_editor_uses_its_safe_binding(self):
-        sheet = (ROOT / "Conduit/Views/Components/MarkdownDocumentSheet.swift").read_text(encoding="utf-8")
+        sheet = (ROOT / "Pandora/Views/Components/MarkdownDocumentSheet.swift").read_text(encoding="utf-8")
         self.assertIn('Binding(get: { draft?.text ?? "" }, set: { draft?.text = $0 })', sheet)
         self.assertIn("MarkdownDocumentEditor(text: draftText)", sheet)
         self.assertIn('WorkspaceCodeEditor(text: draftText, language: "text")', sheet)

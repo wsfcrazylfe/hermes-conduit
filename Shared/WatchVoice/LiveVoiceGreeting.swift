@@ -1,6 +1,6 @@
 //
 //  LiveVoiceGreeting.swift
-//  Conduit
+//  Pandora
 //
 //  The turn that makes a live model greet the user when a call connects,
 //  for the user's greeting setting: the iPhone's live modes send it as the

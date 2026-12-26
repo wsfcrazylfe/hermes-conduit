@@ -11,9 +11,9 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-ONE_CHAT_TWO_DEVICES = ROOT / "Conduit/Services/AppState+OneChatTwoDevices.swift"
-CRON_NOTIFICATIONS = ROOT / "Conduit/Services/AppState+CronNotifications.swift"
-SHELL = ROOT / "Conduit/Views/V2/V2Shell.swift"
+ONE_CHAT_TWO_DEVICES = ROOT / "Pandora/Services/AppState+OneChatTwoDevices.swift"
+CRON_NOTIFICATIONS = ROOT / "Pandora/Services/AppState+CronNotifications.swift"
+SHELL = ROOT / "Pandora/Views/V2/V2Shell.swift"
 
 # A member declaration at type-body depth, with any access level, modifier or
 # attribute in front of it. `private func` is the common case and must end a

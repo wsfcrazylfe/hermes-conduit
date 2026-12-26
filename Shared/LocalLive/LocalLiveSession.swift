@@ -1,6 +1,6 @@
 //
 //  LocalLiveSession.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  One Local Live call through the Hermes host's relay to the user's speech
 //  server. The first frame is the session.update, after agent mode's
@@ -136,7 +136,7 @@ final class LocalLiveSession: GeminiLiveSessionControlling {
     private var responseHadTranscript = false
     /// Frames go out one after another, in order, with bounded audio.
     private var writer: LiveVoiceSocketWriter?
-    /// A turn Conduit asks the server to answer (an opening, a typed turn,
+    /// A turn Pandora asks the server to answer (an opening, a typed turn,
     /// a late tool answer): its item and response.create.
     private struct AskedTurn {
         let texts: [String]

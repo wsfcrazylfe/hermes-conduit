@@ -1,13 +1,13 @@
 import Foundation
 
 /// Bot pictures on notifications: each push shows the face of the bot it
-/// is from, not Conduit's icon (iOS Communication Notifications).
+/// is from, not Pandora's icon (iOS Communication Notifications).
 ///
 /// The app keeps its profile photos in its own Documents
 /// (ProfileAppearanceStore), which the Notification Service Extension
 /// can't read. Every write there leaves a small still copy here, in the app
 /// group, so the extension finds the bot's face offline, at once, and
-/// without Conduit running: a moving picture's first frame, at most
+/// without Pandora running: a moving picture's first frame, at most
 /// `maxPixels` on a side, as PNG. Copies are scoped to the saved dashboard
 /// as the photos are (#148: every Hermes has a "default"), and keyed by the
 /// profile id trimmed and lowercased, as routing reads it.
@@ -57,7 +57,7 @@ enum NotificationAvatars {
     }
 
     /// The copy's bytes for the extension; nil when the bot has no picture
-    /// here yet, which keeps Conduit's icon on that push.
+    /// here yet, which keeps Pandora's icon on that push.
     static func picture(profile: String?, dashboardID: String?, root: URL? = sharedRoot) -> Data? {
         guard let url = url(profile: profile, dashboardID: dashboardID, root: root) else { return nil }
         return try? Data(contentsOf: url)

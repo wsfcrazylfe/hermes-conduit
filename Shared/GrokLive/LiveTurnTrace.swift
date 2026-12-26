@@ -1,6 +1,6 @@
 //
 //  LiveTurnTrace.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  What a Grok Live or Local Live call's trace says about the user's turns
 //  (#1418): when the server's turn detector heard speech start and end, and

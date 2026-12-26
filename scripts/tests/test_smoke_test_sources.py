@@ -1,4 +1,4 @@
-"""smoke-test-sources.py: the ConduitTests files a PR Smoke run builds."""
+"""smoke-test-sources.py: the PandoraTests files a PR Smoke run builds."""
 
 import contextlib
 import io
@@ -12,9 +12,9 @@ from _util import SCRIPTS_DIR, load_module
 sources = load_module("smoke_test_sources", "smoke-test-sources.py")
 
 FILES = {
-    "TestBundleObserver.swift": "final class ConduitTestBundleObserver: NSObject {}\n",
+    "TestBundleObserver.swift": "final class PandoraTestBundleObserver: NSObject {}\n",
     "ATests.swift": """import XCTest
-@testable import Conduit
+@testable import Pandora
 
 final class ATests: XCTestCase {
     func testOne() {
@@ -92,7 +92,7 @@ class SmokeTestSourcesTests(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
         for rel, text in FILES.items():
-            path = self.root / "ConduitTests" / rel
+            path = self.root / "PandoraTests" / rel
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
 
@@ -103,7 +103,7 @@ class SmokeTestSourcesTests(unittest.TestCase):
         files, _ = sources.scan(str(self.root))
         picked, missing, _ = sources.select(files, classes)
         self.assertEqual(missing, [])
-        return {os.path.relpath(rel, "ConduitTests") for rel in picked}
+        return {os.path.relpath(rel, "PandoraTests") for rel in picked}
 
     def test_a_class_brings_its_files_and_what_they_use(self):
         self.assertEqual(self.chosen(["ATests"]), {
@@ -139,10 +139,10 @@ class SmokeTestSourcesTests(unittest.TestCase):
         self.assertIn("2 of 24 test files for 1 classes", out.getvalue())
         text = overlay.read_text(encoding="utf-8")
         self.assertIn("include:\n  - path: project.yml\n", text)
-        self.assertIn("  ConduitTests:\n    sources:REPLACE:\n", text)
+        self.assertIn("  PandoraTests:\n    sources:REPLACE:\n", text)
         paths = [line.split("path: ", 1)[1] for line in text.splitlines() if line.startswith("      - path: ")]
-        self.assertEqual(paths, ['"ConduitTests/TestBundleObserver.swift"', '"ConduitTests/ZTests.swift"',
-                                 '"ConduitTests/Fixtures/vectors.json"'])
+        self.assertEqual(paths, ['"PandoraTests/TestBundleObserver.swift"', '"PandoraTests/ZTests.swift"',
+                                 '"PandoraTests/Fixtures/vectors.json"'])
 
 
 class ShippedProjectTests(unittest.TestCase):
@@ -151,11 +151,11 @@ class ShippedProjectTests(unittest.TestCase):
     def test_principal_class_and_test_target(self):
         repo = Path(SCRIPTS_DIR).parent
         project = (repo / "project.yml").read_text(encoding="utf-8")
-        self.assertIn("INFOPLIST_KEY_NSPrincipalClass: ConduitTestBundleObserver", project)
-        self.assertIn("  ConduitTests:\n    type: bundle.unit-test\n", project)
-        self.assertIn("      - path: ConduitTests\n", project)
-        observer = repo / "ConduitTests" / sources.ALWAYS[0]
-        self.assertIn("ConduitTestBundleObserver", observer.read_text(encoding="utf-8"))
+        self.assertIn("INFOPLIST_KEY_NSPrincipalClass: PandoraTestBundleObserver", project)
+        self.assertIn("  PandoraTests:\n    type: bundle.unit-test\n", project)
+        self.assertIn("      - path: PandoraTests\n", project)
+        observer = repo / "PandoraTests" / sources.ALWAYS[0]
+        self.assertIn("PandoraTestBundleObserver", observer.read_text(encoding="utf-8"))
 
     def test_every_test_class_can_be_placed(self):
         # A class the scan can't place makes a PR build every test. The

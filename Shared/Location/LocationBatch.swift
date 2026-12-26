@@ -1,6 +1,6 @@
 //
 //  LocationBatch.swift
-//  Conduit
+//  Pandora
 //
 //  What one sealed upload says (designs/location-v1-contract.md section 2),
 //  with the precision rules applied on the phone before sealing. The host
@@ -184,7 +184,7 @@ struct LocationBatch {
     var spotsRoom: Int?
     /// The live voice modes the user lets read the shared location
     /// (`sharing.voice_readers`), so the host can answer a call signed in to
-    /// the dashboard alone, Conduit for desktop's, for those modes. Sent
+    /// the dashboard alone, Pandora for desktop's, for those modes. Sent
     /// every batch: an empty list takes it back.
     var voiceReaders: [String] = []
 

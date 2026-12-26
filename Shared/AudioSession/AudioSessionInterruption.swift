@@ -1,6 +1,6 @@
 //
 //  AudioSessionInterruption.swift
-//  Conduit, Conduit Watch
+//  Pandora, Pandora Watch
 //
 //  One reading of audio session interruptions for every observer (issue
 //  826). iOS and watchOS 27 report them with didBecomeInactiveNotification
@@ -13,7 +13,7 @@
 import AVFAudio
 import Foundation
 
-/// An interruption of Conduit's audio session.
+/// An interruption of Pandora's audio session.
 enum AudioSessionInterruption: Equatable, Sendable {
     /// Another session (a call, Siri, an alarm) or the system took the
     /// audio away.
@@ -55,12 +55,12 @@ enum AudioSessionInterruption: Equatable, Sendable {
 }
 
 extension Notification.Name {
-    /// Conduit's audio session was interrupted or got its audio back; the
+    /// Pandora's audio session was interrupted or got its audio back; the
     /// `AudioSessionInterruption` is in the user info. Reading this name
     /// starts the forwarder, so observing it is enough.
     static let audioSessionInterruption: Notification.Name = {
         AudioSessionInterruptionForwarder.start()
-        return Notification.Name("ConduitAudioSessionInterruption")
+        return Notification.Name("PandoraAudioSessionInterruption")
     }()
 }
 

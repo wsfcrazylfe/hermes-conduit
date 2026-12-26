@@ -1,6 +1,6 @@
 //
 //  LocationSpots.swift
-//  Conduit
+//  Pandora
 //
 //  Walking past (the notifier's designs/pulse-walking-past.md): the kinds of
 //  shop Pulse asks this iPhone to watch, and the shops it came near. The
@@ -25,7 +25,7 @@ enum LocationSpotBlock: Equatable {
     case notSharing
     /// Background sharing's Detail is Places only or Area (the default).
     case detailNotPrecise
-    /// iOS allows less than Always, or Precise Location is off for Conduit.
+    /// iOS allows less than Always, or Precise Location is off for Pandora.
     case iOSAccess
 
     static func blocker(bound: Bool, configReadable: Bool, sharesInBackground: Bool,

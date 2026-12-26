@@ -9,9 +9,9 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-PULSE = ROOT / "Conduit/Views/V2/V2PulsePage.swift"
-LIVE = "ConduitMotion.ease(reduceMotion: UIAccessibility.isReduceMotionEnabled)"
-ENVIRONMENT = "ConduitMotion.ease(reduceMotion: reduceMotion)"
+PULSE = ROOT / "Pandora/Views/V2/V2PulsePage.swift"
+LIVE = "PandoraMotion.ease(reduceMotion: UIAccessibility.isReduceMotionEnabled)"
+ENVIRONMENT = "PandoraMotion.ease(reduceMotion: reduceMotion)"
 
 
 def function(source, name):
@@ -26,7 +26,7 @@ class PulseMotionSourceContractTests(unittest.TestCase):
         cls.source = PULSE.read_text()
 
     def test_all_nine_motion_sites_have_the_expected_setting_source(self):
-        arguments = re.findall(r"withAnimation\((ConduitMotion\.ease\(reduceMotion: [^)]+\))\)", self.source)
+        arguments = re.findall(r"withAnimation\((PandoraMotion\.ease\(reduceMotion: [^)]+\))\)", self.source)
         self.assertEqual(arguments, [LIVE, ENVIRONMENT, ENVIRONMENT, ENVIRONMENT,
                                      LIVE, LIVE, LIVE, LIVE, LIVE])
         self.assertIn("import UIKit", self.source)

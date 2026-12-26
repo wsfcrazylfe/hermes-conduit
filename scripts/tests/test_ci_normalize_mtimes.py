@@ -22,10 +22,10 @@ class NormalizeMtimesTests(unittest.TestCase):
         self.repo = Path(self.tmp.name) / "repo"
         self.repo.mkdir()
         git(self.repo, "init", "-q")
-        (self.repo / "Conduit").mkdir()
-        (self.repo / "Conduit" / "A.swift").write_text("let a = 1\n")
-        (self.repo / "Conduit" / "B.swift").write_text("let b = 2\n")
-        os.symlink("A.swift", self.repo / "Conduit" / "Link.swift")
+        (self.repo / "Pandora").mkdir()
+        (self.repo / "Pandora" / "A.swift").write_text("let a = 1\n")
+        (self.repo / "Pandora" / "B.swift").write_text("let b = 2\n")
+        os.symlink("A.swift", self.repo / "Pandora" / "Link.swift")
         git(self.repo, "add", "-A")
 
     def tearDown(self):
@@ -36,50 +36,50 @@ class NormalizeMtimesTests(unittest.TestCase):
 
     def test_same_content_gets_the_same_stamp_on_every_checkout(self):
         mtimes.normalize(str(self.repo))
-        first = self.mtime("Conduit/A.swift")
-        os.utime(self.repo / "Conduit" / "A.swift")  # a fresh checkout's "now"
+        first = self.mtime("Pandora/A.swift")
+        os.utime(self.repo / "Pandora" / "A.swift")  # a fresh checkout's "now"
         mtimes.normalize(str(self.repo))
-        self.assertEqual(first, self.mtime("Conduit/A.swift"))
+        self.assertEqual(first, self.mtime("Pandora/A.swift"))
 
     def test_changed_content_gets_a_different_stamp(self):
         mtimes.normalize(str(self.repo))
-        before = self.mtime("Conduit/A.swift")
-        (self.repo / "Conduit" / "A.swift").write_text("let a = 3\n")
+        before = self.mtime("Pandora/A.swift")
+        (self.repo / "Pandora" / "A.swift").write_text("let a = 3\n")
         git(self.repo, "add", "-A")
         mtimes.normalize(str(self.repo))
-        self.assertNotEqual(before, self.mtime("Conduit/A.swift"))
-        self.assertNotEqual(self.mtime("Conduit/A.swift"),
-                            self.mtime("Conduit/B.swift"))
+        self.assertNotEqual(before, self.mtime("Pandora/A.swift"))
+        self.assertNotEqual(self.mtime("Pandora/A.swift"),
+                            self.mtime("Pandora/B.swift"))
 
     def test_stamps_are_in_the_past_and_directories_share_one(self):
         mtimes.normalize(str(self.repo))
-        for rel in ("Conduit/A.swift", "Conduit/B.swift"):
+        for rel in ("Pandora/A.swift", "Pandora/B.swift"):
             stamp = self.mtime(rel)
             self.assertGreaterEqual(stamp, mtimes.BASE_NS)
             self.assertLess(stamp, mtimes.BASE_NS + mtimes.SPAN_NS)
-        self.assertEqual(self.mtime("Conduit"), mtimes.DIR_NS)
+        self.assertEqual(self.mtime("Pandora"), mtimes.DIR_NS)
 
     def test_symlinks_are_left_alone(self):
-        link = self.repo / "Conduit" / "Link.swift"
+        link = self.repo / "Pandora" / "Link.swift"
         before = os.stat(link, follow_symlinks=False).st_mtime_ns
         mtimes.normalize(str(self.repo))
         self.assertEqual(before, os.stat(link, follow_symlinks=False).st_mtime_ns)
 
     def test_generated_trees_are_stamped_by_their_bytes(self):
-        project = self.repo / "Conduit.xcodeproj"
+        project = self.repo / "Pandora.xcodeproj"
         project.mkdir()
         (project / "project.pbxproj").write_text("// generated\n")
-        mtimes.normalize(str(self.repo), ["Conduit.xcodeproj"])
-        first = self.mtime("Conduit.xcodeproj/project.pbxproj")
+        mtimes.normalize(str(self.repo), ["Pandora.xcodeproj"])
+        first = self.mtime("Pandora.xcodeproj/project.pbxproj")
         (project / "project.pbxproj").write_text("// generated\n")
-        mtimes.normalize(str(self.repo), ["Conduit.xcodeproj"])
-        self.assertEqual(first, self.mtime("Conduit.xcodeproj/project.pbxproj"))
+        mtimes.normalize(str(self.repo), ["Pandora.xcodeproj"])
+        self.assertEqual(first, self.mtime("Pandora.xcodeproj/project.pbxproj"))
         (project / "project.pbxproj").write_text("// regenerated\n")
-        mtimes.normalize(str(self.repo), ["Conduit.xcodeproj"])
-        self.assertNotEqual(first, self.mtime("Conduit.xcodeproj/project.pbxproj"))
+        mtimes.normalize(str(self.repo), ["Pandora.xcodeproj"])
+        self.assertNotEqual(first, self.mtime("Pandora.xcodeproj/project.pbxproj"))
 
     def test_a_file_deleted_from_the_working_tree_is_skipped(self):
-        (self.repo / "Conduit" / "B.swift").unlink()
+        (self.repo / "Pandora" / "B.swift").unlink()
         self.assertEqual(1, mtimes.normalize(str(self.repo)))
 
 

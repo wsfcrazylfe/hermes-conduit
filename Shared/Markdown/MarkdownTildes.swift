@@ -1,13 +1,13 @@
 //
 //  MarkdownTildes.swift
-//  Conduit
+//  Pandora
 //
 //  Only ~~two tildes~~ strike text. In Korean and Japanese a lone ~ is a
 //  range or "about" (10~20분, 3~5個, ~¥500), and Foundation's Markdown
 //  parser pairs any two of them into a strikethrough that drops both
 //  (issue 3532, desktop issue 825). Every place that hands text to
 //  `AttributedString(markdown:)` escapes them first, as Hermes Desktop
-//  does (escapeLoneTildes) and as Conduit for desktop's parser is set up
+//  does (escapeLoneTildes) and as Pandora for desktop's parser is set up
 //  (remark-gfm's singleTilde: false).
 //
 

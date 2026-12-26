@@ -9,7 +9,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-CHATS = ROOT / "Conduit/Views/V2/V2ChatsView.swift"
+CHATS = ROOT / "Pandora/Views/V2/V2ChatsView.swift"
 
 
 def block(source, name):
@@ -30,8 +30,8 @@ class ChatsSearchCommandSourceContractTests(unittest.TestCase):
 
     def test_the_shortcut_is_command_f_on_the_chats_view(self):
         command = block(self.source, "searchCommand")
-        self.assertIn("keyboardShortcut(ConduitKeyboardShortcut.search.shortcut)", command)
-        catalog = (ROOT / "Conduit/Services/KeyboardShortcuts.swift").read_text()
+        self.assertIn("keyboardShortcut(PandoraKeyboardShortcut.search.shortcut)", command)
+        catalog = (ROOT / "Pandora/Services/KeyboardShortcuts.swift").read_text()
         self.assertIn('case .search: return "f"', catalog)
         self.assertIn("focusSearchFromKeyboard()", command)
         self.assertIn(".background { searchCommand }", self.source)

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** An owner shares a bot from Conduit and manages their guests (including the per-guest "Can run commands and schedule jobs" switch). A person with no Hermes taps Join as guest, scans the code, and chats with the shared bots by text: streamed replies, approvals and questions, Stop, and a reply that's never shown as finished until the owner's close (or a recovered one) says it is.
+**Goal:** An owner shares a bot from Pandora and manages their guests (including the per-guest "Can run commands and schedule jobs" switch). A person with no Hermes taps Join as guest, scans the code, and chats with the shared bots by text: streamed replies, approvals and questions, Stop, and a reply that's never shown as finished until the owner's close (or a recovered one) says it is.
 
 **Architecture:** Two halves that share nothing but the plugin. **Owner:** a `GuestsClient` over the plugin's `/guests` routes, like `RoomLinksClient` over `/rooms`, drives the Share sheet, the Guests screen and guest names on Shared chats. **Guest:** the app talks to the rooms mailbox directly, with no Hermes connection. `RoomEnvelope` (a Swift port of the plugin's `room_envelope.py`) seals and opens envelopes. `GuestMailbox` makes the signed mailbox calls (`ComputerSignIn`'s signer, moved to a shared file). `GuestSession`, one per owner, reads the guest's inbox, matches answers to requests, and feeds turn envelopes to `GuestTranscript`, a pure value type that places batches by `n` and decides when to Recover or Reconnect. Each owner's identity and cursor live in the Keychain. `RootView` shows the guest app when the device has guest access and no dashboard.
 
@@ -65,9 +65,9 @@
 ### Task 2: `RoomEnvelope` and the shared mailbox signer
 
 **Files:**
-- Create: `Conduit/Services/Guests/RoomEnvelope.swift`, `Conduit/Services/MailboxRequestSigner.swift`, `ConduitTests/Fixtures/guest_vectors.json` (copied from Task 1, with its notifier commit in `ConduitTests/Fixtures/README.md`)
-- Modify: `Conduit/Services/ComputerSignIn.swift` (uses `MailboxRequestSigner`; behavior unchanged)
-- Test: `ConduitTests/RoomEnvelopeTests.swift`, `ConduitTests/MailboxRequestSignerTests.swift`, the computer sign-in tests (`ConduitTests/ConnectionSetupSettingsTests+ComputerSignIn.swift`) stay green
+- Create: `Pandora/Services/Guests/RoomEnvelope.swift`, `Pandora/Services/MailboxRequestSigner.swift`, `PandoraTests/Fixtures/guest_vectors.json` (copied from Task 1, with its notifier commit in `PandoraTests/Fixtures/README.md`)
+- Modify: `Pandora/Services/ComputerSignIn.swift` (uses `MailboxRequestSigner`; behavior unchanged)
+- Test: `PandoraTests/RoomEnvelopeTests.swift`, `PandoraTests/MailboxRequestSignerTests.swift`, the computer sign-in tests (`PandoraTests/ConnectionSetupSettingsTests+ComputerSignIn.swift`) stay green
 
 **Interfaces:**
 - Produces:
@@ -78,7 +78,7 @@
 - The body is encoded as Python's `json.dumps(body, separators=(",", ":"), ensure_ascii=False)` does it: keys in insertion order, no spaces. Write a small encoder for `[String: Any]` built from the protocol's types (String, Int, Bool, nil, arrays and objects) with an ordered key list, since `JSONSerialization` doesn't keep order. The body is inside the ciphertext, so order only matters for the vectors' byte checks. The header JSON is written in the fixed field order above.
 
 - [ ] **Step 1: Write the failing tests:** `testSealMatchesEveryVector` (fixed ephemeral and nonce give the vector's bytes except `sig`; CryptoKit signatures are randomized, so `sig` is checked by verifying it), `testOpenReadsEveryVector`, `testOpenRefusalsMatchTheirCodes` (each `open_only` case gives its `EnvelopeError`), `testInboxIsSha256OfSignKey`, `testSignerMatchesEveryMailboxAuthVector`, `testTooLargeIsRefusedBeforeSealing`.
-- [ ] **Step 2: Run** `xcodebuild test -only-testing:ConduitTests/RoomEnvelopeTests -only-testing:ConduitTests/MailboxRequestSignerTests` (through `scripts/plan-tests.py` as CI does). They fail: types not defined.
+- [ ] **Step 2: Run** `xcodebuild test -only-testing:PandoraTests/RoomEnvelopeTests -only-testing:PandoraTests/MailboxRequestSignerTests` (through `scripts/plan-tests.py` as CI does). They fail: types not defined.
 - [ ] **Step 3: Implement** both files and move `ComputerSignIn`'s signing (its `authorization`/`signedMessage`, l.103-108) onto `MailboxRequestSigner`. The body key is HKDF-SHA256 exactly as `room_envelope._body_key` (salt sha256(LABEL), info LABEL + "\nbody\n" + epk + recipient seal key, 32 bytes).
 - [ ] **Step 4: Run** them and the computer sign-in tests (`ConnectionSetupSettingsTests+ComputerSignIn.swift`). All pass. Add the new classes to `scripts/test-timings.json` and run `python3 scripts/plan-tests.py validate --repo-root . --baseline scripts/test-timings.json`.
 - [ ] **Step 5: Commit.**
@@ -86,8 +86,8 @@
 ### Task 3: `GuestMailbox`, `GuestInvite` and the Keychain record
 
 **Files:**
-- Create: `Conduit/Services/Guests/GuestMailbox.swift`, `Conduit/Services/Guests/GuestInvite.swift`, `Conduit/Services/Guests/GuestAccessStore.swift`
-- Test: `ConduitTests/GuestMailboxTests.swift` (URLProtocol stub), `ConduitTests/GuestInviteTests.swift`, `ConduitTests/GuestAccessStoreTests.swift`
+- Create: `Pandora/Services/Guests/GuestMailbox.swift`, `Pandora/Services/Guests/GuestInvite.swift`, `Pandora/Services/Guests/GuestAccessStore.swift`
+- Test: `PandoraTests/GuestMailboxTests.swift` (URLProtocol stub), `PandoraTests/GuestInviteTests.swift`, `PandoraTests/GuestAccessStoreTests.swift`
 
 **Interfaces:**
 - Consumes: `RoomEnvelope`, `GuestKeys`, `MailboxRequestSigner` (Task 2).
@@ -107,8 +107,8 @@
 ### Task 4: Joining
 
 **Files:**
-- Create: `Conduit/Services/Guests/GuestJoin.swift`
-- Test: `ConduitTests/GuestJoinTests.swift` (a fake mailbox that plays the owner, built from Task 1's identities)
+- Create: `Pandora/Services/Guests/GuestJoin.swift`
+- Test: `PandoraTests/GuestJoinTests.swift` (a fake mailbox that plays the owner, built from Task 1's identities)
 
 **Interfaces:**
 - Consumes: Tasks 2 and 3.
@@ -124,8 +124,8 @@
 ### Task 5: `GuestSession`: reading, requests, revoke
 
 **Files:**
-- Create: `Conduit/Services/Guests/GuestSession.swift`, `Conduit/Services/Guests/GuestModels.swift`
-- Test: `ConduitTests/GuestSessionTests.swift`
+- Create: `Pandora/Services/Guests/GuestSession.swift`, `Pandora/Services/Guests/GuestModels.swift`
+- Test: `PandoraTests/GuestSessionTests.swift`
 
 **Interfaces:**
 - Consumes: Tasks 2-4.
@@ -146,8 +146,8 @@
 ### Task 6: `GuestTranscript`: placing a reply
 
 **Files:**
-- Create: `Conduit/Services/Guests/GuestTranscript.swift`
-- Test: `ConduitTests/GuestTranscriptTests.swift`
+- Create: `Pandora/Services/Guests/GuestTranscript.swift`
+- Test: `PandoraTests/GuestTranscriptTests.swift`
 
 **Interfaces:**
 - Produces: `struct GuestTranscript: Equatable { let turn: String; mutating func place(kind: String, body: [String: Any]) ; var text: String /* streamed text so far, or the done text */; var tools: [(name: String, state: String)]; var prompts: [GuestPrompt]; var state: State; var lastContiguousN: Int; func needsSync(now: Date, lastHeard: Date) -> Bool }`. `enum State: Equatable { case arriving, checking, done(usage: [String: Any]?), failed(code: String, tools: [LostTool]?), lost(tools: [LostTool]) }`. `GuestPrompt { id, kind /* approval or question */, text: String; choices: [String]; answered: String? }`. `LostTool { name, state /* done, failed, unknown */ }`.
@@ -169,9 +169,9 @@
 ### Task 7: First screen, Join, and the guest app's root
 
 **Files:**
-- Create: `Conduit/Views/Guests/GuestJoinView.swift`, `Conduit/Views/Guests/GuestRootView.swift`
-- Modify: `Conduit/Views/Login/LoginScreens.swift` (Join as guest under Connect to my Hermes, LoginAddressStep l.30), `Conduit/Views/Login/DashboardCodeScanner.swift` (`CodeScanPurpose.guestInvite`), `Conduit/Views/RootView.swift` (l.51 routing), `Conduit/Localizable.xcstrings`
-- Test: `ConduitTests/GuestRootRoutingTests.swift`, `ConduitTests/GuestJoinViewModelTests.swift`
+- Create: `Pandora/Views/Guests/GuestJoinView.swift`, `Pandora/Views/Guests/GuestRootView.swift`
+- Modify: `Pandora/Views/Login/LoginScreens.swift` (Join as guest under Connect to my Hermes, LoginAddressStep l.30), `Pandora/Views/Login/DashboardCodeScanner.swift` (`CodeScanPurpose.guestInvite`), `Pandora/Views/RootView.swift` (l.51 routing), `Pandora/Localizable.xcstrings`
+- Test: `PandoraTests/GuestRootRoutingTests.swift`, `PandoraTests/GuestJoinViewModelTests.swift`
 
 **Interfaces:**
 - Consumes: `GuestInvite`, `GuestJoin`, `GuestAccessStore`.
@@ -192,9 +192,9 @@
 ### Task 8: Guest home and chat
 
 **Files:**
-- Create: `Conduit/Views/Guests/GuestHomeView.swift`, `Conduit/Views/Guests/GuestChatView.swift`, `Conduit/Views/Guests/GuestChatModel.swift`
+- Create: `Pandora/Views/Guests/GuestHomeView.swift`, `Pandora/Views/Guests/GuestChatView.swift`, `Pandora/Views/Guests/GuestChatModel.swift`
 - Modify: `Localizable.xcstrings`
-- Test: `ConduitTests/GuestChatModelTests.swift`
+- Test: `PandoraTests/GuestChatModelTests.swift`
 
 **Interfaces:**
 - Consumes: `GuestSession`, `GuestTranscript`.
@@ -214,9 +214,9 @@
 ### Task 9: Guest settings, Leave, revoked, and "Shared with you" in the full app
 
 **Files:**
-- Create: `Conduit/Views/Guests/GuestSettingsView.swift`, `Conduit/Views/Guests/GuestRevokedView.swift`
-- Modify: `Conduit/Views/PeopleSettingsViews.swift` (a "Shared with you" row in Multiplayer when `GuestAccessStore.all` isn't empty, opening `GuestRootView` for those owners), `Localizable.xcstrings`
-- Test: `ConduitTests/GuestSettingsModelTests.swift`
+- Create: `Pandora/Views/Guests/GuestSettingsView.swift`, `Pandora/Views/Guests/GuestRevokedView.swift`
+- Modify: `Pandora/Views/PeopleSettingsViews.swift` (a "Shared with you" row in Multiplayer when `GuestAccessStore.all` isn't empty, opening `GuestRootView` for those owners), `Localizable.xcstrings`
+- Test: `PandoraTests/GuestSettingsModelTests.swift`
 
 **Interfaces:**
 - Consumes: `GuestSession.leave()`, `revoked`, `GuestAccessStore`.
@@ -233,14 +233,14 @@
 ### Task 10: Owner: Share with a guest
 
 **Files:**
-- Create: `Conduit/Services/GuestsClient.swift`, `Conduit/Views/Guests/ShareWithGuestSheet.swift`
-- Modify: `Conduit/Views/BotRosterView.swift` (BotRosterMenu l.2994), `Conduit/Views/V2/V2BotsHome.swift` (BotOverviewSheet l.2033), `Conduit/Views/BotEditorSheet.swift`, `Conduit/Views/V2/V2ConversationScreen.swift` (chat ⋯ ~l.1377), `Localizable.xcstrings`
-- Test: `ConduitTests/GuestsClientTests.swift`, `ConduitTests/ShareWithGuestModelTests.swift`
+- Create: `Pandora/Services/GuestsClient.swift`, `Pandora/Views/Guests/ShareWithGuestSheet.swift`
+- Modify: `Pandora/Views/BotRosterView.swift` (BotRosterMenu l.2994), `Pandora/Views/V2/V2BotsHome.swift` (BotOverviewSheet l.2033), `Pandora/Views/BotEditorSheet.swift`, `Pandora/Views/V2/V2ConversationScreen.swift` (chat ⋯ ~l.1377), `Localizable.xcstrings`
+- Test: `PandoraTests/GuestsClientTests.swift`, `PandoraTests/ShareWithGuestModelTests.swift`
 
 **Interfaces:**
 - Produces: `struct GuestsClient { static let capability = "guests"; static let path = "/api/plugins/conduit_push/guests"; func invite(name: String, mode: GuestMode, bots: [String], guestID: String?) async throws -> GuestInviteMade /* url, invite id, expiresAt */; func list() async throws -> GuestsList; func chatAuthors(ids: [String]) async throws -> [String: String]; func update(_ id: String, name: String?, mode: GuestMode?, bots: [String]?, capPerDay: Int??, commands: Bool?) async throws -> OwnerGuest; func clearAllowed(_ id: String) async throws; func revoke(_ id: String, deletePrivateChats: Bool) async throws; func removeDevice(guest: String, device: String) async throws }`. `GuestsList { guests: [OwnerGuest]; privateSessions: Set<String> }`. `OwnerGuest { id, name, mode, bots, devices: [{id, name, joinedAt, lastSeen}], usage, capPerDay: Int?, commands: Bool, allows, revoked: Bool }`. Codes map to `GuestsError` (`invalid`, `unknown_bot`, `unknown_guest`, `unknown_device`, `revoked`, `too_many_invites`, `too_many_guests`, `unreadable`, `mailbox_unavailable`, `run_still_going`). Read the field names from `dashboard/api/guests.py` and `guest_handlers.guest_row`.
 - Share shows only when the dashboard lists `guests`.
-- Copy (Share mockup): "Share with a guest", "Cancel", "Furina, plus any bots you add", "Guest's name", "How they share Furina". Shared: "One Furina for both of you. Mei sees **all** your chats with Furina, including every past one, and you see hers." Private: "Mei starts fresh with her own chats. Your chats with Furina stay yours, and you don't see hers in Conduit." Under both: "Mei can do what Furina's permissions allow, on your Hermes and your keys. Either way, everything stays on your computer, where you can read it." Then "Add another bot" and "Show invite code". The name stands in for "Mei" (and "Mei's"/"hers" use the name plus they/them wording in languages that need a pronoun: "they see theirs").
+- Copy (Share mockup): "Share with a guest", "Cancel", "Furina, plus any bots you add", "Guest's name", "How they share Furina". Shared: "One Furina for both of you. Mei sees **all** your chats with Furina, including every past one, and you see hers." Private: "Mei starts fresh with her own chats. Your chats with Furina stay yours, and you don't see hers in Pandora." Under both: "Mei can do what Furina's permissions allow, on your Hermes and your keys. Either way, everything stays on your computer, where you can read it." Then "Add another bot" and "Show invite code". The name stands in for "Mei" (and "Mei's"/"hers" use the name plus they/them wording in languages that need a pronoun: "they see theirs").
 - The code screen: `RoomLinkQRCodeView` (`RoomLinkSheets.swift` l.50) with the invite URL, "Copy invite", and "Good for one join in the next 24 hours." Errors use the codes' plain words ("You've made too many invites. Wait for one to be used or to expire.", "Couldn't reach the mailbox. Try again.").
 
 - [ ] **Step 1: Write the failing tests:** `testClientRequestsAndParsesEveryRoute`, `testClientMapsErrorCodes`, `testShareHiddenWithoutCapability`, `testShareCopyUsesTheGuestsName`, `testInviteShowsQRAndCopy`.
@@ -252,9 +252,9 @@
 ### Task 11: Owner: Guests in Multiplayer, the commands switch, guest names on chats
 
 **Files:**
-- Create: `Conduit/Views/Guests/OwnerGuestsSection.swift`, `Conduit/Views/Guests/OwnerGuestDetailView.swift`
-- Modify: `Conduit/Views/PeopleSettingsViews.swift` (a Guests section in `PeopleSettingsPage`, l.120), the bot overview (its guests), the chat list rows (the "started by Mei" label on Shared chats, and Private guests' sessions in `privateSessions` left out of the owner's list), `Conduit/Views/AuxiliaryViews.swift` (a SettingsDestination if the detail needs one), `Localizable.xcstrings`, the Settings search index (`python3 scripts/settings_search_index.py write`)
-- Test: `ConduitTests/OwnerGuestsModelTests.swift`, the chat list filter test
+- Create: `Pandora/Views/Guests/OwnerGuestsSection.swift`, `Pandora/Views/Guests/OwnerGuestDetailView.swift`
+- Modify: `Pandora/Views/PeopleSettingsViews.swift` (a Guests section in `PeopleSettingsPage`, l.120), the bot overview (its guests), the chat list rows (the "started by Mei" label on Shared chats, and Private guests' sessions in `privateSessions` left out of the owner's list), `Pandora/Views/AuxiliaryViews.swift` (a SettingsDestination if the detail needs one), `Localizable.xcstrings`, the Settings search index (`python3 scripts/settings_search_index.py write`)
+- Test: `PandoraTests/OwnerGuestsModelTests.swift`, the chat list filter test
 
 **Interfaces:**
 - Consumes: `GuestsClient`.

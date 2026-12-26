@@ -1,6 +1,6 @@
 //
 //  WatchToolRelay.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  A Watch call's lookups through the push relay while the iPhone can't
 //  be reached (designs/apple-watch-voice-direct.md, "Wrist-down tools

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Move parts of Conduit/Services/AppState.swift into files of their own.
+"""Move parts of Pandora/Services/AppState.swift into files of their own.
 
 Issue 828, stage 1. AppState.swift is one class of about 45,000 lines, and
 every PR touches it. This script moves its code into `AppState+<Area>.swift`
@@ -33,8 +33,8 @@ from collections import OrderedDict
 from types import SimpleNamespace
 from pathlib import Path
 
-APP_STATE = "Conduit/Services/AppState.swift"
-SERVICES = "Conduit/Services"
+APP_STATE = "Pandora/Services/AppState.swift"
+SERVICES = "Pandora/Services"
 
 # Each step is one PR. A step maps a new file's name to what moves there:
 # region names in the class body (with "@2" for a name's second region), or
@@ -667,7 +667,7 @@ APP_MUTATING = set()
 
 def mutating_names(repo):
     names = set()
-    for p in sorted((repo / "Conduit").rglob("*.swift")) + sorted((repo / "Shared").rglob("*.swift")):
+    for p in sorted((repo / "Pandora").rglob("*.swift")) + sorted((repo / "Shared").rglob("*.swift")):
         names.update(re.findall(r"\bmutating\s+func\s+(\w+)", p.read_text(errors="replace")))
     return names
 
@@ -849,7 +849,7 @@ def area_title(fname):
 def render_new_file(src, fname, items, changes, header_note):
     in_class = [it for it in items if it in src.body]
     outer = [it for it in items if it not in src.body]
-    out = ["//", f"//  {fname}", "//  Conduit", "//"]
+    out = ["//", f"//  {fname}", "//  Pandora", "//"]
     if not header_note:
         header_note = default_note(src, items)
     for l in header_note:
@@ -986,7 +986,7 @@ MARK_TITLES = {"AppState+OpenChat.swift": "Opening chats",
                "AppState+TranscriptFreshness.swift": "Checking the transcript is fresh before a send",
                "AppState+BotMode.swift": "Resetting Bot Mode's state",
                "AppState+Reactions.swift": "Reactions, and branching from a reply",
-               "AppState+NotifierPlugin.swift": "The Conduit plugin's status on this dashboard",
+               "AppState+NotifierPlugin.swift": "The Pandora plugin's status on this dashboard",
                "AppState+SendMessage.swift": "Sending a message",
                "AppState+YoloAndReasoning.swift": "YOLO mode and reasoning effort",
                "AppState+Steering.swift": "Steering, interrupting and queued sends",
@@ -1101,7 +1101,7 @@ HEADER_NOTES = {
         "from a reply. Moved out of AppState.swift (issue 828).",
     ],
     "AppState+NotifierPlugin.swift": [
-        "The Conduit plugin's status on this dashboard: its version and the",
+        "The Pandora plugin's status on this dashboard: its version and the",
         "newest one, its changelog and notice channel, and provisioning",
         "notification encryption. Moved out of AppState.swift (issue 828).",
     ],
@@ -1260,7 +1260,7 @@ def collisions(repo, src, widened, written):
     """A widened name another file already declares privately (or, for a
     file-level name, at all) would clash once it's internal."""
     found = []
-    others = [p for p in sorted((repo / "Conduit").rglob("*.swift")) + sorted((repo / "Shared").rglob("*.swift"))
+    others = [p for p in sorted((repo / "Pandora").rglob("*.swift")) + sorted((repo / "Shared").rglob("*.swift"))
               if p.relative_to(repo).as_posix() != APP_STATE and p.name not in written]
     texts = {p: p.read_text(errors="replace") for p in others}
     for d, which, _ in widened:

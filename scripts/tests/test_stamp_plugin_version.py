@@ -1,4 +1,4 @@
-"""Regression coverage for scripts/stamp-plugin-version.py (the Conduit
+"""Regression coverage for scripts/stamp-plugin-version.py (the Pandora
 target's archive-time plugin version)."""
 
 import io
@@ -48,7 +48,7 @@ class StampPluginVersionTests(unittest.TestCase):
         self.assertEqual(stamp.plugin_version("version: '0.7'  # note\n"), "0.7")
 
     def test_the_app_reads_the_key_this_writes(self):
-        swift = os.path.join(os.path.dirname(stamp.__file__), "..", "Conduit", "Services",
+        swift = os.path.join(os.path.dirname(stamp.__file__), "..", "Pandora", "Services",
                              "NotifierPluginStatus.swift")
         with open(swift, encoding="utf-8") as handle:
             self.assertIn(f'forInfoDictionaryKey: "{stamp.KEY}"', handle.read())

@@ -17,8 +17,8 @@ set -uo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/ci-lib.sh"
 
-PROJECT="Conduit.xcodeproj"
-SCHEME="Conduit"
+PROJECT="Pandora.xcodeproj"
+SCHEME="Pandora"
 # Workspace-anchored by default: GITHUB_WORKSPACE is byte-identical across
 # GitHub-hosted runners for the same repository, which is what makes the
 # absolute paths inside the .xctestrun portable without rewriting anything.
@@ -67,7 +67,7 @@ destination_s=$(( $(date +%s) - prep_start ))
 # - COMPILER_INDEX_STORE_ENABLE=NO: no IDE index is written alongside every
 #   compile (it was on: `-index-store-path` on each swift-frontend call).
 # - -enableCodeCoverage NO: the scheme gathers coverage, which instruments
-#   every Conduit file (`-profile-generate`); nothing in CI reads coverage.
+#   every Pandora file (`-profile-generate`); nothing in CI reads coverage.
 # - ARCHS = the destination's arch (SIMULATOR_ARCH, arm64 by default, as in
 #   build_destination): the embedded Watch app is a dependency on another
 #   platform, so ONLY_ACTIVE_ARCH did not apply and it compiled for x86_64
@@ -235,7 +235,7 @@ stop_build_services() {
 # one more run on the same DerivedData, which goes on from what the first one
 # compiled. The budget is there to stop a wedged xcodebuild, and a slow hosted
 # runner can spend it on a healthy build: on 2026-11-25 (run 45615420344,
-# TestFlight 283) the Conduit module started compiling 574 s into the build,
+# TestFlight 283) the Pandora module started compiling 574 s into the build,
 # against 27-349 s on the 31 runs before it, and the 1500 s budget ran out
 # mid-compile with no errors. A second stop fails the build.
 if [ "$status" -eq 124 ] \
@@ -261,8 +261,8 @@ source_errors() {
   grep -E ':[0-9]+:[0-9]+: error:' "$LOG_DIR/build.log" | grep -F "$PWD/" || true
 }
 if [ "$status" -ne 0 ] && [ "$status" -ne 124 ] && [ -n "${SMOKE_FULL_TESTS_SPEC:-}" ] \
-  && [ -n "$(source_errors)" ] && ! source_errors | grep -vF "$PWD/ConduitTests/" >/dev/null; then
-  echo "::warning title=Building every test::the build with only the selected tests' files failed in ConduitTests alone; generating $SMOKE_FULL_TESTS_SPEC and building again"
+  && [ -n "$(source_errors)" ] && ! source_errors | grep -vF "$PWD/PandoraTests/" >/dev/null; then
+  echo "::warning title=Building every test::the build with only the selected tests' files failed in PandoraTests alone; generating $SMOKE_FULL_TESTS_SPEC and building again"
   stop_sampler
   mv "$LOG_DIR/build.log" "$LOG_DIR/build-selected-tests.log"
   if xcodegen generate --spec "$SMOKE_FULL_TESTS_SPEC"; then
@@ -285,7 +285,7 @@ duration=$(( $(date +%s) - start ))
 # A build its budget stopped is never saved for another run (#3565 saved it
 # as `<key>-unfinished-<n>`, removed 2026-12-05): a killed build leaves the
 # Swift driver's dependency graph without its fingerprints, so a run that
-# restored one recompiled nearly the whole app (881-895 Conduit files on 19
+# restored one recompiled nearly the whole app (881-895 Pandora files on 19
 # of 26 such runs, 12-03 to 12-05), and, being the newest entry under main's
 # prefix, it beat main's last finished build; main's own pushes then ran out
 # of their budget from it in turn.

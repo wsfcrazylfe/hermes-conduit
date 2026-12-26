@@ -1,15 +1,15 @@
-# Conduit launcher widgets
+# Pandora launcher widgets
 
 Date: 2026-10-10. Status: approved by the user in conversation. Implementation has not started.
 > **Superseded 2026-10-14:** the planned App Group `group.com.milim.relay.widgets` could not be registered (globally taken by another team). The shipped group is `group.com.milim.relay.launcher`, assigned to both `com.milim.relay` and `com.milim.relay.widgets`; see docs/WIDGETS.md.
 
 ## Goal and first-version scope
 
-Give iPhone and iPad users attractive Home Screen access to Conduit. Ship two medium widget gallery entries, **Native** and **Conduit-chan**, with shared functionality:
+Give iPhone and iPad users attractive Home Screen access to Pandora. Ship two medium widget gallery entries, **Native** and **Pandora-chan**, with shared functionality:
 
 - Tap the conversation title to resume the last conversation or open a configured conversation.
 - **New Chat** opens a fresh text conversation.
-- **Talk** opens Conduit and starts a fresh voice conversation through its existing foreground voice flow.
+- **Talk** opens Pandora and starts a fresh voice conversation through its existing foreground voice flow.
 
 Each widget instance can follow the current dashboard/workspace profile or select a saved workspace. An optional saved conversation selection replaces the default last-conversation target. Users can add either style or both, with independent configuration.
 
@@ -21,10 +21,10 @@ The current working checkout is `release/0.1.11` at `bbf59c0`, with unrelated lo
 
 Current main already has:
 
-- The registered `conduit` URL scheme, `ConduitAppLink`, and a root external-link delivery path.
+- The registered `conduit` URL scheme, `PandoraAppLink`, and a root external-link delivery path.
 - Typed conversation identity/resume state and dashboard/profile switching with authentication ownership checks.
 - A foreground voice launch path and an in-memory pending Siri voice mailbox.
-- Conduit-chan artwork, adaptive amber accents, app-language support, and a notification service extension.
+- Pandora-chan artwork, adaptive amber accents, app-language support, and a notification service extension.
 
 The existing notification App Group contains notification encryption material. Give the widget a separate launcher-only group, `group.com.milim.relay.widgets`, containing display metadata and identifiers. Do not expose the notification group, Keychain, credentials, server tickets, or conversation transcripts to the widget.
 
@@ -32,25 +32,25 @@ The existing notification App Group contains notification encryption material. G
 
 Use the two in-chat concepts as layout references, adapting geometry to actual WidgetKit content margins and medium-family sizes.
 
-**Native:** a small Conduit mark, dashboard/profile label, a prominent conversation title, and balanced New Chat/Talk links. Saved information gives the widget a useful identity without a live indicator.
+**Native:** a small Pandora mark, dashboard/profile label, a prominent conversation title, and balanced New Chat/Talk links. Saved information gives the widget a useful identity without a live indicator.
 
-**Conduit-chan:** the existing character artwork occupies the trailing area; readable text and launch links occupy the leading area. Use a subtle surface gradient only where needed to preserve contrast.
+**Pandora-chan:** the existing character artwork occupies the trailing area; readable text and launch links occupy the leading area. Use a subtle surface gradient only where needed to preserve contrast.
 
 Both layouts expose the same three launch destinations. Artwork is decorative; action names remain explicit. Use system typography, accessible labels, Dynamic Type, and availability-guarded support for tinted/clear widget rendering. Conversation titles are marked privacy-sensitive and can be hidden through a widget configuration option; hidden titles retain a generic Resume/Open Chat link. Do not add live connection dots, activity counts, or an updated-time label to this saved-content launcher.
 
 ## Components and shared data
 
-Add one iOS 17+ `ConduitWidgets` extension, embedded by the app, exporting both widget kinds through a `WidgetBundle`. Define its target and resources in `project.yml`; regenerate with XcodeGen and follow the current generated-project source-control policy. Preserve app version/build numbers during feature work.
+Add one iOS 17+ `PandoraWidgets` extension, embedded by the app, exporting both widget kinds through a `WidgetBundle`. Define its target and resources in `project.yml`; regenerate with XcodeGen and follow the current generated-project source-control policy. Preserve app version/build numbers during feature work.
 
 Place the small shared launcher model, snapshot reader, configuration entities, and URL encoding in `Shared/Widgets`. Compile only that directory into the widget; the app already includes `Shared`. Keep live application services out of the extension.
 
 The app publishes a versioned, atomically replaced snapshot in the dedicated App Group. Each workspace is identified by **saved dashboard UUID plus exact workspace profile**, with display labels, the last conversation reference/title, and a bounded saved-conversation list. References retain conversation kind and owning profile, including Bot Chats; a profile name or bare session ID is insufficient identity.
 
-Retain at most 100 workspace records and 20 saved conversation choices per workspace, prioritizing the last conversation and pinned conversations before recent ones. Configured conversations that disappear from the snapshot show **Open Conduit to refresh** rather than being replaced by another conversation. Cache eviction is not evidence that a conversation was deleted; only an authoritative app-side response can report a missing conversation. Widget pickers query this local snapshot only; choices become available after the app has visited/refreshed that workspace.
+Retain at most 100 workspace records and 20 saved conversation choices per workspace, prioritizing the last conversation and pinned conversations before recent ones. Configured conversations that disappear from the snapshot show **Open Pandora to refresh** rather than being replaced by another conversation. Cache eviction is not evidence that a conversation was deleted; only an authoritative app-side response can report a missing conversation. Widget pickers query this local snapshot only; choices become available after the app has visited/refreshed that workspace.
 
 Publish after successful workspace/session selection, catalog/title changes, relevant profile changes, and account removal/sign-out. Coalesce identical projections rather than writing on every stream frame. Request reloads for the two launcher widget kinds when the projection changes. Ordinary network loss retains saved launch destinations; removing a dashboard/profile removes its metadata. Store the selected app language for widget copy.
 
-Default configuration follows the current workspace; a fixed selection remains fixed when the app switches elsewhere. Every displayed timeline entry captures its exact workspace, and tapping it opens that displayed workspace even if the app has switched meanwhile. With no usable workspace, show **Open Conduit** leading to normal setup. A known workspace without a resumable conversation keeps New Chat/Talk available and shows **Open Conduit** in the conversation area.
+Default configuration follows the current workspace; a fixed selection remains fixed when the app switches elsewhere. Every displayed timeline entry captures its exact workspace, and tapping it opens that displayed workspace even if the app has switched meanwhile. With no usable workspace, show **Open Pandora** leading to normal setup. A known workspace without a resumable conversation keeps New Chat/Talk available and shows **Open Pandora** in the conversation area.
 
 ## Launch routing and lifecycle
 

@@ -2,7 +2,7 @@
 """Seed the demo dashboard's chats through the same gateway RPC the app uses.
 
 Each chat in demo-script.json becomes a session created with session.create
-(source "desktop", like Conduit) and its turns are sent with prompt.submit,
+(source "desktop", like Pandora) and its turns are sent with prompt.submit,
 waiting for message.complete before the next one. The scripted model answers.
 A bot's picture, avatars/<its "avatar", else its name>.png when there is one, is uploaded the way the
 app uploads one (profiles.set_asset). Bots with "later": true are left for
@@ -109,7 +109,7 @@ class Gateway:
         await self.rpc("profiles.set_asset", {"name": name, "asset": "avatar", "data": data})
 
     async def bot_chat(self, name):
-        """The bot's one chat, made the way Conduit makes it: its live id on
+        """The bot's one chat, made the way Pandora makes it: its live id on
         this socket, and the stored id it keeps after."""
         created = await self.rpc("session.create", {"cols": 96, "source": "desktop", "profile": name,
                                                     "title": "Bot Chat", "hidden": True,
@@ -125,7 +125,7 @@ class Gateway:
     async def add_bot(self, bot):
         name = bot["name"]
         # Cloned from the main profile, as the app's New Bot does by default:
-        # the scripted model, the approvals mode and the Conduit plugin.
+        # the scripted model, the approvals mode and the Pandora plugin.
         await self.rpc("profiles.create", {"name": name, "description": bot.get("description", ""),
                                            "soul": bot.get("soul", ""), "clone_from": "default"}, timeout=120)
         meta = {key: bot[key] for key in ("title", "color") if bot.get(key)}

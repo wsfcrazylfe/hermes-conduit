@@ -1,6 +1,6 @@
 //
 //  MapsEngine.swift
-//  Conduit
+//  Pandora
 //
 //  Maps lookups answered on this iPhone with Apple's MapKit
 //  (designs/maps-v1-contract.md): search, lookup, reverse geocoding,

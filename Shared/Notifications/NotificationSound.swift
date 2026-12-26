@@ -1,11 +1,11 @@
 import Foundation
 import UserNotifications
 
-/// The sound Conduit's notifications play (an App Store review,
+/// The sound Pandora's notifications play (an App Store review,
 /// 2026-12-12: "so we can acoustically distinguish Pandora's notifications
 /// from others"): iOS's own, as before and until one is picked, or one of
-/// the tones Conduit ships. They are the ringtones' tones (HermesRingtone,
-/// the same names), each phrase played once, so a notification from Conduit
+/// the tones Pandora ships. They are the ringtones' tones (HermesRingtone,
+/// the same names), each phrase played once, so a notification from Pandora
 /// sounds like its calls, only shorter; scripts/make-ringtones.py writes
 /// both.
 ///
@@ -14,7 +14,7 @@ import UserNotifications
 /// the file in each push's `sound`, and the Notification Service Extension
 /// (through NotificationSharedSettings), which sets it on every push it
 /// rewrites, so a sealed push plays it even from a relay that doesn't know
-/// the preference. The notifications Conduit posts itself (a call's, a
+/// the preference. The notifications Pandora posts itself (a call's, a
 /// missed call's, a card's timer, directions) play it too. A push that
 /// makes no sound (its sound switched off, a passive update) stays silent:
 /// the pick changes which sound plays, never whether one does.
@@ -54,7 +54,7 @@ enum NotificationSound: String, CaseIterable, Identifiable, Codable {
         NotificationSound(rawValue: NotificationSharedSettings.notificationSoundName) ?? .system
     }
 
-    /// The sound a notification Conduit posts itself plays.
+    /// The sound a notification Pandora posts itself plays.
     static var forPosted: UNNotificationSound { picked.notificationSound }
 
     /// A push's content with this sound, when it makes one, whichever sound

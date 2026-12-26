@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Fail when Conduit's copy of the rich card files was never the plugin's.
+"""Fail when Pandora's copy of the rich card files was never the plugin's.
 
 Rich cards (maps and places) are defined once, in hermes-conduit-notifier's
 cards/card-schema.json; its card-vectors.json holds the examples both test
-suites run. Conduit ships byte-identical copies (Conduit/Cards/card-schema.json
-for the app, ConduitTests/Fixtures/card-vectors.json for RichCardSchemaTests),
+suites run. Pandora ships byte-identical copies (Pandora/Cards/card-schema.json
+for the app, PandoraTests/Fixtures/card-vectors.json for RichCardSchemaTests),
 so the live models' show_on_screen and the chat's cards check exactly what
 the plugin checks. The runtime a card's code runs in (cards/runtime.js) is
 copied the same way. Change the plugin first, merge it, then copy the files
@@ -34,12 +34,12 @@ PLUGIN_RAW = "https://raw.githubusercontent.com/kaishi00/hermes-conduit-notifier
 # changes behind reads as one the plugin never had.
 PLUGIN_COMMITS = ("https://api.github.com/repos/kaishi00/hermes-conduit-notifier/commits"
                   "?sha=main&per_page=100&path={path}")
-# Conduit's copy -> the plugin's file.
+# Pandora's copy -> the plugin's file.
 COPIES = {
-    os.path.join("Conduit", "Cards", "card-schema.json"): "cards/card-schema.json",
-    os.path.join("ConduitTests", "Fixtures", "card-vectors.json"): "cards/card-vectors.json",
+    os.path.join("Pandora", "Cards", "card-schema.json"): "cards/card-schema.json",
+    os.path.join("PandoraTests", "Fixtures", "card-vectors.json"): "cards/card-vectors.json",
     # The card runtime interactive cards' code runs in (CardRuntime.swift).
-    os.path.join("Conduit", "Cards", "card-runtime.js"): "cards/runtime.js",
+    os.path.join("Pandora", "Cards", "card-runtime.js"): "cards/runtime.js",
 }
 UNREACHABLE = (OSError, http.client.HTTPException)
 

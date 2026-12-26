@@ -53,7 +53,7 @@ class RetrySelectionTests(unittest.TestCase):
         # Real xcresulttool assertion failures carry diagnostic children on
         # the Test Case, rather than another test attempt or an orphan failure.
         return {"testNodes": [{"nodeType": "Test Plan", "children": [
-            {"nodeType": "Test Bundle", "name": "ConduitUITests", "children": [
+            {"nodeType": "Test Bundle", "name": "PandoraUITests", "children": [
                 {"nodeType": "Test Suite", "name": cls, "children": [
                     {"nodeType": "Test Case", "name": "testFixture()",
                      "result": result if cls == "ProfilePickerUITests" else "Passed",
@@ -320,7 +320,7 @@ class HostedBuildTests(unittest.TestCase):
             for name, rc, body in (
                     ("ci-build-for-testing", build_rc,
                      'mkdir -p "$DERIVED_DATA_PATH/Build/Products"\n'
-                     'touch "$DERIVED_DATA_PATH/Build/Products/Conduit.xctestrun"\n'),
+                     'touch "$DERIVED_DATA_PATH/Build/Products/Pandora.xctestrun"\n'),
                     ("ci-prepare-smoke", prepare_rc, 'echo "DESTINATION=pinned" >> "$GITHUB_ENV"\n'),
                     ("ci-confirm-boot", 0, "")):
                 with open(os.path.join(scripts, name + ".sh"), "w") as fh:
@@ -350,7 +350,7 @@ class HostedBuildTests(unittest.TestCase):
                                  "ci-prepare-smoke starts", "ci-prepare-smoke ends",
                                  "ci-confirm-boot starts", "ci-confirm-boot ends"])
         self.assertIn("DESTINATION=pinned\n", exported)
-        self.assertRegex(exported, r"XCRUN_FILE=.*Conduit\.xctestrun\n")
+        self.assertRegex(exported, r"XCRUN_FILE=.*Pandora\.xctestrun\n")
         self.assertRegex(proc.stdout, r"title=Build done after \d+s - simulator ready \d+s later::")
 
     def test_a_run_without_tests_boots_nothing(self):

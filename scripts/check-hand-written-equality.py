@@ -9,7 +9,7 @@ type; synthesized, 3-16 for the types measured. One PR touching such a
 type (#2665) made the next Smoke builds recompile from scratch.
 
 So let Swift synthesize `==`, and wrap a field that needs another comparison
-in Conduit/Services/EquatableWrappers.swift's `@EqualityIgnored`,
+in Pandora/Services/EquatableWrappers.swift's `@EqualityIgnored`,
 `@IdentityEquatable` or `@OptionalIdentityEquatable`. Those wrappers keep
 their own `==`; they are generic and never change, so they cost nothing.
 
@@ -25,34 +25,34 @@ import re
 import sys
 
 SOURCE_DIRS = (
-    "Conduit",
+    "Pandora",
     "Shared",
-    "ConduitWatch",
-    "ConduitWidgets",
-    "ConduitShareExtension",
-    "ConduitNotificationService",
-    "ConduitLocationPush",
+    "PandoraWatch",
+    "PandoraWidgets",
+    "PandoraShareExtension",
+    "PandoraNotificationService",
+    "PandoraLocationPush",
 )
 
-WRAPPERS = "Conduit/Services/EquatableWrappers.swift"
+WRAPPERS = "Pandora/Services/EquatableWrappers.swift"
 
 # Path -> how many hand-written `==` it may still hold.
 ALLOWED = {
     # Views: comparing only some inputs lets SwiftUI skip their bodies.
     # Converting them needs the compared inputs split from their @State,
     # @Environment and closures.
-    "Conduit/Views/BotCapabilitiesView.swift": 1,
-    "Conduit/Views/ChatView.swift": 6,
-    "Conduit/Views/V2/V2ChatsView.swift": 1,
-    "Conduit/Views/V2/V2ProjectPage.swift": 1,
-    "Conduit/Views/V2/V2VoiceButton.swift": 1,
+    "Pandora/Views/BotCapabilitiesView.swift": 1,
+    "Pandora/Views/ChatView.swift": 6,
+    "Pandora/Views/V2/V2ChatsView.swift": 1,
+    "Pandora/Views/V2/V2ProjectPage.swift": 1,
+    "Pandora/Views/V2/V2VoiceButton.swift": 1,
     # A class, compared by instance where views store it.
-    "Conduit/Views/ChatRowDisclosure.swift": 1,
+    "Pandora/Views/ChatRowDisclosure.swift": 1,
     # Enums whose payload compares another way (an id, NSArray equality),
     # and a struct whose cards compare through RichCard.
-    "Conduit/Views/V2/V2Shell.swift": 1,
-    "Conduit/Services/NativeAuthClient.swift": 1,
-    "Conduit/Services/PresentedScreens.swift": 1,
+    "Pandora/Views/V2/V2Shell.swift": 1,
+    "Pandora/Services/NativeAuthClient.swift": 1,
+    "Pandora/Services/PresentedScreens.swift": 1,
     # Codable and shared with the widgets, which don't build the wrappers.
     "Shared/Widgets/WidgetSnapshot.swift": 1,
 }

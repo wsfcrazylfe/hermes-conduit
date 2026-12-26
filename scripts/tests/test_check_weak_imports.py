@@ -18,10 +18,10 @@ class TargetTests(unittest.TestCase):
         self.assertEqual(check_weak_imports.target_problems(project), [])
         names = set(check_weak_imports.shipped_targets(project))
         self.assertEqual(names, {
-            "Conduit", "ConduitNotificationService", "ConduitLocationPush", "ConduitWidgets",
-            "ConduitShareExtension", "ConduitWatch", "ConduitWatchWidgets",
+            "Pandora", "PandoraNotificationService", "PandoraLocationPush", "PandoraWidgets",
+            "PandoraShareExtension", "PandoraWatch", "PandoraWatchWidgets",
         })
-        self.assertNotIn("ConduitTests", names)
+        self.assertNotIn("PandoraTests", names)
 
     def test_no_targets_found_fails(self):
         self.assertEqual(len(check_weak_imports.target_problems("name: X\n")), 1)
@@ -87,7 +87,7 @@ class BinaryTests(unittest.TestCase):
     def test_a_weak_import_is_reported(self):
         out = ("                 (undefined) weak external _$s10Foundation4DateV2leoiySbAC_ACtFZ"
                " (from Foundation)\n")
-        problems = check_weak_imports.weak_import_problems("Conduit.app/Conduit", out)
+        problems = check_weak_imports.weak_import_problems("Pandora.app/Pandora", out)
         self.assertEqual(len(problems), 1)
         self.assertIn("Date.<=", problems[0])
 
@@ -111,7 +111,7 @@ class BinaryTests(unittest.TestCase):
                   cmdsize 88
                      name /System/Library/Frameworks/ActivityKit.framework/ActivityKit (offset 24)
             """)
-        problems = check_weak_imports.strong_link_problems("Conduit.app/Conduit.debug.dylib", out)
+        problems = check_weak_imports.strong_link_problems("Pandora.app/Pandora.debug.dylib", out)
         self.assertEqual(len(problems), 1)
         self.assertIn("ActivityKit strongly", problems[0])
         self.assertIn("1877", problems[0])
@@ -151,12 +151,12 @@ class BinaryTests(unittest.TestCase):
     def test_test_bundles_and_runners_are_skipped(self):
         import tempfile
         with tempfile.TemporaryDirectory() as products:
-            for rel in ("Conduit.app/Conduit", "Conduit.app/Conduit.debug.dylib",
-                        "Conduit.app/PlugIns/ConduitWidgets.appex/ConduitWidgets",
-                        "Conduit.app/Frameworks/Fat64.framework/Fat64",
-                        "Conduit.app/PlugIns/ConduitTests.xctest/ConduitTests",
-                        "ConduitUITests-Runner.app/ConduitUITests-Runner",
-                        "Conduit.app/Info.plist"):
+            for rel in ("Pandora.app/Pandora", "Pandora.app/Pandora.debug.dylib",
+                        "Pandora.app/PlugIns/PandoraWidgets.appex/PandoraWidgets",
+                        "Pandora.app/Frameworks/Fat64.framework/Fat64",
+                        "Pandora.app/PlugIns/PandoraTests.xctest/PandoraTests",
+                        "PandoraUITests-Runner.app/PandoraUITests-Runner",
+                        "Pandora.app/Info.plist"):
                 path = os.path.join(products, rel)
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 with open(path, "wb") as handle:
@@ -164,9 +164,9 @@ class BinaryTests(unittest.TestCase):
                     handle.write(b"<?xml" if rel.endswith(".plist") else magic + b"....")
             found = sorted(os.path.relpath(p, products)
                            for p in check_weak_imports.binaries_under(products))
-        self.assertEqual(found, ["Conduit.app/Conduit", "Conduit.app/Conduit.debug.dylib",
-                                 "Conduit.app/Frameworks/Fat64.framework/Fat64",
-                                 "Conduit.app/PlugIns/ConduitWidgets.appex/ConduitWidgets"])
+        self.assertEqual(found, ["Pandora.app/Pandora", "Pandora.app/Pandora.debug.dylib",
+                                 "Pandora.app/Frameworks/Fat64.framework/Fat64",
+                                 "Pandora.app/PlugIns/PandoraWidgets.appex/PandoraWidgets"])
 
 
 CONTACTSUI_TBD = """--- !tapi-tbd
@@ -311,7 +311,7 @@ class MacLaunchTests(unittest.TestCase):
             nm_line("_$s7SwiftUI4ViewMp", "SwiftUI"),
         ])
         problems = check_weak_imports.mac_launch_problems(
-            "Conduit.app/Conduit.debug.dylib", nm, otool_loads(*LOADS), self.mac())
+            "Pandora.app/Pandora.debug.dylib", nm, otool_loads(*LOADS), self.mac())
         self.assertEqual(len(problems), 2, problems)
         self.assertIn("from ContactsUI strongly", problems[0])
         self.assertIn("contactAccessPicker", problems[0])
@@ -462,7 +462,7 @@ class MainTests(unittest.TestCase):
         import tempfile
         from unittest import mock
         with tempfile.TemporaryDirectory() as products:
-            path = os.path.join(products, "Conduit.app", "Conduit")
+            path = os.path.join(products, "Pandora.app", "Pandora")
             os.makedirs(os.path.dirname(path))
             with open(path, "wb") as handle:
                 handle.write(b"\xcf\xfa\xed\xfe....")
@@ -472,7 +472,7 @@ class MainTests(unittest.TestCase):
                  mock.patch("builtins.print") as printed:
                 self.assertEqual(check_weak_imports.main(), 1)
         output = " ".join(str(call.args[0]) for call in printed.call_args_list)
-        self.assertIn("Conduit.app/Conduit: nm failed", output)
+        self.assertIn("Pandora.app/Pandora: nm failed", output)
 
 
     def test_a_strong_framework_load_fails_the_binaries_check(self):
@@ -487,7 +487,7 @@ class MainTests(unittest.TestCase):
             return subprocess.CompletedProcess(args, 0, stdout=otool if "otool" in args else "", stderr="")
 
         with tempfile.TemporaryDirectory() as products:
-            path = os.path.join(products, "Conduit.app", "Conduit")
+            path = os.path.join(products, "Pandora.app", "Pandora")
             os.makedirs(os.path.dirname(path))
             with open(path, "wb") as handle:
                 handle.write(b"\xcf\xfa\xed\xfe....")
@@ -497,7 +497,7 @@ class MainTests(unittest.TestCase):
                 self.assertEqual(check_weak_imports.main(), 1)
         self.assertTrue(any("otool" in call.args[0] for call in ran.call_args_list))
         output = " ".join(str(call.args[0]) for call in printed.call_args_list)
-        self.assertIn("Conduit.app/Conduit: links ActivityKit strongly", output)
+        self.assertIn("Pandora.app/Pandora: links ActivityKit strongly", output)
 
 if __name__ == "__main__":
     unittest.main()

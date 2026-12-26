@@ -1,6 +1,6 @@
 //
 //  LocationIngest.swift
-//  Conduit
+//  Pandora
 //
 //  The sealed body a batch is posted to `/location/ingest` with. Kept apart
 //  from LocationHostClient.swift, which the Pulse widget also compiles.

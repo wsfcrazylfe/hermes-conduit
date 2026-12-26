@@ -8,17 +8,17 @@ import Foundation
 enum PulseNotifications {
     static let categoryIdentifier = "PULSE"
     static let quietTodayActionIdentifier = "PULSE_QUIET_TODAY"
-    /// The notification Conduit posts when Quiet for today couldn't reach
-    /// Hermes from the background; its tap tries again with Conduit open.
+    /// The notification Pandora posts when Quiet for today couldn't reach
+    /// Hermes from the background; its tap tries again with Pandora open.
     static let retryIdentifier = "pulse-quiet-retry"
     /// Where that notification keeps the push's dashboard and relay
     /// gateway, to try again on.
     static let retryDashboardKey = "conduit_pulse_quiet_dashboard"
     static let retryGatewayKey = "conduit_pulse_quiet_gateway"
-    /// The Pulse widget's kind (ConduitWidgetKind.pulse, which this
+    /// The Pulse widget's kind (PandoraWidgetKind.pulse, which this
     /// extension doesn't compile): a Pulse push reloads it (issue 2190).
     static let widgetKind = "com.milim.relay.widgets.pulse"
-    /// The Inbox widget's kind (ConduitWidgetKind.inbox): a feed report's
+    /// The Inbox widget's kind (PandoraWidgetKind.inbox): a feed report's
     /// push reloads it.
     static let inboxWidgetKind = "com.milim.relay.widgets.inbox"
 

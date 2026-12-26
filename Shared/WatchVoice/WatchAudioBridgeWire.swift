@@ -1,6 +1,6 @@
 //
 //  WatchAudioBridgeWire.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  A Watch call to GPT-Live through the Hermes host's audio bridge
 //  (designs/apple-watch-gpt-live.md). GPT-Live on a ChatGPT subscription
@@ -167,7 +167,7 @@ enum WatchAudioBridgeWire {
 
     // MARK: Control
 
-    /// Starts the engine. `briefing` is Conduit's rules, persona and
+    /// Starts the engine. `briefing` is Pandora's rules, persona and
     /// memory (GPT-Live puts it in the instructions); `greeting` asks for
     /// a first line; `callOpening` makes the model open a call Hermes
     /// placed (#544), sent without a greeting (the host lets it win); `history` seeds a rejoined call's conversation.

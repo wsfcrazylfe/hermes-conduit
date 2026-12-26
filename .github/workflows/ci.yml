@@ -329,7 +329,7 @@ jobs:
             # grep reads all its input (no -q), so printf never meets a closed pipe.
             if ! printf '%s\n' "$changed" \
               | grep -Ev '\.md$|^docs/|^LICENSE$|^opencode\.json$|^\.coderabbit\.ya?ml$|^\.github/' >/dev/null \
-              && ! printf '%s\n' "$changed" | grep -E '^\.github/workflows/ci\.yml$|^(Conduit[^/]*|Shared)/' >/dev/null; then
+              && ! printf '%s\n' "$changed" | grep -E '^\.github/workflows/ci\.yml$|^(Pandora[^/]*|Shared)/' >/dev/null; then
               smoke=false
               why="the change is only docs and config"
               # A push's run answers for every push since the last run that
@@ -354,7 +354,7 @@ jobs:
           if [ "$smoke" = true ] && [ "$EVENT" = "pull_request" ] && [ -n "$PR_NUMBER" ] \
             && [ "$(git rev-parse -q --verify 'HEAD^2' || true)" = "$PR_HEAD" ] \
             && changed=$(git -c core.quotePath=false diff --no-renames --name-only HEAD^1 HEAD) && [ -n "$changed" ] \
-            && ! printf '%s\n' "$changed" | grep -E '^"?(Conduit[^/]*|Shared)/.*\.md"?$' >/dev/null; then
+            && ! printf '%s\n' "$changed" | grep -E '^"?(Pandora[^/]*|Shared)/.*\.md"?$' >/dev/null; then
             repo="repos/$GITHUB_REPOSITORY"
             change_id() {
               local diff
@@ -433,8 +433,8 @@ jobs:
 
       - name: Localization catalog coverage
         # Cheap Linux guard: every String(localized:) / SwiftUI literal call
-        # site must resolve to a key in Conduit/Localizable.xcstrings (or the
-        # feature table in Conduit/Strings/ it names), so a translated string
+        # site must resolve to a key in Pandora/Localizable.xcstrings (or the
+        # feature table in Pandora/Strings/ it names), so a translated string
         # can never silently render English again.
         run: python3 scripts/check-l10n-coverage.py --repo-root .
 
@@ -450,7 +450,7 @@ jobs:
 
       - name: Transcript rows get the chat's environment
         # Each transcript row draws in a hosting controller of its own, so
-        # it inherits nothing from ChatView: every Conduit environment key
+        # it inherits nothing from ChatView: every Pandora environment key
         # is copied through TranscriptCellEnvironment or set in the rows
         # (#1533).
         run: python3 scripts/check-transcript-environment.py --repo-root .
@@ -458,17 +458,17 @@ jobs:
       - name: No hand-written Equatable
         # A type with a hand-written `==` makes any new member of it
         # recompile nearly the whole app (718 of 766 files, 2026-11-17):
-        # synthesize it, wrapping fields in Conduit/Services/EquatableWrappers.swift.
+        # synthesize it, wrapping fields in Pandora/Services/EquatableWrappers.swift.
         run: python3 scripts/check-hand-written-equality.py --repo-root .
 
       - name: Recommended plugin version matches the plugin
-        # Conduit only offers the plugin update to hosts below
+        # Pandora only offers the plugin update to hosts below
         # NotifierPluginStatus.recommendedVersion, so it must follow every
         # plugin release on hermes-conduit-notifier main.
         run: python3 scripts/check-plugin-version.py --repo-root .
 
       - name: Card schema matches the plugin's
-        # Conduit/Cards/card-schema.json and the shared test vectors are
+        # Pandora/Cards/card-schema.json and the shared test vectors are
         # copies of hermes-conduit-notifier main's cards/, so the two sides
         # read one definition; so is the card runtime. A copy that is only
         # behind warns; one the plugin never had fails. The token reads the
@@ -634,7 +634,7 @@ jobs:
         # (scripts/smoke-test-sources.py), not all ~400: on about three in four
         # PR runs every test file recompiled (2026-12-02), though the tests run
         # come from a handful of classes. The app is always built whole. A
-        # test this misses fails the build in ConduitTests alone, and
+        # test this misses fails the build in PandoraTests alone, and
         # ci-build-for-testing.sh then builds every test from project.yml
         # (SMOKE_FULL_TESTS_SPEC). Pushes build every test, so a test a PR
         # stops compiling without selecting it shows in main's push run.
@@ -752,7 +752,7 @@ jobs:
           mkdir -p "$(dirname "$UNIT_SMOKE_LOG")"
           args=()
           for cls in "${CLASSES[@]}"; do
-            args+=("-only-testing:ConduitTests/${cls}")
+            args+=("-only-testing:PandoraTests/${cls}")
           done
 
           echo "unit smoke: ${#CLASSES[@]} tests and classes in one invocation"
@@ -816,7 +816,7 @@ jobs:
         # again). Keychain items outlive an uninstall on the simulator.
         if: ${{ !cancelled() && steps.build.outcome == 'success' && needs.plan.outputs.tests == 'true' }}
         run: |
-          # com.milim.relay is project.yml's PRODUCT_BUNDLE_IDENTIFIER for Conduit.
+          # com.milim.relay is project.yml's PRODUCT_BUNDLE_IDENTIFIER for Pandora.
           if ! xcrun simctl uninstall "${SIMULATOR_UDID:-booted}" com.milim.relay; then
             echo "::warning::could not remove the app before UI smoke; UI smoke runs on the unit classes' app container"
           fi
@@ -880,7 +880,7 @@ jobs:
             local args=()
             local cls
             for cls in "$@"; do
-              args+=("-only-testing:ConduitUITests/${cls}")
+              args+=("-only-testing:PandoraUITests/${cls}")
             done
             xcodebuild test-without-building \
               -xctestrun "$XCRUN_FILE" \

@@ -1,6 +1,6 @@
 //
 //  WatchCallVoices.swift
-//  Conduit and the Conduit Watch app
+//  Pandora and the Pandora Watch app
 //
 //  Which of the Watch's voices can start, as the iPhone last found them for
 //  the active dashboard and profile. Calls from Hermes ring the Watch only
@@ -72,7 +72,7 @@ struct WatchPhoneContext: Codable, Equatable {
     /// The iPhone's active dashboard: whose main profile a call names when
     /// its push names no dashboard, as the iPhone does.
     var activeDashboardID: String? = nil
-    /// The accent picked in Settings > Appearance (ConduitAccent raw value:
+    /// The accent picked in Settings > Appearance (PandoraAccent raw value:
     /// a preset's name or a custom "#RRGGBB"), which the Watch app draws in.
     /// Nil from an older iPhone app.
     var accent: String? = nil
@@ -82,7 +82,7 @@ struct WatchPhoneContext: Codable, Equatable {
     /// app; a value the Watch doesn't know reads as nil.
     var notificationsEncryption: String? = nil
     /// What the Watch says in place of asking for a plugin update when the
-    /// active host manages the Conduit plugin (PluginUpdateAsk on the
+    /// active host manages the Pandora plugin (PluginUpdateAsk on the
     /// iPhone): that this host's plugin doesn't have it, and who keeps it
     /// up to date. Nil when the host doesn't, or from an older iPhone app.
     var pluginAsk: String? = nil
