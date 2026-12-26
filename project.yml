@@ -467,3 +467,30 @@ schemes:
       config: Debug
     archive:
       config: Release
+  # Temporary aliases: the Xcode Cloud workflow still names the old schemes
+  # (Conduit / ConduitWatch). They build the Pandora targets so one build can
+  # run and the workflow's scheme list can be switched to Pandora/PandoraWatch.
+  Conduit:
+    build:
+      targets:
+        Pandora: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+  ConduitWatch:
+    build:
+      targets:
+        PandoraWatch: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
