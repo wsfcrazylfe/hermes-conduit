@@ -6525,7 +6525,7 @@ struct EmptyChatState: View {
 
     var body: some View {
         if let bot = soleBot {
-            BotChatHero(bot: bot)
+            BotChatHomeCard(bot: bot)
                 .padding(.top, 12)
         } else {
             VStack(spacing: 18) {
@@ -6548,20 +6548,6 @@ struct EmptyChatState: View {
     }
 }
 
-/// A New Chat's empty transcript, drawn as the Pandora page's home: the
-/// bot's large portrait and its name, above the chat's own composer.
-struct BotChatHero: View {
-    let bot: BotProfile
-
-    var body: some View {
-        VStack(spacing: 2) {
-            BotMonogramView(bot: bot, size: BotsHomeLayout.largePortrait)
-                .padding(4)
-            BotPortraitName(text: bot.displayLabel, large: true)
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
 struct PandoraAgentMark: View {
     var isActive = false
     /// Required on purpose: a call site that forgets it would render a

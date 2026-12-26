@@ -1327,16 +1327,23 @@ struct BotRosterView: View {
         }
     }
 
-    /// One bot: its large portrait, a field to message it from here, its
-    /// last reply and its open work (Eric, 2026-11-15).
+    /// One bot: its large portrait, its last reply and its open work in one
+    /// card, the field to message it from here under it (Eric, 2026-11-15;
+    /// one card, 2026-12-27). A New Chat shows the same card over its
+    /// composer (`BotChatHomeCard`).
     private func soloHome(_ bot: BotProfile) -> some View {
         VStack(spacing: 12) {
-            portrait(bot, size: BotsHomeLayout.largePortrait)
-            BotsHomeAskField(bot: bot)
-            BotLastReply(bot: bot, style: .card) {
-                appState.openBotChatFromHome(bot, zooms: openBeside == nil)
+            VStack(spacing: 6) {
+                portrait(bot, size: BotsHomeLayout.largePortrait)
+                    .padding(.top, 10)
+                BotLastReply(bot: bot, style: .inline) {
+                    appState.openBotChatFromHome(bot, zooms: openBeside == nil)
+                }
+                BotsHomeWorkSection(bot: bot, work: appState.botWork, inline: true) { showOverview(bot) }
             }
-            BotsHomeWorkSection(bot: bot, work: appState.botWork) { showOverview(bot) }
+            .padding(.bottom, 10)
+            .settingsCard(cornerRadius: 22)
+            BotsHomeAskField(bot: bot)
         }
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity)

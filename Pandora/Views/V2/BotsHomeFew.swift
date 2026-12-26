@@ -89,6 +89,9 @@ struct BotLastReply: View {
         case card
         /// Two lines under the portrait that open the Bot Chat (two bots).
         case caption
+        /// Inside the one card that holds the portrait, the name and the
+        /// work (Bots Home's one-bot home): no card of its own.
+        case inline
     }
 
     let bot: BotProfile
@@ -151,6 +154,7 @@ struct BotLastReply: View {
                 switch style {
                 case .card: card(reply)
                 case .caption: caption(reply)
+                case .inline: inline(reply)
                 }
             }
         }
@@ -179,6 +183,34 @@ struct BotLastReply: View {
             .padding(.vertical, 12)
             .contentShape(Rectangle())
             .settingsCard(cornerRadius: 18)
+        }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityHint(Text(AppLocalization.string("Opens this bot's chat.", table: .bots)))
+    }
+
+    /// The same words inside the one card that holds the portrait, the name
+    /// and the work: no card or shadow of its own.
+    private func inline(_ reply: String) -> some View {
+        Button {
+            Haptics.light()
+            onOpen()
+        } label: {
+            VStack(alignment: .leading, spacing: 3) {
+                if let when {
+                    Text(verbatim: when)
+                        .scaledFont(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Text(verbatim: reply)
+                    .scaledFont(.subheadline)
+                    .foregroundStyle(.primary)
+                    .lineLimit(3)
+                    .multilineTextAlignment(.leading)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .contentShape(Rectangle())
         }
         .buttonStyle(PressableButtonStyle())
         .accessibilityHint(Text(AppLocalization.string("Opens this bot's chat.", table: .bots)))
@@ -266,6 +298,9 @@ struct BotsHomeAskField: View {
 struct BotsHomeWorkSection: View {
     let bot: BotProfile
     @ObservedObject var work: BotWorkStore
+    /// Inside the one card that holds the portrait, the name and the last
+    /// reply (Bots Home's one-bot home): the rows take no card of their own.
+    var inline = false
     let onOverview: () -> Void
     /// Bots Home's held updates (`V2ShownUpdates`): hidden or covered,
     /// it doesn't redraw on AppState's publishes (audit 1722).
@@ -316,7 +351,7 @@ struct BotsHomeWorkSection: View {
                         .accessibilityHint(Text(AppLocalization.string("Shows this bot's work", table: .bots)))
                     }
                 }
-                .settingsCard(cornerRadius: 18)
+                .modifier(BotsHomeWorkCard(inline: inline))
             }
         }
     }
@@ -344,6 +379,158 @@ struct BotsHomeWorkSection: View {
         .padding(.vertical, 10)
         .frame(minHeight: 52)
         .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// The work rows' own card on Bots Home, or bare inside the one card a
+/// lone bot's home draws (`BotRosterView.soloHome`).
+private struct BotsHomeWorkCard: ViewModifier {
+    let inline: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if inline {
+            content
+        } else {
+            content.settingsCard(cornerRadius: 18)
+        }
+    }
+}
+
+/// A New Chat's empty page as the Pandora page's one-bot home, in one card:
+/// the bot's large face and name, its last reply and its open work, over
+/// the chat's composer. A chat screen follows AppState itself, not a tab's
+/// held updates, so it reads the two here rather than through Bots Home's
+/// `BotLastReply` and `BotsHomeWorkSection`.
+struct BotChatHomeCard: View {
+    let bot: BotProfile
+    @EnvironmentObject private var appState: AppState
+
+    var body: some View {
+        VStack(spacing: 6) {
+            BotMonogramView(bot: bot, size: BotsHomeLayout.largePortrait)
+                .padding(.top, 10)
+            BotPortraitName(text: bot.displayLabel, large: true)
+            BotChatLastReply(bot: bot)
+            BotChatWorkSection(bot: bot, work: appState.botWork)
+        }
+        .padding(.bottom, 10)
+        .settingsCard(cornerRadius: 22)
+    }
+}
+
+/// The bot's last reply in its Bot Chat, read for the chat screen's card.
+private struct BotChatLastReply: View {
+    let bot: BotProfile
+    @EnvironmentObject private var appState: AppState
+    @State private var reply: String?
+
+    private var readKey: String {
+        let chat = bot.canonicalSession
+        return [bot.name, chat?.id ?? "", String(chat?.lastActive ?? 0), String(appState.isConnected)]
+            .joined(separator: "\u{1F}")
+    }
+
+    private var when: String? {
+        BotsHomeWork.lastActiveLabel(bot.canonicalSession?.lastActive ?? bot.lastActive)
+    }
+
+    var body: some View {
+        Group {
+            if let reply {
+                VStack(alignment: .leading, spacing: 3) {
+                    if let when {
+                        Text(verbatim: when)
+                            .scaledFont(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Text(verbatim: reply)
+                        .scaledFont(.subheadline)
+                        .foregroundStyle(.primary)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.leading)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+            }
+        }
+        .task(id: readKey) { await read() }
+    }
+
+    private func read() async {
+        guard let chat = bot.canonicalSession, appState.isConnected else {
+            reply = nil
+            return
+        }
+        let target = VoiceThreadTarget(
+            runtimeSessionID: chat.resolvedID ?? chat.id,
+            storedSessionID: chat.id,
+            title: BotMode.canonicalChatTitle,
+            profile: appState.profilesMatch(bot.name, appState.activeProfile) ? nil : bot.name
+        )
+        guard let latest = await appState.latestLiveVoiceThreadReplyMessage(target), !Task.isCancelled else { return }
+        let plain = PreviewText.plain(latest.message.content)
+        reply = plain.isEmpty ? nil : plain
+    }
+}
+
+/// The bot's open work in the chat screen's card: the rows Bots Home shows
+/// a lone bot, without the card behind them.
+private struct BotChatWorkSection: View {
+    let bot: BotProfile
+    @ObservedObject var work: BotWorkStore
+    @EnvironmentObject private var appState: AppState
+
+    private var botName: String {
+        work.snapshot(bot.name)?.botName ?? bot.displayLabel
+    }
+
+    var body: some View {
+        let items = appState.servesBotWorkstreams ? BotsHomeWork.preview(work.snapshot(bot.name)) : []
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(AppLocalization.string("Work (workstreams)", table: .bots))
+                    .scaledFont(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, 14)
+                    .padding(.top, 6)
+                VStack(spacing: 0) {
+                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                        if index > 0 {
+                            Divider().padding(.leading, 56)
+                        }
+                        row(item)
+                    }
+                }
+            }
+        }
+    }
+
+    private func row(_ item: BotWorkItem) -> some View {
+        HStack(spacing: 12) {
+            BotWorkMark(item: item, moving: true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.shownTitle)
+                    .scaledFont(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                Text(BotWorkLook.subtitle(item, botName: botName))
+                    .scaledFont(.footnote)
+                    .foregroundStyle(item.needsYou ? Color.orange : Color.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 4)
+            Text(item.updatedAt, format: .relative(presentation: .numeric, unitsStyle: .narrow))
+                .scaledFont(.caption)
+                .foregroundStyle(.tertiary)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .frame(minHeight: 52)
         .accessibilityElement(children: .combine)
     }
 }
