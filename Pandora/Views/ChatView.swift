@@ -844,9 +844,9 @@ struct ChatView: View {
             // Room under the card as over it: the cell clips its row at the
             // top and bottom (TranscriptCell's rowContainer), and the glass
             // card's glow, cut off at its bottom edge, drew a hard line
-            // across the chat.
+            // across the chat. The room over it is EmptyChatState's own: a
+            // lone bot's portrait sits higher, as on the Pandora page.
             EmptyChatState()
-                .padding(.top, 60)
                 .padding(.bottom, 60)
         case .message(let target):
             messageRow(target)
@@ -6501,7 +6501,7 @@ private struct PendingNewChatView: View {
                 if let pending = appState.pendingComposerSendOnScreen {
                     PendingComposerSendBubble(pending: pending)
                 } else {
-                    EmptyChatState().padding(.top, 60)
+                    EmptyChatState()
                 }
             }
             .padding(.horizontal, 18)
@@ -6515,22 +6515,51 @@ private struct PendingNewChatView: View {
 struct EmptyChatState: View {
     @EnvironmentObject var appState: AppState
 
+    /// The one bot the app serves (Pandora): a New Chat shows its portrait
+    /// and name as the Pandora page does, over the chat's own composer, so
+    /// starting a chat and the Pandora page are one page.
+    private var soleBot: BotProfile? {
+        let shown = appState.shownBotRoster.filter { !$0.isHiddenByMeta }
+        return shown.count == 1 ? shown[0] : nil
+    }
+
     var body: some View {
-        VStack(spacing: 18) {
-            PandoraAppIconArtwork(
-                assetName: "AppIconPreview",
-                size: 62
-            )
-            VStack(spacing: 6) {
-                Text("Start a conversation")
-                    .scaledFont(.title3.weight(.semibold))
-                Text("Pandora is ready when you are.")
-                    .scaledFont(.subheadline)
-                    .foregroundStyle(.secondary)
+        if let bot = soleBot {
+            BotChatHero(bot: bot)
+                .padding(.top, 12)
+        } else {
+            VStack(spacing: 18) {
+                PandoraAppIconArtwork(
+                    assetName: "AppIconPreview",
+                    size: 62
+                )
+                VStack(spacing: 6) {
+                    Text("Start a conversation")
+                        .scaledFont(.title3.weight(.semibold))
+                    Text("Pandora is ready when you are.")
+                        .scaledFont(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
+            .padding(28)
+            .conduitGlassSurface(cornerRadius: 28, tint: .conduitAccent.opacity(0.06))
+            .padding(.top, 60)
         }
-        .padding(28)
-        .conduitGlassSurface(cornerRadius: 28, tint: .conduitAccent.opacity(0.06))
+    }
+}
+
+/// A New Chat's empty transcript, drawn as the Pandora page's home: the
+/// bot's large portrait and its name, above the chat's own composer.
+struct BotChatHero: View {
+    let bot: BotProfile
+
+    var body: some View {
+        VStack(spacing: 2) {
+            BotMonogramView(bot: bot, size: BotsHomeLayout.largePortrait)
+                .padding(4)
+            BotPortraitName(text: bot.displayLabel, large: true)
+        }
+        .accessibilityElement(children: .combine)
     }
 }
 struct PandoraAgentMark: View {
