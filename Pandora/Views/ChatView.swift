@@ -474,10 +474,14 @@ struct ChatView: View {
             // shows, not for every redraw of this view.
             ComposerBarGate(appState: appState).equatable()
             // Show reply speed: the chat's turns, model calls and their
-            // average tok/s, under the composer. The plugin adds every model
-            // call to its turn as the call ends, so the numbers climb while a
-            // turn writes.
-            SessionSpeedBar(appState: appState, openChatID: appState.activeSessionId)
+            // average tok/s, under the composer. It reads the route itself, as
+            // the timeline dock does; the plugin adds every model call to its
+            // turn as the call ends, so the numbers climb while a turn writes.
+            SessionSpeedBar(
+                appState: appState,
+                openChatID: appState.activeSessionId,
+                isBusy: appState.chatOnScreenIsBusy
+            )
         }
         .chatFoldDeck(foldDeck)
         .animation(PandoraMotion.ease(reduceMotion: composerReduceMotion), value: cardInDeckID)

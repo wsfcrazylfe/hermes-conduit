@@ -24,9 +24,9 @@ extension AppState {
         guard let sessionID = openChatUsageSessionID(),
               let route = ReplySpeeds.route(sessionID: sessionID),
               isConnected, let owner = currentDashboardRuntimeOwner() else { return nil }
-        if case .reported(_, let capabilities) = notifierPlugin.state,
-           !capabilities.contains(ReplySpeeds.capability) { return nil }
-        if case .predatesCapabilities = notifierPlugin.state { return nil }
+        // No capability gate here: a host whose plugin predates the route
+        // answers 404 and this reads nil anyway, while a client that misjudged
+        // its capabilities used to read nothing at all.
         let path = DashboardPath.withProfile(route, profile: conversationIdentityProfile)
         guard let response = try? await owner.bridge.requestJSON(path: path), ownsDashboardRuntime(owner) else { return nil }
         return ReplySpeeds(chatID: chatID, response: response)

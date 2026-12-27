@@ -4,10 +4,12 @@
 //
 //  The chat's running speed, under the composer (Settings > Chat > Show reply
 //  speed): how many turns and model calls it has run, and their average
-//  tokens per second. It draws what ReplySpeedReader already read
-//  (ReplySpeeds): the Pandora plugin adds every model call to its turn as
-//  the call ends, so a turn still writing already counts and the numbers
-//  climb while it does.
+//  tokens per second. It reads the route itself — the Pandora plugin adds
+//  every model call to its turn as the call ends, so a turn still writing
+//  already counts and the numbers climb while it does — straight over the
+//  dashboard bridge, the way the timeline dock reads: this bar has to work
+//  wherever the app reaches the host, whether or not the reply rows' reader
+//  does.
 //
 
 import SwiftUI
@@ -16,36 +18,81 @@ struct SessionSpeedBar: View {
     let appState: AppState
     /// The chat on screen: another's numbers never show here.
     let openChatID: String?
+    /// A turn runs: the read repeats as its calls land.
+    let isBusy: Bool
+
+    /// How often the chat's speeds are read while a turn writes.
+    private static let refreshInterval: Duration = .seconds(3)
 
     @AppStorage(ReplySpeeds.preferenceKey) private var speedShown = false
+    @State private var speeds: ReplySpeeds?
+    /// The chat `speeds` was read for: another chat's numbers never show.
+    @State private var loadedChat: String?
 
-    /// What the bar shows, or nil: the switch off, another chat's numbers, or
-    /// nothing timed yet (a chat that has only run prompts with no output).
     private var shown: ReplySpeeds? {
-        guard speedShown, let speeds = appState.replySpeedsOnScreen,
-              speeds.chatID == openChatID, speeds.averageTokensPerSecond != nil else { return nil }
-        return speeds
+        loadedChat == openChatID ? speeds : nil
     }
 
     var body: some View {
-        if let speeds = shown, let rate = speeds.averageTokensPerSecond {
-            HStack(spacing: 5) {
-                Image(systemName: "speedometer")
-                    .scaledFont(.caption2)
-                Text(verbatim: text(speeds, rate: rate))
-                    .scaledFont(.caption2.monospacedDigit())
-                    .lineLimit(1)
-                Spacer(minLength: 0)
+        Group {
+            if let speeds = shown, let rate = speeds.averageTokensPerSecond {
+                HStack(spacing: 5) {
+                    Image(systemName: "speedometer")
+                        .scaledFont(.caption2)
+                    Text(verbatim: text(speeds, rate: rate))
+                        .scaledFont(.caption2.monospacedDigit())
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                }
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+                .padding(.bottom, 2)
+                .overlay(alignment: .top) { Divider().opacity(0.45) }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(Text(verbatim: spoken(speeds, rate: rate)))
             }
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 16)
-            .padding(.top, 6)
-            .padding(.bottom, 2)
-            .overlay(alignment: .top) { Divider().opacity(0.45) }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel(Text(verbatim: spoken(speeds, rate: rate)))
         }
+        .task(id: pollKey) { await poll() }
     }
+
+    /// A new chat, the switch, or a turn starting or ending starts the read
+    /// over: the task the last one ran in is cancelled with the old id.
+    private var pollKey: String {
+        "\(openChatID ?? "")|\(speedShown)|\(isBusy)"
+    }
+
+    // MARK: - Read
+
+    private func poll() async {
+        guard speedShown, let chat = openChatID, !chat.isEmpty,
+              let bridge = appState.dashboardTicketBridge,
+              let sessionID = appState.openChatUsageSessionID(),
+              let route = ReplySpeeds.route(sessionID: sessionID) else {
+            speeds = nil
+            loadedChat = nil
+            return
+        }
+        if loadedChat != chat {
+            speeds = nil
+            loadedChat = nil
+        }
+        let path = DashboardPath.withProfile(route, profile: appState.conversationIdentityProfile)
+        // The host logs every poll, so a bar that never appears can be told
+        // apart from a poll that never runs (the timeline dock does the same).
+        _ = try? await bridge.requestJSON(path: "/api/plugins/pandora-ui/timeline-ping?sid=\(chat)&speedbar=1")
+        repeat {
+            if let response = try? await bridge.requestJSON(path: path) {
+                let read = ReplySpeeds(chatID: chat, response: response)
+                if speeds != read { speeds = read }
+                loadedChat = chat
+            }
+            guard isBusy, !Task.isCancelled, openChatID == chat else { return }
+            try? await Task.sleep(for: Self.refreshInterval)
+        } while !Task.isCancelled && openChatID == chat
+    }
+
+    // MARK: - Words
 
     /// "6 turns · 162 steps · 266 tok/s": the steps only once the plugin
     /// counted any (an older one sent none).
