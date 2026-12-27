@@ -26,24 +26,46 @@ final class ShareDraftModel: ObservableObject {
     @Published private(set) var workspaceID: WidgetWorkspaceID?
     @Published var target: ShareDraftTarget = .newChat
     /// What Hermes should do with it: chat about it (the draft waits in
-    /// the composer), or sort it out or remember it (sent in a new chat
-    /// once Pandora opens).
-    @Published var action: ShareDraftAction = .chat
+    /// the composer), sort it out or remember it (sent in a new chat once
+    /// Pandora opens), or save it into the knowledge base.
+    @Published var action: ShareDraftAction = .chat {
+        didSet {
+            guard action.savesToKnowledgeBase, knowledgeBaseFolder == nil else { return }
+            knowledgeBaseFolder = defaultKnowledgeBaseFolder
+        }
+    }
     /// Whether a notification will take the user back to Pandora.
     @Published private(set) var notifiesWhenSaved = false
+    /// The knowledge base folders Pandora last published, and the folder
+    /// the user picked to save into.
+    let knowledgeBaseEnabled: Bool
+    let knowledgeBaseFolders: [String]
+    let knowledgeBaseMaxBytes: Int64
+    @Published var knowledgeBaseFolder: String?
     var onFinish: ((Outcome) -> Void)?
 
     let snapshot: WidgetSnapshot?
     let fileByteLimit: Int64
     let composerLimitMegabytes: Int?
     private let inbox: ShareDraftInbox?
+    private let settingsDefaults: UserDefaults?
     private var staging: ShareDraftStagingFolder?
 
-    init(snapshot: WidgetSnapshot?, inbox: ShareDraftInbox?, composerLimitMegabytes: Int?) {
+    init(
+        snapshot: WidgetSnapshot?,
+        inbox: ShareDraftInbox?,
+        composerLimitMegabytes: Int?,
+        shareDefaults: UserDefaults? = ShareDraftSettings.groupDefaults
+    ) {
         self.snapshot = snapshot
         self.inbox = inbox
         self.composerLimitMegabytes = composerLimitMegabytes
+        self.settingsDefaults = shareDefaults
         fileByteLimit = ShareDraftLimits.fileByteLimit(composerMegabytes: composerLimitMegabytes)
+        knowledgeBaseEnabled = ShareDraftSettings.knowledgeBaseEnabled(from: shareDefaults)
+        knowledgeBaseFolders = ShareDraftSettings.knowledgeBaseFolders(from: shareDefaults)
+        knowledgeBaseMaxBytes = Int64(ShareDraftSettings.knowledgeBaseMaxMegabytes(from: shareDefaults)) * 1024 * 1024
+        knowledgeBaseFolder = nil
         AppLocalization.adopt(appLanguage: snapshot?.appLanguage)
         let workspaces = snapshot?.workspaces ?? []
         if let current = snapshot?.currentWorkspaceID, workspaces.contains(where: { $0.id == current }) {
@@ -51,11 +73,28 @@ final class ShareDraftModel: ObservableObject {
         } else {
             workspaceID = workspaces.first?.id
         }
+        knowledgeBaseFolder = defaultKnowledgeBaseFolder
     }
 
     var workspaces: [WidgetWorkspaceSnapshot] { snapshot?.workspaces ?? [] }
     var workspace: WidgetWorkspaceSnapshot? { workspaces.first { $0.id == workspaceID } }
     var chats: [WidgetConversationChoice] { workspace?.choices ?? [] }
+
+    /// The actions the sheet offers: the knowledge base one only when the
+    /// host serves it (kb-upload).
+    var actions: [ShareDraftAction] {
+        ShareDraftAction.allCases.filter { knowledgeBaseEnabled || !$0.savesToKnowledgeBase }
+    }
+
+    /// The folder the next save starts in: the one last saved into while it
+    /// is still there, else the only folder there is.
+    var defaultKnowledgeBaseFolder: String? {
+        if let last = ShareDraftSettings.knowledgeBaseLastFolder(from: settingsDefaults),
+           knowledgeBaseFolders.contains(last) {
+            return last
+        }
+        return knowledgeBaseFolders.count == 1 ? knowledgeBaseFolders[0] : nil
+    }
 
     func selectWorkspace(_ id: WidgetWorkspaceID) {
         guard id != workspaceID else { return }
@@ -106,15 +145,24 @@ final class ShareDraftModel: ObservableObject {
 
     func save() {
         guard phase == .ready, let inbox, let staging else { return }
+        if let problem = knowledgeBaseProblem() {
+            phase = .failed(problem)
+            return
+        }
         phase = .saving
+        let savesToKnowledgeBase = action.savesToKnowledgeBase
         let envelope = ShareDraftEnvelope(
             createdAt: Date(),
-            workspace: workspace?.id,
-            target: workspace == nil || action.sendsOnPickup ? .newChat : target,
+            workspace: savesToKnowledgeBase ? nil : workspace?.id,
+            target: workspace == nil || action.sendsOnPickup || savesToKnowledgeBase ? .newChat : target,
             text: collection.text,
             attachments: collection.attachments,
-            action: action
+            action: action,
+            knowledgeBaseFolder: savesToKnowledgeBase ? knowledgeBaseFolder : nil
         )
+        if savesToKnowledgeBase, let folder = knowledgeBaseFolder {
+            ShareDraftSettings.rememberKnowledgeBaseFolder(folder, in: settingsDefaults)
+        }
         do {
             try inbox.commit(envelope, from: staging)
         } catch {
@@ -153,11 +201,29 @@ final class ShareDraftModel: ObservableObject {
         onFinish?(.cancelled)
     }
 
+    /// Why a knowledge base save can't go ahead, or nil when it can: a
+    /// folder is picked, and what was shared fits what /kb/upload takes.
+    private func knowledgeBaseProblem() -> String? {
+        guard action.savesToKnowledgeBase else { return nil }
+        guard knowledgeBaseFolder != nil else {
+            return AppLocalization.string("Pick a folder in the knowledge base.")
+        }
+        let total = collection.attachments.reduce(Int64(0)) { $0 + $1.byteCount }
+        guard total <= knowledgeBaseMaxBytes else {
+            let limit = ByteCountFormatter.string(fromByteCount: knowledgeBaseMaxBytes, countStyle: .binary)
+            return AppLocalization.string("What you shared is larger than the \(limit) a knowledge base save can carry.")
+        }
+        return nil
+    }
+
     /// Tapping it brings Pandora to the front, which picks up the draft:
     /// the notification itself carries nothing but its id.
     private func postReadyNotification(for envelope: ShareDraftEnvelope) async {
         let content = UNMutableNotificationContent()
-        if envelope.action.sendsOnPickup {
+        if envelope.action.savesToKnowledgeBase {
+            content.title = AppLocalization.string("Ready to save to the knowledge base")
+            content.body = AppLocalization.string("Tap to open Pandora, which saves it to the folder you picked.")
+        } else if envelope.action.sendsOnPickup {
             content.title = AppLocalization.string("Ready to send in Pandora")
             content.body = AppLocalization.string("Tap to open Pandora, which sends it to Pandora.")
         } else {

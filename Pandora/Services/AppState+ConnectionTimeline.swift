@@ -297,6 +297,7 @@ extension AppState {
             serverSignOutQueue.retryPending()
             // A draft shared from another app opens its chat (#812).
             publishShareDraftSettings()
+            Task { await refreshShareDraftKnowledgeBase() }
             postponedSharedDraftIDs = []
             pickUpSharedDrafts()
             pruneSharedDraftNotifications()

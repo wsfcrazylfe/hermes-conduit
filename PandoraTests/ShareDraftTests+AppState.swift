@@ -55,7 +55,8 @@ extension ShareDraftTests {
         text: String = "Read this: https://example.com/a",
         file: Data? = Data("hello".utf8),
         createdAt: Date = Date(),
-        action: ShareDraftAction = .chat
+        action: ShareDraftAction = .chat,
+        knowledgeBaseFolder: String? = nil
     ) throws -> ShareDraftEnvelope {
         let staging = try inbox.beginStaging()
         var attachments: [ShareDraftAttachment] = []
@@ -63,7 +64,7 @@ extension ShareDraftTests {
             try file.write(to: staging.url.appendingPathComponent("1.txt"))
             attachments = [ShareDraftAttachment(storedName: "1.txt", displayName: "notes.txt", typeIdentifier: "public.plain-text", byteCount: Int64(file.count))]
         }
-        let envelope = ShareDraftEnvelope(createdAt: createdAt, workspace: workspace, target: target, text: text, attachments: attachments, action: action)
+        let envelope = ShareDraftEnvelope(createdAt: createdAt, workspace: workspace, target: target, text: text, attachments: attachments, action: action, knowledgeBaseFolder: knowledgeBaseFolder)
         try inbox.commit(envelope, from: staging)
         return envelope
     }
@@ -635,5 +636,45 @@ extension ShareDraftTests {
         XCTAssertEqual(ShareDraftSettings.composerLimit(from: defaults), AttachmentSizeLimit.clampedMegabytes(
             UserDefaults.standard.integer(forKey: AttachmentSizeLimit.preferenceKey)
         ))
+    }
+
+    @MainActor
+    func testAKnowledgeBaseShareIsSavedWithItsFilesAndOpensNoChat() async throws {
+        let appState = try makeAppState(active: home, dashboards: [home])
+        var saved: [ShareDraftPending] = []
+        appState.sharedDraftKnowledgeBaseUploadOverride = { draft in
+            saved.append(draft)
+            return .saved(note: "AI技术/AI-Agent/2026-12-27_notes.md", folder: "AI技术/AI-Agent")
+        }
+        let envelope = try share(workspace: nil, action: .knowledgeBase, knowledgeBaseFolder: "AI技术/AI-Agent")
+        appState.pickUpSharedDrafts()
+
+        guard await waitUntil({
+            !appState.isDeliveringSharedDraft && self.inbox.pending().isEmpty
+        }, "the knowledge base share was not saved") else { return }
+
+        XCTAssertEqual(saved.map(\.envelope.id), [envelope.id])
+        XCTAssertEqual(saved.first?.envelope.knowledgeBaseFolder, "AI技术/AI-Agent")
+        XCTAssertNil(appState.sharedDraftLaunch, "no chat opened")
+        XCTAssertTrue(appState.composerRestoreRequests.isEmpty, "nothing went to a composer")
+        XCTAssertEqual(appState.pinSyncNotice?.message,
+                       AppLocalization.string("Saved to the knowledge base: AI技术/AI-Agent/2026-12-27_notes.md"))
+    }
+
+    @MainActor
+    func testAKnowledgeBaseSaveThatFailsKeepsTheDraftForTheNextTime() async throws {
+        let appState = try makeAppState(active: home, dashboards: [home])
+        appState.sharedDraftKnowledgeBaseUploadOverride = { _ in
+            .failed(AppLocalization.string("What you shared is too large to save in the knowledge base."))
+        }
+        _ = try share(workspace: nil, action: .knowledgeBase, knowledgeBaseFolder: "AI技术")
+        appState.pickUpSharedDrafts()
+
+        guard await waitUntil({ !appState.isDeliveringSharedDraft }, "the save did not finish") else { return }
+
+        XCTAssertEqual(inbox.pending().count, 1, "kept for the next time Pandora is on screen")
+        XCTAssertNil(appState.sharedDraftLaunch, "no chat opened")
+        XCTAssertEqual(appState.pinSyncNotice?.message,
+                       AppLocalization.string("What you shared is too large to save in the knowledge base."))
     }
 }

@@ -58,7 +58,8 @@ final class ShareDraftTests: XCTestCase {
         for action in ShareDraftAction.allCases {
             let original = ShareDraftEnvelope(
                 createdAt: Date(timeIntervalSince1970: 1_792_000_000), workspace: workspace,
-                target: .newChat, text: "Dentist Tuesday 3pm", attachments: [], action: action
+                target: .newChat, text: "Dentist Tuesday 3pm", attachments: [], action: action,
+                knowledgeBaseFolder: action.savesToKnowledgeBase ? "AI技术" : nil
             )
             XCTAssertEqual(try ShareDraftEnvelope.decoded(from: ShareDraftEnvelope.encoded(original)).action, action)
         }
@@ -754,5 +755,61 @@ final class ShareDraftTests: XCTestCase {
 
         XCTAssertTrue(result.attachments.isEmpty)
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: staging.url.path), [])
+    }
+
+    // MARK: Knowledge base
+
+    func testAKnowledgeBaseDraftNamesAFolderAndOpensNoChat() throws {
+        let save = ShareDraftEnvelope(
+            createdAt: Date(), workspace: nil, target: .newChat, text: "Some notes", attachments: [],
+            action: .knowledgeBase, knowledgeBaseFolder: "AI技术/AI-Agent"
+        )
+        XCTAssertTrue(save.isValid)
+        XCTAssertFalse(save.action.sendsOnPickup)
+        XCTAssertTrue(save.action.savesToKnowledgeBase)
+        XCTAssertEqual(try ShareDraftEnvelope.decoded(from: ShareDraftEnvelope.encoded(save)), save)
+
+        // A knowledge base save names a folder, and the folder is a plain
+        // relative folder of the vault.
+        XCTAssertFalse(ShareDraftEnvelope(
+            createdAt: Date(), workspace: nil, target: .newChat, text: "x", attachments: [],
+            action: .knowledgeBase, knowledgeBaseFolder: nil
+        ).isValid, "a folder is named")
+        for folder in ["", "  ", "/etc", "../x", "AI技术/../x", "AI技术/assets", ".obsidian", "AI技术\\x", "_Templates"] {
+            XCTAssertFalse(ShareDraftEnvelope(
+                createdAt: Date(), workspace: nil, target: .newChat, text: "x", attachments: [],
+                action: .knowledgeBase, knowledgeBaseFolder: folder
+            ).isValid, folder)
+        }
+        // Only a knowledge base draft names a folder: the others drop it.
+        let chat = ShareDraftEnvelope(
+            createdAt: Date(), workspace: workspace, target: .newChat, text: "x", attachments: [],
+            action: .chat, knowledgeBaseFolder: "AI技术"
+        )
+        XCTAssertTrue(chat.isValid)
+        XCTAssertNil(chat.knowledgeBaseFolder)
+        // Saving opens no chat, so a conversation target is refused.
+        XCTAssertFalse(ShareDraftEnvelope(
+            createdAt: Date(), workspace: workspace, target: .conversation(reference()), text: "x", attachments: [],
+            action: .knowledgeBase, knowledgeBaseFolder: "AI技术"
+        ).isValid)
+    }
+
+    func testKnowledgeBaseFoldersArePublishedForTheShareSheet() throws {
+        let defaults = makeScratchDefaults("ShareDraftTests.kb")
+        ShareDraftSettings.publishKnowledgeBase(
+            enabled: true, folders: ["AI技术", "AI技术/AI-Agent", "../escape", "assets"], maxMegabytes: 12, to: defaults
+        )
+        XCTAssertTrue(ShareDraftSettings.knowledgeBaseEnabled(from: defaults))
+        XCTAssertEqual(ShareDraftSettings.knowledgeBaseFolders(from: defaults), ["AI技术", "AI技术/AI-Agent"])
+        XCTAssertEqual(ShareDraftSettings.knowledgeBaseMaxMegabytes(from: defaults), 12)
+        ShareDraftSettings.rememberKnowledgeBaseFolder("AI技术/AI-Agent", in: defaults)
+        XCTAssertEqual(ShareDraftSettings.knowledgeBaseLastFolder(from: defaults), "AI技术/AI-Agent")
+        ShareDraftSettings.rememberKnowledgeBaseFolder("../escape", in: defaults)
+        XCTAssertEqual(ShareDraftSettings.knowledgeBaseLastFolder(from: defaults), "AI技术/AI-Agent", "an unsafe folder is never remembered")
+        ShareDraftSettings.publishKnowledgeBase(enabled: false, folders: [], to: defaults)
+        XCTAssertFalse(ShareDraftSettings.knowledgeBaseEnabled(from: defaults))
+        XCTAssertEqual(ShareDraftSettings.knowledgeBaseFolders(from: defaults), [])
+        XCTAssertEqual(ShareDraftSettings.knowledgeBaseMaxMegabytes(from: defaults), ShareDraftSettings.defaultKnowledgeBaseMaxMegabytes)
     }
 }

@@ -712,6 +712,9 @@ final class AppState: ObservableObject {
     /// Test seam: sends a Sort it out or Remember it share in place of
     /// submitComposer.
     var sharedDraftSendOverride: ((String, [Attachment]) async -> Bool)?
+    /// Test seam: saves a Save to knowledge base share in place of
+    /// POST /kb/upload.
+    var sharedDraftKnowledgeBaseUploadOverride: ((ShareDraftPending) async -> SharedDraftKnowledgeBaseOutcome)?
     /// The shared draft whose chat is opening.
     var sharedDraftLaunch: SharedDraftLaunch?
     /// A shared draft is being put in the composer.

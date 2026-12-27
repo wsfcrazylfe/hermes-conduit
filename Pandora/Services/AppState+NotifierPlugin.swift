@@ -178,6 +178,8 @@ extension AppState {
         Task { await savePulseWidgetAccess() }
         // The Inbox widget reads the feeds with its own pass too.
         Task { await saveInboxWidgetAccess() }
+        // The share sheet reads the knowledge base folders this host serves.
+        Task { await refreshShareDraftKnowledgeBase() }
         Task { await runPhoneSync(reason: .connected) }
         // Log to Hermes events that waited for this host.
         Task { await drainShortcutInbox() }
@@ -220,6 +222,8 @@ extension AppState {
         clearSettledNotifierPluginUpdateOutcome()
         // An update that stops (or starts) keeping feeds.
         syncInboxWidgetSources()
+        // So the share sheet's knowledge base folders follow the report.
+        Task { await refreshShareDraftKnowledgeBase() }
     }
 
     /// Settings home lists a plugin page while this dashboard's plugin

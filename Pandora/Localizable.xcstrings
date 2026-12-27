@@ -14019,6 +14019,16 @@
         }
       }
     },
+    "Open Pandora and it saves this into “%@”. It waits there for a day.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Pandora 后会把这份内容存入「%@」，等你一天。"
+          }
+        }
+      }
+    },
     "Open Pandora and it sends this to Pandora in a new chat. It waits there for a day.": {
       "localizations": {
         "zh-Hans": {
@@ -14065,6 +14075,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 Watch 上打开 Pandora 即可与 Pandora 交谈：通话会立刻开始；若在 Watch 的设置中关闭“打开即通话”，则需轻点开始。可在 Watch 的主屏幕上选择语音：Gemini Live 和 Qwen Live 在 Watch 上运行；GPT-Live、Grok 以及使用你自己语音服务器的 Local Live 在你的 Pandora 主机上运行。即使放下手腕、iPhone 锁定，通话也会继续，并会保存到语音记录中。"
+          }
+        }
+      }
+    },
+    "Open Pandora once to see your knowledge base folders here.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开一次 Pandora 即可在此处看到知识库文件夹。"
           }
         }
       }
@@ -14965,6 +14985,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pandora 无法连接你的 Pandora 服务器。"
+          }
+        }
+      }
+    },
+    "Pandora couldn't read a shared file to save it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandora 读不了分享的文件，无法存入知识库。"
+          }
+        }
+      }
+    },
+    "Pandora couldn't save it to the knowledge base. It will try again next time you open it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandora 没能存入知识库，下次打开时会再试一次。"
+          }
+        }
+      }
+    },
+    "Pandora couldn't save it to the knowledge base: no folder was picked.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandora 没能存入知识库：没有选择文件夹。"
           }
         }
       }
@@ -16074,6 +16124,16 @@
         }
       }
     },
+    "Pandora writes a note into the knowledge base folder you pick and keeps the original files in that folder's assets folder. It's saved when Pandora opens.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandora 会在你选的知识库文件夹里新建一篇笔记，原件放进该文件夹的 assets 文件夹。打开 Pandora 后完成存入。"
+          }
+        }
+      }
+    },
     "Pandora wrote this without a new message from you. Shows why.": {
       "localizations": {
         "zh-Hans": {
@@ -16380,6 +16440,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "请为群聊选择 2 到 6 个 Bot。"
+          }
+        }
+      }
+    },
+    "Pick a folder in the knowledge base.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择知识库文件夹。"
           }
         }
       }
@@ -17821,6 +17891,26 @@
         }
       }
     },
+    "Ready to save": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备存入知识库"
+          }
+        }
+      }
+    },
+    "Ready to save to the knowledge base": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备好存入知识库了"
+          }
+        }
+      }
+    },
     "Ready to send": {
       "localizations": {
         "zh-Hans": {
@@ -19231,12 +19321,32 @@
         }
       }
     },
+    "Save to": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存入到"
+          }
+        }
+      }
+    },
     "Save to Files": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "存储到文件"
+          }
+        }
+      }
+    },
+    "Save to knowledge base": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存入知识库"
           }
         }
       }
@@ -19301,6 +19411,16 @@
         }
       }
     },
+    "Saved to the knowledge base: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已存入知识库：%@"
+          }
+        }
+      }
+    },
     "Saved to this profile on your host. Pandora never reads them back.": {
       "localizations": {
         "zh-Hans": {
@@ -19323,6 +19443,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "将 %@ 保存到此 Pandora 档案。"
+          }
+        }
+      }
+    },
+    "Saves it into the knowledge base folder you picked when Pandora opens.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Pandora 后存入你选的知识库文件夹。"
           }
         }
       }
@@ -22492,6 +22622,16 @@
         }
       }
     },
+    "Tap to open Pandora, which saves it to the folder you picked.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点开 Pandora，会把它存入你选的文件夹。"
+          }
+        }
+      }
+    },
     "Tap to open Pandora, which sends it to Pandora.": {
       "localizations": {
         "zh-Hans": {
@@ -23358,6 +23498,16 @@
         }
       }
     },
+    "The note goes into this folder of the knowledge base; the original files go into that folder's assets folder.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "笔记会存进知识库的该文件夹，原件放进它的 assets 文件夹。"
+          }
+        }
+      }
+    },
     "The notifier receives a revocable credential for this phone. Your gateway never needs the phone’s push token, and you can turn notifications off here at any time.": {
       "localizations": {
         "zh-Hans": {
@@ -24080,6 +24230,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "此 Pandora 无法暂停委派，或 Pandora 未连接。"
+          }
+        }
+      }
+    },
+    "This Pandora can't save into the knowledge base. Update the Pandora plugin.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个 Pandora 还不能存入知识库，请更新 Pandora 插件。"
           }
         }
       }
@@ -27034,6 +27194,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "你和助手说的话会显示在这里。"
+          }
+        }
+      }
+    },
+    "What you shared is larger than the %@ a knowledge base save can carry.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享的内容超过了存入知识库的 %@ 上限。"
+          }
+        }
+      }
+    },
+    "What you shared is too large to save in the knowledge base.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享的内容太大，存不进知识库。"
           }
         }
       }

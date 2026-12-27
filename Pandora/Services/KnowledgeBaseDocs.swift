@@ -38,7 +38,12 @@ struct KnowledgeBaseDoc: Identifiable, Equatable, Hashable {
 enum KnowledgeBaseClient {
     static let listPath = "/api/plugins/conduit_push/kb/docs"
     static let docPath = "/api/plugins/conduit_push/kb/doc"
+    static let foldersPath = "/api/plugins/conduit_push/kb/folders"
+    static let uploadPath = "/api/plugins/conduit_push/kb/upload"
     static let capability = "kb-docs"
+    /// The capability a plugin reports when it can save a shared document
+    /// into the vault (GET /kb/folders, POST /kb/upload).
+    static let uploadCapability = "kb-upload"
 
     /// Every note in the vault, newest first.
     static func list(from bridge: DashboardTicketBridge) async throws -> [KnowledgeBaseDoc] {
@@ -57,6 +62,66 @@ enum KnowledgeBaseClient {
         guard let text = object["text"] as? String else { throw KnowledgeBaseError.unreadable }
         return text
     }
+
+    /// The folders a shared document can be saved into, and the largest
+    /// file one save takes.
+    static func folders(from bridge: DashboardTicketBridge) async throws -> KnowledgeBaseFolderList {
+        let json = try await bridge.requestJSON(path: foldersPath, method: "GET")
+        let raw = json["folders"] as? [String] ?? []
+        let folders = raw.filter(ShareDraftNames.isSafeKnowledgeBaseFolder)
+        let maxMegabytes = (json["max_file_megabytes"] as? NSNumber)?.intValue
+            ?? ShareDraftSettings.defaultKnowledgeBaseMaxMegabytes
+        return KnowledgeBaseFolderList(folders: folders, maxFileMegabytes: max(1, maxMegabytes))
+    }
+
+    /// Saves shared text and files into `folder` as one note, the way the
+    /// vault's conventions say (POST /kb/upload).
+    static func upload(
+        folder: String,
+        text: String,
+        files: [(name: String, typeIdentifier: String?, data: Data)],
+        from bridge: DashboardTicketBridge
+    ) async throws -> KnowledgeBaseSaved {
+        let payloadFiles: [[String: Any]] = files.map { file in
+            var entry: [String: Any] = [
+                "name": file.name,
+                "content_base64": file.data.base64EncodedString(),
+            ]
+            if let type = file.typeIdentifier, !type.isEmpty { entry["type"] = type }
+            return entry
+        }
+        let body: [String: Any] = ["folder": folder, "text": text, "files": payloadFiles]
+        let characters = payloadFiles.reduce(0) {
+            $0 + (($1["content_base64"] as? String)?.utf8.count ?? 0)
+        }
+        let json = try await bridge.requestJSON(
+            path: uploadPath,
+            method: "POST",
+            body: body,
+            timeoutMilliseconds: Int(HermesClient.uploadTimeout(forPayloadCharacters: characters) * 1000)
+        )
+        guard let note = json["note"] as? String, !note.isEmpty else { throw KnowledgeBaseError.unreadable }
+        return KnowledgeBaseSaved(
+            note: note,
+            folder: json["folder"] as? String ?? folder,
+            title: json["title"] as? String ?? "",
+            indexed: (json["indexed"] as? Bool) ?? false
+        )
+    }
+}
+
+/// The folders a share can be saved into, as GET /kb/folders names them.
+struct KnowledgeBaseFolderList: Equatable {
+    let folders: [String]
+    let maxFileMegabytes: Int
+}
+
+/// What POST /kb/upload made of a shared document.
+struct KnowledgeBaseSaved: Equatable {
+    let note: String
+    let folder: String
+    let title: String
+    let indexed: Bool
 }
 
 enum KnowledgeBaseError: LocalizedError {

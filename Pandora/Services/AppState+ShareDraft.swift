@@ -39,6 +39,12 @@ struct SharedDraftStagedFiles: Equatable {
     var failed: [String] = []
 }
 
+/// What became of a draft saved into the knowledge base.
+enum SharedDraftKnowledgeBaseOutcome: Equatable {
+    case saved(note: String, folder: String)
+    case failed(String)
+}
+
 extension AppState {
     var shareDraftInbox: ShareDraftInbox? {
         shareDraftInboxOverride ?? ShareDraftInbox.production
@@ -52,6 +58,30 @@ extension AppState {
             megabytes: AttachmentSizeLimit.clampedMegabytes(stored),
             to: shareDraftSettingsDefaultsOverride ?? ShareDraftSettings.groupDefaults
         )
+    }
+
+    /// Publishes the knowledge base's folders to the share sheet, so a
+    /// shared document can be saved into one (POST /kb/upload). A failed
+    /// read keeps what was published before; a host that reports no
+    /// kb-upload route publishes none.
+    func refreshShareDraftKnowledgeBase() async {
+        let defaults = shareDraftSettingsDefaultsOverride ?? ShareDraftSettings.groupDefaults
+        guard notifierPlugin.mayServe(KnowledgeBaseClient.uploadCapability) else {
+            ShareDraftSettings.publishKnowledgeBase(enabled: false, folders: [], to: defaults)
+            return
+        }
+        guard let bridge = dashboardTicketBridge else { return }
+        do {
+            let answer = try await KnowledgeBaseClient.folders(from: bridge)
+            ShareDraftSettings.publishKnowledgeBase(
+                enabled: true, folders: answer.folders,
+                maxMegabytes: answer.maxFileMegabytes, to: defaults
+            )
+        } catch DashboardTicketBridgeError.http(let status, _) where status == 404 || status == 405 {
+            ShareDraftSettings.publishKnowledgeBase(enabled: false, folders: [], to: defaults)
+        } catch {
+            // Offline or still connecting: the folders published before stay.
+        }
     }
 
     // MARK: Picking up
@@ -71,6 +101,13 @@ extension AppState {
             !inComposer.contains($0.envelope.id) && !postponedSharedDraftIDs.contains($0.envelope.id)
         }) else { return }
         let envelope = next.envelope
+        if envelope.action.savesToKnowledgeBase {
+            // Saved into the knowledge base, not a chat: nothing to open.
+            if startSharedDraftKnowledgeBaseDelivery(envelope) { return }
+            postponedSharedDraftIDs.insert(envelope.id)
+            pickUpSharedDrafts()
+            return
+        }
         if let workspace = envelope.workspace, savedDashboardRegistry.dashboard(with: workspace.dashboardID) != nil {
             launchSharedDraft(envelope, workspace: workspace)
             return
@@ -231,6 +268,119 @@ extension AppState {
         // The composer shows errorMessage only while it's locked, and the
         // V2 lists cover it, so a notice says it too.
         if V2ShellPreference.isOn { showNotice(message, systemImage: "exclamationmark.circle") }
+    }
+
+    // MARK: Saving to the knowledge base
+
+    /// Saves a Save to knowledge base share: its files and text go into the
+    /// folder it names through POST /kb/upload, with no chat opened. The
+    /// draft leaves the inbox once saved; one that couldn't be saved waits
+    /// for the next time Pandora comes to the front. False when there is no
+    /// connection to save through yet.
+    @discardableResult
+    func startSharedDraftKnowledgeBaseDelivery(_ envelope: ShareDraftEnvelope) -> Bool {
+        guard !isDeliveringSharedDraft, let inbox = shareDraftInbox,
+              let draft = inbox.pending(id: envelope.id) else { return false }
+        let override = sharedDraftKnowledgeBaseUploadOverride
+        let bridge = dashboardTicketBridge
+        guard override != nil || bridge != nil else { return false }
+        noteSharedDraftOpening(envelope.id)
+        isDeliveringSharedDraft = true
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let outcome: SharedDraftKnowledgeBaseOutcome
+            if let override {
+                outcome = await override(draft)
+            } else if let bridge {
+                outcome = await Self.uploadSharedDraftToKnowledgeBase(draft, from: inbox, using: bridge)
+            } else {
+                outcome = .failed(AppLocalization.string("Pandora couldn't save it to the knowledge base. It will try again next time you open it."))
+            }
+            self.isDeliveringSharedDraft = false
+            switch outcome {
+            case .saved(let note, _):
+                self.removeSharedDraft(envelope.id)
+                self.showNotice(AppLocalization.string("Saved to the knowledge base: \(note)"), systemImage: "books.vertical.fill")
+            case .failed(let message):
+                self.sharedDraftOpeningEnded(envelope.id)
+                self.postponedSharedDraftIDs.insert(envelope.id)
+                self.showNotice(message, systemImage: "exclamationmark.triangle.fill")
+            }
+            self.pickUpSharedDrafts()
+        }
+        return true
+    }
+
+    /// Reads the draft's files and hands its text and files to /kb/upload in
+    /// the folder it names; a file over what a save takes is refused before
+    /// it is read into memory.
+    @MainActor
+    static func uploadSharedDraftToKnowledgeBase(
+        _ draft: ShareDraftPending,
+        from inbox: ShareDraftInbox,
+        using bridge: DashboardTicketBridge
+    ) async -> SharedDraftKnowledgeBaseOutcome {
+        let envelope = draft.envelope
+        guard let folder = envelope.knowledgeBaseFolder else {
+            return .failed(AppLocalization.string("Pandora couldn't save it to the knowledge base: no folder was picked."))
+        }
+        let maxBytes = Int64(ShareDraftSettings.knowledgeBaseMaxMegabytes()) * 1024 * 1024
+        let loaded = await Task.detached(priority: .userInitiated) {
+            Self.loadSharedDraftFiles(draft, from: inbox, maxBytes: maxBytes)
+        }.value
+        if loaded.oversized {
+            return .failed(AppLocalization.string("What you shared is too large to save in the knowledge base."))
+        }
+        if loaded.unreadable {
+            return .failed(AppLocalization.string("Pandora couldn't read a shared file to save it."))
+        }
+        do {
+            let saved = try await KnowledgeBaseClient.upload(
+                folder: folder, text: envelope.text, files: loaded.files, from: bridge
+            )
+            return .saved(note: saved.note, folder: saved.folder)
+        } catch {
+            return .failed(Self.knowledgeBaseSaveFailure(error))
+        }
+    }
+
+    /// The draft's files read for a knowledge base save, checked against
+    /// one file's cap first.
+    nonisolated static func loadSharedDraftFiles(
+        _ draft: ShareDraftPending,
+        from inbox: ShareDraftInbox,
+        maxBytes: Int64
+    ) -> (files: [(name: String, typeIdentifier: String?, data: Data)], oversized: Bool, unreadable: Bool) {
+        var result: (files: [(name: String, typeIdentifier: String?, data: Data)], oversized: Bool, unreadable: Bool) = ([], false, false)
+        for attachment in draft.envelope.attachments {
+            if attachment.byteCount > maxBytes {
+                result.oversized = true
+                return result
+            }
+            guard let url = inbox.file(for: attachment, in: draft),
+                  let data = try? Data(contentsOf: url) else {
+                result.unreadable = true
+                return result
+            }
+            result.files.append((name: attachment.displayName, typeIdentifier: attachment.typeIdentifier, data: data))
+        }
+        return result
+    }
+
+    /// What a failed knowledge base save says: the server's own refusal when
+    /// it names one, else that it will be tried again next time.
+    nonisolated static func knowledgeBaseSaveFailure(_ error: Error) -> String {
+        if case DashboardTicketBridgeError.http(let status, let detail) = error {
+            switch status {
+            case 413:
+                return AppLocalization.string("What you shared is too large to save in the knowledge base.")
+            case 404, 405:
+                return AppLocalization.string("This Pandora can't save into the knowledge base. Update the Pandora plugin.")
+            default:
+                if (400..<500).contains(status), !detail.isEmpty { return detail }
+            }
+        }
+        return AppLocalization.string("Pandora couldn't save it to the knowledge base. It will try again next time you open it.")
     }
 
     // MARK: Delivering

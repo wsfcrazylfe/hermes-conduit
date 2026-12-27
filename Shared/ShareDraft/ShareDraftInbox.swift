@@ -276,10 +276,19 @@ struct ShareDraftInbox {
 }
 
 /// What the app tells the share sheet, through the App Group's defaults:
-/// only the composer's attachment limit, so a share is capped the way the
-/// composer would cap the same file.
+/// the composer's attachment limit, so a share is capped the way the
+/// composer would cap the same file, and the knowledge base's folders, so a
+/// share can be saved into one (POST /kb/upload) without the extension
+/// talking to Hermes.
 enum ShareDraftSettings {
     static let composerLimitKey = "share.composerAttachmentLimitMB"
+    static let knowledgeBaseEnabledKey = "share.knowledgeBaseEnabled"
+    static let knowledgeBaseFoldersKey = "share.knowledgeBaseFolders"
+    static let knowledgeBaseLastFolderKey = "share.knowledgeBaseLastFolder"
+    static let knowledgeBaseMaxMegabytesKey = "share.knowledgeBaseMaxMB"
+    /// The plugin's /kb/upload takes at most this many megabytes of one
+    /// file unless its answer says otherwise.
+    static let defaultKnowledgeBaseMaxMegabytes = 20
 
     static var groupDefaults: UserDefaults? { UserDefaults(suiteName: ShareDraftInbox.appGroup) }
 
@@ -291,5 +300,47 @@ enum ShareDraftSettings {
     static func composerLimit(from defaults: UserDefaults? = groupDefaults) -> Int? {
         guard let value = defaults?.integer(forKey: composerLimitKey), value > 0 else { return nil }
         return value
+    }
+
+    /// The folders the knowledge base answered with, and whether the host
+    /// can save into it at all (`kb-upload`).
+    static func publishKnowledgeBase(
+        enabled: Bool,
+        folders: [String],
+        maxMegabytes: Int = defaultKnowledgeBaseMaxMegabytes,
+        to defaults: UserDefaults? = groupDefaults
+    ) {
+        guard let defaults else { return }
+        defaults.set(enabled, forKey: knowledgeBaseEnabledKey)
+        defaults.set(folders, forKey: knowledgeBaseFoldersKey)
+        defaults.set(max(1, maxMegabytes), forKey: knowledgeBaseMaxMegabytesKey)
+    }
+
+    static func knowledgeBaseEnabled(from defaults: UserDefaults? = groupDefaults) -> Bool {
+        defaults?.bool(forKey: knowledgeBaseEnabledKey) ?? false
+    }
+
+    static func knowledgeBaseFolders(from defaults: UserDefaults? = groupDefaults) -> [String] {
+        let folders = defaults?.stringArray(forKey: knowledgeBaseFoldersKey) ?? []
+        return folders.filter(ShareDraftNames.isSafeKnowledgeBaseFolder)
+    }
+
+    static func knowledgeBaseMaxMegabytes(from defaults: UserDefaults? = groupDefaults) -> Int {
+        guard let value = defaults?.integer(forKey: knowledgeBaseMaxMegabytesKey), value > 0 else {
+            return defaultKnowledgeBaseMaxMegabytes
+        }
+        return value
+    }
+
+    /// The folder last saved into, so the next share starts there.
+    static func knowledgeBaseLastFolder(from defaults: UserDefaults? = groupDefaults) -> String? {
+        guard let folder = defaults?.string(forKey: knowledgeBaseLastFolderKey),
+              ShareDraftNames.isSafeKnowledgeBaseFolder(folder) else { return nil }
+        return folder
+    }
+
+    static func rememberKnowledgeBaseFolder(_ folder: String, in defaults: UserDefaults? = groupDefaults) {
+        guard ShareDraftNames.isSafeKnowledgeBaseFolder(folder) else { return }
+        defaults?.set(folder, forKey: knowledgeBaseLastFolderKey)
     }
 }

@@ -83,18 +83,29 @@ struct ShareDraftSheet: View {
                 Button {
                     model.save()
                 } label: {
-                    if model.action.sendsOnPickup {
+                    if model.action.savesToKnowledgeBase {
+                        Text("Save")
+                    } else if model.action.sendsOnPickup {
                         Text("Send")
                     } else {
                         Text("Add")
                     }
                 }
-                .disabled(model.phase != .ready)
-                .accessibilityHint(model.action.sendsOnPickup
-                    ? Text("Pandora sends it to Pandora when it opens.")
-                    : Text("Saves the draft for Pandora. Nothing is sent."))
+                .disabled(model.phase != .ready
+                    || (model.action.savesToKnowledgeBase && model.knowledgeBaseFolder == nil))
+                .accessibilityHint(confirmationHint)
             }
         }
+    }
+
+    private var confirmationHint: Text {
+        if model.action.savesToKnowledgeBase {
+            return Text("Saves it into the knowledge base folder you picked when Pandora opens.")
+        }
+        if model.action.sendsOnPickup {
+            return Text("Pandora sends it to Pandora when it opens.")
+        }
+        return Text("Saves the draft for Pandora. Nothing is sent.")
     }
 
     // MARK: The draft
@@ -138,7 +149,7 @@ struct ShareDraftSheet: View {
             }
 
             Section {
-                ForEach(ShareDraftAction.allCases, id: \.self) { action in
+                ForEach(model.actions, id: \.self) { action in
                     chatRow(
                         title: Self.title(for: action),
                         systemImage: Self.symbol(for: action),
@@ -157,61 +168,93 @@ struct ShareDraftSheet: View {
                     Text("Pandora turns anything with a date into events and reminders, as your calendar sharing in Pandora allows. It's sent in a new chat when Pandora opens.")
                 case .remember:
                     Text("Pandora keeps what's worth knowing in its memory, not word for word. What you shared stays in the chat. It's sent in a new chat when Pandora opens.")
+                case .knowledgeBase:
+                    Text("Pandora writes a note into the knowledge base folder you pick and keeps the original files in that folder's assets folder. It's saved when Pandora opens.")
                 }
             }
 
-            if model.workspaces.count > 1 {
-                Section {
-                    Picker(selection: Binding(
-                        get: { model.workspaceID },
-                        set: { if let id = $0 { model.selectWorkspace(id) } }
-                    )) {
-                        ForEach(model.workspaces, id: \.id) { workspace in
-                            Text(verbatim: Self.label(for: workspace)).tag(Optional(workspace.id))
+            if model.action.savesToKnowledgeBase {
+                knowledgeBaseSection
+            } else {
+                if model.workspaces.count > 1 {
+                    Section {
+                        Picker(selection: Binding(
+                            get: { model.workspaceID },
+                            set: { if let id = $0 { model.selectWorkspace(id) } }
+                        )) {
+                            ForEach(model.workspaces, id: \.id) { workspace in
+                                Text(verbatim: Self.label(for: workspace)).tag(Optional(workspace.id))
+                            }
+                        } label: {
+                            Text("Workspace")
                         }
-                    } label: {
-                        Text("Workspace")
                     }
                 }
-            }
 
-            Section {
-                chatRow(
-                    title: Text("New chat"),
-                    systemImage: "square.and.pencil",
-                    isSelected: model.target == .newChat || model.action.sendsOnPickup
-                ) {
-                    model.target = .newChat
-                }
-                // Sort it out and Remember it always start a chat of their own.
-                ForEach(model.action.sendsOnPickup ? [] : model.chats, id: \.reference) { choice in
+                Section {
                     chatRow(
-                        title: Text(verbatim: choice.title),
-                        subtitle: choice.reference.botLabel,
-                        systemImage: choice.isPinned ? "pin" : "bubble.left",
-                        isSelected: model.target == .conversation(choice.reference)
+                        title: Text("New chat"),
+                        systemImage: "square.and.pencil",
+                        isSelected: model.target == .newChat || model.action.sendsOnPickup
                     ) {
-                        model.target = .conversation(choice.reference)
+                        model.target = .newChat
                     }
-                }
-            } header: {
-                if let workspace = model.workspace, model.workspaces.count == 1 {
-                    Text(verbatim: Self.label(for: workspace))
-                } else {
-                    Text("Chat")
-                }
-            } footer: {
-                VStack(alignment: .leading, spacing: 6) {
-                    if !model.action.sendsOnPickup, model.snapshot == nil || model.workspaces.isEmpty {
-                        Text("Open Pandora once to see your recent chats here.")
+                    // Sort it out and Remember it always start a chat of their own.
+                    ForEach(model.action.sendsOnPickup ? [] : model.chats, id: \.reference) { choice in
+                        chatRow(
+                            title: Text(verbatim: choice.title),
+                            subtitle: choice.reference.botLabel,
+                            systemImage: choice.isPinned ? "pin" : "bubble.left",
+                            isSelected: model.target == .conversation(choice.reference)
+                        ) {
+                            model.target = .conversation(choice.reference)
+                        }
                     }
-                    if !model.action.sendsOnPickup {
-                        Text("Pandora shows this draft in the chat for you to review. Nothing is sent until you send it.")
+                } header: {
+                    if let workspace = model.workspace, model.workspaces.count == 1 {
+                        Text(verbatim: Self.label(for: workspace))
+                    } else {
+                        Text("Chat")
+                    }
+                } footer: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        if !model.action.sendsOnPickup, model.snapshot == nil || model.workspaces.isEmpty {
+                            Text("Open Pandora once to see your recent chats here.")
+                        }
+                        if !model.action.sendsOnPickup {
+                            Text("Pandora shows this draft in the chat for you to review. Nothing is sent until you send it.")
+                        }
                     }
                 }
             }
         }
         .disabled(model.phase == .saving)
+    }
+
+    /// The knowledge base folder the shared note goes into (POST /kb/upload).
+    @ViewBuilder
+    private var knowledgeBaseSection: some View {
+        Section {
+            if model.knowledgeBaseFolders.isEmpty {
+                Text("Open Pandora once to see your knowledge base folders here.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(model.knowledgeBaseFolders, id: \.self) { folder in
+                    chatRow(
+                        title: Text(verbatim: folder),
+                        systemImage: "folder",
+                        isSelected: model.knowledgeBaseFolder == folder
+                    ) {
+                        model.knowledgeBaseFolder = folder
+                    }
+                }
+            }
+        } header: {
+            Text("Save to")
+        } footer: {
+            Text("The note goes into this folder of the knowledge base; the original files go into that folder's assets folder.")
+        }
     }
 
     private func attachmentRow(_ attachment: ShareDraftAttachment) -> some View {
@@ -281,7 +324,9 @@ struct ShareDraftSheet: View {
                 .foregroundStyle(.green)
                 .accessibilityHidden(true)
             Group {
-                if model.action.sendsOnPickup {
+                if model.action.savesToKnowledgeBase {
+                    Text("Ready to save")
+                } else if model.action.sendsOnPickup {
                     Text("Ready to send")
                 } else {
                     Text("Draft ready")
@@ -290,7 +335,9 @@ struct ShareDraftSheet: View {
             .font(.title2.weight(.semibold))
             .accessibilityAddTraits(.isHeader)
             Group {
-                if model.action.sendsOnPickup {
+                if model.action.savesToKnowledgeBase, let folder = model.knowledgeBaseFolder {
+                    Text("Open Pandora and it saves this into “\(folder)”. It waits there for a day.")
+                } else if model.action.sendsOnPickup {
                     Text("Open Pandora and it sends this to Pandora in a new chat. It waits there for a day.")
                 } else {
                     Text("Open Pandora to review it and send it. It waits there for a day.")
@@ -320,6 +367,7 @@ struct ShareDraftSheet: View {
         case .chat: Text("Chat about it")
         case .sortOut: Text("Sort it out")
         case .remember: Text("Remember it")
+        case .knowledgeBase: Text("Save to knowledge base")
         }
     }
 
@@ -328,6 +376,7 @@ struct ShareDraftSheet: View {
         case .chat: "bubble.left.and.bubble.right"
         case .sortOut: "calendar.badge.plus"
         case .remember: "brain"
+        case .knowledgeBase: "books.vertical"
         }
     }
 

@@ -103,9 +103,11 @@ extension ShareDraftTarget: Codable {
 }
 
 /// What the user asked Hermes to do with the share. Chat about it puts the
-/// draft in the composer and sends nothing; the other two send it, with
-/// their instruction, in a new chat once Pandora picks it up (Eric
-/// 2026-11-13: they send on their own).
+/// draft in the composer and sends nothing; Sort it out and Remember it send
+/// it, with their instruction, in a new chat once Pandora picks it up (Eric
+/// 2026-11-13: they send on their own). Save to knowledge base hands the
+/// draft to Pandora to write into a folder of the knowledge base, with no
+/// chat.
 enum ShareDraftAction: String, Codable, CaseIterable {
     /// The draft goes in the composer for the user's own question.
     case chat
@@ -114,9 +116,14 @@ enum ShareDraftAction: String, Codable, CaseIterable {
     case sortOut
     /// Hermes keeps what's worth knowing in its memory.
     case remember
+    /// Saved as a note in the knowledge base folder the user picked.
+    case knowledgeBase
 
     /// Sent on pickup rather than left in the composer.
-    var sendsOnPickup: Bool { self != .chat }
+    var sendsOnPickup: Bool { self == .sortOut || self == .remember }
+
+    /// Written into the knowledge base instead of a chat.
+    var savesToKnowledgeBase: Bool { self == .knowledgeBase }
 }
 
 /// One file in a shared draft. The file sits in the envelope's folder under
@@ -169,6 +176,9 @@ struct ShareDraftEnvelope: Codable, Equatable {
     /// What Hermes is asked to do with it. An envelope written before
     /// there was a choice reads as `.chat`.
     let action: ShareDraftAction
+    /// The knowledge base folder a Save to knowledge base draft goes into,
+    /// relative to the vault. Nil for every other action.
+    let knowledgeBaseFolder: String?
 
     init(
         id: UUID = UUID(),
@@ -177,7 +187,8 @@ struct ShareDraftEnvelope: Codable, Equatable {
         target: ShareDraftTarget,
         text: String,
         attachments: [ShareDraftAttachment],
-        action: ShareDraftAction = .chat
+        action: ShareDraftAction = .chat,
+        knowledgeBaseFolder: String? = nil
     ) {
         schemaVersion = Self.currentSchemaVersion
         self.id = id
@@ -187,6 +198,7 @@ struct ShareDraftEnvelope: Codable, Equatable {
         self.text = text
         self.attachments = attachments
         self.action = action
+        self.knowledgeBaseFolder = action.savesToKnowledgeBase ? knowledgeBaseFolder : nil
     }
 
     /// The rules a draft must keep to be picked up at all.
@@ -200,7 +212,11 @@ struct ShareDraftEnvelope: Codable, Equatable {
               attachments.reduce(Int64(0), { $0 + $1.byteCount }) <= ShareDraftLimits.totalBytes,
               Set(attachments.map(\.storedName)).count == attachments.count,
               // Sort it out and Remember it always start a chat of their own.
-              !(action.sendsOnPickup && target != .newChat) else { return false }
+              !(action.sendsOnPickup && target != .newChat),
+              // Saving to the knowledge base names a folder and opens no chat.
+              action.savesToKnowledgeBase
+                  ? (target == .newChat && knowledgeBaseFolder.map(ShareDraftNames.isSafeKnowledgeBaseFolder) == true)
+                  : knowledgeBaseFolder == nil else { return false }
         if case .conversation(let reference) = target {
             // A chat is always named within a workspace, and a dashboard
             // chat within that workspace's profile.
@@ -216,7 +232,7 @@ struct ShareDraftEnvelope: Codable, Equatable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case schemaVersion, id, createdAt, workspace, target, text, attachments, action
+        case schemaVersion, id, createdAt, workspace, target, text, attachments, action, knowledgeBaseFolder
     }
 
     init(from decoder: Decoder) throws {
@@ -232,7 +248,8 @@ struct ShareDraftEnvelope: Codable, Equatable {
             target: try values.decode(ShareDraftTarget.self, forKey: .target),
             text: try values.decode(String.self, forKey: .text),
             attachments: try values.decode([ShareDraftAttachment].self, forKey: .attachments),
-            action: try values.decodeIfPresent(ShareDraftAction.self, forKey: .action) ?? .chat
+            action: try values.decodeIfPresent(ShareDraftAction.self, forKey: .action) ?? .chat,
+            knowledgeBaseFolder: try values.decodeIfPresent(String.self, forKey: .knowledgeBaseFolder)
         )
         guard isValid else {
             throw DecodingError.dataCorruptedError(forKey: .attachments, in: values, debugDescription: "Invalid shared draft")
@@ -275,6 +292,28 @@ enum ShareDraftNames {
     }
 
     static let maximumDisplayNameLength = 120
+
+    static let maximumFolderLength = 400
+    static let maximumFolderDepth = 8
+    /// Folders in the vault that hold no notes of their own.
+    static let skippedKnowledgeBaseFolders: Set<String> = ["assets", "_Templates"]
+
+    /// Whether `folder` can name a knowledge base folder a saved draft goes
+    /// into: relative to the vault, no empty, hidden, attachment or `..`
+    /// segment, no backslash, no control character. The same rules the
+    /// plugin's /kb/upload keeps to.
+    static func isSafeKnowledgeBaseFolder(_ folder: String) -> Bool {
+        guard !folder.isEmpty, folder.count <= maximumFolderLength,
+              folder == folder.trimmingCharacters(in: .whitespacesAndNewlines) else { return false }
+        let parts = folder.components(separatedBy: "/")
+        guard parts.count <= maximumFolderDepth else { return false }
+        return parts.allSatisfy { part in
+            !part.isEmpty && part != "." && part != ".." && !part.hasPrefix(".")
+                && !skippedKnowledgeBaseFolders.contains(part)
+                && !part.contains("\\")
+                && !part.unicodeScalars.contains { $0.value < 32 || $0.value == 127 }
+        }
+    }
 
     /// A name the extension made up for a file in the envelope's folder: a
     /// short run of letters, digits, dots, dashes and underscores that can't
