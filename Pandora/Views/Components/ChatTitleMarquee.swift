@@ -29,7 +29,11 @@ struct ChatTitleMarquee: View {
     /// The capsule's horizontal padding, matching the plain title's 12.
     private static let inset: CGFloat = 12
     /// How wide the fade is at an edge where the title runs on beyond.
-    private static let fade: CGFloat = 14
+    /// Kept well under one glyph: a subheadline character is about 15 pt
+    /// wide, so a 14 pt fade wiped the cut character out completely and
+    /// the title looked like it started and ended mid-word. At 6 pt only
+    /// the clipped sliver dims and the edge character stays readable.
+    private static let fade: CGFloat = 6
     /// How long the title rests at each end before moving again.
     private static let hold: Duration = .seconds(1.2)
     /// How fast it slides, in points a second.
