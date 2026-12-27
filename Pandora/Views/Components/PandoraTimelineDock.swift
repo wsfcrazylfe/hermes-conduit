@@ -143,9 +143,10 @@ struct PandoraTimelineDock: View {
     }
 
     private var chatIDShown: Bool {
+        // A chat on screen shows the bar even before its first read comes
+        // back: an empty bar beats no bar, and the sheet says why it is empty.
         guard let sid = openChatID, !sid.isEmpty else { return false }
-        guard loadedSession == sid else { return false }
-        return !tasksShown.isEmpty || !reportsShown.isEmpty
+        return true
     }
 
     /// A new chat, a new visibility or a turn's end starts the poll over:
@@ -175,6 +176,13 @@ struct PandoraTimelineDock: View {
             loadFailed = false
         }
         guard isShowing else { return }
+        // Diagnostic heartbeat: the host logs every poll, so a bar that never
+        // appears can be told apart from a poll that never runs.
+        if let bridge = appState.dashboardTicketBridge {
+            _ = try? await bridge.requestJSON(
+                path: "/api/plugins/pandora-ui/timeline-ping?sid=\(sid)&showing=1"
+            )
+        }
         repeat {
             await reload(sid)
             guard !Task.isCancelled, openChatID == sid, isShowing else { return }
