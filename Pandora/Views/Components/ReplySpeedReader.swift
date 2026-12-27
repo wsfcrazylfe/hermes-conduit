@@ -38,18 +38,27 @@ struct ReplySpeedReader: View {
                     kept.keepOnly(speeds: speedShown, providers: providerShown)
                     if kept != appState.openChatReplySpeeds { appState.openChatReplySpeeds = kept }
                 }
-                // A new turn's reply isn't the one the last read's newest turn wrote.
-                if isBusy { dropUnsaved() }
-                guard let asked = openChatID, isShowing, !isBusy else { return }
-                let read = await appState.loadOpenChatReplySpeeds()
-                guard !Task.isCancelled, openChatID == asked, enabled else { return }
-                // A failed read keeps the saved rows' speeds, never an earlier turn's on the newest reply.
-                guard var answer = read else { dropUnsaved(); return }
-                answer.chatID = asked
-                // Only what a switch shows: the rows draw whatever is kept.
-                answer.keepOnly(speeds: speedShown, providers: providerShown)
-                answer.lendNewestToStreamedReply(rowsOnScreen: appState.chatRowsOnScreen)
-                if appState.openChatReplySpeeds != answer { appState.openChatReplySpeeds = answer }
+                guard let asked = openChatID, isShowing else { return }
+                // A turn still running: read as its calls land, so the bar under the
+                // composer climbs with them. The reply on screen is still being
+                // written, so no speed goes to its row.
+                repeat {
+                    if isBusy { dropUnsaved() }
+                    let read = await appState.loadOpenChatReplySpeeds()
+                    guard !Task.isCancelled, openChatID == asked, enabled else { return }
+                    if var answer = read {
+                        answer.chatID = asked
+                        // Only what a switch shows: the rows draw whatever is kept.
+                        answer.keepOnly(speeds: speedShown, providers: providerShown)
+                        answer.lendNewestToStreamedReply(rowsOnScreen: appState.chatRowsOnScreen)
+                        if appState.openChatReplySpeeds != answer { appState.openChatReplySpeeds = answer }
+                    } else if !isBusy {
+                        // A failed read keeps the saved rows' speeds, never an earlier turn's on the newest reply.
+                        dropUnsaved()
+                    }
+                    guard isBusy else { return }
+                    try? await Task.sleep(for: .seconds(3))
+                } while !Task.isCancelled && openChatID == asked && isShowing && enabled
             }
     }
 

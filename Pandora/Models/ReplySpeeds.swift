@@ -42,6 +42,23 @@ struct ReplySpeeds: Equatable {
     /// Who served the newest turn while its reply isn't saved yet.
     var unsavedProviders: [String]?
 
+    /// The chat's running totals, for the speed bar under the composer: the
+    /// kept turns counted here, the model calls they made, and what they
+    /// wrote in how many seconds. The plugin adds every call to its turn as
+    /// the call ends, so a turn still running already counts, and the bar
+    /// climbs while it writes.
+    var turns = 0
+    var steps = 0
+    var outputTokens = 0
+    var writingSeconds: Double = 0
+
+    /// The chat's average: what its turns wrote over the seconds they spent
+    /// writing it. Nil while nothing was timed.
+    var averageTokensPerSecond: Double? {
+        guard writingSeconds >= 0.05, outputTokens > 0 else { return nil }
+        return Double(outputTokens) / writingSeconds
+    }
+
     /// The route for one chat, without its profile, which the request adds
     /// (`DashboardPath.withProfile`).
     static func route(sessionID: String) -> String? {
@@ -62,6 +79,12 @@ struct ReplySpeeds: Equatable {
             let rate = Self.nonBool(reply["tokens_per_s"])?.doubleValue.nonZeroFinite
             let providers = Self.providers(reply["providers"])
             guard rate != nil || !providers.isEmpty else { continue }
+            // The running totals: every kept turn, what it wrote and how long
+            // it took, so the bar under the composer can average them.
+            turns += 1
+            steps += Self.count(reply["calls"])
+            outputTokens += Self.count(reply["output_tokens"])
+            writingSeconds += Self.seconds(reply["seconds"])
             let newest = index == replies.count - 1
             if let row = Self.rowID(reply["row_id"]) {
                 if let rate { byRow[row] = rate }
@@ -83,6 +106,10 @@ struct ReplySpeeds: Equatable {
         if !speeds {
             byRow = [:]
             unsaved = nil
+            turns = 0
+            steps = 0
+            outputTokens = 0
+            writingSeconds = 0
         }
         if !providers {
             providersByRow = [:]
@@ -136,6 +163,18 @@ struct ReplySpeeds: Equatable {
     private static func nonBool(_ value: Any?) -> NSNumber? {
         guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID() else { return nil }
         return number
+    }
+
+    /// A whole count: never a Bool, never negative, 0 when absent.
+    private static func count(_ value: Any?) -> Int {
+        guard let number = nonBool(value), number.doubleValue.isFinite else { return 0 }
+        return max(0, Int(number.doubleValue.rounded()))
+    }
+
+    /// A writing time in seconds: never a Bool, never negative, 0 when absent.
+    private static func seconds(_ value: Any?) -> Double {
+        guard let number = nonBool(value), number.doubleValue.isFinite else { return 0 }
+        return max(0, number.doubleValue)
     }
 
     /// "42 tok/s"; one decimal under 10 ("4.5 tok/s").

@@ -29584,6 +29584,22 @@
         }
       }
     },
+    "steps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "steps"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步"
+          }
+        }
+      }
+    },
     "stop/delete service (sc)": {
       "localizations": {
         "zh-Hans": {
@@ -29650,6 +29666,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "带特权选项的 sudo（stdin/askpass/shell/list）"
+          }
+        }
+      }
+    },
+    "turns": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "turns"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轮"
           }
         }
       }
