@@ -65,9 +65,20 @@ struct SessionSpeedBar: View {
     // MARK: - Read
 
     private func poll() async {
+        // Heartbeat first, before any gate: the host logs it, so a bar that
+        // never appears can be told apart from a poll that never runs — and the
+        // flags say which gate kept it empty (1 switch, 2 chat, 3 bridge,
+        // 4 session id, 5 route).
+        let bridge = appState.dashboardTicketBridge
+        let session = appState.openChatUsageSessionID()
+        let flags = [speedShown, openChatID != nil, bridge != nil, session != nil,
+                     session.flatMap(ReplySpeeds.route(sessionID:)) != nil]
+            .map { $0 ? "1" : "0" }
+            .joined()
+        _ = try? await bridge?.requestJSON(path: "/api/plugins/pandora-ui/timeline-ping?speedbar=1&flags=\(flags)&sid=\(openChatID ?? "-")")
+
         guard speedShown, let chat = openChatID, !chat.isEmpty,
-              let bridge = appState.dashboardTicketBridge,
-              let sessionID = appState.openChatUsageSessionID(),
+              let bridge, let sessionID = session,
               let route = ReplySpeeds.route(sessionID: sessionID) else {
             speeds = nil
             loadedChat = nil
@@ -78,9 +89,6 @@ struct SessionSpeedBar: View {
             loadedChat = nil
         }
         let path = DashboardPath.withProfile(route, profile: appState.conversationIdentityProfile)
-        // The host logs every poll, so a bar that never appears can be told
-        // apart from a poll that never runs (the timeline dock does the same).
-        _ = try? await bridge.requestJSON(path: "/api/plugins/pandora-ui/timeline-ping?sid=\(chat)&speedbar=1")
         repeat {
             if let response = try? await bridge.requestJSON(path: path) {
                 let read = ReplySpeeds(chatID: chat, response: response)
