@@ -406,12 +406,16 @@ struct ChatView: View {
             // Show reply speed: each reply's tokens per second, read for its row.
             // It draws nothing; it hangs off the background work dock only for a place
             // in this stack, so moving that dock takes the reader with it.
+            // isShowing is the app being in front, never docksShowing: on the
+            // phone that is false whenever the sidebar is up, which left this
+            // reader with nothing to read and no reply row a speed (the
+            // timeline dock above says the same).
             .background {
                 ReplySpeedReader(
                     appState: appState,
                     openChatID: appState.activeSessionId,
                     isBusy: appState.chatOnScreenIsBusy,
-                    isShowing: docksShowing
+                    isShowing: scenePhase == .active
                 )
             }
             // The chat's bot controlling one of the user's computers, with Stop
