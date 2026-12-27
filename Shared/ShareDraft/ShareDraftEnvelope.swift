@@ -29,10 +29,12 @@ enum ShareDraftLimits {
     /// the composer's own default (AttachmentSizeLimit.defaultMegabytes).
     static let defaultFileMegabytes = 16
     /// A share never carries a bigger file, whatever the composer's limit:
-    /// every upload is held in memory and base64-encoded before it is sent.
-    static let maximumFileMegabytes = 64
+    /// the knowledge base streams a save of this size to disk and chat
+    /// uploads are held in memory and base64-encoded before they are sent
+    /// (a chat share over the composer's limit is left out when it lands).
+    static let maximumFileMegabytes = 256
     /// Everything in one share together.
-    static let totalBytes: Int64 = 100 * 1024 * 1024
+    static let totalBytes: Int64 = 256 * 1024 * 1024
     /// A draft not picked up by then is deleted unread.
     static let lifetime: TimeInterval = 24 * 60 * 60
     /// Drafts waiting at once; the oldest goes when a share would pass it.

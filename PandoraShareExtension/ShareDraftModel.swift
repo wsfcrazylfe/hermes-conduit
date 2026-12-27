@@ -61,11 +61,18 @@ final class ShareDraftModel: ObservableObject {
         self.inbox = inbox
         self.composerLimitMegabytes = composerLimitMegabytes
         self.settingsDefaults = shareDefaults
-        fileByteLimit = ShareDraftLimits.fileByteLimit(composerMegabytes: composerLimitMegabytes)
-        knowledgeBaseEnabled = ShareDraftSettings.knowledgeBaseEnabled(from: shareDefaults)
+        let kbEnabled = ShareDraftSettings.knowledgeBaseEnabled(from: shareDefaults)
+        let kbMaxBytes = Int64(ShareDraftSettings.knowledgeBaseMaxMegabytes(from: shareDefaults)) * 1024 * 1024
+        knowledgeBaseEnabled = kbEnabled
         knowledgeBaseFolders = ShareDraftSettings.knowledgeBaseFolders(from: shareDefaults)
-        knowledgeBaseMaxBytes = Int64(ShareDraftSettings.knowledgeBaseMaxMegabytes(from: shareDefaults)) * 1024 * 1024
+        knowledgeBaseMaxBytes = kbMaxBytes
         knowledgeBaseFolder = nil
+        let chatLimitBytes = ShareDraftLimits.fileByteLimit(composerMegabytes: composerLimitMegabytes)
+        // A knowledge base save streams its file to disk, so it isn't held
+        // to the composer's (chat) limit.
+        fileByteLimit = kbEnabled
+            ? max(chatLimitBytes, min(kbMaxBytes, Int64(ShareDraftLimits.maximumFileMegabytes) * 1024 * 1024))
+            : chatLimitBytes
         AppLocalization.adopt(appLanguage: snapshot?.appLanguage)
         let workspaces = snapshot?.workspaces ?? []
         if let current = snapshot?.currentWorkspaceID, workspaces.contains(where: { $0.id == current }) {

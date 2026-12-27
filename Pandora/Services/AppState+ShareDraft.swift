@@ -311,9 +311,11 @@ extension AppState {
         return true
     }
 
-    /// Reads the draft's files and hands its text and files to /kb/upload in
-    /// the folder it names; a file over what a save takes is refused before
-    /// it is read into memory.
+    /// Handles the draft for a knowledge base save: a single Markdown or text
+    /// file becomes the note's text, every other file streams into the
+    /// folder's assets folder (POST /kb/upload/asset), then POST /kb/upload
+    /// writes the note. A file over what a save takes is refused before
+    /// anything is uploaded.
     @MainActor
     static func uploadSharedDraftToKnowledgeBase(
         _ draft: ShareDraftPending,
@@ -325,46 +327,49 @@ extension AppState {
             return .failed(AppLocalization.string("Pandora couldn't save it to the knowledge base: no folder was picked."))
         }
         let maxBytes = Int64(ShareDraftSettings.knowledgeBaseMaxMegabytes()) * 1024 * 1024
-        let loaded = await Task.detached(priority: .userInitiated) {
-            Self.loadSharedDraftFiles(draft, from: inbox, maxBytes: maxBytes)
-        }.value
-        if loaded.oversized {
-            return .failed(AppLocalization.string("What you shared is too large to save in the knowledge base."))
+        var text = envelope.text
+        var toStream: [(attachment: ShareDraftAttachment, url: URL)] = []
+        var inlined = false
+        if envelope.attachments.count == 1, let only = envelope.attachments.first {
+            let ext = (only.displayName as NSString).pathExtension.lowercased()
+            let textExtensions: Set<String> = ["md", "markdown", "txt"]
+            if textExtensions.contains(ext), only.byteCount <= Int64(ShareDraftLimits.maximumTextBytes),
+               let url = inbox.file(for: only, in: draft),
+               let data = try? Data(contentsOf: url), let body = String(data: data, encoding: .utf8) {
+                text = body
+                inlined = true
+            }
         }
-        if loaded.unreadable {
-            return .failed(AppLocalization.string("Pandora couldn't read a shared file to save it."))
+        if !inlined {
+            for attachment in envelope.attachments {
+                guard attachment.byteCount <= maxBytes else {
+                    return .failed(AppLocalization.string("What you shared is too large to save in the knowledge base."))
+                }
+                guard let url = inbox.file(for: attachment, in: draft) else {
+                    return .failed(AppLocalization.string("Pandora couldn't read a shared file to save it."))
+                }
+                toStream.append((attachment, url))
+            }
+        }
+        var assets: [String] = []
+        for item in toStream {
+            do {
+                let asset = try await KnowledgeBaseClient.uploadAsset(
+                    folder: folder, name: item.attachment.displayName, file: item.url, from: bridge
+                )
+                assets.append(asset)
+            } catch {
+                return .failed(Self.knowledgeBaseSaveFailure(error))
+            }
         }
         do {
             let saved = try await KnowledgeBaseClient.upload(
-                folder: folder, text: envelope.text, files: loaded.files, from: bridge
+                folder: folder, text: text, assets: assets, from: bridge
             )
             return .saved(note: saved.note, folder: saved.folder)
         } catch {
             return .failed(Self.knowledgeBaseSaveFailure(error))
         }
-    }
-
-    /// The draft's files read for a knowledge base save, checked against
-    /// one file's cap first.
-    nonisolated static func loadSharedDraftFiles(
-        _ draft: ShareDraftPending,
-        from inbox: ShareDraftInbox,
-        maxBytes: Int64
-    ) -> (files: [(name: String, typeIdentifier: String?, data: Data)], oversized: Bool, unreadable: Bool) {
-        var result: (files: [(name: String, typeIdentifier: String?, data: Data)], oversized: Bool, unreadable: Bool) = ([], false, false)
-        for attachment in draft.envelope.attachments {
-            if attachment.byteCount > maxBytes {
-                result.oversized = true
-                return result
-            }
-            guard let url = inbox.file(for: attachment, in: draft),
-                  let data = try? Data(contentsOf: url) else {
-                result.unreadable = true
-                return result
-            }
-            result.files.append((name: attachment.displayName, typeIdentifier: attachment.typeIdentifier, data: data))
-        }
-        return result
     }
 
     /// What a failed knowledge base save says: the server's own refusal when

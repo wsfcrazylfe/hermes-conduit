@@ -40,9 +40,10 @@ enum KnowledgeBaseClient {
     static let docPath = "/api/plugins/conduit_push/kb/doc"
     static let foldersPath = "/api/plugins/conduit_push/kb/folders"
     static let uploadPath = "/api/plugins/conduit_push/kb/upload"
+    static let assetPath = "/api/plugins/conduit_push/kb/upload/asset"
     static let capability = "kb-docs"
     /// The capability a plugin reports when it can save a shared document
-    /// into the vault (GET /kb/folders, POST /kb/upload).
+    /// into the vault (GET /kb/folders, POST /kb/upload, POST /kb/upload/asset).
     static let uploadCapability = "kb-upload"
 
     /// Every note in the vault, newest first.
@@ -74,31 +75,42 @@ enum KnowledgeBaseClient {
         return KnowledgeBaseFolderList(folders: folders, maxFileMegabytes: max(1, maxMegabytes))
     }
 
-    /// Saves shared text and files into `folder` as one note, the way the
-    /// vault's conventions say (POST /kb/upload).
+    /// One shared file streamed into the folder's assets folder (POST
+    /// /kb/upload/asset): the draft's file is the request's raw body, so a
+    /// large document never sits in memory as base64. The answer names the
+    /// asset the note embeds.
+    static func uploadAsset(
+        folder: String,
+        name: String,
+        file: URL,
+        from bridge: DashboardTicketBridge
+    ) async throws -> String {
+        var allowed = CharacterSet.urlQueryAllowed
+        allowed.remove(charactersIn: "&+?=#")
+        func query(_ value: String) -> String {
+            value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
+        }
+        let path = assetPath + "?folder=" + query(folder) + "&name=" + query(name)
+        let json = try await bridge.uploadFile(path: path, file: file)
+        guard let asset = json["asset"] as? String, !asset.isEmpty else { throw KnowledgeBaseError.unreadable }
+        return asset
+    }
+
+    /// Writes the note for a shared text and the assets already streamed
+    /// into its folder (POST /kb/upload). The host indexes the note with
+    /// Clio before it answers, so it is given a minute.
     static func upload(
         folder: String,
         text: String,
-        files: [(name: String, typeIdentifier: String?, data: Data)],
+        assets: [String],
         from bridge: DashboardTicketBridge
     ) async throws -> KnowledgeBaseSaved {
-        let payloadFiles: [[String: Any]] = files.map { file in
-            var entry: [String: Any] = [
-                "name": file.name,
-                "content_base64": file.data.base64EncodedString(),
-            ]
-            if let type = file.typeIdentifier, !type.isEmpty { entry["type"] = type }
-            return entry
-        }
-        let body: [String: Any] = ["folder": folder, "text": text, "files": payloadFiles]
-        let characters = payloadFiles.reduce(0) {
-            $0 + (($1["content_base64"] as? String)?.utf8.count ?? 0)
-        }
+        let body: [String: Any] = ["folder": folder, "text": text, "assets": assets]
         let json = try await bridge.requestJSON(
             path: uploadPath,
             method: "POST",
             body: body,
-            timeoutMilliseconds: Int(HermesClient.uploadTimeout(forPayloadCharacters: characters) * 1000)
+            timeoutMilliseconds: 60_000
         )
         guard let note = json["note"] as? String, !note.isEmpty else { throw KnowledgeBaseError.unreadable }
         return KnowledgeBaseSaved(

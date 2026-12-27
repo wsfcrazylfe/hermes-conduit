@@ -88,7 +88,7 @@ final class ShareDraftTests: XCTestCase {
         XCTAssertFalse(envelope(text: "").isValid)
         // Over the caps.
         XCTAssertFalse(envelope(text: String(repeating: "a", count: ShareDraftLimits.maximumTextCharacters + 1)).isValid)
-        let big = (1...3).map { ShareDraftAttachment(storedName: "\($0).bin", displayName: "f\($0)", typeIdentifier: nil, byteCount: 40 * 1024 * 1024) }
+        let big = (1...3).map { ShareDraftAttachment(storedName: "\($0).bin", displayName: "f\($0)", typeIdentifier: nil, byteCount: 100 * 1024 * 1024) }
         XCTAssertFalse(envelope(attachments: big).isValid, "the total cap")
         let many = (1...(ShareDraftLimits.maximumAttachments + 1)).map {
             ShareDraftAttachment(storedName: "\($0).txt", displayName: "f\($0).txt", typeIdentifier: nil, byteCount: 1)
@@ -143,7 +143,7 @@ final class ShareDraftTests: XCTestCase {
         let megabyte: Int64 = 1024 * 1024
         XCTAssertEqual(ShareDraftLimits.fileByteLimit(composerMegabytes: nil), 16 * megabyte)
         XCTAssertEqual(ShareDraftLimits.fileByteLimit(composerMegabytes: 32), 32 * megabyte)
-        XCTAssertEqual(ShareDraftLimits.fileByteLimit(composerMegabytes: 256), 64 * megabyte)
+        XCTAssertEqual(ShareDraftLimits.fileByteLimit(composerMegabytes: 256), 256 * megabyte)
         XCTAssertEqual(ShareDraftLimits.fileByteLimit(composerMegabytes: 0), 1 * megabyte)
     }
 
