@@ -522,7 +522,7 @@ extension AppState {
     nonisolated static func sharedDraftPrompt(_ action: ShareDraftAction, text: String) -> String {
         let instruction: String
         switch action {
-        case .chat:
+        case .chat, .knowledgeBase:
             return text
         case .sortOut:
             instruction = AppLocalization.string("Sort this out for me: add anything with a date or time to my calendar as events, and anything I need to do as reminders. Then tell me in a line or two what you added and what didn't fit.", table: .chat)
