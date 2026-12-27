@@ -424,9 +424,17 @@ struct ChatView: View {
             )
             // The chat's standing goal, loop and heartbeat (issue 821).
             SessionControlDock(store: appState.sessionControl, appState: appState, openChatID: appState.activeSessionId)
-            // Pandora's session timeline (pandora-timeline plugin): the chat's
-            // task tree and reports, above the composer.
-            PandoraTimelineDock(appState: appState, openChatID: appState.activeSessionId)
+            // Pandora's session timeline (pandora-ui's session-timeline
+            // route): the chat's task tree and interval reports, above the
+            // composer, in the desktop panel's arrangement. Its poll runs
+            // while the chat shows (every 5 s) and reads once more when a
+            // turn ends.
+            PandoraTimelineDock(
+                appState: appState,
+                openChatID: appState.activeSessionId,
+                isShowing: docksShowing,
+                isBusy: appState.chatOnScreenIsBusy
+            )
             // A turn of the chat running in the gateway, on hermes dashboard
             // (an API chat's, another app's), with its subagents' own steps;
             // its reads fill the queue dock below (Eric, 2026-11-27).

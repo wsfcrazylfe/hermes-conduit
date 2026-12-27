@@ -3297,7 +3297,8 @@ final class HermesClient: ObservableObject {
                 layer: obj["layer"]?.stringValue ?? "",
                 time: obj["time"]?.stringValue ?? obj["created_at"]?.stringValue ?? "",
                 title: obj["title"]?.stringValue ?? "",
-                summary: obj["summary"]?.stringValue ?? ""
+                summary: obj["summary"]?.stringValue ?? "",
+                auto: obj["auto"]?.boolValue ?? false
             )
         }
         return (tasks, reports, treeObject["total_progress_pct"]?.doubleValue ?? 0)
