@@ -34,7 +34,7 @@ struct SessionSpeedBar: View {
     }
 
     var body: some View {
-        Group {
+        VStack(spacing: 0) {
             if let speeds = shown, let rate = speeds.averageTokensPerSecond {
                 HStack(spacing: 5) {
                     Image(systemName: "speedometer")
@@ -52,6 +52,11 @@ struct SessionSpeedBar: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel(Text(verbatim: spoken(speeds, rate: rate)))
             }
+            // Keeps this view — and its task — in the tree while there is
+            // nothing to show. An empty body never appears, so it never reads,
+            // so the numbers never arrive: the bar would wait for itself.
+            Color.clear
+                .frame(height: 0)
         }
         .task(id: pollKey) { await poll() }
     }
