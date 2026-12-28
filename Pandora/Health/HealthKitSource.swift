@@ -478,10 +478,14 @@ final class HealthKitDataSource: HealthDataSource {
                 var events = result.addedSamples.map(Self.event)
                 for index in events.indices {
                     guard let workout = result.addedSamples[index] as? HKWorkout else { continue }
-                    for (slot, piece) in (await Self.routeChunks(for: workout, store: store)).enumerated() {
-                        guard slot < 10 else { break }
+                    let fields = await Self.routeChunks(for: workout, store: store)
+                    for (slot, piece) in fields.chunks.enumerated() {
+                        guard slot < 9 else { break }
                         events[index].data[String(format: "route_%02d", slot)] = .text(piece)
                     }
+                    // One field that says what the route read actually did:
+                    // how many points came back, or why none did.
+                    events[index].data["route_dbg"] = .text(String(fields.note.prefix(110)))
                 }
                 return HealthEventChanges(
                     added: events,
@@ -923,49 +927,49 @@ final class HealthKitDataSource: HealthDataSource {
         }
     }
 
-    /// The workout's GPS track as up to ten 118-character text fields.
-    /// HealthKit hands back about one point a second; a map needs far fewer,
-    /// and the host keeps each text field at 120 characters.
-    static func routeChunks(for workout: HKWorkout, store: HKHealthStore) async -> [String] {
-        guard hasRoute(workout) else { return [] }
-        let points = await routePoints(for: workout, store: store)
-        guard points.count >= 2 else { return [] }
-        let step = max(1, points.count / 60)
-        let picked = stride(from: 0, to: points.count, by: step).map { points[$0] }
-        let text = picked.map {
-            String(format: "%.4f,%.4f;", $0.coordinate.latitude, $0.coordinate.longitude)
-        }.joined()
-        var chunks: [String] = []
-        var start = text.startIndex
-        while start < text.endIndex && chunks.count < 10 {
-            let end = text.index(start, offsetBy: 118, limitedBy: text.endIndex) ?? text.endIndex
-            chunks.append(String(text[start..<end]))
-            start = end
-        }
-        return chunks
-    }
-
-    /// Every location HealthKit recorded for the workout's route.
-    static func routePoints(for workout: HKWorkout, store: HKHealthStore) async -> [CLLocation] {
+    /// The workout's GPS track as up to nine 118-character text fields, plus a
+    /// short note saying what the route read actually did.
+    static func routeChunks(for workout: HKWorkout, store: HKHealthStore) async -> (chunks: [String], note: String) {
+        guard hasRoute(workout) else { return ([], "skip") }
+        let collector = RouteCollector()
         let predicate = HKQuery.predicateForObjects(from: workout)
         let samples: [HKSample] = await withCheckedContinuation { continuation in
             let query = HKSampleQuery(sampleType: HKSeriesType.workoutRoute(), predicate: predicate,
-                                      limit: 1, sortDescriptors: nil) { _, samples, _ in
+                                      limit: 1, sortDescriptors: nil) { _, samples, error in
+                if let error { collector.note = "sample:" + error.localizedDescription }
                 continuation.resume(returning: samples ?? [])
             }
             store.execute(query)
         }
-        guard let route = samples.first as? HKWorkoutRoute else { return [] }
-        let collector = RouteCollector()
+        guard let route = samples.first as? HKWorkoutRoute else {
+            let why = collector.note.isEmpty ? "no_route_sample" : collector.note
+            return ([], "pts=0;" + why)
+        }
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             collector.hold(continuation)
-            let query = HKWorkoutRouteQuery(route: route) { _, locations, done, _ in
+            let query = HKWorkoutRouteQuery(route: route) { _, locations, done, error in
                 if let locations { collector.locations.append(contentsOf: locations) }
+                if let error { collector.note = "route:" + error.localizedDescription }
                 if done { collector.finish() }
             }
             store.execute(query)
         }
-        return collector.locations
+        let note = "pts=\(collector.locations.count)" + (collector.note.isEmpty ? "" : ";" + collector.note)
+        let points = collector.locations
+        guard points.count >= 2 else { return ([], note) }
+        let step = max(1, points.count / 54)
+        let picked = stride(from: 0, to: points.count, by: step).map { points[$0] }
+        let text = picked.map {
+            String(format: "%.4f,%.4f,%.0f;", $0.coordinate.latitude, $0.coordinate.longitude, $0.altitude)
+        }.joined()
+        var chunks: [String] = []
+        var start = text.startIndex
+        while start < text.endIndex && chunks.count < 9 {
+            let end = text.index(start, offsetBy: 118, limitedBy: text.endIndex) ?? text.endIndex
+            chunks.append(String(text[start..<end]))
+            start = end
+        }
+        return (chunks, note)
     }
 
     static func activityName(_ type: HKWorkoutActivityType) -> String {
@@ -1011,6 +1015,7 @@ final class HealthKitDataSource: HealthDataSource {
 /// slow or cancelled query can't resume twice.
 private final class RouteCollector {
     var locations: [CLLocation] = []
+    var note = ""
     private var continuation: CheckedContinuation<Void, Never>?
     private var finished = false
 

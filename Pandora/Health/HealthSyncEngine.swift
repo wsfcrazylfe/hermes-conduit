@@ -49,6 +49,11 @@ struct HealthSyncState: Codable, Equatable {
     /// first status: sent as an older plugin's.
     var hostMetrics: [String]?
     var anchors: [String: Data] = [:]
+    /// Set once the workouts stream has been walked again for routes: the
+    /// first pass after an update that started reading them.
+    var routesBackfilled: Bool?
+    /// Bumped when the route read changes in a way that needs one more walk.
+    var routeDiag: Int?
     /// Each recent window the host last took, by metric, grain and range,
     /// as a hash of what it carried (HealthBatch.windowPrints), and when
     /// they last all went. Optional so a state file from before still reads.
@@ -525,6 +530,16 @@ final class HealthSyncEngine: ObservableObject {
     /// older from then on, and what was already sent stays on the host
     /// until the user deletes it.
     private func prepareHistory(_ depth: HealthHistoryDepth) {
+        // The first pass after routes were added: walk the workouts stream
+        // again, so the workouts already on the host come back with tracks.
+        if state.routesBackfilled != true {
+            state.anchors.removeValue(forKey: "workouts")
+            state.routesBackfilled = true
+        }
+        if state.routeDiag != 2 {
+            state.anchors.removeValue(forKey: "workouts")
+            state.routeDiag = 2
+        }
         let today = calendar.startOfDay(for: now())
         // Health keeps dates from before the host's first day (issue 1537).
         let oldest = HealthSyncLimits.oldestDay(calendar: calendar)
