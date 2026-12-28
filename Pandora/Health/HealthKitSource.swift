@@ -14,6 +14,7 @@
 
 import Foundation
 import HealthKit
+import CoreLocation
 import os
 
 /// What the sync engine needs from Apple Health. Tests use a fake.
@@ -385,6 +386,8 @@ final class HealthKitDataSource: HealthDataSource {
                 types.insert(HKQuantityType(.distanceCycling))
                 types.insert(HKQuantityType(.distanceSwimming))
                 types.insert(HKQuantityType(.heartRate))
+                // The GPS track HealthKit keeps for a walk, run or ride.
+                types.insert(HKSeriesType.workoutRoute())
             default: break
             }
         }
@@ -472,8 +475,16 @@ final class HealthKitDataSource: HealthDataSource {
                 let descriptor = HKAnchoredObjectQueryDescriptor(
                     predicates: [.workout(predicate)], anchor: previous, limit: limit)
                 let result = try await descriptor.result(for: store)
+                var events = result.addedSamples.map(Self.event)
+                for index in events.indices {
+                    guard let workout = result.addedSamples[index] as? HKWorkout else { continue }
+                    for (slot, piece) in (await Self.routeChunks(for: workout, store: store)).enumerated() {
+                        guard slot < 10 else { break }
+                        events[index].data[String(format: "route_%02d", slot)] = .text(piece)
+                    }
+                }
                 return HealthEventChanges(
-                    added: result.addedSamples.map(Self.event),
+                    added: events,
                     deleted: result.deletedObjects.map { $0.uuid.uuidString },
                     anchor: Self.archived(result.newAnchor),
                     more: result.addedSamples.count + result.deletedObjects.count >= limit)
@@ -903,6 +914,60 @@ final class HealthKitDataSource: HealthDataSource {
                            source: workout.sourceRevision.source.name)
     }
 
+    /// Whether a workout is worth reading a track for: the outdoor kinds,
+    /// at least five minutes long.
+    static func hasRoute(_ workout: HKWorkout) -> Bool {
+        switch workout.workoutActivityType {
+        case .walking, .running, .cycling, .hiking: return workout.duration >= 300
+        default: return false
+        }
+    }
+
+    /// The workout's GPS track as up to ten 118-character text fields.
+    /// HealthKit hands back about one point a second; a map needs far fewer,
+    /// and the host keeps each text field at 120 characters.
+    static func routeChunks(for workout: HKWorkout, store: HKHealthStore) async -> [String] {
+        guard hasRoute(workout) else { return [] }
+        let points = await routePoints(for: workout, store: store)
+        guard points.count >= 2 else { return [] }
+        let step = max(1, points.count / 60)
+        let picked = stride(from: 0, to: points.count, by: step).map { points[$0] }
+        let text = picked.map {
+            String(format: "%.4f,%.4f;", $0.coordinate.latitude, $0.coordinate.longitude)
+        }.joined()
+        var chunks: [String] = []
+        var start = text.startIndex
+        while start < text.endIndex && chunks.count < 10 {
+            let end = text.index(start, offsetBy: 118, limitedBy: text.endIndex) ?? text.endIndex
+            chunks.append(String(text[start..<end]))
+            start = end
+        }
+        return chunks
+    }
+
+    /// Every location HealthKit recorded for the workout's route.
+    static func routePoints(for workout: HKWorkout, store: HKHealthStore) async -> [CLLocation] {
+        let predicate = HKQuery.predicateForObjects(from: workout)
+        let samples: [HKSample] = await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(sampleType: HKSeriesType.workoutRoute(), predicate: predicate,
+                                      limit: 1, sortDescriptors: nil) { _, samples, _ in
+                continuation.resume(returning: samples ?? [])
+            }
+            store.execute(query)
+        }
+        guard let route = samples.first as? HKWorkoutRoute else { return [] }
+        let collector = RouteCollector()
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            collector.hold(continuation)
+            let query = HKWorkoutRouteQuery(route: route) { _, locations, done, _ in
+                if let locations { collector.locations.append(contentsOf: locations) }
+                if done { collector.finish() }
+            }
+            store.execute(query)
+        }
+        return collector.locations
+    }
+
     static func activityName(_ type: HKWorkoutActivityType) -> String {
         switch type {
         case .running: return "running"
@@ -939,5 +1004,23 @@ final class HealthKitDataSource: HealthDataSource {
         case .wheelchairWalkPace, .wheelchairRunPace: return "wheelchair"
         default: return "other_\(type.rawValue)"
         }
+    }
+}
+
+/// Holds a route query's continuation until HealthKit says it is done, so a
+/// slow or cancelled query can't resume twice.
+private final class RouteCollector {
+    var locations: [CLLocation] = []
+    private var continuation: CheckedContinuation<Void, Never>?
+    private var finished = false
+
+    func hold(_ continuation: CheckedContinuation<Void, Never>) {
+        self.continuation = continuation
+    }
+
+    func finish() {
+        guard !finished else { return }
+        finished = true
+        continuation?.resume()
     }
 }

@@ -464,6 +464,7 @@ extension AppState {
                 .inputPrompt(let sessionId, _), .inputPromptExpire(let sessionId, _, _),
                 .connection(let sessionId, _),
                 .contextUpdate(let sessionId, _, _, _), .usageTick(let sessionId, _, _), .cwdUpdate(let sessionId, _),
+                .replyStats(let sessionId, _),
                 .modelUpdate(let sessionId, _, _), .agentCount(let sessionId, _),
                 .delegateAgent(let sessionId, _), .statusUpdate(let sessionId, _, _),
                 .sideAgentComplete(let sessionId, _, _, _, _),
