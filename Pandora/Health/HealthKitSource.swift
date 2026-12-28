@@ -957,10 +957,15 @@ final class HealthKitDataSource: HealthDataSource {
         let note = "pts=\(collector.locations.count)" + (collector.note.isEmpty ? "" : ";" + collector.note)
         let points = collector.locations
         guard points.count >= 2 else { return ([], note) }
-        let step = max(1, points.count / 54)
-        let picked = stride(from: 0, to: points.count, by: step).map { points[$0] }
+        // Keep the corners, drop the straight runs: a stride over 900 points
+        // cuts every turn and draws lines straight through buildings.
+        var picked = points
+        for tolerance in [6.0, 10.0, 16.0, 24.0, 36.0, 50.0] {
+            picked = simplify(points, tolerance: tolerance)
+            if textLength(picked) <= 9 * 118 { break }
+        }
         let text = picked.map {
-            String(format: "%.4f,%.4f,%.0f;", $0.coordinate.latitude, $0.coordinate.longitude, $0.altitude)
+            String(format: "%.5f,%.5f;", $0.coordinate.latitude, $0.coordinate.longitude)
         }.joined()
         var chunks: [String] = []
         var start = text.startIndex
@@ -970,6 +975,58 @@ final class HealthKitDataSource: HealthDataSource {
             start = end
         }
         return (chunks, note)
+    }
+
+    /// Characters the picked points would take in the route fields.
+    static func textLength(_ points: [CLLocation]) -> Int {
+        points.count * 19  // "34.09631,108.82674;" at five decimals
+    }
+
+    /// Ramer–Douglas–Peucker over the track, so corners survive and the
+    /// straight runs between them are dropped.
+    static func simplify(_ points: [CLLocation], tolerance: Double) -> [CLLocation] {
+        guard points.count > 2 else { return points }
+        var keep = [Bool](repeating: false, count: points.count)
+        keep[0] = true
+        keep[points.count - 1] = true
+        var stack: [(Int, Int)] = [(0, points.count - 1)]
+        while let (first, last) = stack.popLast() {
+            var farthest = 0.0
+            var index = first
+            let a = points[first].coordinate
+            let b = points[last].coordinate
+            if last > first + 1 {
+                for i in (first + 1)..<last {
+                    let d = Self.segmentDistance(points[i].coordinate, a, b)
+                    if d > farthest {
+                        farthest = d
+                        index = i
+                    }
+                }
+            }
+            if farthest > tolerance {
+                keep[index] = true
+                stack.append((first, index))
+                stack.append((index, last))
+            }
+        }
+        return points.enumerated().filter { keep[$0.offset] }.map { $0.element }
+    }
+
+    /// Metres from `p` to the segment a–b, on a local flat projection.
+    static func segmentDistance(_ p: CLLocationCoordinate2D, _ a: CLLocationCoordinate2D,
+                                _ b: CLLocationCoordinate2D) -> Double {
+        let lat = (a.latitude + b.latitude) / 2 * .pi / 180
+        let kx = 111_320.0 * cos(lat)
+        let ky = 110_540.0
+        let ax = a.longitude * kx, ay = a.latitude * ky
+        let bx = b.longitude * kx, by = b.latitude * ky
+        let px = p.longitude * kx, py = p.latitude * ky
+        let dx = bx - ax, dy = by - ay
+        let len2 = dx * dx + dy * dy
+        if len2 == 0 { return hypot(px - ax, py - ay) }
+        let t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / len2))
+        return hypot(px - (ax + t * dx), py - (ay + t * dy))
     }
 
     static func activityName(_ type: HKWorkoutActivityType) -> String {
