@@ -255,6 +255,13 @@ enum StreamEventParser {
             guard context != nil || promptCache != .unchanged else { return nil }
             return .usageTick(sessionId: sessionId, context: context, promptCache: promptCache)
 
+        case "session.stats":
+            // The chat's reply-speed counters, once per settled turn: turns,
+            // model calls and their average tok/s. No payload or nothing
+            // counted yet: no reading.
+            guard let payload, let stats = ReplyStats(payload: payload, sessionId: sessionId) else { return nil }
+            return .replyStats(sessionId: sessionId, stats: stats)
+
         case "session.control.update":
             guard !sessionId.isEmpty, let snapshot = SessionControlSnapshot(obj["payload"]) else { return nil }
             return .sessionControl(sessionId: sessionId, snapshot: snapshot)

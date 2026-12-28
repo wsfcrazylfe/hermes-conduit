@@ -494,6 +494,9 @@ enum StreamEvent {
     /// keep-alive. Its context window when it knows one, and what it says
     /// about the prompt cache's deadline (PromptCache.swift).
     case usageTick(sessionId: String, context: ContextReading?, promptCache: PromptCacheReading)
+    /// `session.stats`: the chat's reply-speed counters, once per settled
+    /// turn (Hermes publishes them from the plugin's per-turn rows).
+    case replyStats(sessionId: String, stats: ReplyStats)
     case cwdUpdate(sessionId: String, cwd: String)
     case modelUpdate(sessionId: String, model: String, provider: String)
     case agentCount(sessionId: String, count: Int)

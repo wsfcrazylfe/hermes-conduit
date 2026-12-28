@@ -2366,6 +2366,10 @@ final class AppState: ObservableObject {
     /// The open chat's reply speeds while Show reply speed is on
     /// (AppState+ReplySpeeds.swift, read by ReplySpeedReader).
     @Published var openChatReplySpeeds: ReplySpeeds?
+    /// The open chat's reply-speed counters as the gateway pushed them
+    /// (`session.stats`, once per settled turn) — what the bar under the
+    /// composer draws (ReplyStats.swift).
+    @Published var openChatReplyStats: ReplyStats?
     var pulseHomeChatID: String? {
         get { shownRuntime.pulseHomeChatID }
         set { shownRuntime.pulseHomeChatID = newValue }

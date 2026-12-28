@@ -1105,6 +1105,13 @@ extension AppState {
             updated.promptCacheWarmUntil = promptCache.applied(to: updated.promptCacheWarmUntil)
             setRuntime(updated)
 
+        case .replyStats(let sessionId, let stats):
+            // Only the chat on screen: another's counters would draw its
+            // numbers under this one's composer.
+            if sessionId == activeSessionId, openChatReplyStats != stats {
+                openChatReplyStats = stats
+            }
+
         case .cwdUpdate(_, let cwd):
             var updated = runtime
             updated.cwd = cwd
