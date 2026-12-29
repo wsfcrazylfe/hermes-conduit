@@ -2181,16 +2181,6 @@
         }
       }
     },
-    "Couldn’t load the timeline.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法载入时间线。"
-          }
-        }
-      }
-    },
     "Couldn’t restore this conversation": {
       "localizations": {
         "zh-Hans": {
@@ -4126,16 +4116,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有返回任何流输出。"
-          }
-        }
-      }
-    },
-    "No timeline for this chat yet.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这个会话还没有时间线。"
           }
         }
       }
@@ -7364,16 +7344,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "此语音消息超过了 %@ MB 的附件大小上限。你可以在“设置 › 聊天”中提高上限。"
-          }
-        }
-      }
-    },
-    "Timeline": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "时间线"
           }
         }
       }
