@@ -98,12 +98,22 @@ struct GenUIBlock: View {
         }
         .task(id: card) {
             guard let id = directiveID, GenUISpecs.cached(id) == nil else { return }
-            if let spec = await GenUISpecs.load(id: id, resolver: gatewayMediaFiles) {
-                loaded = (id, spec)
-                missed = false
-            } else {
-                missed = true
+            // 冷启动或刚切回时 dashboard 桥可能还没连上，pluginRead 返回 notReady
+            // 而不是失败；此前一次取不到就把 missed 置真，桥就绪后也不会再取，卡片
+            // 会一直停在占位。桥未就绪时做有限次退避重试；桥在却仍取不到（404 /
+            // 缺 spec）则交给 missing 缓存，不空转。
+            for attempt in 0..<16 {
+                if let spec = await GenUISpecs.load(id: id, resolver: gatewayMediaFiles) {
+                    loaded = (id, spec)
+                    missed = false
+                    return
+                }
+                if Task.isCancelled { return }
+                if gatewayMediaFiles?.connectedDashboardBridge != nil { break }
+                let seconds = min(0.3 * pow(2.0, Double(min(attempt, 4))), 4.0)
+                try? await Task.sleep(for: .milliseconds(Int(seconds * 1000)))
             }
+            missed = true
         }
     }
 
