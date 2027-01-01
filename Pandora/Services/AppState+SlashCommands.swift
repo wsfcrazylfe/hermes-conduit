@@ -334,19 +334,22 @@ extension AppState {
             // instead of forking into a scratch session.
             if isCanonicalForeverChatReset(text) {
                 cancelChatResumeRestoration()
-                appendSlashOutput(
-                    AppLocalization.string(
-                        "Bot chats never reset, so this one is compacted instead: Pandora carries on from a summary with fresh context, and keeps its memory and skills. For a separate chat, start one in Chats."
-                    ),
-                    context: submissionContext
-                )
-                await compressActiveSession(
-                    focusTopic: "",
-                    legacyCommand: "compact",
-                    client: client,
-                    sessionID: sessionId,
-                    context: submissionContext
-                )
+                // 新开 Bot Chat：旧会话改名腾出唯一标题（同时回到历史可见），
+                // 再建一条新的 hidden "Bot Chat" 并打开——Bot 卡片指向新会话。
+                guard let bot = shownBotRoster.first(where: { Self.profilesMatch($0.name, activeProfile) }) else {
+                    errorMessage = AppLocalization.string("Couldn't find the bot for this chat.")
+                    return
+                }
+                let stamp = Int(Date().timeIntervalSince1970)
+                try? await client.setSessionTitle(sessionId, title: "Bot Chat · 旧对话 \(stamp)", profile: bot.name)
+                do {
+                    let created = try await client.createBotChatSession(profile: bot.name)
+                    try? await client.setSessionTitle(created.sessionId, title: BotMode.canonicalChatTitle, profile: bot.name)
+                } catch {
+                    errorMessage = error.localizedDescription
+                    return
+                }
+                _ = await openBotChatFromList(bot)
                 return
             }
             cancelChatResumeRestoration()

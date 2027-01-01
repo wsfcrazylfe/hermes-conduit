@@ -716,7 +716,7 @@ extension AppState {
         // attachments; refuse rather than submit a literal `/compact` turn.
         if !attachments.isEmpty, isCanonicalForeverChatReset(text) {
             errorMessage = AppLocalization.string(
-                "This bot chat never resets. Remove the attachments to compact it instead."
+                "Remove the attachments to start a new chat."
             )
             return false
         }
