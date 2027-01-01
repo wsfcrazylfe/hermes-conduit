@@ -4,9 +4,11 @@
 //
 //  One chat's tokens and cost (issue 2699), for the Context sheet and the
 //  chat list's Usage Details. The notifier plugin reads them from Hermes'
-//  sessions table (`GET /sessions/usage`, plugin 0.177.34+): the chat's row,
-//  the rows its compressions continued it into, and the subagent runs it
-//  started. Hermes keeps the numbers; Pandora only reads them.
+//  sessions table (`GET /sessions/usage`, plugin 0.177.34+): the chat's row
+//  and the subagent runs it started. Compactions are counted from durable
+//  `compaction/start → compaction/summary → compaction/end` log transactions
+//  on the same session (dsh 0.4.0), not from continued session-id chains.
+//  Hermes keeps the numbers; Pandora only reads them.
 //
 
 import Foundation
