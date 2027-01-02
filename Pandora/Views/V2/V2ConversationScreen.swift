@@ -993,6 +993,21 @@ struct V2ConversationScreen: View {
                 .padding(.trailing, -2 * titleFoldShift)
             }
         }
+        // [NEW_CHAT_BUTTON_V1] 桌面「New chat with this bot」同款：Bot Chat 顶栏的「新对话」按钮，
+        // 给这个 bot 的 profile 开一条新的普通会话（旧 Bot Chat 不动）。
+        if appState.activeRoomSurface == nil, appState.botChatComingOverAnother == nil,
+           let botProfile = appState.activeBotChatProfile {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    Haptics.light()
+                    appState.startNewChat(inProfile: botProfile)
+                } label: {
+                    Image(systemName: "square.and.pencil")
+                }
+                .disabled(!appState.chatIsConnected || appState.isProfileSwitching)
+                .accessibilityLabel(AppLocalization.string("New Chat"))
+            }
+        }
         // On a Mac the call is up here, where a desktop client has it, and
         // shows a minimised call in gold (issue 1534). An iPhone or iPad
         // calls from the round button beside the composer (issue 4082).
@@ -1338,6 +1353,13 @@ private struct V2ConversationMenu: View {
                 // A saved copy has no host to ask.
                 .disabled(appState.activeChatArtifactSessionIDs.isEmpty)
                 if let bot = chatBot {
+                    // [NEW_CHAT_BUTTON_V1] 桌面「New chat with this bot」同款：新开该 bot 的一条普通会话。
+                    Button {
+                        appState.startNewChat(inProfile: bot.name)
+                    } label: {
+                        Label(AppLocalization.string("New Chat"), systemImage: "square.and.pencil")
+                    }
+                    .disabled(!appState.chatIsConnected || appState.isProfileSwitching)
                     Button { onEditBot(bot) } label: {
                         Label(AppLocalization.string("Edit Bot"), systemImage: "pencil")
                     }
